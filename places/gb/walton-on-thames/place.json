@@ -1,0 +1,179 @@
+{
+  "id": "gb/walton-on-thames",
+  "name": "Walton-on-Thames",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Walton-on-Thames",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Walton-on-Thames",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Walton-on-Thames",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Walton-on-Thames",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Walton-on-Thames",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Walton-on-Thames",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Walton-on-Thames",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Walton-on-Thames",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Walton-on-Thames",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Walton-on-Thames",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Walton-on-Thames",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Walton-on-Thames",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Walton-on-Thames",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Walton-on-Thames",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Walton-on-Thames",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Walton-on-Thames",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Walton-on-Thames",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Walton-on-Thames",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.38568,
+    -0.4198
+  ],
+  "reach": 3000,
+  "population": 22834,
+  "populationSource": "https://www.openstreetmap.org/relation/9274278",
+  "qualifies": "Walton-on-Thames has about 22,834 people.",
+  "osm": "relation/9274278",
+  "wikidata": "Q2003600",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 19398,
+    "drawn": 24028,
+    "sections": 54431,
+    "bridges": 23,
+    "trees": 90000,
+    "mappedTrees": 10436,
+    "measured": 23852,
+    "notMeasured": 174,
+    "scanned": 4630,
+    "chimneys": 19961,
+    "guessed": 174
+  },
+  "relief": 34,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Surrey County Council, Surrey Air Survey",
+      "license": "ODbL-1.0",
+      "url": "https://wiki.openstreetmap.org/wiki/Surrey_Air_Survey",
+      "used": "Photos of the ground and roof colors"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w84599540",
+      "name": "St Mary's Church",
+      "names": {}
+    },
+    {
+      "id": "w171763319",
+      "name": "Oatlands Park",
+      "names": {}
+    },
+    {
+      "id": "w58603938",
+      "name": "Riverhouse Barn",
+      "names": {}
+    },
+    {
+      "id": "w186345544",
+      "name": "Sunbury Court",
+      "names": {}
+    },
+    {
+      "id": "w81643299",
+      "name": "The Old Manor House",
+      "names": {}
+    }
+  ],
+  "view": {
+    "at": [
+      51.3864,
+      -0.4186
+    ],
+    "facing": 325,
+    "distance": 340,
+    "rise": 0.4
+  },
+  "walk": {
+    "at": [
+      51.38546,
+      -0.41882
+    ],
+    "facing": 324
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "id": "gb/shoreham-by-sea",
+  "name": "Shoreham-by-Sea",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Shoreham-by-Sea",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Shoreham-by-Sea",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Shoreham-by-Sea",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Shoreham-by-Sea",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Shoreham-by-Sea",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Shoreham-by-Sea",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Shoreham-by-Sea",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Shoreham-by-Sea",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Shoreham-by-Sea",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Shoreham-by-Sea",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Shoreham-by-Sea",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Shoreham-by-Sea",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Shoreham-by-Sea",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Shoreham-by-Sea",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Shoreham-by-Sea",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Shoreham-by-Sea",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Shoreham-by-Sea",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Shoreham-by-Sea",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.83223,
+    -0.27466
+  ],
+  "reach": 3000,
+  "population": 20547,
+  "populationSource": "https://www.wikidata.org/wiki/Q770599",
+  "qualifies": "Shoreham-by-Sea has about 20,547 people.",
+  "osm": "node/29801811",
+  "wikidata": "Q770599",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 13021,
+    "drawn": 13686,
+    "sections": 35030,
+    "bridges": 27,
+    "trees": 39271,
+    "mappedTrees": 1924,
+    "measured": 13200,
+    "notMeasured": 382,
+    "scanned": 665,
+    "chimneys": 13671,
+    "guessed": 382
+  },
+  "relief": 99,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/lancing_chapel.py",
+      "used": "Shape of Lancing College Chapel"
+    },
+    {
+      "name": "Copernicus Sentinel-2",
+      "license": "Copernicus Sentinel data terms",
+      "url": "https://dataspace.copernicus.eu",
+      "used": "Colors of the ground. Contains modified Copernicus Sentinel data 2022 and 2023"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w231140759",
+      "name": "St Mary de Haura Church",
+      "names": {
+        "hi": "सेंट मेरी डी हौरा चर्च, शोरहैम-बाय-सी"
+      }
+    },
+    {
+      "id": "w168362405",
+      "name": "Lancing College Chapel",
+      "names": {
+        "zh": "蘭西學院小聖堂"
+      }
+    },
+    {
+      "id": "w1221575196",
+      "name": "Shoreham Airport Terminal",
+      "names": {}
+    },
+    {
+      "id": "w1029018095",
+      "name": "Marlipins Museum",
+      "names": {}
+    },
+    {
+      "id": "w238476551",
+      "name": "St Nicolas Church",
+      "names": {}
+    }
+  ],
+  "view": {
+    "at": [
+      50.8328,
+      -0.2741
+    ],
+    "facing": 330,
+    "distance": 330,
+    "rise": 0.4
+  },
+  "walk": {
+    "at": [
+      50.83265,
+      -0.27379
+    ],
+    "facing": 305
+  }
+}

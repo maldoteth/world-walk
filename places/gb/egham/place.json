@@ -1,0 +1,189 @@
+{
+  "id": "gb/egham",
+  "name": "Egham",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Egham",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Egham",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Egham",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Egham",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Egham",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Egham",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Egham",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Egham",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Egham",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Egham",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Эгем",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Egham",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Egham",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Egham",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Egham",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Egham",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Egham",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Egham",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.43127,
+    -0.5473
+  ],
+  "reach": 3000,
+  "population": 7310,
+  "populationSource": "https://www.wikidata.org/wiki/Q746681",
+  "qualifies": "Egham has about 7,310 people.",
+  "osm": "relation/9274287",
+  "wikidata": "Q746681",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 11283,
+    "drawn": 15305,
+    "sections": 40101,
+    "bridges": 82,
+    "trees": 90000,
+    "mappedTrees": 2068,
+    "measured": 15128,
+    "notMeasured": 175,
+    "scanned": 4022,
+    "chimneys": 16805,
+    "guessed": 175
+  },
+  "relief": 66,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Surrey County Council, Surrey Air Survey",
+      "license": "ODbL-1.0",
+      "url": "https://wiki.openstreetmap.org/wiki/Surrey_Air_Survey",
+      "used": "Photos of the ground and roof colors"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/egham_founders.py",
+      "used": "Shape of Founder's Building"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "r3485140",
+      "name": "Founder's Building, Royal Holloway",
+      "names": {
+        "it": "Founder's Building"
+      }
+    },
+    {
+      "id": "r18002247",
+      "name": "Great Fosters",
+      "names": {}
+    },
+    {
+      "id": "w133662538",
+      "name": "St John's Church",
+      "names": {
+        "hi": "सेंट जॉन्स चर्च, ईघम"
+      }
+    },
+    {
+      "id": "r19739085",
+      "name": "Holloway Sanatorium",
+      "names": {}
+    },
+    {
+      "id": "w619399099",
+      "name": "Stealth, Thorpe Park",
+      "names": {}
+    }
+  ],
+  "view": {
+    "at": [
+      51.42479,
+      -0.56671
+    ],
+    "facing": 230,
+    "distance": 250,
+    "rise": 0.42
+  },
+  "walk": {
+    "at": [
+      51.43189,
+      -0.54728
+    ],
+    "facing": 253
+  }
+}

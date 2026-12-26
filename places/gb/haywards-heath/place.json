@@ -1,0 +1,182 @@
+{
+  "id": "gb/haywards-heath",
+  "name": "Haywards Heath",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Haywards Heath",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Haywards Heath",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Haywards Heath",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Haywards Heath",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Haywards Heath",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Haywards Heath",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Haywards Heath",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "헤이워즈히스",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Haywards Heath",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Haywards Heath",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Haywards Heath",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Haywards Heath",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Haywards Heath",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Haywards Heath",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Haywards Heath",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Haywards Heath",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Haywards Heath",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Haywards Heath",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.99996,
+    -0.10497
+  ],
+  "reach": 3000,
+  "population": 23000,
+  "populationSource": "https://www.openstreetmap.org/relation/2867187",
+  "qualifies": "Haywards Heath has about 23,000 people.",
+  "osm": "relation/2867187",
+  "wikidata": "Q920646",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 17066,
+    "drawn": 18295,
+    "sections": 42587,
+    "bridges": 0,
+    "trees": 90000,
+    "mappedTrees": 1087,
+    "measured": 17545,
+    "notMeasured": 746,
+    "scanned": 1229,
+    "chimneys": 15946,
+    "guessed": 746
+  },
+  "relief": 86,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Copernicus Sentinel-2",
+      "license": "Copernicus Sentinel data terms",
+      "url": "https://dataspace.copernicus.eu",
+      "used": "Colors of the ground. Contains modified Copernicus Sentinel data 2022 and 2023"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w479320587",
+      "name": "St Wilfrid's Church",
+      "names": {
+        "ja": "セント・ウィルフリッド教会",
+        "hi": "सेंट विल्फ्रिड चर्च, हेवर्ड्स हीथ"
+      }
+    },
+    {
+      "id": "w450667710",
+      "name": "Haywards Heath Town Hall",
+      "names": {}
+    },
+    {
+      "id": "w360905442",
+      "name": "Holy Trinity Church, Cuckfield",
+      "names": {}
+    },
+    {
+      "id": "w615637030",
+      "name": "Ockenden Manor",
+      "names": {}
+    },
+    {
+      "id": "w655211270",
+      "name": "All Saints Church, Lindfield",
+      "names": {}
+    }
+  ],
+  "view": {
+    "at": [
+      51.0005,
+      -0.1064
+    ],
+    "facing": 20,
+    "distance": 330,
+    "rise": 0.4
+  },
+  "walk": {
+    "at": [
+      51.00007,
+      -0.1062
+    ],
+    "facing": 21
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "id": "gb/fleet",
+  "name": "Fleet",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Fleet",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Fleet",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Fleet",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Fleet",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Fleet",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Fleet",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Fleet",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Fleet",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Fleet",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Fleet",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Fleet",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Fleet",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Fleet",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Fleet",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Fleet",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Fleet",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Fleet",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Fleet",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.281,
+    -0.84183
+  ],
+  "reach": 3000,
+  "population": 23485,
+  "populationSource": "https://www.wikidata.org/wiki/Q734696",
+  "qualifies": "Fleet has about 23,485 people.",
+  "osm": "relation/3740737",
+  "wikidata": "Q734696",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 8054,
+    "drawn": 13144,
+    "sections": 39824,
+    "bridges": 39,
+    "trees": 90000,
+    "mappedTrees": 43705,
+    "measured": 13074,
+    "notMeasured": 69,
+    "scanned": 5090,
+    "chimneys": 17232,
+    "guessed": 69
+  },
+  "relief": 50,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Hampshire County Council, aerial photography 2013",
+      "license": "OGL-UK-3.0",
+      "url": "https://wiki.openstreetmap.org/wiki/Hampshire",
+      "used": "Photos of the ground and roof colors"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w860768818",
+      "name": "All Saints Church",
+      "names": {
+        "hi": "ऑल सेंट्स चर्च, फ़्लीट"
+      }
+    },
+    {
+      "id": "w384340939",
+      "name": "The Harlington",
+      "names": {}
+    },
+    {
+      "id": "w860673048",
+      "name": "Christ Church, Crookham",
+      "names": {}
+    },
+    {
+      "id": "w190930522",
+      "name": "Dogmersfield Church",
+      "names": {}
+    },
+    {
+      "id": "w878909668",
+      "name": "St Philip and St James Church",
+      "names": {}
+    }
+  ],
+  "view": {
+    "at": [
+      51.2808,
+      -0.8432
+    ],
+    "facing": 35,
+    "distance": 340,
+    "rise": 0.4
+  },
+  "walk": {
+    "at": [
+      51.28029,
+      -0.8432
+    ],
+    "facing": 36
+  }
+}

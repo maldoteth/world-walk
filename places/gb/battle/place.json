@@ -1,0 +1,197 @@
+{
+  "id": "gb/battle",
+  "name": "Battle",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Battle",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Battle",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Battle",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Battle",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Battle",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Battle",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Battle",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Battle",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Battle",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Battle",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Battle",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Battle",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Battle",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Battle",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Battle",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Battle",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Battle",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Battle",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.91735,
+    0.48391
+  ],
+  "reach": 3000,
+  "population": 6588,
+  "populationSource": "https://www.openstreetmap.org/node/713269",
+  "qualifies": "Battle has about 6,588 people.",
+  "osm": "node/713269",
+  "wikidata": null,
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 5265,
+    "drawn": 5423,
+    "sections": 13604,
+    "bridges": 0,
+    "trees": 90000,
+    "mappedTrees": 5449,
+    "measured": 4802,
+    "notMeasured": 621,
+    "scanned": 158,
+    "chimneys": 4594,
+    "guessed": 621
+  },
+  "relief": 112,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Copernicus Sentinel-2",
+      "license": "Copernicus Sentinel data terms",
+      "url": "https://dataspace.copernicus.eu",
+      "used": "Colors of the ground. Contains modified Copernicus Sentinel data 2022 and 2023"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/battle_abbey.py",
+      "used": "Shape of Battle Abbey"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w271728318",
+      "name": "Battle Abbey",
+      "names": {
+        "zh": "战役修道院",
+        "es": "Abadía de Battle",
+        "fr": "Abbaye de Battle",
+        "ja": "バトルアビー",
+        "de": "Kloster Battle",
+        "pt": "Abadia de Battle",
+        "it": "Abbazia di Battle",
+        "ru": "Аббатство Баттл",
+        "ar": "دير باتل",
+        "id": "Biara Battle",
+        "tr": "Battle Manastırı"
+      }
+    },
+    {
+      "id": "r20688866",
+      "name": "St Mary the Virgin Church",
+      "names": {}
+    },
+    {
+      "id": "w271080100",
+      "name": "Battle Abbey Dormitory",
+      "names": {}
+    },
+    {
+      "id": "r11555421",
+      "name": "The Almonry",
+      "names": {}
+    },
+    {
+      "id": "w849734711",
+      "name": "The King's Head",
+      "names": {}
+    }
+  ],
+  "view": {
+    "at": [
+      50.9152,
+      0.4858
+    ],
+    "facing": 155,
+    "distance": 260,
+    "rise": 0.4
+  },
+  "walk": {
+    "at": [
+      50.91544,
+      0.48586
+    ],
+    "facing": 165
+  }
+}

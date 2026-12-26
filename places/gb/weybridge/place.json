@@ -1,0 +1,182 @@
+{
+  "id": "gb/weybridge",
+  "name": "Weybridge",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Weybridge",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Weybridge",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Weybridge",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Weybridge",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Weybridge",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Weybridge",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Weybridge",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Weybridge",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Weybridge",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Weybridge",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Weybridge",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Weybridge",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Weybridge",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Weybridge",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Weybridge",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Weybridge",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Weybridge",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Weybridge",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.37272,
+    -0.45495
+  ],
+  "reach": 3000,
+  "population": 15449,
+  "populationSource": "https://www.wikidata.org/wiki/Q1754096",
+  "qualifies": "Weybridge has about 15,449 people.",
+  "osm": "relation/9274277",
+  "wikidata": "Q1754096",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 19530,
+    "drawn": 22234,
+    "sections": 52998,
+    "bridges": 39,
+    "trees": 90000,
+    "mappedTrees": 12539,
+    "measured": 22001,
+    "notMeasured": 229,
+    "scanned": 2704,
+    "chimneys": 18921,
+    "guessed": 229
+  },
+  "relief": 52,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Surrey County Council, Surrey Air Survey",
+      "license": "ODbL-1.0",
+      "url": "https://wiki.openstreetmap.org/wiki/Surrey_Air_Survey",
+      "used": "Photos of the ground and roof colors"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w160713305",
+      "name": "Brooklands Clubhouse",
+      "names": {}
+    },
+    {
+      "id": "w149787178",
+      "name": "St James' Church",
+      "names": {}
+    },
+    {
+      "id": "w171763319",
+      "name": "Oatlands Park",
+      "names": {}
+    },
+    {
+      "id": "w160711699",
+      "name": "Mercedes-Benz World",
+      "names": {
+        "es": "Mercedes-Benz World",
+        "ru": "Mercedes-Benz World"
+      }
+    },
+    {
+      "id": "w540830511",
+      "name": "Brooklands Aircraft Factory",
+      "names": {}
+    }
+  ],
+  "view": {
+    "at": [
+      51.3719,
+      -0.4603
+    ],
+    "facing": 200,
+    "distance": 340,
+    "rise": 0.4
+  },
+  "walk": {
+    "at": [
+      51.37221,
+      -0.46123
+    ],
+    "facing": 165
+  }
+}

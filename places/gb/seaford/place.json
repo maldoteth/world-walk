@@ -1,0 +1,179 @@
+{
+  "id": "gb/seaford",
+  "name": "Seaford",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Seaford",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Seaford",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Seaford",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Seaford",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Seaford",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Seaford",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Seaford",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Seaford",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Seaford",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Seaford",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Seaford",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Seaford",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Seaford",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Seaford",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Seaford",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Seaford",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Seaford",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Seaford",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.77229,
+    0.10231
+  ],
+  "reach": 3000,
+  "population": 23864,
+  "populationSource": "https://www.wikidata.org/wiki/Q1640242",
+  "qualifies": "Seaford has about 23,864 people.",
+  "osm": "relation/2806695",
+  "wikidata": "Q1640242",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 4844,
+    "drawn": 9329,
+    "sections": 28176,
+    "bridges": 1,
+    "trees": 38831,
+    "mappedTrees": 1559,
+    "measured": 9048,
+    "notMeasured": 259,
+    "scanned": 4485,
+    "chimneys": 9817,
+    "guessed": 259
+  },
+  "relief": 94,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Copernicus Sentinel-2",
+      "license": "Copernicus Sentinel data terms",
+      "url": "https://dataspace.copernicus.eu",
+      "used": "Colors of the ground. Contains modified Copernicus Sentinel data 2022 and 2023"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w713422510",
+      "name": "Seaford Museum in Martello Tower 74",
+      "names": {}
+    },
+    {
+      "id": "w713925559",
+      "name": "St Leonard's Church",
+      "names": {}
+    },
+    {
+      "id": "w1553040337",
+      "name": "Corsica Hall",
+      "names": {}
+    },
+    {
+      "id": "w1444980533",
+      "name": "St Andrew's Church, Bishopstone",
+      "names": {}
+    },
+    {
+      "id": "w339380266",
+      "name": "Florence House",
+      "names": {}
+    }
+  ],
+  "view": {
+    "at": [
+      50.769,
+      0.1
+    ],
+    "facing": 120,
+    "distance": 350,
+    "rise": 0.35
+  },
+  "walk": {
+    "at": [
+      50.77224,
+      0.10097
+    ],
+    "facing": 162
+  }
+}

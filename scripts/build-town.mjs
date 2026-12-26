@@ -23,7 +23,9 @@ for (const words of [plan.ask, `${name}, ${town.county}`, name, `${name}, Englan
   if (hit?.kind === "city" && hit.name.includes(name) && hit.population) { ask = `${words}, United Kingdom`; break; }
 }
 if (!ask) throw new Error(`${name} was not found as a town`);
-run("new", ask, "--name", name, "--at", town.at.join(", "), "--reach", String(plan.reach), "--extract", resolve(extract));
+// OpenCities takes towns of 5,000 people or more. We also map smaller ones here, and say so in the place itself.
+const small = plan.small ? ["--approved", "World Walk's own list of small towns. OpenCities has not been asked yet"] : [];
+run("new", ask, "--name", name, "--at", town.at.join(", "), "--reach", String(plan.reach), "--extract", resolve(extract), ...small);
 
 const file = join(folder, "place.json"), place = json(file), facts = json(join(folder, "facts.json"));
 if (!place.landmarks) {

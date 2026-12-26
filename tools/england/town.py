@@ -194,10 +194,12 @@ def height(row, x, y):
     return eaves + rise * t.clip(0, 1)
 
 
-# Walls that the map has no color for, where a listing or an openly licensed photo shows it.
+# Walls that the map has no color for, where a listing or an openly licensed photo shows it. A second value is how the wall looks: 3 is plain, 5 is a house.
 KNOWN = {
-    "r1612834": "#b3a184",  # Sackville College, sandstone
-    "w130594434": "#e9e3d2",  # Old College, Sandhurst: painted stucco
+    "r1612834": ("#b3a184",),  # Sackville College, sandstone
+    "w130594434": ("#e9e3d2",),  # Old College, Sandhurst: painted stucco
+    "w375731974": ("#b3a284", 5),  # The abbot's house of Battle Abbey, sandstone
+    "w1206863912": ("#ab9a7c", 3),  # The last tower of the abbey's guest house
 }
 
 
@@ -437,7 +439,7 @@ def shops(folder, place):
     return [shapely.Point((s["at"][1] - lon) * survey.METERS * math.cos(math.radians(lat)), (s["at"][0] - lat) * survey.METERS) for s in file["shops"]]
 
 
-def crowns(parts, spots, named=()):
+def crowns(parts, spots, named=(), known=()):
     """The scan sometimes takes a dense tree for a small tall house, or measures the tree that leans over a shed. Nothing that stands alone is that thin, so the first are left out and the second become sheds."""
     own = {}
     for row in parts:
@@ -448,7 +450,11 @@ def crowns(parts, spots, named=()):
     tree, wood = shapely.STRtree([outline[k] for k in keys]), cKDTree(spots[:, :2])
     gone, low = set(), set()
     for k in thin:
-        if len(tree.query(outline[k].buffer(0.7), predicate="intersects")) > 1:
+        near = [keys[i] for i in tree.query(outline[k].buffer(0.7), predicate="intersects") if keys[i] != k]
+        # The tree over a shed is gone from the list of trees by now, because it stood on the roof. With no name, no neighbor of its height and walls that thin, it is a shed.
+        if own[k][0][9] and own[k][0][9] not in known and outline[k].area < 45 and 1.7 * math.sqrt(outline[k].area) < high[k] < 20 and all(high[q] < 0.6 * high[k] for q in near) and all(r[5] != 3 for r in own[k]):
+            low.add(k)
+        if near:
             continue
         c = outline[k].centroid
         beside = [i for i in wood.query_ball_point((c.x, c.y), 9) if spots[i, 2] > 0.5 * high[k]]
@@ -579,7 +585,8 @@ def main():
             for k in chapels.query(poly.buffer(0.6), predicate="intersects"):
                 if found[holy[k]] and tall > 1.3 * (max(r[0] for r in found[holy[k]][0]) - found[holy[k]][2]):
                     tint = kept["tints"][holy[k]]
-        tint = (KNOWN.get(id, tint[0]), *tint[1:])
+        known = KNOWN.get(id, ())
+        tint = (known[0] if known else tint[0], *tint[1:])
         front = sea(center.x, center.y) < (450 if poly.area < 900 else 250)
         paint = tint[0] or wall(rand, poly.area, max(r[0] for r in rows) - base, old, front)
         cover = "#%02x%02x%02x" % tuple(min(255, max(0, int(v))) for v in roof[id]) if roof[id] is not None else cover_of(rand, sum(r[5].area for r in rows if r[2] == FLAT) > poly.area * 0.6, front) if area == "scan" else ""
@@ -592,7 +599,7 @@ def main():
         row = old and not level_roof and broad < 2600 and tall < 14
         wide = broad > 900 and not row or tall > 19
         look = 4 if wide else 6 if len(sold.query(poly.buffer(2), predicate="intersects")) else 5
-        look = 3 if tint[2] == 3 else look  # Churches and the like have no rows of house windows.
+        look = known[1] if len(known) > 1 else 3 if tint[2] == 3 else look  # Churches and the like have no rows of house windows.
         if wide or level_roof or math.hypot(center.x, center.y) > smoke:
             chimneys = []
         a, c = axes(ring)
@@ -636,7 +643,7 @@ def main():
     spots = spots[np.abs(spots[:, :2]).max(1) < place["reach"]]
     if len(spots) > 90000:
         spots = spots[np.argsort(np.hypot(spots[:, 0], spots[:, 1]) - spots[:, 2] * 60)[:90000]]
-    scene["parts"], fewer, lower = crowns(parts, spots, {q["id"] for q in place["landmarks"]})
+    scene["parts"], fewer, lower = crowns(parts, spots, {q["id"] for q in place["landmarks"]}, {k for k, f in json.load(open(f"{folder}/facts.json")).items() if f.get("name")})
     print(fewer, "trees that looked like houses left out,", lower, "sheds under trees", flush=True)
     np.stack([spots[:, 0] * 2, spots[:, 1] * 2, spots[:, 2] * 10], 1).round().astype("<i2").tofile(f"{folder}/trees.bin")
     c = place["counts"]

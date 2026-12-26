@@ -57,6 +57,15 @@ MODELS = {
     "bexhill-on-sea": {
         "bexhill_pavilion": ("De La Warr Pavilion", "w247116304", (50.837750, 0.471700), (-67.5, -42, 50, -6.5, 0)),
     },
+    "battle": {
+        "battle_abbey": ("Battle Abbey", "w271728318", (50.915040, 0.485970), (-23, -8.5, 26.5, 7.5, 15)),
+    },
+    "egham": {
+        "egham_founders": ("Founder's Building", "r3485140", (51.424786, -0.566705), (-79, -57, 79, 57, -46.6)),
+    },
+    "shoreham-by-sea": {
+        "lancing_chapel": ("Lancing College Chapel", "w168362405", (50.846672, -0.302229), (-48, -15, 21, 14, 2)),
+    },
     "godalming": {
         "godalming_pepperpot": ("The Pepperpot", "w402531510", (51.185461, -0.615559), (-6.5, -4.3, 6.5, 4.3, 4)),
     },

@@ -49,6 +49,22 @@ def fit(X, Y, h, low, top, spot, a, c):
     return best
 
 
+def capped(parts, uses):
+    """Church towers that the roofs already show, with a low roof that slopes to all sides. One long slope is right for a house, but never for a tower."""
+    out, n = [], 0
+    for row in parts:
+        if row[5] == 3 and row[2] in (3, 4) and not row[1] and row[0] > 28 and uses.get(row[9], {}).get("use") in HOLY:
+            box = np.array(Polygon(ring_of(row)).minimum_rotated_rectangle.exterior.coords)
+            short, long = sorted(np.hypot(*(box[i + 1] - box[i])) for i in (0, 1))
+            if long < 10.5 and long < 1.5 * short and row[0] / 2 > 2.1 * long:
+                # The top of the slope stood over one wall. The other walls end lower.
+                low = min(row[3] / 2, short * 0.3)
+                row = [round(row[0] - (row[3] - 2 * low) * 0.3, 1), 0, 1, round(low * 2, 1), 0, *row[5:]]
+                n += 1
+        out.append(row)
+    return out, n
+
+
 def add(parts, scan, half, uses, skip=()):
     """The parts of a town with a tower or spire on every church that has one in the scan. What a building is used for comes from facts.json."""
     group = {}
@@ -118,7 +134,7 @@ def add(parts, scan, half, uses, skip=()):
         lower[k] = (shapely.Point(x, y).buffer(r + 4), roof)
         found.append((base[9], round(float(roof), 1), round(drawn, 1), round(2 * r, 1), round(float(walls), 1), round(float(tip), 1), round(off / around.sum(), 1), 2 * thin))
     out = []
-    for row in parts:
+    for row in capped(parts, uses)[0]:
         near, roof = lower.get(row[8], (None, 0))
         if near is not None and row[0] / 2 > roof + 1.5 and near.contains(Polygon(ring_of(row)).centroid):
             if row[1]:

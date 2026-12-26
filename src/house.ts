@@ -67,8 +67,10 @@ export const houseWall = /* glsl */ `
     // The map gives churches a pale stone. Here they are flint and rubble, with pointed windows.
     bool church = sort > 3.5 && sort < 4.5 && !brick && bright > 0.70 && bright < 0.82;
     if (church) { smoothWall = false; paint = mix(paint, vec3(0.62, 0.59, 0.53), 0.75); }
+    // Golden stone, for the few old houses that are known to have it.
+    bool cut = !brick && !smoothWall && red > 0.10 && sort < 2.5;
     // Flint is for cottages. Taller gray houses are rendered.
-    if (!brick && !smoothWall && sort < 3.5 && (tall > 6.6 || hash(vec3(seed, 1.9, 4.0)) > 0.6)) { smoothWall = true; paint = mix(paint, vec3(0.83, 0.82, 0.78), 0.8); }
+    if (!brick && !smoothWall && !cut && sort < 3.5 && (tall > 6.6 || hash(vec3(seed, 1.9, 4.0)) > 0.6)) { smoothWall = true; paint = mix(paint, vec3(0.83, 0.82, 0.78), 0.8); }
     vec3 own = paint;
     float wear = grain(vec2(run, y) * 0.55 + seed) * 0.6 + grain(vec2(run, y) * 2.1 + seed) * 0.4;
     if (brick) {
@@ -101,6 +103,12 @@ export const houseWall = /* glsl */ `
       // Grooves like blocks of stone on some ground floors.
       if (!blank && y < 2.9 && tall > 7.0 && hash(vec3(seed, 6.6, 3.0)) > 0.55) { float py = fwidth(y); paint *= 1.0 - 0.16 * near * (1.0 - smoothstep(0.05, 0.14, py)) * (1.0 - smoothstep(0.008, 0.016 + py, min(fract(y / 0.41), 1.0 - fract(y / 0.41)) * 0.41)); }
       if (y < 0.42) paint *= hash(vec3(seed, 4.4, 1.0)) > 0.5 ? 0.45 : 0.86;
+    } else if (cut) {
+      float row = floor(y / 0.31), at = run / 0.62 + 0.5 * mod(row, 2.0) + 0.2 * hash(vec3(row, seed, 2.0)), one = hash(vec3(floor(at), row, seed));
+      float joint = 1.0 - smoothstep(0.006, 0.016 + px, min(min(fract(at), 1.0 - fract(at)) * 0.62, min(fract(y / 0.31), 1.0 - fract(y / 0.31)) * 0.31));
+      paint *= 0.92 + 0.16 * wear;
+      paint *= 1.0 + near * (one - 0.5) * 0.24 + close * 0.12 * (grain(vec2(run, y) * 14.0 + seed) - 0.5);
+      paint = mix(paint, paint * 0.62, joint * close * 0.7);
     } else {
       // Knapped flints in pale mortar, with a course of brick here and there.
       vec2 q = vec2(run, y) / 0.10;
