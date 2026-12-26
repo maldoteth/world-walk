@@ -1,0 +1,131 @@
+{
+  "id": "gb/totton",
+  "name": "Totton",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Totton",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Totton",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Totton",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Totton",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Totton",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Totton",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Totton",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Totton",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Totton",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Totton",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Totton",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Totton",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Totton",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Totton",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Totton",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Totton",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Totton",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Totton",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.91965,
+    -1.48946
+  ],
+  "reach": 3000,
+  "population": null,
+  "populationSource": null,
+  "qualifies": "Totton is a college town.",
+  "osm": "relation/9273996",
+  "wikidata": null,
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 28063,
+    "drawn": 26000,
+    "recorded": 4,
+    "floors": 587,
+    "guessed": 25409,
+    "sections": 232,
+    "bridges": 174,
+    "trees": 51597,
+    "mappedTrees": 1531
+  },
+  "relief": 43,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w73305220","name":"Eling Tide Mill","names":{"fr":"Moulin à marée d'Eling"}},
+    {"id":"w360731678","name":"St Mary the Virgin","names":{}},
+    {"id":"w207101482","name":"AR Pharmacy Testwood"},
+    {"id":"w105013177","name":"St. Winfrid's","names":{}},
+    {"id":"w360916799","name":"Hanger Farm"}
+  ]
+}
