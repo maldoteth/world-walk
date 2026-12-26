@@ -1,0 +1,128 @@
+{
+  "id": "gb/petersfield",
+  "name": "Petersfield",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Petersfield",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Petersfield",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Petersfield",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Petersfield",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Petersfield",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Petersfield",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Petersfield",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Petersfield",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Petersfield",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Petersfield",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Petersfield",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Petersfield",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Petersfield",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Petersfield",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Petersfield",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Petersfield",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Petersfield",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Petersfield",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.00249,
+    -0.9392
+  ],
+  "reach": 3000,
+  "population": 14820,
+  "populationSource": "https://www.wikidata.org/wiki/Q1247815",
+  "qualifies": "Petersfield has about 14,820 people.",
+  "osm": "relation/3336935",
+  "wikidata": "Q1247815",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 1384,
+    "drawn": 1384,
+    "recorded": 0,
+    "floors": 28,
+    "guessed": 1356,
+    "sections": 11,
+    "bridges": 40,
+    "trees": 52987,
+    "mappedTrees": 518
+  },
+  "relief": 177,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w192730736","name":"St Peter's","names":{"hi":"सेंट पीटर गिरजाघर, पीटर्सफ़ील्ड"}},
+    {"id":"w359784535","name":"Bedales swimming pool"}
+  ]
+}
