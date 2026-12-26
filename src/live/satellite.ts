@@ -6,7 +6,7 @@ const API = import.meta.env.VITE_ROOMS as string, STORE = `${/^(localhost|127\.)
 /** Dots in one degree, and along the side of each piece. */
 const DEGREE = 12_000, SIDE = 1024, PIECES = Math.ceil(DEGREE / SIDE), METERS = 111_320;
 
-export type Asked = { id: string; center: [lat: number, lon: number]; /** Meters from the middle to the edge. */ half: number; /** Dots along each side of the finished picture. */ size: number; /** Width in meters, then corners in half meters. */ roads: number[][]; /** The corners of every building, in half meters. */ blocks: number[][] };
+export type Asked = { id: string; center: [lat: number, lon: number]; /** Meters from the middle to the edge. */ half: number; /** Dots along each side of the finished picture. */ size: number; /** Width in meters, then corners in half meters. */ roads: number[][]; /** The corners of every building, in half meters. */ blocks: number[][]; /** Usual colors of flat roofs here. */ roofs: string[] };
 export type Painted = { id: string; picture: Blob | null };
 
 type Index = { from: number[]; long: number[] };
@@ -53,7 +53,7 @@ async function piece(name: string, { from, long }: Index, n: number, rows: numbe
 }
 
 /** From what the satellite measured to how bright a photo of it is, fitted to real aerial photos of four English towns. */
-const tone = [[2.5, 0.57], [2.8, 0.648], [2.3, 0.608]].map(([gain, power]) => Uint8ClampedArray.from({ length: 16_384 }, (_, i) => { const v = gain * (i / 10_000) ** power; return 255 * (v < 0.6 ? v : 0.6 + 0.36 * (1 - Math.exp((0.6 - v) / 0.36))); }));
+const tone = [[2.5, 0.57], [2.8, 0.648], [2.3, 0.608]].map(([gain, power]) => Uint8ClampedArray.from({ length: 16_384 }, (_, i) => { const v = gain * (i / 10_000) ** power; return 255 * (v < 0.5 ? v : 0.5 + 0.32 * (1 - Math.exp((0.5 - v) / 0.32))); }));
 const name = (lat: number, lon: number) => `${lat < 0 ? "S" : "N"}${String(Math.abs(lat)).padStart(2, "0")}${lon < 0 ? "W" : "E"}${String(Math.abs(lon)).padStart(3, "0")}`;
 
 async function seen([lat0, lon0]: [number, number], half: number) {
@@ -101,7 +101,7 @@ const patchesOf = (cell: number, shift: number) => (x: number, y: number) => {
 };
 const step = (a: number, b: number, v: number) => { const t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
 
-async function paint({ center, half, size, roads, blocks }: Asked): Promise<Blob | null> {
+async function paint({ center, half, size, roads, blocks, roofs }: Asked): Promise<Blob | null> {
   const got = await seen(center, half);
   if (!got) return null;
   const sheet = (width: number, height = width) => { const c = new OffscreenCanvas(width, height), pen = c.getContext("2d", { willReadFrequently: true })!; pen.imageSmoothingQuality = "high"; return { c, pen, read: () => pen.getImageData(0, 0, width, height).data }; };
@@ -167,8 +167,9 @@ async function paint({ center, half, size, roads, blocks }: Asked): Promise<Blob
   }
   // Flat roofs show this picture too: felt, gravel and concrete.
   blocks.forEach((l, n) => {
-    const v = 128 + CHANCE[n * 7 & 262_143] * 50;
-    pen.fillStyle = `rgb(${v + 3} ${v} ${v - 5} / 0.9)`;
+    const one = CHANCE[(n * 7) & 262_143] + 0.5;
+    pen.globalAlpha = 0.8 + 0.2 * CHANCE[(n * 13) & 262_143];
+    pen.fillStyle = roofs[Math.floor(one * roofs.length)];
     pen.beginPath();
     for (let i = 0; i + 1 < l.length; i += 2) pen.lineTo(size / 2 + l[i] * k, size / 2 - l[i + 1] * k);
     pen.fill();

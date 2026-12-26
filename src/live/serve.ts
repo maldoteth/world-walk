@@ -3,6 +3,7 @@ import type { Region } from "opencities/engine";
 import { cellAt, cellOf, holds, isLive, regionOf, regionsAround, touch } from "./grid.ts";
 import { type Known, styleFor } from "./styles.ts";
 import type { Named } from "./tiles.ts";
+import { STYLES } from "opencities/engine";
 import type { Asked, Painted } from "./satellite.ts";
 import type { Ask, Made } from "./worker.ts";
 
@@ -57,7 +58,7 @@ async function ground(id: string, size: number) {
   const picture = new Promise<Blob | null>((ok) => { done = ok; });
   painting.set(key, { picture, done });
   for (const k of painting.keys()) { if (painting.size <= KEEP) break; painting.delete(k); }
-  painter.postMessage({ id: key, center: place!.center as [number, number], half: (place!.photos as number[])[2], size, roads: roads!, blocks: blocks! } satisfies Asked);
+  painter.postMessage({ id: key, center: place!.center as [number, number], half: (place!.photos as number[])[2], size, roads: roads!, blocks: blocks!, roofs: STYLES[place!.style as string].roofs } satisfies Asked);
   return picture;
 }
 /** One gray dot. The engine wants three photos, and here one covers everything. */

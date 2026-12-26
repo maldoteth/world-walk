@@ -166,6 +166,15 @@ export function british(scene: Scene, trees: Int16Array, found: Found, center: P
   const members = new Map<number, number>();
   all.forEach((_, i) => members.set(root(i), (members.get(root(i)) ?? 0) + 1));
 
+  // Houses in a terrace are as high as the ones in it that the map knows.
+  const highs = new Map<number, number[]>();
+  all.forEach((b, i) => { const r = root(i); if (b.known && b.size > 34 && members.get(r)! > 2) highs.set(r, [...(highs.get(r) ?? []), b.high]); });
+  all.forEach((b, i) => {
+    const r = root(i), l = highs.get(r);
+    if (b.known || !l || b.size < 45 || b.size > 450 || l.length < members.get(r)! * 0.03) return;
+    [b.high, b.known] = [l.sort((p, q) => p - q)[l.length >> 1], true];
+  });
+
   let group = scene.parts.reduce((n, p) => Math.max(n, Number(p[8])), 0);
   const rarely = Math.min(1, 9000 / Math.max(1, all.length)), added: Part[] = [], garden: { at: P; out: P; reach: number; n: number }[] = [];
   const half = (v: number) => Math.round(v * 20) / 10;
@@ -178,12 +187,19 @@ export function british(scene: Scene, trees: Int16Array, found: Found, center: P
 
     const walls = roll(mine, 19) < (modern ? common * common : common) ? stone : victorian ? (one < 0.62 ? RED : one < 0.74 ? BUFF : RENDER) : modern ? (one < 0.55 ? RED : one < 0.8 ? BUFF : RENDER) : one < 0.62 ? RED : RENDER;
     // Someone in a terrace always paints their own front.
-    const wall = together > 2 && roll(n, 3) < 0.14 ? pick(RENDER, roll(n, 4)) : pick(walls, together > 1 ? roll(mine, 5) : roll(n, 5)), cover = pick(victorian ? (roll(mine, 6) < 0.62 ? SLATE : CLAY) : modern ? (roll(mine, 6) < 0.7 ? CONCRETE : SLATE) : CLAY, roll(mine, 7));
+    const wall = together > 2 && roll(n, 3) < 0.14 * (1 - common) ? pick(RENDER, roll(n, 4)) : pick(walls, together > 1 ? roll(mine, 5) : roll(n, 5)), cover = pick(victorian ? (roll(mine, 6) < 0.62 ? SLATE : CLAY) : modern ? (roll(mine, 6) < 0.7 ? CONCRETE : SLATE) : CLAY, roll(mine, 7));
 
+    // Long and narrow in an old town: a whole terrace, crescent or row that the map has as one building.
+    const around = ring.reduce((t, q, k) => { const r = ring[(k + 1) % ring.length]; return t + Math.hypot(r[0] - q[0], r[1] - q[1]) / 2; }, 0), deep = (size * 2) / around;
+    if (size > 700 && size < 9000 && deep < 17 && around > deep * 7 && (old || common > 0.5) && !(b.known && b.high > 17)) {
+      put(b.known ? b.high : 9.4 + 2.6 * roll(n, 8), 0, FLAT, 0, 0, HOUSE, pick(roll(n, 24) < common ? stone : victorian ? BUFF : RENDER, roll(n, 9)), pick(SLATE, roll(n, 10)), ring);
+      return;
+    }
     // Offices, schools, flats and sheds.
-    if (size > 700 || (b.known && b.high > 17)) {
+    if (size > 700 || (b.known && b.high > (together > 2 && size < 450 && (old || common > 0.5) ? 24 : 17))) {
       const top = b.known ? b.high : size > 2200 ? 7 + 2.5 * roll(n, 8) : old ? 9.6 + 3.3 * Math.floor(roll(n, 8) * 2) : 7 + 3.2 * Math.floor(roll(n, 8) * 1.6);
-      put(top, 0, FLAT, 0, 0, BLOCK, pick(roll(n, 24) < common * common * 1.2 ? stone : BIG, roll(n, 9)), pick(LEVEL, roll(n, 10)), ring);
+      const own = roll(n, 24) < common * common * 1.2;
+      put(top, 0, FLAT, 0, 0, own && old && top < 15 ? HOUSE : BLOCK, pick(own ? stone : BIG, roll(n, 9)), pick(LEVEL, roll(n, 10)), ring);
       return;
     }
     // Garages and garden sheds.
@@ -211,7 +227,7 @@ export function british(scene: Scene, trees: Int16Array, found: Found, center: P
         put(lean ? 3.5 : 2.8, 0, lean && square ? HIP : FLAT, lean && square ? 1 : 0, 0, PLAIN, wall, lean && square ? cover : pick(LEVEL, roll(n, 14)), r);
         return;
       }
-      if (!square || span > 15) { put(eaves + 0.6, 0, FLAT, 0, 0, k ? HOUSE : sells ? SHOP : HOUSE, wall, pick(LEVEL, roll(n, 15)), r); return; }
+      if (!square || span > 15) { put(b.known && k === 0 ? b.high : eaves + 0.6, 0, FLAT, 0, 0, k ? HOUSE : sells ? SHOP : HOUSE, wall, pick(LEVEL, roll(n, 15)), r); return; }
       const rise = Math.min(4.6, (span / 2) * (modern ? 0.7 : 0.84)), hip = !turned && together < 3 && !modern && roll(mine, 16) < (victorian ? 0.2 : 0.68);
       if (b.known && k === 0) eaves = Math.max(2.4, b.high - rise);
       const down = k ? 0.35 : 0;
