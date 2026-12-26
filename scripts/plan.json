@@ -82,5 +82,17 @@
   "Hayling Island": {"reach": 3500, "sights": ["St Mary", "St Peter", "Norfolk Crescent", "Royal Hotel", "Funland", "St Andrew", "St Patrick", "Sinah", "Hayling"], "small": true},
   "Peacehaven": {"reach": 3000, "sights": ["St Laurence", "Ascension", "Meridian", "Telscombe", "Immaculate Conception", "St Peter", "Dell", "Peacehaven"]},
   "Selsey": {"reach": 3000, "sights": ["St Peter", "Selsey Windmill", "Windmill", "Lifeboat", "Our Lady", "Medmerry", "Selsey Academy", "Pavilion", "Selsey"]},
-  "Pulborough": {"reach": 3000, "sights": ["St Mary", "Old Place", "Toat Monument", "St Botolph", "Stopham", "Chequers", "The Swan", "Pulborough Station", "Pulborough"]}
+  "Pulborough": {"reach": 3000, "sights": ["St Mary", "Old Place", "Toat Monument", "St Botolph", "Stopham", "Chequers", "The Swan", "Pulborough Station", "Pulborough"]},
+  "Whitchurch": {"reach": 3000, "sights": ["Whitchurch Silk Mill", "Silk Mill", "All Hallows", "White Hart", "Town Hall", "St Mary", "St Andrew", "Bere Mill", "Whitchurch"], "small": true},
+  "New Alresford": {"reach": 3000, "sights": ["St John", "Alresford Station", "Fulling Mill", "The Swan", "The Bell", "Arlebury", "St Mary", "Old Alresford", "St Andrew", "Tichborne", "Alresford"], "small": true},
+  "Stockbridge": {"reach": 3000, "sights": ["Marsh Court", "Grosvenor", "Town Hall", "St Peter", "White Hart", "St Mary", "All Saints", "Stockbridge"], "small": true},
+  "Wickham": {"reach": 3000, "sights": ["Chesapeake Mill", "St Nicholas", "Old House", "Rookesbury", "Park Place", "Kings Head", "Knowle", "Wickham"], "small": true},
+  "Shere": {"reach": 3000, "sights": ["St James", "Albury Park", "Shere Museum", "William Bray", "Gomshall Mill", "St Peter", "Apostolic", "Postford", "Shere"], "small": true},
+  "Storrington": {"reach": 3000, "sights": ["Parham House", "St Mary", "Our Lady of England", "Chantry Mill", "Storrington Museum", "Sandgate", "Sullington", "Storrington"], "small": true},
+  "Billingshurst": {"reach": 3000, "sights": ["St Mary", "Unitarian", "Six Bells", "Kings Arms", "Weald", "Billingshurst Station", "Women", "Billingshurst"], "small": true},
+  "Henfield": {"reach": 3000, "sights": ["St Peter", "Henfield Hall", "Cat House", "Woods Mill", "White Hart", "The George", "St Giles", "Shermanbury", "Henfield"], "small": true},
+  "Hassocks": {"reach": 3000, "sights": ["Jack Windmill", "Jill", "Jack", "Danny", "Hurstpierpoint College", "Holy Trinity", "St John", "Oldland Mill", "St Margaret", "Hassocks"], "small": true},
+  "Forest Row": {"reach": 3000, "sights": ["Brambletye", "Holy Trinity", "Ashdown Park", "Emerson College", "Michael Hall", "Kidbrooke", "Village Hall", "Royal Ashdown", "Forest Row"], "small": true},
+  "Overton": {"reach": 3000, "sights": ["Laverstoke Mill", "Bombay Sapphire", "St Mary", "St Nicholas", "Laverstoke House", "Overton Mill", "White Hart", "Red Lion", "Overton"], "small": true},
+  "Hartley Wintney": {"reach": 3000, "sights": ["Elvetham", "Bramshill House", "West Green House", "St Mary", "St John", "Victoria Hall", "Dogmersfield", "Hartley Wintney"], "small": true}
 }

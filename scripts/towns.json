@@ -98,5 +98,12 @@
   {"name":"Pulborough","county":"Sussex","at":[50.95756,-0.50975]},
   {"name":"Lancing","county":"Sussex","at":[50.82586,-0.32255]},
   {"name":"Winchelsea","county":"Sussex","at":[50.92438,0.70862]},
-  {"name":"Polegate","county":"Sussex","at":[50.82315,0.24548]}
+  {"name":"Polegate","county":"Sussex","at":[50.82315,0.24548]},
+  {"name":"Storrington","county":"Sussex","at":[50.91845,-0.45555]},
+  {"name":"Billingshurst","county":"Sussex","at":[51.02291,-0.45158]},
+  {"name":"Henfield","county":"Sussex","at":[50.93074,-0.27499]},
+  {"name":"Hassocks","county":"Sussex","at":[50.92428,-0.14533]},
+  {"name":"Forest Row","county":"Sussex","at":[51.09826,0.0334]},
+  {"name":"Overton","county":"Hampshire","at":[51.24442,-1.26449]},
+  {"name":"Hartley Wintney","county":"Hampshire","at":[51.30615,-0.89971]}
 ]

@@ -8,7 +8,7 @@ export const rankOf = (id: string, deep: number, now = false) => (deep < 0 ? dee
 
 export const HOOKS = {
   // Other people are drawn into the same scene, so the app needs to reach it.
-  "engine/view.ts": [["const extras = { base: folder, photos: place.photos,", "const extras = { base: folder, photos: place.photos, ...{ fresh: (place as { fresh?: number }).fresh },"],
+  "engine/view.ts": [["photos: place.photos, spots: taken,", "photos: place.photos, spots: taken, ...{ fresh: (place as { fresh?: number }).fresh },"],
     ["place, facts, edits, sights: parkSights,", "place, facts, edits, sights: parkSights,\n    stage: { scene: city.scene, camera, renderer, light: city.light, low: zeroOf(data.hills, place), ground: groundAt },"],
     // Shaders are made in the background, and slower computers draw fewer dots.
     ['import type { SmallMap } from "./explore/map.ts";', 'import type { SmallMap } from "./explore/map.ts";\nimport { onSharper, ratioNow, smooth } from "world-walk/smooth.ts";'],
