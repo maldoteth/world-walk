@@ -656,5 +656,7 @@
 "r19286807":{"name":"Silverdale","height":7.4,"use":"apartments"},
 "r20965713":{"name":"Woodlands Centre for Acute Care","use":"hospital","website":"https://www.sussexpartnership.nhs.uk/our-services/our-locations/woodlands-centre-acute-care"},
 "r20965714":{"name":"St Anne's Centre","use":"hospital","website":"https://www.sussexpartnership.nhs.uk/our-services/hospitals-locations/st-annes-centre"},
-"r21235423":{"name":"Hastings Town Hall","use":"government"}
+"r21235423":{"name":"Hastings Town Hall","use":"government"},
+"w27102675":{"name":"Hastings Castle"},
+"w1335944122":{"name":"Net Huts"}
 }

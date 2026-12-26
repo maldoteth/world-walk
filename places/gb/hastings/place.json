@@ -143,16 +143,32 @@
       "license": "MIT",
       "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/hastings_marine_court.py",
       "used": "Shape of Marine Court"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/hastings_castle.py",
+      "used": "Shape of Hastings Castle"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/hastings_net_huts.py",
+      "used": "Shape of Net Huts"
     }
   ],
   "landmarks": [
     {
-      "id": "w187271820",
-      "name": "Hastings Contemporary",
-      "names": {
-        "es": "Galería de Arte Jerwood",
-        "de": "Hastings Contemporary"
-      }
+      "id": "w27102675",
+      "name": "Hastings Castle"
+    },
+    {
+      "id": "w416518866",
+      "name": "Hastings Pier"
+    },
+    {
+      "id": "w1335944122",
+      "name": "Net Huts"
     },
     {
       "id": "w183832482",
@@ -160,28 +176,19 @@
       "names": {}
     },
     {
-      "id": "w83151764",
-      "name": "Hastings Fishermen's Museum",
-      "names": {}
-    },
-    {
       "id": "w676246795",
       "name": "White Rock Theatre",
       "names": {}
-    },
-    {
-      "id": "w59963002",
-      "name": "St Clement's Church"
     }
   ],
   "view": {
     "at": [
-      50.85593,
-      0.59312
+      50.85592,
+      0.59425
     ],
-    "facing": 330,
-    "distance": 600,
-    "rise": 0.4
+    "facing": 288,
+    "distance": 150,
+    "rise": 0.3
   },
   "walk": {
     "at": [

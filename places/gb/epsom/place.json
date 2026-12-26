@@ -131,6 +131,12 @@
       "license": "ODbL-1.0",
       "url": "https://wiki.openstreetmap.org/wiki/Surrey_Air_Survey",
       "used": "Photos of the ground and roof colors"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/epsom_grandstands.py",
+      "used": "Shape of Epsom Downs grandstands"
     }
   ],
   "landmarks": [

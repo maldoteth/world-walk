@@ -196,6 +196,10 @@ def height(row, x, y):
 
 # Walls that the map has no color for, where a listing or an openly licensed photo shows it. A second value is how the wall looks: 3 is plain, 5 is a house.
 KNOWN = {
+    **dict.fromkeys(["w83151742", "w1335944133", "w1335944134", "w83151702", "w1427113168", *(f"w{n}" for n in range(1333442127, 1333442168))], ("#303235", 3)),  # The tarred sheds and fish stalls on the Stade in Hastings
+    "w187271820": ("#2f3237", 3),  # Hastings Contemporary, black glazed tiles
+    "w83151764": ("#a08e6c", 3),  # The Fishermen's Museum, once their church: sandstone rubble
+    "w183832478": ("#f0ede5", 4),  # Royal Victoria Hotel, white stucco
     "r1612834": ("#b3a184",),  # Sackville College, sandstone
     "w122223511": ("#a5987a",),  # Beside Parham House, sandstone
     "w122223510": ("#a5987a",),  # Beside Parham House, sandstone

@@ -94,7 +94,13 @@ MODELS = {
         "worthing_dome": ("Dome Cinema", "w92033493", (50.810223, -0.368179), (-7, -17.5, 10.4, 25.8, 8.2)),
         "worthing_pier": ("Worthing Pier", "w92033496", (50.807957, -0.369259), (-13.5, -131, 35, 112, 12)),
     },
+    "epsom": {
+        "epsom_grandstands": ("Epsom Downs grandstands", "w24511058", (51.313327, -0.255616), (-22, -20, 126, 24, -4.3), "w26798510"),
+    },
     "hastings": {
+        "hastings_net_huts": ("Net Huts", "w1335944122", (50.85600, 0.59415), [(-38, -9.5, -29, 11, 0), (-26, -8, -20, 10.5, 0), (-15.5, -3.5, -7, 13.5, 0), (16.5, -2.4, 25.5, 16, 0), (41, -3, 49.5, 8, 0), (-53, -6, -48, 5, 0), (-116.5, -11, -110.5, 5, 0), (-105, 0, -94, 6.5, 0)]),
+        # It stands on a cliff, so everything that the scan took for a house or a tree on its walls goes.
+        "hastings_castle": ("Hastings Castle", "w27102675", (50.85585, 0.58505), [(-72, -3, -30, 27, 0), (-50, 8, -18, 36, 0), (-24, 18, 26, 53, 0), (-20, -2, 52, 30, 0)]),
         "hastings_marine_court": ("Marine Court", "w183832482", (50.851063, 0.556879), (-60, -7.5, 62, 9, 3.54)),
         "hastings_pier": ("Hastings Pier", "w416518866", (50.852146, 0.572371), (-27, -148, 45, 116, 11)),
     },
@@ -200,7 +206,7 @@ MODELS = {
 }
 
 
-RUINS = {"farnborough_abbey", "odiham_castle", "pevensey_castle", "herstmonceux_castle", "lee_hovercraft", "highclere_castle", "bodiam_castle", "milford_hurst_castle", "milford_hurst_light", "hamble_netley_chapel", "beaulieu_palace", "farnham_castle", "hassocks_jill", "southampton_netley_abbey", "bishops_waltham_palace", "midhurst_cowdray", "steyning_bramber", "heathfield_gibraltar"}
+RUINS = {"hastings_castle", "hastings_net_huts", "farnborough_abbey", "odiham_castle", "pevensey_castle", "herstmonceux_castle", "lee_hovercraft", "highclere_castle", "bodiam_castle", "milford_hurst_castle", "milford_hurst_light", "hamble_netley_chapel", "beaulieu_palace", "farnham_castle", "hassocks_jill", "southampton_netley_abbey", "bishops_waltham_palace", "midhurst_cowdray", "steyning_bramber", "heathfield_gibraltar"}
 
 
 def clear(folder, spot, block, own, ruin=False):
