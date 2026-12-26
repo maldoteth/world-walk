@@ -1,6 +1,7 @@
 import { type CityView, isRide, mountCity, PAINTS, type Region, regions, type Shown, type Time, WAYS } from "opencities/engine";
 import { AIR, apart, cleanName, HOVER, type Online, type Person, type Spot } from "../rooms/protocol.ts";
 import { type Hit, searching } from "./find.ts";
+import { yards } from "./gardens.ts";
 import { cellAt, isLive, metersBetween, regionOf, regionsAround } from "./live/grid.ts";
 import { beginIn, lookAt, nameAt, serve } from "./live/serve.ts";
 import type { Known } from "./live/styles.ts";
@@ -67,6 +68,8 @@ const spotNow = (): Spot | null => {
   const r = (n: number, k: number) => Math.round(n * k) / k;
   return [r(p.at[0], 1e7), r(p.at[1], 1e7), r(p.y, 100), r(p.turn, 100), r(isRide(p.way) ? Math.sign(p.ahead || 1) * walker.speed() : walker.speed(), 10), (p.air ? AIR : 0) | (p.air && p.pack && p.soaring ? HOVER : 0), wayNumber(p.way), coatNumber(p.coat), r(p.rising, 10)];
 };
+const rest = yards(), garden = () => { const p = shown?.view.pass(); if (walking && p) rest.follow(p.at[0], p.at[1]); };
+const settle = (view: Shown["view"], id: string) => void rest.show(view, id).then(garden).catch((e) => console.warn(e));
 const watch = (w: Walker) => w.watch((d) => { $("hover").setAttribute("aria-pressed", String(d.hovering)); $("down").hidden = !d.high; });
 
 function wander(at: [number, number]) {
@@ -77,7 +80,7 @@ function wander(at: [number, number]) {
     prepare: (view) => view.time(TIMES[time]),
     onCross(to: Region, next: Shown) {
       region = to; shown = next; walker = next.walker;
-      crowd.show(next.view); watch(next.walker); void small(); void where();
+      crowd.show(next.view); settle(next.view, to.id); watch(next.walker); void small(); void where();
       const got = next.view.pass();
       if (got && (got.way !== way || got.coat !== coat)) void next.walker.use(way, coat, CAR).catch(() => {});
     },
@@ -264,6 +267,8 @@ async function begin() {
     void where(); link();
     // The small map can wait until the street stands.
     setTimeout(() => void small(), 900);
+    setTimeout(() => settle(shown!.view, region.id), 400);
+    setInterval(garden, 700);
     steer.focus({ preventScroll: true });
     setInterval(() => { const s = spotNow(); if (s) line.move(s); }, 130);
     setInterval(() => { void where(); link(); const s = spotNow(); if (s && !moving && metersBetween(middle, [s[0], s[1]]) > 55_000 && roam && !roam.status().pending) wander([s[0], s[1]]); }, 5000);

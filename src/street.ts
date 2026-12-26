@@ -6,6 +6,9 @@ export const localSkin = (skin: Skin, folder: string): Skin => (/(^|\/)gb\//.tes
 /** Country lanes have no pavement beside them. Their width ends in .01, see src/live/lanes.ts. */
 export const lane = (width: number) => Math.round((width % 1) * 100) === 1;
 
+/** How wide the pavement is, in meters. Past front gardens it is narrow, and the road's width ends in .02 there, see scripts/gardens.mjs. */
+export const beside = (width: number) => (Math.round((width % 1) * 100) === 2 ? (width >= 9 ? 2.8 : 2.1) : width >= 9 ? 7 : 4);
+
 /** The color of a street for people on foot: buff and gray slabs in rows across it, worn darker along the middle. */
 export const streetTools = /* glsl */ `
   vec3 slabbed(vec2 at, float close, float grain) {
@@ -38,19 +41,29 @@ export const tarmac = /* glsl */ `
 export const paint = /* glsl */ `
       #ifdef BRITISH
       bool rural = abs(fract(half_ * 2.0) - 0.01) < 0.004;
-      if (half_ >= 2.7 && half_ < 4.0 && !rural) line = max(line, within(off, -1.0, 0.05) * within(fract(along / 6.0), 0.0, 0.36) * step(6.0, free));
+      bool quiet = abs(fract(half_ * 2.0) - 0.02) < 0.004;
+      if (half_ >= 2.7 && half_ < 4.0 && !rural && !quiet) line = max(line, within(off, -1.0, 0.05) * within(fract(along / 6.0), 0.0, 0.36) * step(6.0, free));
       if (vGive > 0.5 && !onFoot) line = max(line, max(within(free, 0.7, 0.9), within(free, 1.2, 1.4)) * within(fract(across / 0.9), 0.0, 0.66) * step(0.15, across) * step(off, half_ - 0.25));
-      float yellow = half_ > 2.6 && !rural ? max(within(off, half_ - 0.34, half_ - 0.26), within(off, half_ - 0.52, half_ - 0.44)) * step(1.6, free) * step(0.42, hash(floor(vPos.xz / 85.0) + step(0.0, across))) : 0.0;
+      float yellow = half_ > 2.6 && !rural && !quiet ? max(within(off, half_ - 0.34, half_ - 0.26), within(off, half_ - 0.52, half_ - 0.44)) * step(1.6, free) * step(0.42, hash(floor(vPos.xz / 85.0) + step(0.0, across))) : 0.0;
       c = mix(c, vec3(0.83, 0.68, 0.18), yellow * worn * 0.9);
       #endif
 `;
 
-/** Two-by-two-foot slabs in staggered rows. */
+/** How wide a curb is, in meters. */
+export const curb = "0.16";
+
+/** Two-by-two-foot slabs in staggered rows. Past front gardens it is tarmac, patched where someone dug it up. */
 export const paving = /* glsl */ `
       #ifdef BRITISH
       slab = vec2((off - half_ - 0.14) / 0.6, along / 0.75);
       slab.y += 0.5 * mod(floor(slab.x), 2.0);
       c *= 1.0 + 0.10 * (hash(floor(slab) + 7.0) - 0.5) * close;
+      if (abs(fract(half_ * 2.0) - 0.02) < 0.004) {
+        float px = max(length(fwidth(vPos.xz)), 0.001), gritty = 1.0 - smoothstep(0.012, 0.05, px), at = along / 4.3 + 7.0 * step(0.0, across);
+        c = vec3(0.485, 0.478, 0.465) * (1.0 + 0.10 * grain + 0.22 * gritty * (hash(floor(vPos.xz * 70.0)) - 0.5) + 0.08 * (soft(vPos.xz * 1.7) - 0.5));
+        c *= 1.0 - 0.14 * step(0.80, hash(vec2(floor(at), 5.0))) - 0.13 * close * (1.0 - smoothstep(0.0, 0.012 + px, min(fract(at), 1.0 - fract(at)) * 4.3));
+        slab = vec2(0.5);
+      }
       if (half_ > 2.4 && half_ < 2.6) { c = slabbed(vec2(across, along), close, grain); slab = vec2(0.5); }
       #endif
 `;

@@ -43,7 +43,7 @@ test("a sloping roof keeps its slope when it is cut", () => {
 test("a house alone faces its street, and a church stays as it is", () => {
   const church = [40, 0, 3, 10, 0, 3, "#cdc6b6", "#777777", 2, 0, ...box(60, 14, 90, 60)];
   const { count, parts } = town([[14, 0, 3, 5, 0, 5, "#a1735c", "#8a5c49", 1, 0, ...box(-10, 20, 8, 36)], church]);
-  assert.deepEqual(count, [1, 0]);
+  assert.deepEqual(count.slice(0, 2), [1, 0]);
   assert.equal(parts[0][5], 64 + 4 + 8);
   assert.deepEqual(parts[0].slice(10, 14), [-10, 20, 8, 20]);
   assert.deepEqual(parts[1], church);

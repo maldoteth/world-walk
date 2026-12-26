@@ -2,6 +2,7 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { chance } from "./colors.mjs";
+import { gardens, walks } from "./gardens.mjs";
 
 const FLAT = 0, GABLE = 3, SLOPE = 4, HOUSE = 5, SHOP = 6;
 /** Everything on the map is in half meters. A street is looked for this far in front of a wall. */
@@ -21,6 +22,8 @@ const holds = (r, x, y) => { let inside = false; for (let i = 0, j = r.length - 
 const span = (r, [x, y]) => { let low = Infinity, high = -Infinity; for (const p of r) { const at = p[0] * x + p[1] * y; low = Math.min(low, at); high = Math.max(high, at); } return [low, high]; };
 /** The spot on a line that is nearest to a point. */
 const nearest = (ax, ay, bx, by, x, y) => { const dx = bx - ax, dy = by - ay, t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1))); return [ax + dx * t, ay + dy * t]; };
+
+const unit = (x, y) => { const l = Math.hypot(x, y) || 1; return [x / l, y / l]; };
 
 /** The way across a gable roof, from one eaves to the other, as OpenCities works it out. */
 function acrossOf(ring, turn) {
@@ -64,8 +67,8 @@ function cut(p, way, at) {
   return out;
 }
 
-/** Works on one town. Returns how many houses it found the front of, and how many it cut out of longer rows. */
-export function fronts(folder) {
+/** Works on one town. `green` tells where its photos show lawns, see scripts/gardens.mjs. Returns how many houses it found the front of, and how many it cut out of longer rows. */
+export function fronts(folder, green) {
   const read = (name) => JSON.parse(readFileSync(join(folder, name), "utf8")), scene = read("scene.json"), facts = read("facts.json"), place = read("place.json");
   const shops = existsSync(join(folder, "street.json")) ? read("street.json").shops ?? [] : [], [lat, lon] = place.center, east = 111320 * Math.cos((lat * Math.PI) / 180);
   // Tile-hanging is a habit of the Weald, between the North Downs and the South Downs, and white boards of its eastern end.
@@ -74,7 +77,7 @@ export function fronts(folder) {
   const cells = (size) => { const map = new Map(); return { add: (x0, y0, x1, y1, v) => { for (let x = Math.floor(x0 / size); x <= Math.floor(x1 / size); x++) for (let y = Math.floor(y0 / size); y <= Math.floor(y1 / size); y++) { const k = x * 65536 + y, list = map.get(k); if (list) list.push(v); else map.set(k, [v]); } }, at: (x, y) => map.get(Math.floor(x / size) * 65536 + Math.floor(y / size)) ?? [] }; };
   // Streets, and the houses that could stand in between.
   const roads = cells(CELL), solid = cells(CELL);
-  for (const r of scene.roads) for (let i = 1; i + 3 < r.length; i += 2) { const [a, b, c, d] = r.slice(i, i + 4); roads.add(Math.min(a, c) - REACH, Math.min(b, d) - REACH, Math.max(a, c) + REACH, Math.max(b, d) + REACH, [a, b, c, d]); }
+  for (const r of scene.roads) for (let i = 1; i + 3 < r.length; i += 2) { const [a, b, c, d] = r.slice(i, i + 4); roads.add(Math.min(a, c) - REACH, Math.min(b, d) - REACH, Math.max(a, c) + REACH, Math.max(b, d) + REACH, { a, b, c, d, road: r, wide: Math.floor(r[0]), dir: unit(c - a, d - b), away: (x, y) => { const q = nearest(a, b, c, d, x, y); return Math.hypot(q[0] - x, q[1] - y); }, nearest: (x, y) => nearest(a, b, c, d, x, y) }); }
   const groups = new Map(), rings = new Map();
   for (const p of scene.parts) {
     if (!groups.has(p[8])) groups.set(p[8], []);
@@ -88,7 +91,7 @@ export function fronts(folder) {
   /** How far the street is from a wall that faces it, or nothing. */
   const street = (x, y, nx, ny) => {
     let best = REACH;
-    for (const [a, b, c, d] of roads.at(x, y)) {
+    for (const { a, b, c, d } of roads.at(x, y)) {
       const q = nearest(a, b, c, d, x, y), dx = q[0] - x, dy = q[1] - y, far = Math.hypot(dx, dy);
       if (far >= best || dx * nx + dy * ny < far * 0.62) continue;
       let clear = true;
@@ -100,7 +103,7 @@ export function fronts(folder) {
   const sold = shops.map((s) => [(s.at[1] - lon) * east * 2, (s.at[0] - lat) * 111320 * 2]), near = cells(CELL);
   for (const s of sold) near.add(s[0] - 24, s[1] - 24, s[0] + 24, s[1] + 24, s);
 
-  const parts = [];
+  const parts = [], yards = [];
   let faced = 0, homes = 0;
   for (const [group, list] of groups) {
     const walls = list.filter((p) => !p[1] && (p[5] === HOUSE || p[5] === SHOP));
@@ -138,6 +141,8 @@ export function fronts(folder) {
     }
     const row = !marks.has(id) && !(fact?.name && c[5] !== SHOP) && !WHOLE.test(fact?.use ?? "") && area > 95 && top < (old ? 37 : 21) && (old || pitched > area * 0.6) && bands.some((b) => b.runs.some(([a, z]) => z - a > (old ? 22 : 38)));
     if (!row) {
+      const n = first.n, way = [-n[1], n[0]], all = walls.map((p) => span(rings.get(p), way));
+      if (area > 34 && area < 420) yards.push({ n, face: Math.max(...faces.filter((f) => f.n[0] * n[0] + f.n[1] * n[1] > 0.94).map((f) => f.a[0] * n[0] + f.a[1] * n[1])), low: Math.min(...all.map((s) => s[0])), high: Math.max(...all.map((s) => s[1])), left: true, right: true, row: false, old, key: `${group}` });
       for (const p of list) parts.push(p[1] || (p[5] !== HOUSE && p[5] !== SHOP) ? p : facing(p, rings.get(p), faces, 0, p[5] === SHOP));
       continue;
     }
@@ -158,6 +163,13 @@ export function fronts(folder) {
         }
       }
       b.first = next; next += b.lines.length + 1;
+      for (const [from, to] of b.runs) {
+        const ends = [from, ...b.lines.filter((l) => l > from && l < to).sort((p, q) => p - q), to];
+        for (let i = 0; i + 1 < ends.length; i++) {
+          const on = b.all.filter((f) => { const [l, h] = span([f.a, f.b], b.way); return h > ends[i] + 1 && l < ends[i + 1] - 1; });
+          if (on.length) yards.push({ n: b.n, face: Math.max(...on.map((f) => f.a[0] * b.n[0] + f.a[1] * b.n[1])), low: ends[i], high: ends[i + 1], left: i === 0, right: i + 2 === ends.length, row: true, old, key: `${group}:${b.first}:${Math.round(ends[i])}` });
+        }
+      }
     }
     homes += next - 1;
     const looks = new Map(), base = c[6], town = chance(`${group}look`);
@@ -197,8 +209,12 @@ export function fronts(folder) {
     };
     list.forEach(put);
   }
+  const spots = shops.filter((s) => s.at).map((s) => [(s.at[1] - lon) * east * 2, (s.at[0] - lat) * 222640]);
+  for (const [road, kind] of walks(scene.roads, yards, spots, roads.at, full)) road[0] = Math.floor(road[0]) + kind;
   writeFileSync(join(folder, "scene.json"), JSON.stringify({ ...scene, parts }));
-  return [faced, homes];
+  const things = gardens(yards, roads.at, full, green);
+  writeFileSync(join(folder, "gardens.bin"), Buffer.from(things.buffer));
+  return [faced, homes, things.length / 6];
 }
 
 /** Starts the outline at the wall that faces the street. The look then says so, in bits: a shop, a corner with two fronts, that the first wall is a front, its door, two for what covers it, and from 64 up a number for each house in a row. */

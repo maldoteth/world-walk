@@ -382,7 +382,7 @@ WALLS = [
 # Typical roofs where there is no photo: clay tiles, slates and brown concrete tiles, and felt, gravel or metal on flat ones.
 TILES = [(0.40, ["#8f5c49", "#99654f", "#84574a", "#a06d56"]), (0.36, ["#666a70", "#70737a", "#5e6268"]), (0.24, ["#7d6a5c", "#86725f", "#716358"])]
 # Old towns of the Weald, where clay tiles were made nearby and most roofs still have them.
-CLAY = {"rye", "midhurst", "petworth", "battle", "pulborough"}
+CLAY = {"rye", "midhurst", "petworth", "battle", "pulborough", "forest-row"}
 CLAYS = [(0.80, TILES[0][1]), (0.10, TILES[1][1]), (0.10, TILES[2][1])]
 LEVEL = ["#a8a49c", "#96938d", "#b7b3aa", "#8a8782"]
 

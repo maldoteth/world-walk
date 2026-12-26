@@ -9,7 +9,7 @@ export const rankOf = (id: string, deep: number, now = false) => (deep < 0 ? dee
 export const HOOKS = {
   // Other people are drawn into the same scene, so the app needs to reach it.
   "engine/view.ts": [["photos: place.photos, spots: taken,", "photos: place.photos, spots: taken, ...{ fresh: (place as { fresh?: number }).fresh },"],
-    ["place, facts, edits, sights: parkSights,", "place, facts, edits, sights: parkSights,\n    stage: { scene: city.scene, camera, renderer, light: city.light, low: zeroOf(data.hills, place), ground: groundAt },"],
+    ["place, facts, edits, sights: parkSights,", "place, facts, edits, sights: parkSights,\n    stage: { scene: city.scene, camera, renderer, light: city.light, low: zeroOf(data.hills, place), ground: groundAt, skin: city.skin },"],
     // Shaders are made in the background, and slower computers draw fewer dots.
     ['import type { SmallMap } from "./explore/map.ts";', 'import type { SmallMap } from "./explore/map.ts";\nimport { onSharper, ratioNow, smooth } from "world-walk/smooth.ts";'],
     ["  renderer.outputColorSpace = THREE.LinearSRGBColorSpace;", "  renderer.outputColorSpace = THREE.LinearSRGBColorSpace;\n  smooth(renderer);"],
@@ -50,7 +50,7 @@ export const HOOKS = {
     ["    let bays = single ?", "    if (facade === HOUSE) { houseWalls(outline, upTo, { eaves, base, foot, look, quiet, big, ground, about, paint: wallPaint, put }); continue; }\n    let bays = single ?"],
   ],
   "engine/shaders.ts": [
-    ["/** Late afternoon light, shared by every city. */", 'import { CAR } from "world-walk/cars.ts";\nimport { houseRoof, houseTools, houseWall } from "world-walk/house.ts";\nimport { treeAside, treeFacing, treeGreen, treeLeaves } from "world-walk/trees.ts";\nimport { bare, fronts } from "world-walk/fronts.ts";\nimport { groundNear, groundTools } from "world-walk/ground.ts";\nimport { paint, paving, streetTools, tarmac } from "world-walk/street.ts";\n\n/** Late afternoon light, shared by every city. */'],
+    ["/** Late afternoon light, shared by every city. */", 'import { CAR } from "world-walk/cars.ts";\nimport { houseRoof, houseTools, houseWall } from "world-walk/house.ts";\nimport { treeAside, treeFacing, treeGreen, treeLeaves } from "world-walk/trees.ts";\nimport { bare, fronts } from "world-walk/fronts.ts";\nimport { groundNear, groundTools } from "world-walk/ground.ts";\nimport { curb, paint, paving, streetTools, tarmac } from "world-walk/street.ts";\n\n/** Late afternoon light, shared by every city. */'],
     ["  // How much of a pixel this wide falls between a and b in each repeat.", "  ${houseTools}\n  // How much of a pixel this wide falls between a and b in each repeat."],
     ["    bool roof = vWall.y < 0.0;\n    // The back of a parapet", "    bool roof = vWall.y < 0.0, house = facade > 6.5;\n    // The back of a parapet"],
     ["      // Weathering, which fades before it could shimmer.", "      #ifndef LIGHT\n      ${houseRoof}\n      #endif\n      // Weathering, which fades before it could shimmer."],
@@ -63,6 +63,7 @@ export const HOOKS = {
     ["      c = vec3(0.245, 0.250, 0.262) * (1.0 + 0.22 * grain);\n", "      ${tarmac}\n"],
     ["      // Dashes between lanes, which stop before a crossing.\n", "      ${paint}\n      // Dashes between lanes, which stop before a crossing.\n"],
     ["      vec2 slab = vec2(off - half_, along) / 1.8;\n", "      vec2 slab = vec2(off - half_, along) / 1.8;\n      ${paving}\n"],
+    ["within(off - half_, 0.0, 0.32));\n    } else {", "within(off - half_, 0.0, ${curb}));\n    } else {"],
     ["  // 1 between a and b, with edges one pixel soft.\n", "  ${streetTools}\n  // 1 between a and b, with edges one pixel soft.\n"],
     ["  attribute vec4 aRoad;\n  varying vec4 vRoad;", "  attribute vec4 aRoad; attribute float aGive; varying float vGive;\n  varying vec4 vRoad;"],
     ["    vRoad = aRoad; vPos = position;", "    vRoad = aRoad; vGive = aGive; vPos = position;"],
@@ -105,8 +106,9 @@ export const HOOKS = {
   ],
   // No pavement beside country lanes. See src/street.ts.
   "engine/explore/streets.ts": [
-    ['import * as THREE from "three";\n', 'import * as THREE from "three";\nimport { lane } from "world-walk/street.ts";\n'],
+    ['import * as THREE from "three";\n', 'import * as THREE from "three";\nimport { beside, lane } from "world-walk/street.ts";\n'],
     ["if (!country && !inPark(", "if (!country && !lane(w) && !inPark("],
+    ["w / 2 + (w >= 9 ? 7 : 4)", "w / 2 + beside(w)"],
     // Lines stop at every junction of real streets, also where all of them are narrow, and only the street that ends there gives way.
     ["{ n: number; half: number }>()", "{ n: number; half: number; through?: boolean }>()"],
     ["    a.n += i === 0 || i === l.length - 2 ? 1 : 2; a.half", "    const ends = i === 0 || i === l.length - 2;\n    if (w > 3.9) { a.n += ends ? 1 : 2; if (!ends) a.through = true; }\n    a.half"],
@@ -120,6 +122,9 @@ export const HOOKS = {
   // Someone in the street sees the cars around them, not the hundreds behind the houses.
   "engine/build.ts": [
     // Tarmac, paving and road paint as they are in Britain. See src/street.ts.
+    // Cars are drawn after the street, or the shadow under them hides the tarmac.
+    ["close(on: boolean) { real = on;", "close(on: boolean) { real = on; traffic.renderOrder = on ? 6 : 0;"],
+    ["streets: () => [...streets, ...data.roads.filter((r) => !busy(r))]", "streets: () => data.roads"],
     ["skin: { defines: extra.defines, uniforms: { ...extra.uniforms, ...sun } },", "skin: localSkin({ defines: extra.defines, uniforms: { ...extra.uniforms, ...sun } }, extras.base),"],
     ['import { type Car', 'import { ahead } from "world-walk/ahead.ts";\nimport { BITE, oneShape } from "world-walk/bites.ts";\nimport { FROM_ABOVE, farCar, nearCar, PAINTS, sizeOf } from "world-walk/cars.ts";\nimport { oneWall, sameLamps } from "world-walk/smooth.ts";\nimport { localSkin } from "world-walk/street.ts";\nimport { type Car'],
     // Cars that look like cars from the air too. See src/cars.ts.
@@ -150,7 +155,8 @@ export const HOOKS = {
     ['import { PATCH_CELLS, terrainGrid, terrainPatches } from "./terrain.ts";', 'import { PATCH_CELLS, terrainGrid, terrainPatches } from "./terrain.ts";\nimport { inPieces } from "world-walk/ground.ts";'],
   ],
   // Which side people drive on, for places that aren't in a country's folder.
-  "engine/traffic.ts": [["export const drivesLeft = (id: string) => LEFT.has(id.split(\"/\")[0]);", "export const drivesLeft = (id: string) => LEFT.has(id.startsWith(\"live/\") ? id.split(\"/\")[1] : id.split(\"/\")[0]);"]],
+  // A main road is one road for its traffic, also where the walk beside it changes.
+  "engine/traffic.ts": [["roads[i][0] !== width", "Math.floor(roads[i][0]) !== Math.floor(width)"], ["export const drivesLeft = (id: string) => LEFT.has(id.split(\"/\")[0]);", "export const drivesLeft = (id: string) => LEFT.has(id.startsWith(\"live/\") ? id.split(\"/\")[1] : id.split(\"/\")[0]);"]],
 };
 
 /** Applies them to one file. `file` is its path in the OpenCities package, such as engine/view.ts. */
