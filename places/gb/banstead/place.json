@@ -1,0 +1,131 @@
+{
+  "id": "gb/banstead",
+  "name": "Banstead",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Banstead",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Banstead",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Banstead",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Banstead",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Banstead",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Banstead",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Banstead",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Banstead",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Banstead",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Banstead",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Banstead",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Banstead",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Banstead",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Banstead",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Banstead",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Banstead",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Banstead",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Banstead",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.32391,
+    -0.1987
+  ],
+  "reach": 3000,
+  "population": 16666,
+  "populationSource": "https://www.wikidata.org/wiki/Q2280322",
+  "qualifies": "Banstead has about 16,666 people.",
+  "osm": "relation/9274291",
+  "wikidata": "Q2280322",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 17887,
+    "drawn": 17887,
+    "recorded": 0,
+    "floors": 5744,
+    "guessed": 12143,
+    "sections": 22,
+    "bridges": 0,
+    "trees": 52105,
+    "mappedTrees": 539
+  },
+  "relief": 118,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w468157500","name":"All Saints Church Banstead","names":{}},
+    {"id":"w635717420","name":"Banstead Community Hall"},
+    {"id":"w772165248","name":"St Paul","names":{}},
+    {"id":"w314255752","name":"Banstead Library","names":{}},
+    {"id":"w635746696","name":"The Woolpack"}
+  ]
+}
