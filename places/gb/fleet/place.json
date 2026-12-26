@@ -1,0 +1,131 @@
+{
+  "id": "gb/fleet",
+  "name": "Fleet",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Fleet",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Fleet",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Fleet",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Fleet",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Fleet",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Fleet",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Fleet",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Fleet",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Fleet",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Fleet",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Fleet",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Fleet",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Fleet",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Fleet",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Fleet",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Fleet",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Fleet",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Fleet",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.281,
+    -0.84183
+  ],
+  "reach": 3000,
+  "population": 23485,
+  "populationSource": "https://www.wikidata.org/wiki/Q734696",
+  "qualifies": "Fleet has about 23,485 people.",
+  "osm": "relation/3740737",
+  "wikidata": "Q734696",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 8054,
+    "drawn": 8054,
+    "recorded": 1,
+    "floors": 164,
+    "guessed": 7889,
+    "sections": 94,
+    "bridges": 39,
+    "trees": 88725,
+    "mappedTrees": 43705
+  },
+  "relief": 50,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w384340939","name":"The Harlington"},
+    {"id":"w860768818","name":"All Saints Church","names":{"hi":"ऑल सेंट्स चर्च, फ़्लीट"}},
+    {"id":"w838649792","name":"Hart Leisure Centre"},
+    {"id":"w426025805","name":"Church on the Heath","names":{}},
+    {"id":"w326307024","name":"Hart Shopping Centre"}
+  ]
+}
