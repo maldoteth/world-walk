@@ -1,0 +1,131 @@
+{
+  "id": "gb/midhurst",
+  "name": "Midhurst",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Midhurst",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Midhurst",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Midhurst",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Midhurst",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Midhurst",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Midhurst",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Midhurst",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Midhurst",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Midhurst",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Midhurst",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Midhurst",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Midhurst",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Midhurst",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Midhurst",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Midhurst",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Midhurst",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Midhurst",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Midhurst",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.98418,
+    -0.74042
+  ],
+  "reach": 2500,
+  "population": 5363,
+  "populationSource": "https://www.wikidata.org/wiki/Q1700135",
+  "qualifies": "Midhurst has about 5,363 people.",
+  "osm": "relation/2999442",
+  "wikidata": "Q1700135",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 2263,
+    "drawn": 2263,
+    "recorded": 0,
+    "floors": 3,
+    "guessed": 2260,
+    "sections": 10,
+    "bridges": 3,
+    "trees": 52959,
+    "mappedTrees": 178
+  },
+  "relief": 79,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w987216552","name":"Cowdray House","names":{"ja":"コードレイ・ハウス","it":"Cowdray House"}},
+    {"id":"w222184027","name":"Spread Eagle Hotel & Spa"},
+    {"id":"w228113617","name":"St Mary Magdalene.","names":{}},
+    {"id":"w222184025","name":"The Old Town Hall","names":{}},
+    {"id":"w458717026","name":"Grange House"}
+  ]
+}
