@@ -1,0 +1,130 @@
+{
+  "id": "gb/epsom",
+  "name": "Epsom",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Epsom",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Epsom",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Epsom",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Epsom",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Epsom",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Epsom",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Epsom",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Epsom",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Epsom",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Epsom",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Epsom",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Epsom",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Epsom",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "إبسوم",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Epsom",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Epsom",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Epsom",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Epsom",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.33262,
+    -0.26783
+  ],
+  "reach": 3500,
+  "population": 31489,
+  "populationSource": "https://www.openstreetmap.org/node/1588340047",
+  "qualifies": "Epsom has about 31,489 people.",
+  "osm": "node/1588340047",
+  "wikidata": "Q993164",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 35474,
+    "drawn": 26000,
+    "recorded": 1,
+    "floors": 12407,
+    "guessed": 13592,
+    "sections": 144,
+    "bridges": 0,
+    "trees": 53119,
+    "mappedTrees": 1433
+  },
+  "relief": 144,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w923824556","name":"Tea Hut Epsom Downs"},
+    {"id":"w28925190","name":"Epsom Playhouse","names":{}},
+    {"id":"w24510899","name":"St Martin of Tours","names":{}},
+    {"id":"w28897987","name":"Ebbisham Centre"}
+  ]
+}
