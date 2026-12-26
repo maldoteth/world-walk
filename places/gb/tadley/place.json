@@ -1,0 +1,130 @@
+{
+  "id": "gb/tadley",
+  "name": "Tadley",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Tadley",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Tadley",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Tadley",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Tadley",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Tadley",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Tadley",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Tadley",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Tadley",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Tadley",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Tadley",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Tadley",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Tadley",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Tadley",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Tadley",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Tadley",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Tadley",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Tadley",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Tadley",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.35284,
+    -1.14009
+  ],
+  "reach": 3000,
+  "population": 11718,
+  "populationSource": "https://www.wikidata.org/wiki/Q773052",
+  "qualifies": "Tadley has about 11,718 people.",
+  "osm": "relation/3813120",
+  "wikidata": "Q773052",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 5851,
+    "drawn": 5851,
+    "recorded": 0,
+    "floors": 44,
+    "guessed": 5807,
+    "sections": 24,
+    "bridges": 0,
+    "trees": 47745,
+    "mappedTrees": 188
+  },
+  "relief": 40,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w223732637","name":"Church of St Mary The Virgin","names":{"hi":"सेंट मेरी द वर्जिन गिरजाघर, ऑल्डरमैस्टन"}},
+    {"id":"w416746179","name":"Ambrose Allen Centre"},
+    {"id":"w409597129","name":"Pamber Heath Stores"},
+    {"id":"w412171640","name":"Tadley Tyres"}
+  ]
+}
