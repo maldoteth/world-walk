@@ -1,6 +1,7 @@
 """Rebuilds a town's roofs, heights, ground and trees from the laser scan, and its colors from the aerial photo.
 
     python3 town.py ../../places/gb/winchester hampshire
+    python3 town.py ../../places/gb/brighton scan        (no open photo yet, so roofs get usual colors)
 """
 import json, math, os, pickle, sys, time
 from multiprocessing import Pool
@@ -14,6 +15,7 @@ import photos, survey
 from roofs import FLAT, GABLE, HIP, SLOPE, Finder, longest, rows_of
 
 STEP = 16  # Meters between the ground's heights.
+MOST = 42000  # Buildings in one town.
 G = {}
 
 
@@ -25,6 +27,10 @@ def outlines(scene):
     for p in scene["parts"]:
         seen.setdefault(p[9], []).append(p)
     for id, rows in seen.items():
+        # Volunteers have already modeled some landmarks part by part, which says more than a scan from above can.
+        if len(rows) > 9 and any(p[1] > 0 for p in rows):
+            stay += rows
+            continue
         whole = shapely.union_all([Polygon(np.array(p[10:], float).reshape(-1, 2) / 2).buffer(0.05) for p in rows]).buffer(-0.05)
         if whole.geom_type == "Polygon" and whole.area > 20:
             own[id] = (Polygon(whole.exterior).simplify(0.1), max(p[0] for p in rows))
@@ -202,7 +208,11 @@ def color(poly):
             return None
         light = px.astype(float).sum(1)
         mid = px[(light > np.quantile(light, 0.4)) & (light < np.quantile(light, 0.9))]
-        return np.median(mid if len(mid) else px, 0)
+        r, g, b = (float(v) for v in np.median(mid if len(mid) else px, 0))
+        # A slight green or yellow is moss, haze or the camera. Real copper is much greener than it is red, and tiles are much redder than they are green.
+        if g > r * 0.9 and g - r < 18:
+            r, b = max(r, g * 1.03), max(b, r * 0.82)
+        return np.array([r, g, b])
     return None
 
 
@@ -297,7 +307,36 @@ WALLS = [
 ]
 
 
-def wall(rand, area, tall, old):
+# Typical roofs where there is no photo: clay tiles, slates and brown concrete tiles, and felt, gravel or metal on flat ones.
+TILES = [(0.40, ["#8f5c49", "#99654f", "#84574a", "#a06d56"]), (0.36, ["#666a70", "#70737a", "#5e6268"]), (0.24, ["#7d6a5c", "#86725f", "#716358"])]
+LEVEL = ["#a8a49c", "#96938d", "#b7b3aa", "#8a8782"]
+
+
+def cover_of(rand, level, front):
+    """A usual roof color for a whole terrace. Near the sea, most of the old streets have slates."""
+    if level:
+        return LEVEL[int(rand[3] * 4)]
+    r = rand[3] * 0.8 + 0.2 if front else rand[3]
+    for share, shades in TILES:
+        if r < share:
+            return shades[int(rand[2] * len(shades))]
+        r -= share
+    return TILES[1][1][0]
+
+
+def shore(ground, half):
+    """How far every spot, 10 meters apart, is from the open sea."""
+    low = np.nan_to_num(ground[::10, ::10], nan=-9) < 0.6
+    parts, n = ndimage.label(low)
+    size = ndimage.sum(low, parts, range(1, n + 1)) if n else []
+    sea = np.isin(parts, [k + 1 for k, v in enumerate(size) if v > 10000])
+    away = ndimage.distance_transform_edt(~sea) * 10 if sea.any() else np.full(low.shape, 1e9)
+    return lambda x, y: away[int(np.clip((half - y) / 10, 0, len(away) - 1)), int(np.clip((x + half) / 10, 0, len(away) - 1))]
+
+
+def wall(rand, area, tall, old, front=False):
+    if front and rand[0] < 0.72:
+        return WALLS[2][1][int(rand[1] * len(WALLS[2][1]))]  # White and cream terraces along the front.
     if area > 900:
         return ["#b8b0a0", "#a8745c", "#cdc6b6", "#a79f90"][int(rand[0] * 4)]
     r = rand[0] - (0.12 if old else 0)
@@ -343,7 +382,7 @@ def main():
     half = G["half"]
     scene["hills"], up = {**scene.get("hills", {}), **(got := hills(G["scan"]["ground"], half))[0]}, got[1]
     zero = scene["hills"]["low"]
-    G["photos"] = [(np.asarray(Image.open(f"{folder}/{n}.webp").convert("RGB")), w) for n, w in zip(("near", "mid", "far"), place["photos"])]
+    G["photos"] = [(np.asarray(Image.open(f"{folder}/{n}.webp").convert("RGB")), w) for n, w in zip(("near", "mid", "far"), place["photos"])] if area != "scan" else []
     own, kept = outlines(scene)
     # `--again` keeps the roofs from last time, to try other colors or rules quickly.
     memory = f"{survey.CACHE}/roofs-{place['id'].replace('/', '-')}.pkl"
@@ -358,6 +397,8 @@ def main():
             jobs = {id: (shapely.affinity.translate(p, *move[id]), h) for id, (p, h) in own.items()}
             block = {i: k for k, g in enumerate(blocks) for i in g}
             extra = [p for p in unmapped([p for p, _ in jobs.values()]) if shapely.box(-place["reach"], -place["reach"], place["reach"], place["reach"]).contains(p)]
+            # The nearest ones first, so that a big town stays within what OpenCities draws.
+            extra = sorted(extra, key=lambda p: math.hypot(p.centroid.x, p.centroid.y))[: max(0, MOST - len(jobs))]
             for k, p in enumerate(extra):
                 jobs[-1 - k], block[-1 - k] = (p, 12), len(blocks) + k
             print(len(extra), "houses that nobody has mapped yet,", round(time.time() - t), "s", flush=True)
@@ -365,8 +406,13 @@ def main():
             roof = dict(zip(jobs, crew.map(color, [p for p, _ in jobs.values()], chunksize=200)))
         print("roofs", round(time.time() - t), "s", sum(v is None for v in found.values()), "left as they were", flush=True)
         pickle.dump((jobs, block, found, roof), open(memory, "wb"))
-    parts, plain, group, stacks, errors = list(kept["stay"]), [], max([p[8] for p in kept["stay"]], default=0) + 1, 0, []
+    parts, plain, stacks, errors = list(kept["stay"]), [], 0, []
+    number = {old: k + 1 for k, old in enumerate(dict.fromkeys(p[8] for p in parts))}
+    for p in parts:
+        p[8] = number[p[8]]
+    group = len(number) + 1
     sold = shapely.STRtree(shops(folder, place) or [shapely.Point(1e9, 1e9)])
+    sea = shore(G["scan"]["ground"], half)
     flat = lambda ring: [round(float(v) * 2, 1) for v in np.asarray(ring).ravel()]
     for id, (poly, guess) in jobs.items():
         got, center = found[id], poly.centroid
@@ -382,8 +428,9 @@ def main():
         errors.append(err)
         old = math.hypot(center.x, center.y) < 500
         tint = kept["tints"].get(id, ("", "", 0))
-        paint = tint[0] or wall(rand, poly.area, max(r[0] for r in rows) - base, old)
-        cover = "#%02x%02x%02x" % tuple(int(v) for v in roof[id]) if roof[id] is not None else ""
+        front = sea(center.x, center.y) < (450 if poly.area < 900 else 250)
+        paint = tint[0] or wall(rand, poly.area, max(r[0] for r in rows) - base, old, front)
+        cover = "#%02x%02x%02x" % tuple(int(v) for v in roof[id]) if roof[id] is not None else cover_of(rand, sum(r[5].area for r in rows if r[2] == FLAT) > poly.area * 0.6, front) if area == "scan" else ""
         everything = [r[4] for r in rows]
         boxes = []
         # OpenCities' own windows suit big blocks. Houses get brick, sashes and front doors, and shopfronts where the map has a shop.
@@ -404,6 +451,8 @@ def main():
         level = float(under(up, half, corners[:, 0], corners[:, 1]).mean()) + zero
         for top, rise, kind, turn, r, piece in rows:
             own_color = cover
+            if area == "scan" and kind == FLAT and len(rows) > 1:
+                own_color = LEVEL[int(rand[3] * 4)]
             if len(rows) > 1 and piece.area > 30 and (q := color(piece)) is not None:
                 own_color = "#%02x%02x%02x" % tuple(int(v) for v in q)
             parts.append([max(3, round((top - level) * 2, 1)), 0, kind, round(rise * 2, 1), turn, look, paint, own_color, group, 0 if isinstance(id, int) else id, *flat(r)])
@@ -432,9 +481,9 @@ def main():
     c = place["counts"]
     for k in ("floors", "guessed", "recorded"):
         c.pop(k, None)
-    c.update(drawn=group + len(plain), measured=len(errors), notMeasured=len(plain), scanned=sum(1 for i in found if isinstance(i, int) and found[i]), sections=len(parts), chimneys=stacks, trees=len(spots), guessed=len(plain))
+    c.update(drawn=group - 1 + len(plain), measured=len(errors), notMeasured=len(plain), scanned=sum(1 for i in found if isinstance(i, int) and found[i]), sections=len(parts), chimneys=stacks, trees=len(spots), guessed=len(plain))
     names = {q["name"] for q in place["sources"]}
-    for q in (survey.SOURCE, *(photos.SETS[n]["source"] for n in area.split("+"))):
+    for q in (survey.SOURCE, *(photos.SETS[n]["source"] for n in area.split("+") if n != "scan")):
         if q["name"] not in names:
             place["sources"].append(q)
     place["sources"] = [q for q in place["sources"] if not q["name"].startswith("Terrain Tiles")]

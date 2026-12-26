@@ -51,6 +51,39 @@ class Stone:
         for a, b in zip(ring, np.roll(ring, -1, 0)):
             self.tri(kind, (*a, low), (*b, low), tip)
 
+    def turned(self, profile, kind, m=36, at=(0, 0)):
+        """A round shape from (radius, height) pairs, from the bottom up."""
+        spot = lambda r, z, k: (at[0] + max(r, 0.01) * math.cos(2 * math.pi * k / m), at[1] + max(r, 0.01) * math.sin(2 * math.pi * k / m), z)
+        for (r0, z0), (r1, z1) in zip(profile, profile[1:]):
+            for k in range(m):
+                self.quad(kind, spot(r0, z0, k), spot(r0, z0, k + 1), spot(r1, z1, k + 1), spot(r1, z1, k))
+
+    def onion(self, at, r, low, tall, kind, m=28, neck=0.8, finial="gold"):
+        """A dome that swells over its foot and ends in a point, with a finial. `r` is its widest radius."""
+        shape = [(neck, 0), (0.93, 0.07), (1.0, 0.18), (0.985, 0.28), (0.9, 0.4), (0.74, 0.52), (0.54, 0.63), (0.35, 0.73), (0.2, 0.82), (0.1, 0.91), (0.04, 1.0)]
+        self.turned([(r * a, low + tall * b) for a, b in shape], kind, m, at)
+        if finial:
+            top, s = low + tall, min(r * 0.11 + 0.05, 0.12 + r * 0.03)
+            self.turned([(s * 0.35, top - tall * 0.05), (s * 0.35, top + s), (s, top + s * 2), (s, top + s * 2.8), (s * 0.3, top + s * 3.8), (s * 0.65, top + s * 4.6), (s * 0.2, top + s * 5.6), (0, top + s * 9)], finial, 10, at)
+
+    def crest(self, a, b, z, kind="paint", step=0.62, tall=1.0):
+        """A row of pointed leaves along the top of a wall, seen from the right-hand side of a to b."""
+        long = math.dist(a, b)
+        d = ((b[0] - a[0]) / long, (b[1] - a[1]) / long)
+        n, count = (d[1], -d[0]), max(1, round(long / step))
+        w = long / count
+        shape = [(-0.4, 0), (0.4, 0), (0.36, 0.34), (0.16, 0.5), (0, 0.78), (-0.16, 0.5), (-0.36, 0.34)]
+        for i in range(count):
+            m = (a[0] + d[0] * w * (i + 0.5), a[1] + d[1] * w * (i + 0.5))
+            put = lambda p, out: (m[0] + d[0] * p[0] * w + n[0] * out, m[1] + d[1] * p[0] * w + n[1] * out, z + p[1] * tall)
+            f, r = [put(p, 0.05) for p in shape], [put(p, -0.17) for p in shape]
+            for j in range(1, len(f) - 1):
+                self.tri(kind, f[0], f[j], f[j + 1])
+                self.tri(kind, r[0], r[j + 1], r[j])
+            for j in range(len(f)):
+                q = (j + 1) % len(f)
+                self.quad(kind, f[j], r[j], r[q], f[q])
+
     def pinnacle(self, u, v, low, high, wide=0.5, sides=4, kind="ashlar"):
         """A square or eight-sided shaft with a steep cap, small gables at its foot and a finial."""
         spin = math.pi / sides

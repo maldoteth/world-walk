@@ -11,12 +11,27 @@ import shapely.affinity
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-# Script: name, map id, spot, and the block it stands on: (west, south, east, north, turn) in meters from that spot, if parts of neighbors must go.
+# Script: name, map id, spot, and the block it stands on: (west, south, east, north, turn) in meters from that spot, if parts of neighbors must go. Then any other map ids that it stands in for.
 MODELS = {
     "winchester": {
         "winchester_cathedral": ("Winchester Cathedral", "w41766672", (51.060710, -1.313134), None),
         "winchester_great_hall": ("The Great Hall", "w101101053", (51.062642, -1.319743), None),
         "winchester_college_chapel": ("Winchester College Chapel", "w1282015509", (51.057879, -1.313157), (-15.5, -9.5, 46, 5.5, -18.3)),
+    },
+    "portsmouth": {
+        "portsmouth_spinnaker": ("Spinnaker Tower", "r11106560", (50.795562, -1.108447), None),
+        "portsmouth_victory": ("HMS Victory", "w32393527", (50.801719, -1.109529), None),
+    },
+    "woking": {
+        "woking_mosque": ("Shah Jahan Mosque", "w311111824", (51.322651, -0.544516), None),
+    },
+    "brighton": {
+        "brighton_pavilion": ("Royal Pavilion", "w338139685", (50.822309, -0.137550), None),
+        "brighton_i360": ("Brighton i360", "r9045189", (50.821349, -0.150915), None),
+        "brighton_palace_pier": ("Brighton Palace Pier", "w3451897", (50.816812, -0.136800), None),
+    },
+    "chichester": {
+        "chichester_cathedral": ("Chichester Cathedral", "w59317197", (50.836258, -0.780701), (-63, -24, 64, 27, -5), "w93264040"),
     },
     "guildford": {
         "guildford_cathedral": ("Guildford Cathedral", "w25219142", (51.241086, -0.589952), (-64, -24, 57, 24, -2.85)),
@@ -42,12 +57,19 @@ def clear(folder, spot, block, own):
 if __name__ == "__main__":
     town, only = sys.argv[1], sys.argv[2:]
     folder = f"{ROOT}/places/gb/{town}"
-    for script, (name, id, spot, block) in MODELS[town].items():
+    for script, (name, id, spot, block, *others) in MODELS[town].items():
         if only and script not in only:
             continue
+        # Our own first shape made of blocks would hide the model.
+        shape = f"{folder}/buildings/{id}.json"
+        if os.path.exists(shape) and "sections" in (old := json.load(open(shape))) and old["by"] == "maldoteth":
+            for k in ("sections", "shapeSources", "notes"):
+                old.pop(k, None)
+            json.dump(old, open(shape, "w"), indent=2, ensure_ascii=False)
         with tempfile.TemporaryDirectory() as scratch:
             subprocess.run([sys.executable, f"{HERE}/{script}.py", f"{scratch}/model.glb"], check=True)
             subprocess.run(["node", "packages/opencities/bin/opencities.mjs", "landmark", folder, f"{scratch}/model.glb", "--building", id, "--name", name, "--by", "maldoteth",
-                            "--source", f"https://github.com/maldoteth/world-walk/blob/main/tools/england/{script}.py", "--license", "MIT", f"--at={spot[0]},{spot[1]}"], cwd=f"{ROOT}/.upstream", check=True)
+                            "--source", f"https://github.com/maldoteth/world-walk/blob/main/tools/england/{script}.py", "--license", "MIT", f"--at={spot[0]},{spot[1]}",
+                            *(["--replaces", others[0]] if others else [])], cwd=f"{ROOT}/.upstream", check=True)
         if block:
             clear(folder, spot, block, id)

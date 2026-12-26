@@ -9,7 +9,7 @@ from gothic import Stone
 TURN = -2.85
 S = Stone()
 B, C = "brick", "copper"
-COLORS = {"brick": "#a8694f", "copper": "#9dbfb0", "ashlar": "#cbbfa6", "gold": "#d2a83f", "lead": "#a29d92"}
+COLORS = {"brick": "#9f6852", "copper": "#9dbfb0", "ashlar": "#cbbfa6", "gold": "#d2a83f", "lead": "#a29d92"}
 
 
 def lancet(at, sill, wide, spring, **k):

@@ -63,6 +63,19 @@ def photo(name, center, half, size, middle=(0, 0)):
     return np.asarray(out), z, len(spots)
 
 
+def balanced(rgb):
+    """Every survey has its own tint, so gray surfaces such as roads and flat roofs are brought to the same warm gray."""
+    c = rgb[::4, ::4].reshape(-1, 3).astype(np.float32)
+    l = c.mean(1)
+    gray = c[(l > 90) & (l < 200) & (np.ptp(c, axis=1) < l * 0.16)]
+    if len(gray) < 2000:
+        return rgb
+    gain = np.array([1.045, 1, 0.87]) / np.median(gray / gray[:, 1:2], 0)
+    gain = np.clip(gain / gain.mean(), 0.9, 1.1)
+    print("  tint", gain.round(3), flush=True)
+    return np.clip(rgb * gain.astype(np.float32), 0, 255).astype(np.uint8)
+
+
 def lit(rgb):
     """Lifts the deep shade under trees and beside walls, and holds back white roofs, as OpenCities does for its other aerial photos."""
     c = rgb.astype(np.float32)
@@ -112,14 +125,23 @@ def joined(names, center, half, size):
     return rgb, z, count
 
 
+def save(im, path, most):
+    """Saves a photo at the best quality that keeps its file under `most` bytes. A town has 10 MB to open with, and its map needs about 3 of them."""
+    for quality in (72, 64, 56, 48, 40):
+        im.save(path, quality=quality, method=5)
+        if os.path.getsize(path) <= most:
+            break
+    return quality
+
+
 def write(folder, names, center, reach):
     widths = [round(reach * k) for k in (0.2, 0.46, 1.05)]
     for label, half in zip(("near", "mid", "far"), widths):
         rgb, z, count = joined(names.split("+"), center, half, 3584)
-        im = Image.fromarray(lit(rgb))
-        im.save(f"{folder}/{label}.webp", quality=72, method=5)
+        im = Image.fromarray(balanced(lit(rgb)))
+        quality = save(im, f"{folder}/{label}.webp", {"near": 2.25e6, "mid": 2.4e6, "far": 1.95e6}[label])
         im.resize((1536, 1536), Image.Resampling.LANCZOS).save(f"{folder}/{label}-small.webp", quality=66, method=5)
-        print(label, f"{2 * half / 3584:.2f} m a pixel, {count} tiles at {z},", os.path.getsize(f"{folder}/{label}.webp") // 1024, "KB", flush=True)
+        print(label, f"{2 * half / 3584:.2f} m a pixel, {count} tiles at {z},", os.path.getsize(f"{folder}/{label}.webp") // 1024, f"KB at quality {quality}", flush=True)
     return widths
 
 

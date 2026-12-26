@@ -95,14 +95,16 @@
   "photos": null,
   "counts": {
     "mapped": 6917,
-    "drawn": 6917,
-    "recorded": 2,
-    "floors": 394,
-    "guessed": 6521,
-    "sections": 108,
+    "drawn": 11625,
+    "sections": 35089,
     "bridges": 18,
-    "trees": 46202,
-    "mappedTrees": 3476
+    "trees": 84088,
+    "mappedTrees": 3476,
+    "measured": 10747,
+    "notMeasured": 877,
+    "scanned": 4708,
+    "chimneys": 13551,
+    "guessed": 877
   },
   "relief": 34,
   "built": "2026-12-26",
@@ -115,10 +117,16 @@
       "used": "Buildings, streets, water, parks"
     },
     {
-      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
-      "license": "Various open licenses",
-      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
-      "used": "Ground heights"
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/chichester_cathedral.py",
+      "used": "Shape of Chichester Cathedral"
     }
   ],
   "landmarks": [

@@ -66,7 +66,9 @@ def read(path):
     """A file's heights with its west and north edge on the National Grid."""
     import tifffile
     z = zipfile.ZipFile(path)
-    tif = next(n for n in z.namelist() if n.endswith(".tif"))
+    tif = next((n for n in z.namelist() if n.lower().endswith((".tif", ".tiff"))), None)
+    if not tif:
+        return None
     with tifffile.TiffFile(io.BytesIO(z.read(tif))) as t:
         page = t.pages[0]
         a, tie, step = page.asarray(), page.tags["ModelTiepointTag"].value, page.tags["ModelPixelScaleTag"].value
@@ -105,7 +107,7 @@ def grids(center, reach):
     e, nn = grid_of((lat0 + y / METERS).ravel(), (lon0 + x / (METERS * np.cos(np.radians(lat0)))).ravel())
     from scipy.interpolate import RegularGridInterpolator as Lines
     mid = (np.arange(n) + 0.5 - half).astype(np.float32)
-    rows = lambda v: np.concatenate([Lines((-knots[::-1], knots), v.reshape(x.shape))(np.stack(np.meshgrid(mid[r : r + 1000], mid, indexing="ij"), -1).reshape(-1, 2)).reshape(-1, n) for r in range(0, n, 1000)])
+    rows = lambda v: np.concatenate([Lines((-knots[::-1], knots), v.reshape(x.shape))(np.stack(np.meshgrid(mid[r : r + 1000], mid, indexing="ij"), -1).reshape(-1, 2)).reshape(-1, n).astype(np.float32) for r in range(0, n, 1000)])
     E, N = rows(e), rows(nn)
     found, out = files_for(center, half), {}
     for kind, products in KINDS.items():
@@ -114,7 +116,9 @@ def grids(center, reach):
             path = next((f for p in products if (p, tile) in found and (f := fetch(p, found[p, tile], tile))), None)
             if not path:
                 continue
-            a, west, north, step = read(path)
+            if (got := read(path)) is None:
+                continue
+            a, west, north, step = got
             i, j = ((E - west) / step).astype(np.int32), ((north - N) / step).astype(np.int32)
             ok = (E >= west) & (N <= north) & (i < a.shape[1]) & (j < a.shape[0]) & np.isnan(to)
             to[ok] = a[j[ok], i[ok]]

@@ -92,17 +92,23 @@
   "maintainers": [
     "maldoteth"
   ],
-  "photos": null,
+  "photos": [
+    800,
+    1840,
+    4200
+  ],
   "counts": {
     "mapped": 20514,
-    "drawn": 20514,
-    "recorded": 4,
-    "floors": 287,
-    "guessed": 20223,
-    "sections": 122,
+    "drawn": 26199,
+    "sections": 63570,
     "bridges": 121,
-    "trees": 52130,
-    "mappedTrees": 922
+    "trees": 90000,
+    "mappedTrees": 922,
+    "measured": 25470,
+    "notMeasured": 728,
+    "scanned": 5685,
+    "chimneys": 28957,
+    "guessed": 728
   },
   "relief": 99,
   "built": "2026-12-26",
@@ -115,10 +121,16 @@
       "used": "Buildings, streets, water, parks"
     },
     {
-      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
-      "license": "Various open licenses",
-      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
-      "used": "Ground heights"
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Hampshire County Council, aerial photography 2013",
+      "license": "OGL-UK-3.0",
+      "url": "https://wiki.openstreetmap.org/wiki/Hampshire",
+      "used": "Photos of the ground and roof colors"
     }
   ],
   "landmarks": [

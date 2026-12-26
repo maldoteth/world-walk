@@ -92,17 +92,23 @@
   "maintainers": [
     "maldoteth"
   ],
-  "photos": null,
+  "photos": [
+    700,
+    1610,
+    3675
+  ],
   "counts": {
     "mapped": 21080,
-    "drawn": 21080,
-    "recorded": 9,
-    "floors": 262,
-    "guessed": 20809,
-    "sections": 172,
+    "drawn": 23841,
+    "sections": 69140,
     "bridges": 57,
-    "trees": 51864,
-    "mappedTrees": 641
+    "trees": 90000,
+    "mappedTrees": 641,
+    "measured": 23590,
+    "notMeasured": 250,
+    "scanned": 2760,
+    "chimneys": 31260,
+    "guessed": 250
   },
   "relief": 106,
   "built": "2026-12-26",
@@ -115,18 +121,71 @@
       "used": "Buildings, streets, water, parks"
     },
     {
-      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
-      "license": "Various open licenses",
-      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
-      "used": "Ground heights"
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Surrey County Council, Surrey Air Survey",
+      "license": "ODbL-1.0",
+      "url": "https://wiki.openstreetmap.org/wiki/Surrey_Air_Survey",
+      "used": "Photos of the ground and roof colors"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/guildford_cathedral.py",
+      "used": "Shape of Guildford Cathedral"
     }
   ],
   "landmarks": [
-    {"id":"w25219142","name":"Guildford Cathedral","names":{"zh":"吉爾福德座堂","fr":"Cathédrale de Guildford","ja":"ギルフォード大聖堂","de":"Kathedrale von Guildford","pt":"Catedral de Guildford","it":"Cattedrale di Guildford","pl":"Katedra w Guildford","ru":"Гилфордский собор","fi":"Guildfordin katedraali"}},
-    {"id":"w35954768","name":"Guildford Castle","names":{"fr":"Château de Guildford","ja":"ギルフォード城","de":"Guildford Castle","pt":"Castelo de Guildford","pl":"Zamek Guildford","tr":"Guildford Kalesi"}},
-    {"id":"w56324472","name":"Yvonne Arnaud Theatre","names":{"zh":"伊馮·阿諾劇院"}},
-    {"id":"w25801519","name":"G Live","names":{}},
-    {"id":"w23216854","name":"Guildford Spectrum","names":{"fi":"Guildford Spectrum"}}
+    {
+      "id": "w25219142",
+      "name": "Guildford Cathedral",
+      "names": {
+        "zh": "吉爾福德座堂",
+        "fr": "Cathédrale de Guildford",
+        "ja": "ギルフォード大聖堂",
+        "de": "Kathedrale von Guildford",
+        "pt": "Catedral de Guildford",
+        "it": "Cattedrale di Guildford",
+        "pl": "Katedra w Guildford",
+        "ru": "Гилфордский собор",
+        "fi": "Guildfordin katedraali"
+      }
+    },
+    {
+      "id": "w35954768",
+      "name": "Guildford Castle",
+      "names": {
+        "fr": "Château de Guildford",
+        "ja": "ギルフォード城",
+        "de": "Guildford Castle",
+        "pt": "Castelo de Guildford",
+        "pl": "Zamek Guildford",
+        "tr": "Guildford Kalesi"
+      }
+    },
+    {
+      "id": "w56324472",
+      "name": "Yvonne Arnaud Theatre",
+      "names": {
+        "zh": "伊馮·阿諾劇院"
+      }
+    },
+    {
+      "id": "w25801519",
+      "name": "G Live",
+      "names": {}
+    },
+    {
+      "id": "w23216854",
+      "name": "Guildford Spectrum",
+      "names": {
+        "fi": "Guildford Spectrum"
+      }
+    }
   ],
   "view": {
     "at": [

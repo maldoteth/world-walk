@@ -92,17 +92,23 @@
   "maintainers": [
     "maldoteth"
   ],
-  "photos": null,
+  "photos": [
+    700,
+    1610,
+    3675
+  ],
   "counts": {
     "mapped": 24408,
-    "drawn": 24408,
-    "recorded": 4,
-    "floors": 1552,
-    "guessed": 22852,
-    "sections": 88,
+    "drawn": 27489,
+    "sections": 70008,
     "bridges": 11,
-    "trees": 53947,
-    "mappedTrees": 3184
+    "trees": 90000,
+    "mappedTrees": 3184,
+    "measured": 27170,
+    "notMeasured": 319,
+    "scanned": 3081,
+    "chimneys": 32217,
+    "guessed": 319
   },
   "relief": 36,
   "built": "2026-12-26",
@@ -115,10 +121,22 @@
       "used": "Buildings, streets, water, parks"
     },
     {
-      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
-      "license": "Various open licenses",
-      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
-      "used": "Ground heights"
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Surrey County Council, Surrey Air Survey",
+      "license": "ODbL-1.0",
+      "url": "https://wiki.openstreetmap.org/wiki/Surrey_Air_Survey",
+      "used": "Photos of the ground and roof colors"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/woking_mosque.py",
+      "used": "Shape of Shah Jahan Mosque"
     }
   ],
   "landmarks": [
