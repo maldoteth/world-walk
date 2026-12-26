@@ -193,6 +193,12 @@ def height(row, x, y):
     return eaves + rise * t.clip(0, 1)
 
 
+# Walls that the map has no color for, where a listing or an openly licensed photo shows it.
+KNOWN = {
+    "w130594434": "#e9e3d2",  # Old College, Sandhurst: painted stucco
+}
+
+
 def color(poly):
     """The usual color of a roof in the photo, without its shadows."""
     for img, half in G["photos"]:
@@ -469,9 +475,10 @@ def main():
         errors.append(err)
         old = math.hypot(center.x, center.y) < 500
         tint = kept["tints"].get(id, ("", "", 0))
+        tint = (KNOWN.get(id, tint[0]), *tint[1:])
         front = sea(center.x, center.y) < (450 if poly.area < 900 else 250)
         paint = tint[0] or wall(rand, poly.area, max(r[0] for r in rows) - base, old, front)
-        cover = "#%02x%02x%02x" % tuple(int(v) for v in roof[id]) if roof[id] is not None else cover_of(rand, sum(r[5].area for r in rows if r[2] == FLAT) > poly.area * 0.6, front) if area == "scan" else ""
+        cover = "#%02x%02x%02x" % tuple(min(255, max(0, int(v))) for v in roof[id]) if roof[id] is not None else cover_of(rand, sum(r[5].area for r in rows if r[2] == FLAT) > poly.area * 0.6, front) if area == "scan" else ""
         everything = [r[4] for r in rows]
         boxes = []
         # OpenCities' own windows suit big blocks. Houses get brick, sashes and front doors, and shopfronts where the map has a shop.
@@ -495,7 +502,7 @@ def main():
             if area == "scan" and (kind == FLAT and len(rows) > 1 or shallow(rise, r)):
                 own_color = LEVEL[int(rand[3] * 4)]
             if len(rows) > 1 and piece.area > 30 and (q := color(piece)) is not None:
-                own_color = "#%02x%02x%02x" % tuple(int(v) for v in q)
+                own_color = "#%02x%02x%02x" % tuple(min(255, max(0, int(v))) for v in q)
             parts.append([max(3, round((top - level) * 2, 1)), 0, kind, round(rise * 2, 1), turn, look, paint, own_color, group, 0 if isinstance(id, int) else id, *flat(r)])
         for b, top, foot in boxes:
             parts.append([round((top - level) * 2, 1), max(1, round((foot - level) * 2, 1)), 0, 0, 0, 5, "#9a6450" if rand[2] < 0.8 else "#b3a184", "#6d5a50", group, 0 if isinstance(id, int) else id, *flat(b)])

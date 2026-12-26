@@ -1,0 +1,180 @@
+{
+  "id": "gb/gosport",
+  "name": "Gosport",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Gosport",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Gosport",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Gosport",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Gosport",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Gosport",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Gosport",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Gosport",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Gosport",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Gosport",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Gosport",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Gosport",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Gosport",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Gosport",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "غوسبورت",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Gosport",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Gosport",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Gosport",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Gosport",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.79519,
+    -1.12108
+  ],
+  "reach": 3500,
+  "population": 80190,
+  "populationSource": "https://www.openstreetmap.org/relation/127211",
+  "qualifies": "Gosport has about 80,190 people.",
+  "osm": "relation/127211",
+  "wikidata": "Q21886128",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    700,
+    1610,
+    3675
+  ],
+  "counts": {
+    "mapped": 25684,
+    "drawn": 31810,
+    "sections": 52431,
+    "bridges": 39,
+    "trees": 60966,
+    "mappedTrees": 2814,
+    "measured": 31492,
+    "notMeasured": 311,
+    "scanned": 6124,
+    "chimneys": 13904,
+    "guessed": 311
+  },
+  "relief": 13,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Hampshire County Council, aerial photography 2013",
+      "license": "OGL-UK-3.0",
+      "url": "https://wiki.openstreetmap.org/wiki/Hampshire",
+      "used": "Photos of the ground and roof colors"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w251494849",
+      "name": "Holy Trinity Church",
+      "wikidata": "Q17533961"
+    },
+    {
+      "id": "r3926183",
+      "name": "Royal Hospital Haslar",
+      "names": {
+        "es": "Royal Hospital Haslar",
+        "fr": "Royal Hospital Haslar",
+        "ja": "ハスラー王立病院",
+        "de": "Royal Hospital Haslar",
+        "pt": "Royal Hospital Haslar",
+        "it": "Royal Hospital Haslar",
+        "ru": "Королевский госпиталь Хаслар",
+        "id": "Royal Hospital Haslar"
+      },
+      "wikidata": "Q7374298"
+    },
+    {
+      "id": "w494680539",
+      "name": "Submarine Escape Training Tank"
+    },
+    {
+      "id": "w494978273",
+      "name": "St Mary's Church, Alverstoke",
+      "wikidata": "Q26526170"
+    },
+    {
+      "id": "w281091681",
+      "name": "Alverbank Hotel"
+    }
+  ],
+  "view": {
+    "at": [
+      50.793,
+      -1.1192
+    ],
+    "facing": 300,
+    "distance": 420,
+    "rise": 0.42
+  }
+}

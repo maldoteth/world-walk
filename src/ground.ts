@@ -12,13 +12,27 @@ export function inPieces(last: number, piece: (bounds: { x0: number; z0: number;
 /** Grass blades, gravel and worn tarmac close to a walker, in the colors that the photo has there. A photo from above has about two dots a meter, which is a smear at eye height. */
 export const groundTools = /* glsl */ `
   float speck(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+  // The photo's color over the few meters around a spot, without the cars, people and shadows that stood there.
+  vec3 around(vec2 at, vec3 here) {
+    #if defined(TILED) || defined(STREAMED_SCENERY)
+    return here;
+    #else
+    vec2 near = vec2(at.x, -at.y) - uNearAt, mid = vec2(at.x, -at.y) - uMidAt;
+    float outNear = max(abs(near.x), abs(near.y)) / uWidth.x, outMid = max(abs(mid.x), abs(mid.y)) / uWidth.y;
+    vec3 c = here;
+    if (outMid < 0.98) c = mix(textureLod(uPhotoMid, mid / (2.0 * uWidth.y) + 0.5, 3.0).rgb, here, smoothstep(0.86, 0.98, outMid));
+    if (outNear < 0.98) c = mix(textureLod(uPhotoNear, near / (2.0 * uWidth.x) + 0.5, 4.2).rgb, c, smoothstep(0.86, 0.98, outNear));
+    return c;
+    #endif
+  }
   float cloud(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(speck(i), speck(i + vec2(1.0, 0.0)), f.x), mix(speck(i + vec2(0.0, 1.0)), speck(i + vec2(1.0, 1.0)), f.x), f.y); }
 `;
 export const groundNear = /* glsl */ `
     {
       float px = length(fwidth(vPos.xz)), close = (1.0 - smoothstep(30.0, 150.0, vDist)) * uPhoto, fine = close * (1.0 - smoothstep(0.02, 0.09, px));
       if (close > 0.0) {
-        float lawn = smoothstep(0.99, 1.10, real.g / max(max(real.r, real.b), 0.001)), light = dot(real, vec3(0.3, 0.59, 0.11));
+        vec3 calm = around(vPos.xz, real);
+        float lawn = smoothstep(0.98, 1.07, mix(real.g / max(max(real.r, real.b), 0.001), calm.g / max(max(calm.r, calm.b), 0.001), 0.75)), light = dot(real, vec3(0.3, 0.59, 0.11));
         vec2 p = vPos.xz + 0.35 * vec2(cloud(vPos.xz * 1.3), cloud(vPos.zx * 1.3 + 9.0));
         // Grass: patches, tufts, then blades that lean different ways.
         float patches = cloud(p * 0.45) - 0.5, tufts = cloud(p * 5.0) * 0.6 + cloud(p * 11.0) * 0.4 - 0.5;
@@ -28,8 +42,11 @@ export const groundNear = /* glsl */ `
         grass = mix(grass, grass * vec3(1.22, 1.10, 0.72), close * smoothstep(0.1, 0.4, patches + 0.3 * tufts));
         // Hard ground: small stones, stains and a few cracks.
         float stones = speck(floor(vPos.xz * 42.0)) - 0.5, stains = cloud(p * 0.8) * 0.6 + cloud(p * 2.7) * 0.4 - 0.5, crack = 1.0 - smoothstep(0.0, 0.035, abs(cloud(p * 0.55 + 31.0) - 0.5));
-        vec3 hard = real * (1.0 + close * 0.22 * stains + fine * (0.20 * stones + 0.16 * (cloud(vPos.xz * 19.0) - 0.5)));
-        hard *= 1.0 - fine * 0.22 * crack;
+        // A photo of paving is only blotches at eye height, so just its tone stays.
+        float tone = clamp(dot(calm, vec3(0.3, 0.59, 0.11)), 0.30, 0.60);
+        vec3 even = mix(calm * tone / max(dot(calm, vec3(0.3, 0.59, 0.11)), 0.05), tone * vec3(1.02, 1.0, 0.95), 0.7);
+        vec3 hard = mix(real, even, 0.88 * (1.0 - smoothstep(25.0, 90.0, vDist)) * uPhoto) * (1.0 + close * 0.22 * stains + fine * (0.20 * stones + 0.16 * (cloud(vPos.xz * 19.0) - 0.5)));
+        hard *= 1.0 - fine * 0.09 * crack;
         real = mix(hard, grass, lawn);
       }
     }

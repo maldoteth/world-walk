@@ -3,6 +3,7 @@
 // A new kind of surface needs a small program made by the graphics card. Drawing it before that is done stops everything, for seconds on
 // some computers. So things made of a new surface join the picture a moment later, once their program is ready.
 import type * as THREE from "three";
+import { type Ahead, sortOut } from "./ahead.ts";
 
 type Part = THREE.Object3D & { material?: THREE.Material | THREE.Material[]; geometry?: THREE.BufferGeometry; isMesh?: true; isPoints?: true; isLine?: true; isSprite?: true; isInstancedMesh?: true; instanceColor?: unknown; isSkinnedMesh?: true };
 /** Nobody waits longer than this for one, in milliseconds. */
@@ -22,7 +23,7 @@ export const onSharper = (renderer: THREE.WebGLRenderer, resize: () => void) => 
 const kindOf = (o: Part, m: THREE.Material) => `${m.uuid}${o.isInstancedMesh ? "i" : ""}${o.instanceColor ? "c" : ""}${o.isSkinnedMesh ? "s" : ""}${o.receiveShadow ? "r" : ""}${o.geometry ? Object.keys(o.geometry.attributes).length : ""}`;
 
 export function smooth(renderer: THREE.WebGLRenderer) {
-  const ready = new Set<string>(), waiting = new Map<string, number>(), held = new Map<Part, { mask: number; kinds: string[] }>(), draw = renderer.render.bind(renderer);
+  const ready = new Set<string>(), waiting = new Map<string, number>(), held = new Map<Part, { mask: number; kinds: string[] }>(), fine = new WeakMap<Part, THREE.Material | THREE.Material[]>(), draw = renderer.render.bind(renderer);
   let last = 0, gaps: number[] = [], calm = 0, tries = 0;
   const release = () => { for (const [o, { mask, kinds }] of held) if (!kinds.some((k) => waiting.has(k))) { o.layers.mask = mask; held.delete(o); } };
   const pace = () => {
@@ -45,9 +46,11 @@ export function smooth(renderer: THREE.WebGLRenderer) {
     if (renderer.getRenderTarget()) return draw(scene, camera);
     const fresh: Part[] = [], now = performance.now();
     scene.traverseVisible((o: Part) => {
-      if (!o.material || held.has(o) || !(o.isMesh || o.isPoints || o.isLine || o.isSprite)) return;
+      if ((o as Ahead).ahead) sortOut(o as Ahead, camera);
+      // Nearly everything was looked at before.
+      if (!o.material || fine.get(o) === o.material || held.has(o) || !(o.isMesh || o.isPoints || o.isLine || o.isSprite)) return;
       const kinds = (Array.isArray(o.material) ? o.material : [o.material]).map((m) => kindOf(o, m));
-      if (kinds.every((k) => ready.has(k))) return;
+      if (kinds.every((k) => ready.has(k))) { fine.set(o, o.material); return; }
       if (kinds.some((k) => !ready.has(k) && !waiting.has(k))) fresh.push(o);
       held.set(o, { mask: o.layers.mask, kinds });
       for (const k of kinds) if (!ready.has(k) && !waiting.has(k)) waiting.set(k, now);

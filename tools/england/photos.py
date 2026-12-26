@@ -2,7 +2,7 @@
 
     python3 photos.py ../../places/gb/farnham surrey+hampshire
 
-OpenStreetMap UK serves both sets. They are read once, a few at a time, and kept. A second set fills in where the first one ends.
+OpenStreetMap UK serves both sets. They are read once, a few at a time, and kept. A second set fills in where the first one ends, and beyond both the satellite does.
 """
 import io, math, os, time, urllib.request, warnings
 from concurrent.futures import ThreadPoolExecutor
@@ -139,11 +139,11 @@ def lit(rgb):
 
 def blank(rgb):
     """Where a photo has nothing: large areas of pure black or white, out at sea or beyond the county."""
-    none = (rgb.max(-1) < 4) | (rgb.min(-1) > 249)
+    none = (rgb.max(-1) < 14) | (rgb.min(-1) > 249)
     return ndimage.binary_dilation(ndimage.binary_opening(none, iterations=6), iterations=9)
 
 
-def joined(names, center, half, size):
+def joined(names, center, half, size, wide=0):
     """A photo from the first set, with gaps filled from the next ones and then from the closest color, such as the sea's."""
     rgb, z, count = photo(names[0], center, half, size)
     gap = blank(rgb)
@@ -153,7 +153,7 @@ def joined(names, center, half, size):
         more, _, n = photo(name, center, half, size)
         have, count = ~blank(more), count + n
         both = have & ~gap
-        if both.sum() > 5000:
+        if both.mean() > 0.02:
             a, b = rgb[both].astype(np.float32), more[both].astype(np.float32)
             more = np.clip((more - b.mean(0)) * (a.std(0) / b.std(0)) + a.mean(0), 0, 255)
         soft = ndimage.gaussian_filter((gap & have).astype(np.float32), 4)[..., None]
@@ -161,6 +161,18 @@ def joined(names, center, half, size):
         soft[~have] = 0
         rgb = (rgb * (1 - soft) + more * soft).astype(np.uint8)
         gap &= ~have
+    if gap.mean() > 0.01:
+        # The satellite sees 10 meters at a time, which is enough for fields and woods beyond the county.
+        from paint import satellite
+        few = size // 8
+        at = ((np.arange(few) + 0.5) / few * 2 - 1) * half
+        sky = satellite(center, wide or half)(*np.meshgrid(at, -at))[0] * 255
+        seen, own = ~gap[::8, ::8][:few, :few], rgb[::8, ::8][:few, :few].astype(np.float32)
+        if seen.mean() > 0.02:
+            sky = (sky - sky[seen].mean(0)) * (own[seen].std(0) / sky[seen].std(0)) * 0.8 + own[seen].mean(0)
+        sky = np.asarray(Image.fromarray(np.clip(sky, 0, 255).astype(np.uint8)).resize((size, size), Image.Resampling.BICUBIC))
+        soft = np.maximum(ndimage.gaussian_filter(gap.astype(np.float32), 6), gap)[..., None]
+        rgb, gap = (rgb * (1 - soft) + sky * soft).astype(np.uint8), np.zeros_like(gap)
     if gap.any():
         small = 8
         g = gap[::small, ::small]
@@ -183,7 +195,7 @@ def save(im, path, most):
 def write(folder, names, center, reach, roads):
     widths = [round(reach * k) for k in (0.2, 0.46, 1.05)]
     for label, half in zip(("near", "mid", "far"), widths):
-        rgb, z, count = joined(names.split("+"), center, half, 3584)
+        rgb, z, count = joined(names.split("+"), center, half, 3584, widths[2])
         im = Image.fromarray(balanced(lit(even(rgb, half, roads))))
         quality = save(im, f"{folder}/{label}.webp", {"near": 2.25e6, "mid": 2.4e6, "far": 1.95e6}[label])
         im.resize((1536, 1536), Image.Resampling.LANCZOS).save(f"{folder}/{label}-small.webp", quality=66, method=5)

@@ -3,8 +3,10 @@ import type { Ground } from "opencities/engine/hills.ts";
 
 /** Facade number of a British house. OpenCities uses 0 to 6, and has room for one more. */
 export const HOUSE = 7;
+/** From this much floor, in square meters, and up to this height, a big building is a shed: a supermarket, a warehouse or a sports hall. */
+const HALL = 2200, LOW = 12;
 /** Added to the bay along a wall, to say what kind of wall it is. */
-const GABLE = 1000, SHOP = 2000, BLANK = 3000, QUIET = 4000;
+const GABLE = 1000, SHOP = 2000, BLANK = 3000, QUIET = 4000, OFFICE = 5000, SHED = 6000, PLAIN = 7000;
 /** Meters between windows. */
 const BAY = 2.5;
 
@@ -12,14 +14,15 @@ type Spot = readonly [x: number, y: number, up: number];
 type Put = (spot: Spot, normal: number[], along: number, up: number, color: number[]) => void;
 
 /** The walls of one house. Each says how far it is from its own bit of pavement, so doors stand on the ground on a slope too. */
-export function houseWalls(outline: THREE.Vector2[], upTo: (p: THREE.Vector2) => number, { eaves, base, foot, shop, quiet, ground, about, paint, put }: { eaves: number; base: number; foot: number; shop: boolean; quiet: boolean; ground: Ground; about: number[]; paint: number[]; put: Put }) {
+export function houseWalls(outline: THREE.Vector2[], upTo: (p: THREE.Vector2) => number, { eaves, base, foot, shop, quiet, big, ground, about, paint, put }: { eaves: number; base: number; foot: number; shop: boolean; quiet: boolean; big: boolean; ground: Ground; about: number[]; paint: number[]; put: Put }) {
+  const floor = big ? Math.abs(outline.reduce((sum, a, i) => { const b = outline[(i + 1) % outline.length]; return sum + a.x * b.y - b.x * a.y; }, 0) / 2) : 0;
   outline.forEach((a, i) => {
     const b = outline[(i + 1) % outline.length], len = a.distanceTo(b);
     if (len < 0.01) return;
     const n = [(b.y - a.y) / len, 0, (b.x - a.x) / len], ha = upTo(a), hb = upTo(b);
     const g = ground((a.x + b.x) / 2, -(a.y + b.y) / 2) - foot;
-    const kind = quiet ? QUIET : len < 1.7 || base ? BLANK : shop && len > 3 ? SHOP : Math.max(ha, hb) > eaves + 0.3 ? GABLE : 0;
-    const from = kind + ((i * 40) % 960), to = from + Math.max(1, Math.round(len / BAY));
+    const kind = quiet ? QUIET : big ? (len < 1.7 ? PLAIN : floor > HALL && eaves - g < LOW ? SHED : OFFICE) : len < 1.7 || base ? BLANK : shop && len > 3 ? SHOP : Math.max(ha, hb) > eaves + 0.3 ? GABLE : 0;
+    const from = kind + ((i * 40) % 800), to = from + Math.max(1, Math.round(len / BAY));
     about[3] = eaves - g;
     for (const [p, up, u] of [[a, base, from], [b, base, to], [b, hb, to], [a, base, from], [b, hb, to], [a, ha, from]] as const) put([p.x, p.y, up], n, u, Math.max(0.01, up - g + 10), paint);
   });
@@ -55,13 +58,13 @@ export const houseRoof = /* glsl */ `
 export const houseWall = /* glsl */ `
   else if (house) {
     float sort = floor(vWall.x / 1000.0), u = vWall.x - sort * 1000.0, y = vWall.y - 10.0, run = vPos.x * -n.z + vPos.z * n.x;
-    bool gable = sort > 0.5 && sort < 1.5, shop = sort > 1.5 && sort < 2.5, blank = sort > 2.5;
+    bool gable = sort > 0.5 && sort < 1.5, shop = sort > 1.5 && sort < 2.5, blank = sort > 2.5, big = sort > 4.5, shed = sort > 5.5 && sort < 6.5;
     float px = max(length(vec2(dFdx(run), dFdy(run))), length(vec2(dFdx(y), dFdy(y))));
     float close = 1.0 - smoothstep(0.02, 0.07, px), near = 1.0 - smoothstep(0.12, 0.45, px);
     float red = paint.r - paint.b, bright = dot(paint, vec3(0.3, 0.59, 0.11));
     bool brick = red > 0.14 && bright < 0.74, smoothWall = !brick && bright > 0.74;
     // The map gives churches a pale stone. Here they are flint and rubble, with pointed windows.
-    bool church = sort > 3.5 && !brick && bright > 0.70 && bright < 0.82;
+    bool church = sort > 3.5 && sort < 4.5 && !brick && bright > 0.70 && bright < 0.82;
     if (church) { smoothWall = false; paint = mix(paint, vec3(0.62, 0.59, 0.53), 0.75); }
     // Flint is for cottages. Taller gray houses are rendered.
     if (!brick && !smoothWall && sort < 3.5 && (tall > 6.6 || hash(vec3(seed, 1.9, 4.0)) > 0.6)) { smoothWall = true; paint = mix(paint, vec3(0.83, 0.82, 0.78), 0.8); }
@@ -73,6 +76,20 @@ export const houseWall = /* glsl */ `
       paint *= 0.90 + 0.2 * wear;
       paint *= 1.0 + close * (one - 0.5) * 0.42;
       paint = mix(paint, vec3(0.70, 0.66, 0.60), joint * close * 0.5);
+    } else if (shed) {
+      // Ribbed metal sheets.
+      float rib = fract(run / 0.30);
+      paint = mix(paint, vec3(bright), 0.3) * (0.93 + 0.1 * wear);
+      paint *= 1.0 + (1.0 - smoothstep(0.05, 0.16, px)) * (0.20 * smoothstep(0.0, 0.14, rib) * (1.0 - smoothstep(0.44, 0.60, rib)) - 0.10);
+    } else if (big) {
+      // Nobody records which gray a block has. Concrete, render and pale stone are all warmer than the plain gray of the map.
+      float mix2 = hash(vec3(seed, 3.7, 9.0));
+      if (red < 0.05) paint = mix(paint, mix2 < 0.4 ? vec3(0.74, 0.71, 0.65) : mix2 < 0.7 ? vec3(0.84, 0.82, 0.77) : mix2 < 0.85 ? vec3(0.66, 0.65, 0.62) : vec3(0.71, 0.62, 0.52), 0.8);
+      // Panels with a joint around each, a little different from one another.
+      vec2 sheet = vec2(u * 2.0, y / 1.65), rim = min(fract(sheet), 1.0 - fract(sheet)) * vec2(1.25, 1.65);
+      paint *= (0.93 + 0.1 * wear) * (1.0 + 0.05 * near * (hash(vec3(floor(sheet), seed)) - 0.5) + 0.05 * close * (grain(vec2(run, y) * 26.0) - 0.5));
+      paint *= 1.0 - 0.26 * near * (1.0 - smoothstep(0.03, 0.10, px)) * (1.0 - smoothstep(0.008, 0.014 + px, min(rim.x, rim.y)));
+      paint *= 1.0 - 0.12 * smoothstep(0.55, 0.95, grain(vec2(run * 1.9, y * 0.16) + seed)) * near;
     } else if (smoothWall) {
       // Render, in the soft colors that people paint it. It is never quite even, and rain leaves streaks.
       float shade2 = hash(vec3(seed, 5.5, 2.0));
@@ -178,6 +195,55 @@ export const houseWall = /* glsl */ `
       if (tone > 0.86) glass = mix(glass, tone > 0.95 ? vec3(0.45, 0.10, 0.09) : tone > 0.91 ? vec3(0.11, 0.17, 0.42) : vec3(0.46, 0.36, 0.10), 0.5 * close);
       glass *= 1.0 - 0.45 * close * (1.0 - smoothstep(0.05, 0.12, min(min(fract(lead.x), 1.0 - fract(lead.x)), min(fract(lead.y), 1.0 - fract(lead.y)))));
       lamp = 0.4;
+    }
+    if (big && sort < 6.5 && y < tall) {
+      float floors = max(1.0, floor((tall - 0.5) / 3.3 + 0.5)), storey = (tall - 0.5) / floors, up = max(y, 0.0), level = floor(up / storey), high = up - level * storey, col = floor(u), wx = (fract(u) - 0.5) * 2.5;
+      float style = hash(vec3(seed, 8.1, 2.0)), busy = hash(vec3(col, level + 5.0, seed)), far = smoothstep(0.7, 1.8, px);
+      vec3 trim = hash(vec3(seed, 7.1, 1.0)) > 0.45 ? vec3(0.20, 0.22, 0.24) : vec3(0.84, 0.85, 0.85);
+      float graze = pow(1.0 - max(dot(n, eye), 0.0), 3.0);
+      glass = mix(vec3(0.09, 0.12, 0.145), mix(uHorizon, uMid, 0.65), 0.15 + 0.42 * graze + 0.08 * (busy - 0.5) * near);
+      glass += uGlare * vec3(1.0, 0.965, 0.933) * pow(max(dot(reflect(-eye, n), normalize(uDisc * vec3(1.0, 0.8333, 1.0))), 0.0), 12.0) * 0.3 * (1.0 - uStorm);
+      if (shed) {
+        // A foot of concrete blocks, a colored band at the top, glazed entrances and loading doors.
+        float front = mod(col + floor(seed * 3.0), 16.0), gone = mod(u + floor(seed * 5.0), 13.0) - 7.0, tone = hash(vec3(seed, 2.2, 6.0));
+        vec2 block = vec2(run / 0.44 + 0.5 * mod(floor(y / 0.215), 2.0), y / 0.215), rim = min(fract(block), 1.0 - fract(block)) * vec2(0.44, 0.215);
+        vec3 stone = vec3(0.56, 0.54, 0.51) * (0.9 + 0.2 * wear) * (1.0 - 0.25 * close * (1.0 - smoothstep(0.004, 0.010 + px, min(rim.x, rim.y))));
+        if (!brick) paint = mix(paint, stone, 1.0 - smoothstep(1.1 - px * 0.5, 1.1 + px * 0.5, y));
+        vec3 band2 = tone < 0.25 ? vec3(0.16, 0.24, 0.36) : tone < 0.45 ? vec3(0.15, 0.27, 0.21) : tone < 0.75 ? vec3(0.28, 0.30, 0.32) : vec3(0.74, 0.74, 0.72);
+        paint = mix(paint, band2, gate(y, tall - 0.8, tall + 1.0, px));
+        if (front < 3.0 && y < 3.6) {
+          float bars = max(gate(abs(abs(wx) - 0.62), -1.0, 0.03, px), max(gate(abs(wx), 1.21, 2.0, px), gate(abs(y - 2.3), -1.0, 0.04, px))), hole = gate(y, 0.08, 3.1, px);
+          paint = mix(paint, trim, gate(y, 0.0, 3.1, px)); paint = mix(paint, band2 * 0.8, gate(y, 3.1, 3.45, px));
+          pane = mix(0.55, hole * (1.0 - bars), near); lamp = 0.8;
+        } else if (gone > 0.0 && gone < 2.0 && tall > 4.6) {
+          float x = abs(gone - 1.0) * 2.5, inside = gate(x, -1.0, 2.0, px) * gate(y, -1.0, 3.8, px), all = gate(x, -1.0, 2.14, px) * gate(y, -1.0, 3.94, px);
+          paint = mix(paint, vec3(0.30, 0.31, 0.32), all);
+          paint = mix(paint, vec3(0.70, 0.71, 0.70) * (1.0 - 0.16 * close * step(0.72, fract(y / 0.11))), inside);
+        }
+      } else {
+        // Three kinds of windows: single ones, long rows, and tall ones with a panel between floors.
+        bool rows = style > 0.4 && style < 0.72, long2 = style >= 0.72, door = level < 0.5 && mod(col + floor(seed), 9.0) < 1.0;
+        float half2 = door ? 1.1 : rows ? 1.3 : long2 ? 1.0 : 0.76, sill = door ? 0.06 : long2 ? 0.24 : 0.92, head = min(storey - 0.5, door ? 2.7 : long2 ? 2.85 : 2.5);
+        float hole = gate(abs(wx), -1.0, half2, px) * gate(high, sill, head, px) * step(level, floors - 0.5), some = min(1.0, half2 * 0.8) * max(head - sill, 0.0) / storey;
+        float inset = min(rows && !door ? 9.0 : half2 - abs(wx), min(high - sill, head - high));
+        float bars = rows && !door ? max(gate(abs(wx), 1.22, 2.0, px), gate(abs(wx), -1.0, 0.03, px)) : long2 && !door ? max(gate(abs(abs(wx) - 0.33), -1.0, 0.025, px), gate(abs(high - sill - 0.85), -1.0, 0.03, px)) : gate(abs(wx), -1.0, 0.03, px);
+        if (door) bars = max(bars, gate(abs(high - 2.15), -1.0, 0.04, px));
+        float frame = mix(0.12, max(1.0 - smoothstep(0.06 - px * 0.5, 0.06 + px * 0.5, inset), bars * (1.0 - smoothstep(0.03, 0.10, px))), near), all = mix(hole, some, far);
+        if (long2) paint = mix(paint, paint * 0.66, gate(abs(wx), -1.0, half2, px) * near * step(0.25, y) * step(y, tall - 0.6));
+        // A sill that catches the light, and the shadow under it.
+        paint *= 1.0 + near * gate(abs(wx), -1.0, half2 + 0.06, px) * (0.16 * gate(high, sill - 0.08, sill, px) - 0.20 * gate(high, sill - 0.17, sill - 0.08, px)) * (door ? 0.0 : 1.0);
+        paint = mix(paint, trim, hole * frame * (1.0 - far));
+        pane = all * (1.0 - frame);
+        // Blinds, half drawn or closed, desks and ceilings behind the glass.
+        float drawn = busy < 0.22 ? 0.95 : busy < 0.45 ? 0.45 : busy < 0.55 ? 0.2 : 0.0;
+        if (!door) glass = mix(glass, vec3(0.58, 0.57, 0.54) * (1.0 - 0.10 * close * step(0.7, fract(high / 0.06))), 0.62 * near * step(0.01, drawn) * step(head - drawn * (head - sill), high));
+        glass *= 1.0 - 0.45 * near * smoothstep(head - 0.24, head - 0.05, high);
+        if (!rows) glass *= 1.0 - 0.3 * near * (1.0 - smoothstep(0.0, 0.16, half2 + wx));
+        lamp = busy > 0.4 ? 0.8 : 0.05;
+      }
+      // Metal along the top edge, and its shadow.
+      paint = mix(paint, vec3(0.62, 0.63, 0.63), gate(y, tall - 0.16, tall + 1.0, px) * near * (1.0 - pane));
+      paint *= 1.0 - 0.18 * gate(y, tall - 0.34, tall - 0.16, px) * near;
     }
     // Rain splashes the foot of a wall.
     paint *= 1.0 - 0.18 * (1.0 - smoothstep(0.0, 0.5, y)) * near;

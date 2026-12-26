@@ -31,13 +31,13 @@ export const HOOKS = {
   "engine/parts.ts": [
     ['import { FACADE } from "./shaders.ts";', 'import { FACADE } from "./shaders.ts";\nimport { HOUSE, houseWalls } from "world-walk/house.ts";'],
     ["const LOOKS = [null, FACADE.glass, FACADE.ribbon, FACADE.plain, FACADE.punched];", "const LOOKS = [null, FACADE.glass, FACADE.ribbon, FACADE.plain, FACADE.punched, HOUSE, HOUSE];"],
-    // Churches, barns and garages have no rows of house windows, but the same bricks and flints.
+    // Churches, barns and garages have no rows of house windows, but the same bricks and flints. Offices, schools and sheds have their own.
     ["  const tops = new Map<number, number>();", "  const ours = parts.some((p) => p[5] > 4), tops = new Map<number, number>();"],
-    ["const facade = LOOKS[look] ?? likely;", "const quiet = ours && look === 3, facade = quiet ? HOUSE : LOOKS[look] ?? likely;"],
-    ["    let bays = single ?", "    if (facade === HOUSE) { houseWalls(outline, upTo, { eaves, base, foot, shop: look === 6, quiet, ground, about, paint: wallPaint, put }); continue; }\n    let bays = single ?"],
+    ["const facade = LOOKS[look] ?? likely;", "const quiet = ours && look === 3, big = ours && look === 4, facade = quiet || big ? HOUSE : LOOKS[look] ?? likely;"],
+    ["    let bays = single ?", "    if (facade === HOUSE) { houseWalls(outline, upTo, { eaves, base, foot, shop: look === 6, quiet, big, ground, about, paint: wallPaint, put }); continue; }\n    let bays = single ?"],
   ],
   "engine/shaders.ts": [
-    ["/** Late afternoon light, shared by every city. */", 'import { houseRoof, houseTools, houseWall } from "world-walk/house.ts";\nimport { treeAside, treeFacing, treeGreen, treeLeaves } from "world-walk/trees.ts";\nimport { groundNear, groundTools } from "world-walk/ground.ts";\nimport { paint, paving, tarmac } from "world-walk/street.ts";\n\n/** Late afternoon light, shared by every city. */'],
+    ["/** Late afternoon light, shared by every city. */", 'import { houseRoof, houseTools, houseWall } from "world-walk/house.ts";\nimport { treeAside, treeFacing, treeGreen, treeLeaves } from "world-walk/trees.ts";\nimport { groundNear, groundTools } from "world-walk/ground.ts";\nimport { paint, paving, streetTools, tarmac } from "world-walk/street.ts";\n\n/** Late afternoon light, shared by every city. */'],
     ["  // How much of a pixel this wide falls between a and b in each repeat.", "  ${houseTools}\n  // How much of a pixel this wide falls between a and b in each repeat."],
     ["    bool roof = vWall.y < 0.0;\n    // The back of a parapet", "    bool roof = vWall.y < 0.0, house = facade > 6.5;\n    // The back of a parapet"],
     ["      // Weathering, which fades before it could shimmer.", "      ${houseRoof}\n      // Weathering, which fades before it could shimmer."],
@@ -46,6 +46,7 @@ export const HOOKS = {
     ["      c = vec3(0.245, 0.250, 0.262) * (1.0 + 0.22 * grain);\n", "      ${tarmac}\n"],
     ["      // Dashes between lanes, which stop before a crossing.\n", "      ${paint}\n      // Dashes between lanes, which stop before a crossing.\n"],
     ["      vec2 slab = vec2(off - half_, along) / 1.8;\n", "      vec2 slab = vec2(off - half_, along) / 1.8;\n      ${paving}\n"],
+    ["  // 1 between a and b, with edges one pixel soft.\n", "  ${streetTools}\n  // 1 between a and b, with edges one pixel soft.\n"],
     // Zebra stripes at every corner are not a thing in Britain.
     ["      if (half_ >= 3.0) {\n        line = max(line, within(free, 1.0, 4.0)", "      #ifndef BRITISH\n      if (half_ >= 3.0) {\n        line = max(line, within(free, 1.0, 4.0)"],
     ["        line = max(line, within(free, 5.2, 5.6) * step(off, half_ - 0.4));\n      }\n", "        line = max(line, within(free, 5.2, 5.6) * step(off, half_ - 0.4));\n      }\n      #endif\n"],
@@ -79,12 +80,15 @@ export const HOOKS = {
   "engine/build.ts": [
     // Tarmac, paving and road paint as they are in Britain. See src/street.ts.
     ["skin: { defines: extra.defines, uniforms: { ...extra.uniforms, ...sun } },", "skin: localSkin({ defines: extra.defines, uniforms: { ...extra.uniforms, ...sun } }, extras.base),"],
-    ['import { type Car', 'import { FROM_ABOVE, farCar } from "world-walk/cars.ts";\nimport { localSkin } from "world-walk/street.ts";\nimport { type Car'],
+    ['import { type Car', 'import { ahead } from "world-walk/ahead.ts";\nimport { FROM_ABOVE, farCar } from "world-walk/cars.ts";\nimport { localSkin } from "world-walk/street.ts";\nimport { type Car'],
     // Cars that look like cars from the air too. See src/cars.ts.
     ["const body: THREE.BufferGeometry = new THREE.BoxGeometry(3.8, 3, 9).translate(0, 1.6, 0);", "const body: THREE.BufferGeometry = farCar();"],
     ["seat.scale.setScalar(real ? 0.5 : 1);", "seat.scale.setScalar(real ? 0.5 : FROM_ABOVE);"],
-    ["    moveCars(cars, dt, rules, lanes);\n", "    moveCars(cars, dt, rules, lanes);\n    let seen = 0;\n"],
-    ["      traffic.setMatrixAt(i, seat.matrix);\n", "      if (!real || Math.hypot(x - sky.position.x, z - sky.position.z) < 600) { traffic.setMatrixAt(seen, seat.matrix); traffic.setColorAt(seen++, paints[i % paints.length]); }\n"],
+    // Only the wall in front is painted. See src/ahead.ts.
+    ["      solid.renderOrder = 10;\n", "      ahead(solid);\n"],
+    ["    moveCars(cars, dt, rules, lanes);\n    cars.forEach((c, i) => {\n", "    moveCars(cars, dt, rules, lanes);\n    let seen = 0;\n    turn++;\n    cars.forEach((c, i) => {\n      // Out of sight, so now and then is often enough.\n      if (real && apart[i] > 700 && (turn + i) % 16) return;\n"],
+    ["  const drive = (dt: number) => {\n", "  const apart = new Float32Array(cars.length);\n  let turn = 0;\n  const drive = (dt: number) => {\n"],
+    ["      traffic.setMatrixAt(i, seat.matrix);\n", "      apart[i] = Math.hypot(x - sky.position.x, z - sky.position.z);\n      if (!real || apart[i] < 600) { traffic.setMatrixAt(seen, seat.matrix); traffic.setColorAt(seen++, paints[i % paints.length]); }\n"],
     ["    traffic.instanceMatrix.needsUpdate = true;\n  };", "    traffic.count = seen;\n    traffic.instanceMatrix.needsUpdate = true;\n    if (traffic.instanceColor) traffic.instanceColor.needsUpdate = true;\n  };"],
   ],
   // The ground is drawn in pieces, so the ones behind the person cost nothing.
