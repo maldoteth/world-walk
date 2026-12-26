@@ -1,0 +1,181 @@
+{
+  "id": "gb/fordingbridge",
+  "name": "Fordingbridge",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Fordingbridge",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Fordingbridge",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Fordingbridge",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Fordingbridge",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Fordingbridge",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Fordingbridge",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Fordingbridge",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Fordingbridge",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Fordingbridge",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Fordingbridge",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Fordingbridge",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Fordingbridge",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Fordingbridge",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Fordingbridge",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Fordingbridge",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Fordingbridge",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Fordingbridge",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Fordingbridge",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.92682,
+    -1.79172
+  ],
+  "reach": 3000,
+  "population": 5998,
+  "populationSource": "https://www.openstreetmap.org/relation/3929946",
+  "qualifies": "Fordingbridge has about 5,998 people.",
+  "osm": "relation/3929946",
+  "wikidata": "Q1234233",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 1933,
+    "drawn": 5051,
+    "sections": 14364,
+    "bridges": 7,
+    "trees": 90000,
+    "mappedTrees": 172,
+    "measured": 4942,
+    "notMeasured": 108,
+    "scanned": 3118,
+    "chimneys": 5018,
+    "guessed": 108
+  },
+  "relief": 57,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Hampshire County Council, aerial photography 2013",
+      "license": "OGL-UK-3.0",
+      "url": "https://wiki.openstreetmap.org/wiki/Hampshire",
+      "used": "Photos of the ground and roof colors"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w188433980",
+      "name": "St Mary's Church",
+      "names": {
+        "hi": "सेंट मैरी चर्च, फ़ोर्डिंग्ब्रिज"
+      }
+    },
+    {
+      "id": "w186844842",
+      "name": "Fordingbridge Town Hall",
+      "names": {}
+    },
+    {
+      "id": "w285906270",
+      "name": "The George Inn",
+      "names": {}
+    },
+    {
+      "id": "w922965110",
+      "name": "Burgate Manor",
+      "names": {}
+    },
+    {
+      "id": "w234083944",
+      "name": "Hyde Church",
+      "names": {}
+    }
+  ],
+  "walk": {
+    "at": [
+      50.927694,
+      -1.789781
+    ],
+    "facing": 190
+  },
+  "view": {
+    "at": [
+      50.927429,
+      -1.789859
+    ],
+    "facing": 190,
+    "distance": 360,
+    "rise": 0.4
+  }
+}

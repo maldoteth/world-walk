@@ -206,9 +206,10 @@ KNOWN = {
 }
 
 
-def color(poly):
+def color(whole):
     """The usual color of a roof in the photo, without its shadows."""
-    for img, half in G["photos"]:
+    for img, half, middle in G["photos"]:
+        poly = shapely.affinity.translate(whole, -middle[0], -middle[1])
         x0, y0, x1, y1 = poly.bounds
         if max(abs(x0), abs(x1), abs(y0), abs(y1)) > half:
             continue
@@ -381,7 +382,7 @@ WALLS = [
 # Typical roofs where there is no photo: clay tiles, slates and brown concrete tiles, and felt, gravel or metal on flat ones.
 TILES = [(0.40, ["#8f5c49", "#99654f", "#84574a", "#a06d56"]), (0.36, ["#666a70", "#70737a", "#5e6268"]), (0.24, ["#7d6a5c", "#86725f", "#716358"])]
 # Old towns of the Weald, where clay tiles were made nearby and most roofs still have them.
-CLAY = {"rye", "midhurst", "petworth", "battle"}
+CLAY = {"rye", "midhurst", "petworth", "battle", "pulborough"}
 CLAYS = [(0.80, TILES[0][1]), (0.10, TILES[1][1]), (0.10, TILES[2][1])]
 LEVEL = ["#a8a49c", "#96938d", "#b7b3aa", "#8a8782"]
 
@@ -534,7 +535,7 @@ def main():
     half = G["half"]
     scene["hills"], up = {**scene.get("hills", {}), **(got := hills(G["scan"]["ground"], half))[0]}, got[1]
     zero = scene["hills"]["low"]
-    G["photos"] = [(np.asarray(Image.open(f"{folder}/{n}.webp").convert("RGB")), w) for n, w in zip(("near", "mid", "far"), place["photos"])] if area != "scan" else []
+    G["photos"] = [(np.asarray(Image.open(f"{folder}/{n}.webp").convert("RGB")), w, m) for n, w, m in zip(("near", "mid", "far"), place["photos"], survey.middles(place))] if area != "scan" else []
     own, kept = outlines(scene)
     # `--again` keeps the roofs from last time, to try other colors or rules quickly.
     memory = f"{survey.CACHE}/roofs-{place['id'].replace('/', '-')}.pkl"

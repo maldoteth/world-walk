@@ -1,0 +1,193 @@
+{
+  "id": "gb/selsey",
+  "name": "Selsey",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Selsey",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Selsey",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Selsey",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Selsey",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Selsey",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Selsey",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Selsey",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Selsey",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Selsey",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Selsey",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Selsey",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Selsey",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Selsey",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Selsey",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Selsey",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Selsey",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Selsey",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Selsey",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.73279,
+    -0.7923
+  ],
+  "reach": 3000,
+  "population": 10923,
+  "populationSource": "https://www.wikidata.org/wiki/Q2439624",
+  "qualifies": "Selsey has about 10,923 people.",
+  "osm": "relation/2990363",
+  "wikidata": "Q2439624",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 3484,
+    "drawn": 5699,
+    "sections": 16139,
+    "bridges": 0,
+    "trees": 23938,
+    "mappedTrees": 2,
+    "measured": 4198,
+    "notMeasured": 1501,
+    "scanned": 2215,
+    "chimneys": 4567,
+    "guessed": 1501
+  },
+  "relief": 13,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Copernicus Sentinel-2",
+      "license": "Copernicus Sentinel data terms",
+      "url": "https://dataspace.copernicus.eu",
+      "used": "Colors of the ground. Contains modified Copernicus Sentinel data 2022 and 2023"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/selsey_medmerry_mill.py",
+      "used": "Shape of Medmerry Mill"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/selsey_lifeboat.py",
+      "used": "Shape of Selsey Lifeboat Station"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w151876092",
+      "name": "Medmerry Mill",
+      "names": {}
+    },
+    {
+      "id": "w632608663",
+      "name": "Selsey Lifeboat Station",
+      "names": {}
+    },
+    {
+      "id": "w334611269",
+      "name": "St Wilfrid's Chapel, Church Norton",
+      "names": {}
+    },
+    {
+      "id": "w616890211",
+      "name": "St Peter's Church",
+      "names": {
+        "es": "Iglesia de San Pedro, Selsey"
+      }
+    },
+    {
+      "id": "w1329159140",
+      "name": "Selsey Beach House",
+      "names": {}
+    }
+  ],
+  "walk": {
+    "at": [
+      50.731337,
+      -0.793031
+    ],
+    "facing": 21
+  },
+  "view": {
+    "at": [
+      50.73468,
+      -0.804403
+    ],
+    "facing": 262,
+    "distance": 190,
+    "rise": 0.3
+  }
+}

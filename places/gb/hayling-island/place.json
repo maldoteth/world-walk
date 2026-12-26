@@ -1,0 +1,191 @@
+{
+  "id": "gb/hayling-island",
+  "name": "Hayling Island",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Hayling Island",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Hayling Island",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Hayling Island",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Hayling Island",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Hayling Island",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Hayling Island",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Hayling Island",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Hayling Island",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Hayling Island",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Hayling Island",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Hayling Island",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Hayling Island",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Hayling Island",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Hayling Island",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Hayling Island",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Hayling Island",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Hayling Island",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Hayling Island",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.80564,
+    -0.98006
+  ],
+  "reach": 3500,
+  "population": null,
+  "populationSource": null,
+  "qualifies": "Approved in World Walk's own list of small towns. OpenCities has not been asked yet",
+  "osm": "relation/3970260",
+  "wikidata": "Q1541751",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    700,
+    1610,
+    3675
+  ],
+  "counts": {
+    "mapped": 5423,
+    "drawn": 7751,
+    "sections": 17237,
+    "bridges": 2,
+    "trees": 41329,
+    "mappedTrees": 346,
+    "measured": 7156,
+    "notMeasured": 595,
+    "scanned": 2328,
+    "chimneys": 8249,
+    "guessed": 595
+  },
+  "relief": 8,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Hampshire County Council, aerial photography 2013",
+      "license": "OGL-UK-3.0",
+      "url": "https://wiki.openstreetmap.org/wiki/Hampshire",
+      "used": "Photos of the ground and roof colors"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w92889804",
+      "name": "St Mary's Church",
+      "names": {
+        "hi": "सेंट मेरी चर्च, हेलिंग आइलैंड"
+      }
+    },
+    {
+      "id": "w866713541",
+      "name": "St Peter's Church",
+      "names": {}
+    },
+    {
+      "id": "w472383943",
+      "name": "Hayling Island Lifeboat Station",
+      "names": {}
+    },
+    {
+      "id": "w1315395353",
+      "name": "Station Theatre",
+      "names": {}
+    },
+    {
+      "id": "w97150908",
+      "name": "The Ship Inn, Langstone",
+      "names": {}
+    }
+  ],
+  "walk": {
+    "at": [
+      50.788001,
+      -0.976993
+    ],
+    "facing": 356
+  },
+  "view": {
+    "at": [
+      50.78827,
+      -0.977021
+    ],
+    "facing": 356,
+    "distance": 360,
+    "rise": 0.4
+  },
+  "photoSpots": {
+    "near": [
+      50.788001,
+      -0.976993
+    ],
+    "mid": [
+      50.788001,
+      -0.976993
+    ]
+  }
+}

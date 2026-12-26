@@ -9,7 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage
-from survey import AGENT, CACHE, METERS
+from survey import AGENT, CACHE, METERS, spots
 
 SETS = {
     "hampshire": {
@@ -63,7 +63,7 @@ def photo(name, center, half, size, middle=(0, 0)):
     return np.asarray(out), z, len(spots)
 
 
-def even(rgb, half, roads):
+def even(rgb, half, roads, middle=(0, 0)):
     """Evens out sheets that were scanned differently, such as the blue-green ones in the east of Surrey.
 
     Tarmac is gray and deep shade is nearly so, everywhere. So each area's roads and darkest spots say how far its colors are off.
@@ -83,7 +83,7 @@ def even(rgb, half, roads):
     drawn = Image.new("L", (size, size))
     pen = ImageDraw.Draw(drawn)
     for r in roads:
-        q = np.asarray(r[1:], float).reshape(-1, 2) / 2
+        q = np.asarray(r[1:], float).reshape(-1, 2) / 2 - middle
         if r[0] > 4:
             pen.line([((x + half) / step, (half - y) / step) for x, y in q], fill=1, width=max(1, round(3 / step)))
     # Cars, lines and trees over the road are left out by taking the middle value.
@@ -137,20 +137,30 @@ def lit(rgb):
     return np.clip(to * (own * c / np.maximum(l, 1) + 1 - own) * warm, 0, 255).astype(np.uint8)
 
 
+def clear(rgb):
+    """Takes the haze off sheets from a misty morning, where even the darkest trees are pale."""
+    low, high = (np.percentile(rgb[::5, ::5].reshape(-1, 3), q, axis=0) for q in (2, 97))
+    if low.mean() < 82:
+        return rgb
+    gain = min(1.4, 150 / (high.mean() - low.mean()))
+    print("  hazy, darkest at", low.round().tolist(), "so contrast grows by", round(gain, 2), flush=True)
+    return np.clip((rgb.astype(np.float32) - low) * gain + np.array([70, 71, 50]), 0, 255).astype(np.uint8)
+
+
 def blank(rgb):
     """Where a photo has nothing: large areas of pure black or white, out at sea or beyond the county."""
     none = (rgb.max(-1) < 14) | (rgb.min(-1) > 249)
     return ndimage.binary_dilation(ndimage.binary_opening(none, iterations=6), iterations=9)
 
 
-def joined(names, center, half, size, wide=0):
+def joined(names, center, half, size, wide=0, middle=(0, 0)):
     """A photo from the first set, with gaps filled from the next ones and then from the closest color, such as the sea's."""
-    rgb, z, count = photo(names[0], center, half, size)
+    rgb, z, count = photo(names[0], center, half, size, middle)
     gap = blank(rgb)
     for name in names[1:]:
         if gap.mean() < 0.002:
             break
-        more, _, n = photo(name, center, half, size)
+        more, _, n = photo(name, center, half, size, middle)
         have, count = ~blank(more), count + n
         both = have & ~gap
         if both.mean() > 0.02:
@@ -166,7 +176,7 @@ def joined(names, center, half, size, wide=0):
         from paint import satellite
         few = size // 8
         at = ((np.arange(few) + 0.5) / few * 2 - 1) * half
-        sky = satellite(center, wide or half)(*np.meshgrid(at, -at))[0] * 255
+        sky = satellite(center, wide or half)(*np.meshgrid(at + middle[0], -at + middle[1]))[0] * 255
         seen, own = ~gap[::8, ::8][:few, :few], rgb[::8, ::8][:few, :few].astype(np.float32)
         if seen.mean() > 0.02:
             sky = (sky - sky[seen].mean(0)) * (own[seen].std(0) / sky[seen].std(0)) * 0.8 + own[seen].mean(0)
@@ -192,11 +202,11 @@ def save(im, path, most):
     return quality
 
 
-def write(folder, names, center, reach, roads):
+def write(folder, names, center, reach, roads, middles):
     widths = [round(reach * k) for k in (0.2, 0.46, 1.05)]
-    for label, half in zip(("near", "mid", "far"), widths):
-        rgb, z, count = joined(names.split("+"), center, half, 3584, widths[2])
-        im = Image.fromarray(balanced(lit(even(rgb, half, roads))))
+    for label, half, middle in zip(("near", "mid", "far"), widths, middles):
+        rgb, z, count = joined(names.split("+"), center, half, 3584, widths[2], middle)
+        im = Image.fromarray(clear(balanced(lit(even(rgb, half, roads, middle)))))
         quality = save(im, f"{folder}/{label}.webp", {"near": 2.25e6, "mid": 2.4e6, "far": 1.95e6}[label])
         im.resize((1536, 1536), Image.Resampling.LANCZOS).save(f"{folder}/{label}-small.webp", quality=66, method=5)
         print(label, f"{2 * half / 3584:.2f} m a pixel, {count} tiles at {z},", os.path.getsize(f"{folder}/{label}.webp") // 1024, f"KB at quality {quality}", flush=True)
@@ -207,5 +217,5 @@ if __name__ == "__main__":
     import json, sys
     file = f"{sys.argv[1]}/place.json"
     place = json.load(open(file))
-    place["photos"] = write(sys.argv[1], sys.argv[2], place["center"], place["reach"], json.load(open(f"{sys.argv[1]}/scene.json"))["roads"])
+    place["photos"] = write(sys.argv[1], sys.argv[2], place["center"], place["reach"], json.load(open(f"{sys.argv[1]}/scene.json"))["roads"], spots(place))
     json.dump(place, open(file, "w"), indent=2, ensure_ascii=False)

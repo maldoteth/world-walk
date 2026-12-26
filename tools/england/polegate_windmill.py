@@ -14,23 +14,7 @@ LOW, HIGH, CURB = 4.1, 2.75, 13.72
 wide = lambda z: LOW + (HIGH - LOW) * max(0, z) / CURB
 m = 28
 around = lambda r, k, n=m: (r * math.cos(2 * math.pi * k / n), r * math.sin(2 * math.pi * k / n))
-
-
-def box(kind, a, b, half, thick):
-    """A straight beam between two points, with a width across it and a depth along the sails' axis."""
-    a, b = np.array(a, float), np.array(b, float)
-    d = (b - a) / np.linalg.norm(b - a)
-    x = np.array([1.0, 0, 0]) if abs(d[0]) < 0.9 else np.array([0, 0, 1.0])
-    y = np.cross(d, x)
-    y /= np.linalg.norm(y)
-    x = np.cross(y, d)
-    c = [y * half + x * thick, -y * half + x * thick, -y * half - x * thick, y * half - x * thick]
-    for i in range(4):
-        j = (i + 1) % 4
-        S.quad(kind, a + c[i], b + c[i], b + c[j], a + c[j])
-    S.quad(kind, *(a + q for q in c))
-    S.quad(kind, *(b + q for q in c[::-1]))
-
+box = S.beam
 
 # The tower, narrower toward the top.
 S.turned([(wide(0) + 0.05, -1.5), (wide(0) + 0.05, 0.3), (wide(0.3), 0.3), (wide(6), 6), (wide(CURB), CURB)], "brick", m)

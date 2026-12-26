@@ -1,0 +1,195 @@
+{
+  "id": "gb/peacehaven",
+  "name": "Peacehaven",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Peacehaven",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Peacehaven",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Peacehaven",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Peacehaven",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Peacehaven",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Peacehaven",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Peacehaven",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Peacehaven",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Peacehaven",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Peacehaven",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Peacehaven",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Peacehaven",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Peacehaven",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Peacehaven",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Peacehaven",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Peacehaven",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Peacehaven",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Peacehaven",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.79622,
+    -0.00275
+  ],
+  "reach": 3000,
+  "population": 15436,
+  "populationSource": "https://www.wikidata.org/wiki/Q1935259",
+  "qualifies": "Peacehaven has about 15,436 people.",
+  "osm": "relation/2310291",
+  "wikidata": "Q1935259",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 14340,
+    "drawn": 14697,
+    "sections": 30380,
+    "bridges": 0,
+    "trees": 38756,
+    "mappedTrees": 2903,
+    "measured": 13725,
+    "notMeasured": 868,
+    "scanned": 357,
+    "chimneys": 8914,
+    "guessed": 868
+  },
+  "relief": 111,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Copernicus Sentinel-2",
+      "license": "Copernicus Sentinel data terms",
+      "url": "https://dataspace.copernicus.eu",
+      "used": "Colors of the ground. Contains modified Copernicus Sentinel data 2022 and 2023"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/saltdean_lido.py",
+      "used": "Shape of Saltdean Lido"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w240665249",
+      "name": "Saltdean Lido",
+      "names": {}
+    },
+    {
+      "id": "w881274708",
+      "name": "St Laurence Church, Telscombe",
+      "names": {}
+    },
+    {
+      "id": "w240255527",
+      "name": "St Nicholas Church, Saltdean",
+      "names": {}
+    },
+    {
+      "id": "w793891598",
+      "name": "Ascension Church",
+      "names": {}
+    },
+    {
+      "id": "w881272924",
+      "name": "St John the Evangelist, Piddinghoe",
+      "names": {}
+    }
+  ],
+  "walk": {
+    "at": [
+      50.791308,
+      -0.001602
+    ],
+    "facing": 109
+  },
+  "view": {
+    "at": [
+      50.800821,
+      -0.041772
+    ],
+    "facing": 348,
+    "distance": 230,
+    "rise": 0.33
+  },
+  "photoSpots": {
+    "near": [
+      50.791308,
+      -0.001602
+    ],
+    "mid": [
+      50.791308,
+      -0.001602
+    ]
+  }
+}

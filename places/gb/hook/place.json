@@ -1,0 +1,185 @@
+{
+  "id": "gb/hook",
+  "name": "Hook",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Hook",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Hook",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Hook",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Hook",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Hook",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Hook",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Hook",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Hook",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Hook",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Hook",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Hook",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Hook",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Hook",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Hook",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Hook",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Hook",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Hook",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Hook",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.2795,
+    -0.9617
+  ],
+  "reach": 3500,
+  "population": 9069,
+  "populationSource": "https://www.wikidata.org/wiki/Q616126",
+  "qualifies": "Hook has about 9,069 people.",
+  "osm": "relation/3742995",
+  "wikidata": "Q616126",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    700,
+    1610,
+    3675
+  ],
+  "counts": {
+    "mapped": 6176,
+    "drawn": 6952,
+    "sections": 18981,
+    "bridges": 37,
+    "trees": 90000,
+    "mappedTrees": 149,
+    "measured": 6470,
+    "notMeasured": 482,
+    "scanned": 776,
+    "chimneys": 7873,
+    "guessed": 482
+  },
+  "relief": 55,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Hampshire County Council, aerial photography 2013",
+      "license": "OGL-UK-3.0",
+      "url": "https://wiki.openstreetmap.org/wiki/Hampshire",
+      "used": "Photos of the ground and roof colors"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w86379874",
+      "name": "Tylney Hall",
+      "names": {}
+    },
+    {
+      "id": "w186288016",
+      "name": "West Green House",
+      "names": {}
+    },
+    {
+      "id": "w298623286",
+      "name": "White Hart Hotel",
+      "names": {}
+    },
+    {
+      "id": "w625106996",
+      "name": "The Priory, Odiham",
+      "names": {}
+    },
+    {
+      "id": "w312959790",
+      "name": "St Nicholas' Church, Newnham",
+      "names": {}
+    }
+  ],
+  "walk": {
+    "at": [
+      51.282586,
+      -0.962432
+    ],
+    "facing": 217
+  },
+  "view": {
+    "at": [
+      51.282371,
+      -0.962691
+    ],
+    "facing": 217,
+    "distance": 360,
+    "rise": 0.4
+  },
+  "photoSpots": {
+    "near": [
+      51.282586,
+      -0.962432
+    ]
+  }
+}

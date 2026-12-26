@@ -1,0 +1,179 @@
+{
+  "id": "gb/bordon",
+  "name": "Bordon",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Bordon",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Bordon",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Bordon",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Bordon",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Bordon",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Bordon",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Bordon",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Bordon",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Bordon",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Bordon",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Bordon",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Bordon",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Bordon",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Bordon",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Bordon",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Bordon",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Bordon",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Bordon",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.10913,
+    -0.85934
+  ],
+  "reach": 3000,
+  "population": 13244,
+  "populationSource": "https://www.openstreetmap.org/relation/9274001",
+  "qualifies": "Bordon has about 13,244 people.",
+  "osm": "relation/9274001",
+  "wikidata": "Q1613430",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 3273,
+    "drawn": 6550,
+    "sections": 17528,
+    "bridges": 0,
+    "trees": 90000,
+    "mappedTrees": 350,
+    "measured": 6384,
+    "notMeasured": 165,
+    "scanned": 3277,
+    "chimneys": 6554,
+    "guessed": 165
+  },
+  "relief": 39,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Hampshire County Council, aerial photography 2013",
+      "license": "OGL-UK-3.0",
+      "url": "https://wiki.openstreetmap.org/wiki/Hampshire",
+      "used": "Photos of the ground and roof colors"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w714712430",
+      "name": "The Phoenix Theatre",
+      "names": {}
+    },
+    {
+      "id": "w185850681",
+      "name": "St Matthew's Church, Blackmoor",
+      "names": {}
+    },
+    {
+      "id": "w330077280",
+      "name": "Blackmoor House",
+      "names": {}
+    },
+    {
+      "id": "w240144716",
+      "name": "All Saints Church, Headley",
+      "names": {}
+    },
+    {
+      "id": "w642932939",
+      "name": "St Nicholas Church, Kingsley",
+      "names": {}
+    }
+  ],
+  "walk": {
+    "at": [
+      51.111066,
+      -0.863311
+    ],
+    "facing": 6
+  },
+  "view": {
+    "at": [
+      51.111333,
+      -0.863263
+    ],
+    "facing": 6,
+    "distance": 360,
+    "rise": 0.4
+  }
+}

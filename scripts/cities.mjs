@@ -6,6 +6,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { HOOKS, hook } from "./hooks.mjs";
 import { colors } from "./colors.mjs";
+import { unseen } from "./unseen.mjs";
 import { verge } from "./verge.mjs";
 
 const here = join(dirname(fileURLToPath(import.meta.url)), ".."), up = join(here, ".upstream"), FROM = "https://github.com/william-wei-zhu/opencities.git";
@@ -22,6 +23,7 @@ for (const country of dirs(own)) for (const name of dirs(join(own, country))) {
   cpSync(join(own, country, name), to, { recursive: true });
   verge(to);
   colors(to);
+  unseen(to);
   added.push(`${country}/${name}`);
 }
 run(up, "npm", "ci", "--no-audit", "--no-fund", "--loglevel=error");

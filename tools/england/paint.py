@@ -68,18 +68,18 @@ def noise(half, cell, seed):
     return lambda X, Y: ndimage.map_coordinates(a, [(half - Y) / cell + 1, (X + half) / cell + 1], order=1, mode="nearest", output=np.float32)
 
 
-def picture(scene, scan, half, read, patches, wide):
+def picture(scene, scan, half, read, patches, wide, middle=(0, 0)):
     """One square photo, `wide` meters from its middle to its edges."""
     step = 2 * wide / SIZE
     at = (np.arange(SIZE, dtype=np.float32) + 0.5) * step - wide
-    X, Y = np.meshgrid(at, -at)
+    (mx, my), (X, Y) = middle, np.meshgrid(at + np.float32(middle[0]), -at + np.float32(middle[1]))
     pick = lambda a: a[(half - Y).astype(int).clip(0, 2 * half - 1), (X + half).astype(int).clip(0, 2 * half - 1)]
     ground = pick(scan["ground"])
     sea = ~np.isfinite(ground) | (ground < 0.4)
     up = np.nan_to_num(pick(scan["first"]) - ground).clip(0, 30).astype(np.float32)
     plants = np.nan_to_num(pick(scan["plants"])).astype(np.float32)
-    spot = lambda ring: [((x / 2 + wide) / step, (wide - y / 2) / step) for x, y in zip(ring[::2], ring[1::2])]
-    near = lambda ring: min(map(abs, ring[::2])) < 2 * wide and min(map(abs, ring[1::2])) < 2 * wide
+    spot = lambda ring: [((x / 2 - mx + wide) / step, (wide + my - y / 2) / step) for x, y in zip(ring[::2], ring[1::2])]
+    near = lambda ring: min(abs(x - 2 * mx) for x in ring[::2]) < 2 * wide and min(abs(y - 2 * my) for y in ring[1::2]) < 2 * wide
     built, roofs = Image.new("L", (SIZE, SIZE)), Image.new("RGB", (SIZE, SIZE))
     ink, tint = ImageDraw.Draw(built), ImageDraw.Draw(roofs)
     for p in scene["parts"]:
@@ -206,10 +206,10 @@ if __name__ == "__main__":
     read = satellite(place["center"], half * 1.02)
     patches = [noise(half * 1.05, cell, k) for k, cell in enumerate((38, 9, 2.6))]
     widths = [round(place["reach"] * k) for k in (0.2, 0.46, 1.05)]
-    for label, wide in zip(("near", "mid", "far"), widths):
+    for label, wide, middle in zip(("near", "mid", "far"), widths, survey.spots(place)):
         if len(sys.argv) > 2 and label not in sys.argv[2:]:
             continue
-        im = picture(scene, scan, half, read, patches, min(wide, half))
+        im = picture(scene, scan, half, read, patches, min(wide, half), middle)
         quality = save(im, f"{folder}/{label}.webp", {"near": 2.25e6, "mid": 2.2e6, "far": 1.8e6}[label])
         im.resize((1536, 1536), Image.Resampling.LANCZOS).save(f"{folder}/{label}-small.webp", quality=66, method=5)
         print(label, f"{2 * wide / SIZE:.2f} m a pixel,", os.path.getsize(f"{folder}/{label}.webp") // 1024, f"KB at quality {quality}", flush=True)

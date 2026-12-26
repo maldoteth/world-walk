@@ -46,6 +46,21 @@ class Stone:
     def block(self, kind, u0, v0, u1, v1, low, high, **k):
         self.prism(kind, box(min(u0, u1), min(v0, v1), max(u0, u1), max(v0, v1)).exterior.coords[:-1], low, high, **k)
 
+    def beam(self, kind, a, b, half, thick):
+        """A straight beam between two points, with a width across it and a depth along the sails' axis."""
+        a, b = np.array(a, float), np.array(b, float)
+        d = (b - a) / np.linalg.norm(b - a)
+        x = np.array([1.0, 0, 0]) if abs(d[0]) < 0.9 else np.array([0, 0, 1.0])
+        y = np.cross(d, x)
+        y /= np.linalg.norm(y)
+        x = np.cross(y, d)
+        c = [y * half + x * thick, -y * half + x * thick, -y * half - x * thick, y * half - x * thick]
+        for i in range(4):
+            j = (i + 1) % 4
+            self.quad(kind, a + c[i], b + c[i], b + c[j], a + c[j])
+        self.quad(kind, *(a + q for q in c))
+        self.quad(kind, *(b + q for q in c[::-1]))
+
     def cone(self, kind, plan, low, tip):
         ring = np.asarray(shapely.geometry.polygon.orient(Polygon(plan)).exterior.coords)[:-1]
         for a, b in zip(ring, np.roll(ring, -1, 0)):

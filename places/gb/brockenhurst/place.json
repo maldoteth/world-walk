@@ -1,0 +1,179 @@
+{
+  "id": "gb/brockenhurst",
+  "name": "Brockenhurst",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Brockenhurst",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Brockenhurst",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Brockenhurst",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Brockenhurst",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Brockenhurst",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Brockenhurst",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Brockenhurst",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Brockenhurst",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Brockenhurst",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Brockenhurst",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Brockenhurst",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Brockenhurst",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Brockenhurst",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Brockenhurst",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Brockenhurst",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Brockenhurst",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Brockenhurst",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Brockenhurst",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.81922,
+    -1.57804
+  ],
+  "reach": 3000,
+  "population": 3484,
+  "populationSource": "https://www.wikidata.org/wiki/Q1612283",
+  "qualifies": "Brockenhurst is a college town.",
+  "osm": "relation/3946276",
+  "wikidata": "Q1612283",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 946,
+    "drawn": 1849,
+    "sections": 9661,
+    "bridges": 2,
+    "trees": 90000,
+    "mappedTrees": 171,
+    "measured": 1825,
+    "notMeasured": 24,
+    "scanned": 903,
+    "chimneys": 2780,
+    "guessed": 24
+  },
+  "relief": 48,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Hampshire County Council, aerial photography 2013",
+      "license": "OGL-UK-3.0",
+      "url": "https://wiki.openstreetmap.org/wiki/Hampshire",
+      "used": "Photos of the ground and roof colors"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w488411454",
+      "name": "St Nicholas' Church",
+      "names": {}
+    },
+    {
+      "id": "w954979693",
+      "name": "Balmer Lawn Hotel",
+      "names": {}
+    },
+    {
+      "id": "w127032850",
+      "name": "New Park Manor",
+      "names": {}
+    },
+    {
+      "id": "w992302244",
+      "name": "The Pig",
+      "names": {}
+    },
+    {
+      "id": "w944321866",
+      "name": "Roydon Manor",
+      "names": {}
+    }
+  ],
+  "walk": {
+    "at": [
+      50.819367,
+      -1.57857
+    ],
+    "facing": 103
+  },
+  "view": {
+    "at": [
+      50.819308,
+      -1.578153
+    ],
+    "facing": 103,
+    "distance": 360,
+    "rise": 0.4
+  }
+}

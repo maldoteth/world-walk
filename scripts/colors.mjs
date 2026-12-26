@@ -7,7 +7,8 @@ const WHITE = new Set(["#ebe5d6", "#e6ddc7", "#f0ede5", "#dfd9cc", "#e5d9c3"]), 
 const rgb = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)), light = ([r, g, b]) => 0.299 * r + 0.587 * g + 0.114 * b;
 const hex = (c) => `#${c.map((v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, "0")).join("")}`;
 const middle = (list) => list.sort((a, b) => a - b)[list.length >> 1];
-const chance = (text) => { let h = 2166136261; for (const c of text) h = Math.imul(h ^ c.charCodeAt(0), 16777619); h ^= h >>> 15; h = Math.imul(h, 2246822507); return ((h ^ (h >>> 13)) >>> 0) / 2 ** 32; };
+/** A number from 0 to 1 that is always the same for the same words. */
+export const chance = (text) => { let h = 2166136261; for (const c of text) h = Math.imul(h ^ c.charCodeAt(0), 16777619); h ^= h >>> 15; h = Math.imul(h, 2246822507); return ((h ^ (h >>> 13)) >>> 0) / 2 ** 32; };
 
 /** Corrects the colors of this place's houses. Returns how many roofs and walls it changed. */
 export function colors(folder) {

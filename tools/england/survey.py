@@ -3,7 +3,7 @@
 The National LIDAR Programme flew all of England from 2016 on, and shares it under the Open Government Licence. Its bulk download has files of 5 km,
 and its fair use policy asks automatic readers to stay under 10 requests a minute, so files are fetched one at a time with a pause.
 """
-import http.client, io, json, logging, os, time, urllib.error, urllib.request, zipfile
+import http.client, io, json, logging, math, os, time, urllib.error, urllib.request, zipfile
 import numpy as np
 from convertbng.cutil import convert_to_osgb36
 
@@ -135,9 +135,21 @@ def grids(center, reach):
     return half, out
 
 
-if __name__ == "__main__":
-    import sys
-    p = json.load(open(sys.argv[1] + "/place.json"))
-    t = time.time()
-    half, g = grids(p["center"], p["reach"])
-    print(half, {k: v.shape for k, v in g.items()}, round(time.time() - t))
+def middles(place):
+    """The middles of the near, mid and far photos, in meters east and north of the town's own middle."""
+    (lat, lon), at = place["center"], place.get("photoSpots", {})
+    return [((at[n][1] - lon) * METERS * math.cos(math.radians(lat)), (at[n][0] - lat) * METERS) if n in at else (0.0, 0.0) for n in ("near", "mid", "far")]
+
+
+def spots(place):
+    """Puts the two sharper photos over the shops where people start, if those are far from the town's middle."""
+    (lat, lon), widths, walk = place["center"], [round(place["reach"] * k) for k in (0.2, 0.46, 1.05)], place.get("walk")
+    place.pop("photoSpots", None)
+    if walk:
+        across = METERS * math.cos(math.radians(lat))
+        x, y = (walk["at"][1] - lon) * across, (walk["at"][0] - lat) * METERS
+        for name, half in zip(("near", "mid"), widths):
+            if math.hypot(x, y) > 0.4 * half:
+                a, b = (max(half - widths[2], min(widths[2] - half, v)) for v in (x, y))
+                place.setdefault("photoSpots", {})[name] = [round(lat + b / METERS, 6), round(lon + a / across, 6)]
+    return middles(place)

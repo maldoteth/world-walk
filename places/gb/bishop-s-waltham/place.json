@@ -1,0 +1,185 @@
+{
+  "id": "gb/bishop-s-waltham",
+  "name": "Bishop's Waltham",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Bishop's Waltham",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Bishop's Waltham",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Bishop's Waltham",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Bishop's Waltham",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Bishop's Waltham",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Bishop's Waltham",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Bishop's Waltham",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Bishop's Waltham",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Bishop's Waltham",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Bishop's Waltham",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Bishop's Waltham",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Bishop's Waltham",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Bishop's Waltham",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Bishop's Waltham",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Bishop's Waltham",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Bishop's Waltham",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Bishop's Waltham",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Bishop's Waltham",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.95494,
+    -1.21399
+  ],
+  "reach": 3000,
+  "population": 6957,
+  "populationSource": "https://www.wikidata.org/wiki/Q1248930",
+  "qualifies": "Bishop's Waltham has about 6,957 people.",
+  "osm": "relation/1583925",
+  "wikidata": "Q1248930",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 5402,
+    "drawn": 6203,
+    "sections": 16930,
+    "bridges": 0,
+    "trees": 79874,
+    "mappedTrees": 217,
+    "measured": 5753,
+    "notMeasured": 450,
+    "scanned": 801,
+    "chimneys": 6484,
+    "guessed": 450
+  },
+  "relief": 82,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Hampshire County Council, aerial photography 2013",
+      "license": "OGL-UK-3.0",
+      "url": "https://wiki.openstreetmap.org/wiki/Hampshire",
+      "used": "Photos of the ground and roof colors"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/bishops_waltham_palace.py",
+      "used": "Shape of Bishop's Waltham Palace"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w158030966",
+      "name": "Bishop's Waltham Palace",
+      "names": {}
+    },
+    {
+      "id": "w97863662",
+      "name": "St Peter's Church",
+      "names": {}
+    },
+    {
+      "id": "w158030965",
+      "name": "Bishop's Waltham Museum",
+      "names": {}
+    },
+    {
+      "id": "w190492178",
+      "name": "St Barnabas Church, Swanmore",
+      "names": {}
+    },
+    {
+      "id": "w210288454",
+      "name": "Blessed Mary, Upham",
+      "names": {}
+    }
+  ],
+  "walk": {
+    "at": [
+      50.954133,
+      -1.212756
+    ],
+    "facing": 25
+  },
+  "view": {
+    "at": [
+      50.95265,
+      -1.215151
+    ],
+    "facing": 338,
+    "distance": 250,
+    "rise": 0.38
+  }
+}

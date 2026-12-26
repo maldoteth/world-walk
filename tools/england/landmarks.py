@@ -11,7 +11,7 @@ import shapely.affinity
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-# Script: name, map id, spot, and the block it stands on: (west, south, east, north, turn) in meters from that spot, if parts of neighbors must go. Then any other map ids that it stands in for.
+# Script: name, map id, spot, and the block it stands on: (west, south, east, north, turn) in meters from that spot, or a list of them, if parts of neighbors must go. Then any other map ids that it stands in for.
 MODELS = {
     "winchester": {
         "winchester_cathedral": ("Winchester Cathedral", "w41766672", (51.060710, -1.313134), None),
@@ -121,13 +121,23 @@ MODELS = {
         "lewes_castle": ("Lewes Castle", "w256167880", (50.872835, 0.007516), None),
         "lewes_barbican": ("Barbican Gate", "w256167879", (50.872849, 0.008319), (-5, -4, 9.6, 13.6, 0)),
     },
+    "selsey": {
+        "selsey_medmerry_mill": ("Medmerry Mill", "w151876092", (50.73457, -0.80534), None),
+        "selsey_lifeboat": ("Selsey Lifeboat Station", "w632608663", (50.728357, -0.780117), None),
+    },
+    "peacehaven": {
+        "saltdean_lido": ("Saltdean Lido", "w240665249", (50.8016, -0.0420), None),
+    },
+    "bishop-s-waltham": {
+        "bishops_waltham_palace": ("Bishop's Waltham Palace", "w158030966", (50.9532, -1.2159), [(-4, -47, 10, -4, -14.5), (-4, -4, 74, 46, -14.5)]),
+    },
     "guildford": {
         "guildford_cathedral": ("Guildford Cathedral", "w25219142", (51.241086, -0.589952), (-64, -24, 57, 24, -2.85)),
     },
 }
 
 
-RUINS = {"midhurst_cowdray", "steyning_bramber", "heathfield_gibraltar"}
+RUINS = {"bishops_waltham_palace", "midhurst_cowdray", "steyning_bramber", "heathfield_gibraltar"}
 
 
 def clear(folder, spot, block, own, ruin=False):
@@ -167,5 +177,5 @@ if __name__ == "__main__":
             subprocess.run(["node", "packages/opencities/bin/opencities.mjs", "landmark", folder, f"{scratch}/model.glb", "--building", id, "--name", name, "--by", "maldoteth",
                             "--source", f"https://github.com/maldoteth/world-walk/blob/main/tools/england/{script}.py", "--license", "MIT", f"--at={spot[0]},{spot[1]}",
                             *(["--replaces", others[0]] if others else [])], cwd=f"{ROOT}/.upstream", check=True)
-        if block:
-            clear(folder, spot, block, id, script in RUINS)
+        for one in block if isinstance(block, list) else [block] if block else []:
+            clear(folder, spot, one, id, script in RUINS)

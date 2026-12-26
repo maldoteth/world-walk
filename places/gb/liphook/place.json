@@ -1,0 +1,189 @@
+{
+  "id": "gb/liphook",
+  "name": "Liphook",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Liphook",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Liphook",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Liphook",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Liphook",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Liphook",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Liphook",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Liphook",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Liphook",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Liphook",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Liphook",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Liphook",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Liphook",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Liphook",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Liphook",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Liphook",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Liphook",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Liphook",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Liphook",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.07174,
+    -0.80029
+  ],
+  "reach": 3000,
+  "population": 8491,
+  "populationSource": "https://www.wikidata.org/wiki/Q6556312",
+  "qualifies": "Liphook has about 8,491 people.",
+  "osm": "node/255674010",
+  "wikidata": "Q6556312",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 1175,
+    "drawn": 3593,
+    "sections": 13589,
+    "bridges": 34,
+    "trees": 90000,
+    "mappedTrees": 141,
+    "measured": 3482,
+    "notMeasured": 111,
+    "scanned": 2418,
+    "chimneys": 5077,
+    "guessed": 111
+  },
+  "relief": 108,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Hampshire County Council, aerial photography 2013",
+      "license": "OGL-UK-3.0",
+      "url": "https://wiki.openstreetmap.org/wiki/Hampshire",
+      "used": "Photos of the ground and roof colors"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w736751970",
+      "name": "The Royal Anchor",
+      "names": {}
+    },
+    {
+      "id": "w275801899",
+      "name": "Hollycombe House",
+      "names": {}
+    },
+    {
+      "id": "w654360324",
+      "name": "St Mary's Church, Bramshott",
+      "names": {}
+    },
+    {
+      "id": "w654360313",
+      "name": "St Peter's Church, Lynchmere",
+      "names": {}
+    },
+    {
+      "id": "w141490479",
+      "name": "Old Thorns",
+      "names": {}
+    }
+  ],
+  "walk": {
+    "at": [
+      51.076735,
+      -0.802621
+    ],
+    "facing": 114
+  },
+  "view": {
+    "at": [
+      51.076623,
+      -0.80223
+    ],
+    "facing": 114,
+    "distance": 360,
+    "rise": 0.4
+  },
+  "photoSpots": {
+    "near": [
+      51.076735,
+      -0.802621
+    ],
+    "mid": [
+      51.076735,
+      -0.802621
+    ]
+  }
+}

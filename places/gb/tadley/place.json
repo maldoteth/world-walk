@@ -1,0 +1,181 @@
+{
+  "id": "gb/tadley",
+  "name": "Tadley",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Tadley",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Tadley",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Tadley",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Tadley",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Tadley",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Tadley",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Tadley",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Tadley",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Tadley",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Tadley",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Tadley",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Tadley",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Tadley",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Tadley",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Tadley",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Tadley",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Tadley",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Tadley",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.35284,
+    -1.14009
+  ],
+  "reach": 3000,
+  "population": 11718,
+  "populationSource": "https://www.wikidata.org/wiki/Q773052",
+  "qualifies": "Tadley has about 11,718 people.",
+  "osm": "relation/3813120",
+  "wikidata": "Q773052",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 5851,
+    "drawn": 7090,
+    "sections": 18162,
+    "bridges": 0,
+    "trees": 90000,
+    "mappedTrees": 188,
+    "measured": 6920,
+    "notMeasured": 170,
+    "scanned": 1239,
+    "chimneys": 6496,
+    "guessed": 170
+  },
+  "relief": 40,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Hampshire County Council, aerial photography 2013",
+      "license": "OGL-UK-3.0",
+      "url": "https://wiki.openstreetmap.org/wiki/Hampshire",
+      "used": "Photos of the ground and roof colors"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w223732638",
+      "name": "Aldermaston Manor",
+      "names": {}
+    },
+    {
+      "id": "w223732637",
+      "name": "St Mary the Virgin, Aldermaston",
+      "names": {
+        "hi": "सेंट मेरी द वर्जिन गिरजाघर, ऑल्डरमैस्टन"
+      }
+    },
+    {
+      "id": "w397711709",
+      "name": "St Peter's Church, Tadley",
+      "names": {}
+    },
+    {
+      "id": "w414226462",
+      "name": "St Mary's Church",
+      "names": {}
+    },
+    {
+      "id": "w91018342",
+      "name": "St Stephen's Church, Baughurst",
+      "names": {}
+    }
+  ],
+  "walk": {
+    "at": [
+      51.354791,
+      -1.141158
+    ],
+    "facing": 241
+  },
+  "view": {
+    "at": [
+      51.35466,
+      -1.141536
+    ],
+    "facing": 241,
+    "distance": 360,
+    "rise": 0.4
+  }
+}
