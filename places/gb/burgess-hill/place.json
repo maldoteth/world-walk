@@ -1,0 +1,131 @@
+{
+  "id": "gb/burgess-hill",
+  "name": "Burgess Hill",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Burgess Hill",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Burgess Hill",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Burgess Hill",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Burgess Hill",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Burgess Hill",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Burgess Hill",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Burgess Hill",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "버지스힐",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Burgess Hill",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Burgess Hill",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Burgess Hill",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Burgess Hill",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Burgess Hill",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Burgess Hill",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Burgess Hill",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Burgess Hill",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Burgess Hill",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Burgess Hill",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.95753,
+    -0.1333
+  ],
+  "reach": 3000,
+  "population": 29000,
+  "populationSource": "https://www.openstreetmap.org/relation/2868042",
+  "qualifies": "Burgess Hill has about 29,000 people.",
+  "osm": "relation/2868042",
+  "wikidata": "Q1014934",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 17456,
+    "drawn": 17456,
+    "recorded": 344,
+    "floors": 173,
+    "guessed": 16939,
+    "sections": 353,
+    "bridges": 0,
+    "trees": 51796,
+    "mappedTrees": 1191
+  },
+  "relief": 45,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w234930891","name":"St John the Evangelist","names":{"hi":"सेंट जॉन द इवेंजेलिस्ट चर्च, बर्जेस हिल"}},
+    {"id":"w597889788","name":"The Triangle"},
+    {"id":"w908853175","name":"Orion Cinema","names":{"es":"Orion Cinema","fr":"Orion Cinema","de":"Orion Cinema"}},
+    {"id":"w360905670","name":"St Andrew's Church","names":{}},
+    {"id":"w54569171","name":"Market Place"}
+  ]
+}
