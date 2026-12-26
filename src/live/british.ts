@@ -2,22 +2,12 @@
 // terraces under one long ridge, pairs with hipped roofs, wings, extensions and garages, shops in the middle of town, and trees in the gardens.
 // Every street keeps its own style. None of it is recorded anywhere, so it is a likely guess, the same one every time.
 import { ROADS } from "opencities/builder/roads.mjs";
+import { churches } from "./sacred.ts";
+import { area, areas, fill, flat, frame, Grid, half, METERS, middle, pairs, pick, roll, wings, type P, type Part, type Scene } from "./shapes.ts";
 import type { Element, Found } from "./tiles.ts";
 
-export type P = [x: number, y: number];
-type Row = [id: string | 0, height2: number, ...ring: number[]];
-export type Part = (number | string)[];
-export type Scene = { buildings: Row[]; parts: Part[]; roads: number[][]; gone?: number[]; green: number[][]; water: number[][] };
 /** Roofs and walls as OpenCities numbers them, with 5 and 6 for our own houses and shops. */
 const FLAT = 0, HIP = 1, GABLE = 3, SLOPE = 4, PLAIN = 3, BLOCK = 4, HOUSE = 5, SHOP = 6;
-export const METERS = 111_320;
-
-export const roll = (n: number, k: number) => { const s = Math.sin(n * 12.9898 + k * 78.233) * 43758.5453; return s - Math.floor(s); };
-export const pick = <T,>(list: readonly T[], r: number) => list[Math.min(list.length - 1, Math.floor(r * list.length))];
-export const area = (r: P[]) => r.reduce((s, [x, y], i) => { const [a, b] = r[(i + 1) % r.length]; return s + x * b - a * y; }, 0) / 2;
-export const middle = (r: P[]): P => { let x = 0, y = 0; for (const q of r) { x += q[0]; y += q[1]; } return [x / r.length, y / r.length]; };
-export const flat = (r: P[]) => r.flatMap(([x, y]) => [Math.round(x * 10) / 10, Math.round(y * 10) / 10]);
-
 const RED = ["#a1735c", "#936551", "#ab8068", "#8d6350", "#a5705a"], BUFF = ["#b9a17c", "#ab946f", "#c0ab88"], RENDER = ["#ebe5d6", "#e6ddc7", "#f0ede5", "#dfd9cc", "#e5d9c3"], FLINT = ["#a39c8f", "#978f83", "#aca596"];
 const HONEY = ["#c9b48a", "#c2ac83", "#d0bd96"], GRIT = ["#a58f72", "#9b866b", "#ae9a7e"], GRANITE = ["#a7a29a", "#98948d", "#b3aca2"];
 const CHURCH = ["#cfc3ac", "#c9c2b4", "#c4bba6", "#cbbfa4"];
@@ -34,78 +24,6 @@ function stoneOf([lat, lon]: P): [string[], number] {
   if (lon < -3.4) return [GRANITE, 0.3];
   return lat < 51.6 || lon > 0 ? [FLINT, 0.16] : [RED, 0.2];
 }
-
-/** Which way the longest wall runs, and how far the outline reaches along and across it. */
-export function frame(ring: P[]) {
-  let long = 0, ax = 1, ay = 0;
-  ring.forEach(([x, y], i) => { const [a, b] = ring[(i + 1) % ring.length], l = Math.hypot(a - x, b - y); if (l > long) { long = l; ax = (a - x) / l; ay = (b - y) / l; } });
-  let l0 = Infinity, l1 = -Infinity, w0 = Infinity, w1 = -Infinity;
-  for (const [x, y] of ring) { const l = x * ax + y * ay, w = y * ax - x * ay; l0 = Math.min(l0, l); l1 = Math.max(l1, l); w0 = Math.min(w0, w); w1 = Math.max(w1, w); }
-  return { ax, ay, l0, l1, w0, w1, long: l1 - l0, wide: w1 - w0, at: (l: number, w: number): P => [l * ax - w * ay, l * ay + w * ax] };
-}
-export const fill = (ring: P[]) => { const f = frame(ring); return Math.abs(area(ring)) / (f.long * f.wide || 1); };
-
-/** The part of an outline on one side of a line. */
-function side(ring: P[], [x, y]: P, nx: number, ny: number) {
-  const out: P[] = [], far = (q: P) => (q[0] - x) * nx + (q[1] - y) * ny;
-  ring.forEach((q, i) => {
-    const before = ring[(i + ring.length - 1) % ring.length], a = far(before), b = far(q);
-    if (a * b < 0) { const t = a / (a - b); out.push([before[0] + (q[0] - before[0]) * t, before[1] + (q[1] - before[1]) * t]); }
-    if (b >= 0) out.push(q);
-  });
-  return out.filter((q, i) => { const n = out[(i + 1) % out.length]; return Math.hypot(q[0] - n[0], q[1] - n[1]) > 0.2; });
-}
-/** Splits an L, a T or a house with an extension into its wings, each close to a rectangle. */
-export function wings(ring: P[], depth = 0): P[][] {
-  const whole = Math.abs(area(ring)), full = fill(ring);
-  if (full > 0.87 || depth > 2 || ring.length < 5 || whole < 80) return [ring];
-  const f = frame(ring), way = Math.sign(area(ring));
-  let best: P[][] | null = null, most = full * whole + whole * 0.05;
-  ring.forEach((q, i) => {
-    const a = ring[(i + ring.length - 1) % ring.length], b = ring[(i + 1) % ring.length];
-    // Only at a corner that points inward.
-    if (((q[0] - a[0]) * (b[1] - q[1]) - (q[1] - a[1]) * (b[0] - q[0])) * way >= 0) return;
-    for (const [nx, ny] of [[f.ax, f.ay], [-f.ay, f.ax]]) {
-      const one = side(ring, q, nx, ny), two = side(ring, q, -nx, -ny);
-      if (one.length < 3 || two.length < 3) continue;
-      const [m, n] = [Math.abs(area(one)), Math.abs(area(two))];
-      if (Math.min(m, n) < whole * 0.05 || Math.abs(m + n - whole) > whole * 0.02) continue;
-      const score = m * fill(one) + n * fill(two);
-      if (score > most) [most, best] = [score, [one, two]];
-    }
-  });
-  return best ? (best as P[][]).flatMap((r) => wings(r, depth + 1)) : [ring];
-}
-
-/** Spots by the square of ground they are in. */
-export class Grid<T> {
-  private cells = new Map<number, T[]>();
-  constructor(private size: number) {}
-  private key(x: number, y: number) { return Math.floor(x / this.size) * 100_003 + Math.floor(y / this.size); }
-  add(x: number, y: number, v: T) { const k = this.key(x, y), l = this.cells.get(k); if (l) l.push(v); else this.cells.set(k, [v]); }
-  near(x: number, y: number) { const out: T[] = []; for (const i of [-1, 0, 1]) for (const j of [-1, 0, 1]) out.push(...(this.cells.get(this.key(x + i * this.size, y + j * this.size)) ?? [])); return out; }
-}
-
-/** Areas, to ask whether a spot is in one of them. */
-export function areas(rings: P[][]) {
-  // Each square of 200 meters knows which areas reach into it.
-  const wide = 400, cells = new Map<number, P[][]>(), key = (i: number, j: number) => i * 100_003 + j, at = (v: number) => Math.floor(v / wide);
-  for (const r of rings) {
-    if (r.length < 3) continue;
-    let [x0, y0, x1, y1] = [Infinity, Infinity, -Infinity, -Infinity];
-    for (const [x, y] of r) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
-    for (let i = at(x0); i <= at(x1); i++) for (let j = at(y0); j <= at(y1); j++) { const k = key(i, j), l = cells.get(k); if (l) l.push(r); else cells.set(k, [r]); }
-  }
-  return (x: number, y: number) => {
-    for (const r of cells.get(key(at(x), at(y))) ?? []) {
-      let is = false;
-      for (let i = 0, j = r.length - 1; i < r.length; j = i++) if (r[i][1] > y !== r[j][1] > y && x < ((r[j][0] - r[i][0]) * (y - r[i][1])) / (r[j][1] - r[i][1]) + r[i][0]) is = !is;
-      if (is) return true;
-    }
-    return false;
-  };
-}
-export const pairs = (l: number[]) => { const out: P[] = []; for (let i = 0; i + 1 < l.length; i += 2) out.push([l[i], l[i + 1]]); return out; };
 
 /** Ground that is in use, in squares of four meters. */
 const SIDE = 8;
@@ -163,32 +81,6 @@ export function missing(found: Found, to: (q: [number, number]) => P, mapped: { 
     }
   }
   return out;
-}
-
-/** Meters as the half meters that OpenCities counts in. */
-export const half = (v: number) => Math.round(v * 20) / 10;
-
-/** The sections of a square, with each church as a nave with a steep roof, lower wings, and a tower at the west end. */
-export function churches(scene: Scene, told: Map<string, Element>, group: number, look: number, walls: string[], covers: (r: number) => string[], spire = 0): Part[] {
-  const added: Part[] = [];
-  const kept = scene.parts.filter((p) => {
-    if (p[2] !== FLAT || p[1] || !/^(church|chapel|cathedral)$/.test(told.get(String(p[9]))?.tags.building ?? "")) return true;
-    const ring: P[] = [], own = ++group, n = own;
-    for (let i = 10; i + 1 < p.length; i += 2) ring.push([Number(p[i]), Number(p[i + 1])]);
-    const wall = pick(walls, roll(n, 1)), cover = pick(covers(roll(n, 2)), roll(n, 3)), size = Math.abs(area(ring)) / 4;
-    const put = (top: number, roof: number, rise: number, r: P[], base = 0) => added.push([half(top), base ? half(base) : 0, roof, half(rise), 0, base ? PLAIN : look, wall, cover, own, p[9], ...flat(r)]);
-    // A cathedral is higher than a parish church, and those of other countries have a roof on their tower.
-    const parts = wings(ring).sort((a, b) => Math.abs(area(b)) - Math.abs(area(a))), high = size < 160 ? 3.6 : (size > 2200 ? 14 : 5.5) + 2.5 * roll(n, 4) + (spire ? 2 : 0);
-    parts.forEach((r, k) => { const f = frame(r), rise = Math.min(size > 2200 ? 9 : 7, (f.wide / 4) * (spire ? 0.5 + spire / 24 : 1.1)), low = k ? high * 0.72 : high; if (fill(r) > 0.72) put(low + rise, GABLE, rise, r); else put(low + 1, FLAT, 0, r); });
-    if (size > 160) {
-      const f = frame(parts[0]), wide = Math.min(size > 2200 ? 20 : 11, f.wide * (spire ? 0.5 : 0.62)), west = f.ax > 0 ? 1 : -1, l = west > 0 ? f.l0 : f.l1, w = (f.w0 + f.w1) / 2, box: P[] = [f.at(l, w - wide / 2), f.at(l + west * wide, w - wide / 2), f.at(l + west * wide, w + wide / 2), f.at(l, w + wide / 2)], up = high + (size > 2200 ? 18 : 9) + 5 * roll(n, 5), cap = spire * (wide / 11);
-      if (area(box) * area(ring) < 0) box.reverse();
-      put(up, FLAT, 0, box);
-      if (cap) put(up + cap, HIP, cap, box, up);
-    }
-    return false;
-  });
-  return [...kept, ...added];
 }
 
 /** Which houses touch, so they are one terrace. `shares` is the way the longest wall between two of them runs. */

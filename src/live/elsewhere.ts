@@ -2,7 +2,9 @@
 // low clay tiles around the Mediterranean, steep gables toward the street in Germany and Flanders, slate in northern France, timber houses in the north.
 // None of it is recorded anywhere, so it is a likely guess, the same one every time.
 import { STYLES } from "opencities/engine";
-import { area, areas, churches, fill, flat, frame, half, METERS, middle, missing, pairs, pick, roll, terraces, Used, wings, type P, type Part, type Plots, type Scene } from "./british.ts";
+import { missing, terraces, Used, type Plots } from "./british.ts";
+import { churches, worship } from "./sacred.ts";
+import { area, areas, fill, flat, frame, Grid, half, METERS, middle, pairs, pick, roll, wings, type P, type Part, type Scene } from "./shapes.ts";
 import type { Element, Found } from "./tiles.ts";
 
 /** Roofs and walls as OpenCities numbers them. 4 is an ordinary wall with separate windows. */
@@ -45,6 +47,8 @@ const ROOFS: Record<string, Roofs> = {
   mumbai: { pitch: 0.36, hip: 0.5, gable: 0.4, spire: 6, flat: 0.45, stone: WHITE },
   country: { pitch: 0.6, hip: 0.35, gable: 0.4, spire: 8 },
 };
+/** Flat-roofed places where few houses have more than six floors. */
+const LOW = new Set(["maghreb", "baghdad", "karbala", "desert", "punjab", "islands", "himalaya"]);
 /** Meters from the middle of a town that is still its old part. */
 const OLD: Record<string, number> = { city: 1300, town: 650, village: 300, suburb: 160 };
 const LEVEL = ["#a8a49c", "#96938d", "#b7b3aa", "#8a8782"];
@@ -137,20 +141,26 @@ export function elsewhere(scene: Scene, trees: Int16Array, found: Found, center:
   const [lat0, lon0] = center, kx = METERS * Math.cos((lat0 * Math.PI) / 180) * 2, to = ([lat, lon]: [number, number]): P => [(lon - lon0) * kx, (lat - lat0) * METERS * 2];
   fillIn(scene, found, to, style, to(eye), !thinned);
   const usual = ROOFS[style], tiles = usual?.tiles ?? STYLES[style]?.tiles;
+  const told = new Map<string, Element>(found.buildings.map((e) => [`${e.type[0]}${e.id}`, e])), last = () => scene.parts.reduce((n, p) => Math.max(n, Number(p[8])), 0);
+  scene.parts = worship(scene, told, last(), center);
+  // Where nobody wrote down a height, OpenCities guesses ten floors or more for a large building. That is right beside other towers, and wrong in the middle of old Cairo or Bangkok.
+  const known = (b: Scene["buildings"][number]) => Boolean(told.get(String(b[0]))?.tags.height), towers = new Grid<true>(600), most = LOW.has(style) ? 28 : 40;
+  for (const b of scene.buildings) if (b[1] > 56 && known(b)) towers.add(b[2], b[3], true);
+  for (const b of scene.buildings) if (b[1] > most && !known(b) && towers.near(b[2], b[3]).length < 4) b[1] = most - 14 + 2 * Math.floor(8 * roll(Math.round(b[2] + b[3]), 1));
   if (!usual || !tiles) {
     // Flat roofs. Low houses have windows in a wall, never the glass fronts of offices.
-    let own = scene.parts.reduce((n, p) => Math.max(n, Number(p[8])), 0);
+    let own = last();
     const low = scene.buildings.filter((b) => b[1] <= 28 && Math.abs(area(pairs(b.slice(2) as number[]))) < 6000), kept = new Set(low);
     scene.buildings = scene.buildings.filter((b) => !kept.has(b));
     scene.parts.push(...low.map(([id, high, ...ring]): Part => [high, 0, FLAT, 0, 0, WINDOWS, "", "", ++own, id, ...ring]));
     return planted(scene, trees, style, to(eye));
   }
-  const { pitch, hip, gable, old, spire, flat: level = 0 } = usual, told = new Map<string, Element>(found.buildings.map((e) => [`${e.type[0]}${e.id}`, e]));
+  const { pitch, hip, gable, old, spire, flat: level = 0 } = usual;
   const towns = found.named.filter((n) => OLD[n.kind]).map((n) => { const [x, y] = to(n.at); return { x, y, far: OLD[n.kind] * 2, city: n.kind === "city" || n.kind === "town" }; });
   const all = scene.buildings.map((b, n) => { const ring = pairs(b.slice(2) as number[]); return { id: b[0], high: b[1] / 2, known: Boolean(told.get(String(b[0]))?.tags.height), ring, n, size: Math.abs(area(ring)) / 4, mid: middle(ring), whole: b }; });
   const { root, members, shares } = terraces(all, 900), rarely = Math.min(1, 5000 / Math.max(1, all.length));
   const inside = ([x, y]: P) => (old ? towns.find((t) => Math.hypot(t.x - x, t.y - y) < t.far) : undefined);
-  let group = scene.parts.reduce((n, p) => Math.max(n, Number(p[8])), 0);
+  let group = last();
   // Someone modeled these section by section, but seldom says what the walls are. In an old town they aren't glass.
   for (const p of scene.parts) {
     if (p[5] || !inside([Number(p[10]), Number(p[11])])) continue;

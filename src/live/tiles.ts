@@ -76,20 +76,43 @@ const GREEN: Record<string, Tags> = {
 const text = (v: unknown) => (typeof v === "string" && v ? v : undefined);
 
 type Sight = LatLon & { name: string; kind: string; faith?: string };
-/** Gives a building the name and the kind of the sight inside it, so a cathedral has bare stone walls and not rows of windows. */
-function name(buildings: Element[], spots: Sight[]) {
-  const boxes = buildings.map((b) => { const g = b.geometry ?? b.members![0].geometry; return { b, g, w: Math.min(...g.map((q) => q.lon)), e: Math.max(...g.map((q) => q.lon)), s: Math.min(...g.map((q) => q.lat)), n: Math.max(...g.map((q) => q.lat)) }; });
-  const inside = ({ lat, lon }: LatLon, g: LatLon[]) => { let is = false; for (let i = 0, j = g.length - 1; i < g.length; j = i++) { const a = g[i], c = g[j]; if (a.lat > lat !== c.lat > lat && lon < ((c.lon - a.lon) * (lat - a.lat)) / (c.lat - a.lat) + a.lon) is = !is; } return is; };
-  for (const s of spots) for (const { b, g, w, e, s: south, n } of boxes) {
-    if (s.lon < w || s.lon > e || s.lat < south || s.lat > n || !inside(s, g)) continue;
-    b.tags.name ??= s.name;
-    if (s.kind === "place_of_worship") b.tags.building = s.faith === "muslim" ? "mosque" : /hindu|buddhist|sikh|jain|taoist|shinto/.test(s.faith ?? "") ? "temple" : "church";
-    if (s.kind === "castle") b.tags.historic = "castle";
+const HOLY = /^(church|mosque|temple)$/, STEP = 1.5 / 111_320;
+/** Gives a building the name and the kind of the sight inside it, so a cathedral has bare stone walls and not rows of windows. `outlines` are the whole buildings that somebody drew in pieces. */
+function name(buildings: Element[], spots: Sight[], outlines: Element[]) {
+  const boxed = (b: Element) => { const g = b.geometry ?? b.members![0].geometry; return { b, g, w: Math.min(...g.map((q) => q.lon)), e: Math.max(...g.map((q) => q.lon)), s: Math.min(...g.map((q) => q.lat)), n: Math.max(...g.map((q) => q.lat)) }; };
+  type Box = ReturnType<typeof boxed>;
+  const boxes = buildings.map(boxed), narrow = Math.cos(((boxes[0]?.s ?? 0) * Math.PI) / 180);
+  const inside = ({ lat, lon }: LatLon, { g, w, e, s, n }: Box) => { if (lon < w || lon > e || lat < s || lat > n) return false; let is = false; for (let i = 0, j = g.length - 1; i < g.length; j = i++) { const a = g[i], c = g[j]; if (a.lat > lat !== c.lat > lat && lon < ((c.lon - a.lon) * (lat - a.lat)) / (c.lat - a.lat) + a.lon) is = !is; } return is; };
+  const tell = ({ tags }: Element, s: Sight) => {
+    if (s.kind === "place_of_worship") { tags.amenity = s.kind; tags.building = s.faith === "muslim" ? "mosque" : /hindu|buddhist|sikh|jain|taoist|shinto/.test(s.faith ?? "") ? "temple" : "church"; }
+    if (s.kind === "castle") tags.historic = "castle";
+  };
+  for (const s of spots) for (const box of boxes) if (inside(s, box)) { box.b.tags.name ??= s.name; tell(box.b, s); }
+
+  // A cathedral is often drawn in pieces, and few of them hold its name. All of those inside its outline belong to it, unless it is the chapel of something larger.
+  for (const whole of [...outlines.map(boxed), ...boxes.filter(({ b }) => HOLY.test(b.tags.building ?? ""))]) {
+    const here = spots.filter((s) => inside(s, whole)), holy = here.find((s) => s.kind === "place_of_worship");
+    if (!holy || here.some((s) => /^(castle|town_hall|college)$/.test(s.kind))) continue;
+    for (const { b, w, e, s, n } of boxes) if (b.tags.building === "yes" && b.tags.height && inside({ lat: (s + n) / 2, lon: (w + e) / 2 }, whole)) tell(b, holy);
   }
-  // A cathedral is often drawn in several parts, and only one of them holds its name.
-  const corners = new Set<string>(), key = (q: LatLon) => `${q.lat} ${q.lon}`;
-  for (const { b, g } of boxes) if (b.tags.height && b.tags.building === "church") g.forEach((q) => corners.add(key(q)));
-  for (let round = 0; corners.size && round < 6; round++) for (const { b, g } of boxes) if (b.tags.height && b.tags.building === "yes" && g.filter((q) => corners.has(key(q))).length > 1) { b.tags.building = "church"; g.forEach((q) => corners.add(key(q))); }
+  // So do pieces that share a wall with it, tall ones even when they lie a step apart on the map, and a slim tower beside it.
+  const corners = new Map<string, string>(), tall = new Map<string, string>(), beside = new Map<string, string>(), key = (q: LatLon) => `${q.lat} ${q.lon}`, cell = (q: LatLon, i = 0, j = 0) => `${Math.round(q.lat / STEP) + i} ${Math.round((q.lon * narrow) / STEP) + j}`;
+  const add = ({ b, g }: Box) => { const kind = b.tags.building!, high = Number(b.tags.height ?? 0); for (const q of g) { if (high) corners.set(key(q), kind); if (high >= 24) tall.set(cell(q), kind); beside.set(cell(q), kind); } };
+  const close = (q: LatLon, cells: Map<string, string>) => { for (const i of [-1, 0, 1]) for (const j of [-1, 0, 1]) { const kind = cells.get(cell(q, i, j)); if (kind) return kind; } return undefined; };
+  for (const box of boxes) if (HOLY.test(box.b.tags.building ?? "")) add(box);
+  let open = boxes.filter(({ b }) => b.tags.height && b.tags.building === "yes");
+  for (let round = 0, more = beside.size > 0; more && round < 6; round++) {
+    more = false;
+    open = open.filter((box) => {
+      const { b, g, w, e, s, n } = box, high = Number(b.tags.height), wide = Math.max(n - s, (e - w) * narrow) * 111_320, touch = (cells: Map<string, string>) => g.slice(1).flatMap((q) => close(q, cells) ?? []);
+      const same = g.slice(1).flatMap((q) => corners.get(key(q)) ?? []), near = high >= 24 ? touch(tall) : [], kind = same.length > 1 ? same[0] : near.length > 1 ? near[0] : high >= 20 && high > wide * 2 && wide < 20 ? touch(beside)[0] : undefined;
+      if (!kind) return true;
+      Object.assign(b.tags, { building: kind, amenity: "place_of_worship" });
+      add(box);
+      more = true;
+      return false;
+    });
+  }
 }
 
 /** How many houses of the same height are read from a tile that is far away. */
@@ -100,7 +123,7 @@ export function elementsOf(tiles: { x: number; y: number; data: ArrayBuffer }[],
   /** Buildings on the edge of a tile are in both tiles, whole or in part. Each is kept once, and a whole one wins over its parts. */
   const houses = new Map<string, { ring: Point[]; element: Element }>(), cut: { ring: Point[]; element: Element }[] = [];
   /** Churches, castles and other sights, to tell the buildings they stand in what they are. */
-  const spots: Sight[] = [];
+  const spots: Sight[] = [], outlines: Element[] = [];
   let made = 0;
   const areaOf = (outer: Point[], holes: Point[][], tags: Tags, id: number): Element => {
     const ring = (r: Point[]) => [...r, r[0]].map(place);
@@ -129,7 +152,7 @@ export function elementsOf(tiles: { x: number; y: number; data: ArrayBuffer }[],
 
     each("building", ({ properties: p, extent }, points) => {
       // Its detailed parts are there instead.
-      if (p.hide_3d) return;
+      if (p.hide_3d) return void polygons(points.map((r) => r.slice(0, -1))).forEach(([outer]) => outlines.push(areaOf(outer, [], {}, ++made)));
       const tags: Tags = { building: "yes" }, high = Number(p.render_height), low = Number(p.render_min_height), edge = (4 / 256) * extent - 1;
       // 5 stands for "nobody wrote it down".
       if (high > 0 && high !== 5) tags.height = String(high);
@@ -193,6 +216,6 @@ export function elementsOf(tiles: { x: number; y: number; data: ArrayBuffer }[],
     if (!near.some(([a, b, c, d]) => x >= a && x <= c && y >= b && y <= d)) found.buildings.push(element);
   }
   found.buildings = choose(found.buildings);
-  name(found.buildings, spots);
+  name(found.buildings, spots, outlines);
   return found;
 }

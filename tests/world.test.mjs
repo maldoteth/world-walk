@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { cellAt, centerOf, idOf, metersBetween, regionOf, regionsAround, touch } from "../src/live/grid.ts";
+import { churches, worship } from "../src/live/sacred.ts";
 import { mainStreet } from "../src/live/start.ts";
 import { thin } from "../src/live/thin.ts";
 
@@ -48,4 +49,21 @@ test("a crowded city keeps every house around the visitor, and some in every oth
   assert.ok(all.every((e) => metersBetween(at(e), eye) > 850 || ids.has(e.id)));
   const corner = kept.filter((e) => metersBetween(at(e), [0.045, 0.045]) < 500);
   assert.ok(corner.length > 50);
+});
+
+test("a cathedral keeps the heights somebody measured, and a mosque gets a dome and a minaret", () => {
+  const DOME = 2, circle = (x, y, r) => Array.from({ length: 8 }, (_, i) => [x + r * Math.cos(((i + 0.5) * Math.PI) / 4), y + r * Math.sin(((i + 0.5) * Math.PI) / 4)]).flat(), box = (x, y, w, d) => [x, y, x + w, y, x + w, y + d, x, y + d];
+  const scene = (...parts) => ({ parts: parts.map(([id, high, ring], i) => [high * 2, 0, 0, 0, 0, 3, "", "", i + 1, id, ...ring]), buildings: [], roads: [], green: [], water: [] });
+  const told = (all) => new Map(Object.entries(all).map(([id, tags]) => [id, { tags }]));
+  // A nave of 45 meters against one side of a round part of 114, as in Florence.
+  const florence = churches(scene(["w1", 45, box(0, 0, 160, 44)], ["w2", 114, circle(213.1, 22, 57.5)]), told({ w1: { building: "church", height: "45" }, w2: { building: "church", height: "114" } }), 2, 7, ["#ccc"], () => ["#a54"], 2.5);
+  const dome = florence.find((p) => p[2] === DOME);
+  assert.equal(Math.max(...florence.map((p) => p[0])), 228);
+  assert.equal(Math.max(...florence.filter((p) => p[9] === "w1").map((p) => p[0])), 90);
+  assert.ok(dome && dome[9] === "w2" && dome[3] > 40);
+  const cairo = worship(scene(["w3", 7, box(0, 0, 60, 50)]), told({ w3: { building: "mosque" } }), 1, [30, 31]);
+  assert.ok(cairo.filter((p) => p[2] === DOME).length >= 2 && Math.max(...cairo.map((p) => p[0])) > 30);
+  // An ordinary house stays as it is.
+  const house = scene(["w4", 7, box(0, 0, 20, 20)]);
+  assert.deepEqual(worship(house, told({ w4: { building: "yes" } }), 1, [30, 31]), house.parts);
 });
