@@ -1,0 +1,129 @@
+{
+  "id": "gb/farnham",
+  "name": "Farnham",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Farnham",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Farnham",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Farnham",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Farnham",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Farnham",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Farnham",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Farnham",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Farnham",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Farnham",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Farnham",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Фарнем",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Farnham",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Farnham",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "فارنهام",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Farnham",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Farnham",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Farnham",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Farnham",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.21516,
+    -0.79848
+  ],
+  "reach": 3000,
+  "population": 25604,
+  "populationSource": "https://www.wikidata.org/wiki/Q643160",
+  "qualifies": "Farnham has about 25,604 people.",
+  "osm": "relation/3011843",
+  "wikidata": "Q643160",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 17696,
+    "drawn": 17696,
+    "recorded": 4,
+    "floors": 8188,
+    "guessed": 9504,
+    "sections": 7445,
+    "bridges": 23,
+    "trees": 52923,
+    "mappedTrees": 613
+  },
+  "relief": 125,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w189966655","name":"Farnham Castle","names":{"zh":"法納姆城堡","fr":"Château de Farnham","de":"Farnham Castle","he":"טירת פרנהאם","tr":"Farnham Kalesi"}},
+    {"id":"w151696664","name":"St Andrews Church","names":{"hi":"सेंट एंड्रयूज़ चर्च, फ़ार्नहम","he":"כנסיית סנט אנדרו בפרנהאם"}},
+    {"id":"w527073234","name":"Farnham Pottery","names":{}}
+  ]
+}
