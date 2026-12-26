@@ -34,5 +34,17 @@
   "Leatherhead": {"reach": 3000, "sights": ["Leatherhead Theatre", "St Mary and St Nicholas", "Leatherhead Museum", "Swan Centre", "The Mansion", "St John's School", "Running Horse"]},
   "East Grinstead": {"reach": 3000, "sights": ["Sackville College", "St Swithun", "East Grinstead Museum", "Chequer Mead", "Queen Victoria Hospital", "Clarendon House", "London Temple", "Dorset Arms"]},
   "Littlehampton": {"reach": 3000, "sights": ["Littlehampton Museum", "Windmill", "Look and Sea", "East Beach Caf", "Littlehampton Fort", "St Mary", "Harbour Park", "Body Shop", "Manor House"]},
-  "Bexhill-on-Sea": {"reach": 3500, "sights": ["De La Warr Pavilion", "Bexhill Museum", "St Peter", "Town Hall", "Colonnade", "Manor Barn", "Egerton Park", "Bexhill West"]}
+  "Bexhill-on-Sea": {"reach": 3500, "sights": ["De La Warr Pavilion", "Bexhill Museum", "St Peter", "Town Hall", "Colonnade", "Manor Barn", "Egerton Park", "Bexhill West"]},
+  "Shoreham-by-Sea": {"reach": 3000, "sights": ["St Mary de Haura", "Shoreham Fort", "Marlipins", "Lancing College Chapel", "Shoreham Airport", "Ropetackle", "St Nicolas", "Lighthouse"]},
+  "Seaford": {"reach": 3000, "sights": ["Martello Tower", "St Leonard", "Corsica Hall", "The Crypt", "Seaford Head", "The View", "Seaford Station", "Barn Theatre"]},
+  "Haywards Heath": {"reach": 3000, "sights": ["St Wilfrid", "Princess Royal Hospital", "The Orchards", "Clair Hall", "St Richard", "The Dolphin", "Haywards Heath", "Town Hall"]},
+  "Burgess Hill": {"reach": 3000, "sights": ["St John the Evangelist", "The Triangle", "Burgess Hill Girls", "Orion", "St Andrew", "The Martlets", "Market Place", "Burgess Hill"]},
+  "Fleet": {"reach": 3000, "sights": ["The Harlington", "All Saints", "Hart Leisure Centre", "Church on the Heath", "Hart Shopping Centre", "The Oatsheaf", "Fleet", "Civic Offices"]},
+  "Alton": {"reach": 3000, "sights": ["St Lawrence", "Curtis Museum", "Allen Gallery", "Assembly Rooms", "All Saints", "Alton Sports Centre", "The Swan", "Alton"]},
+  "Ringwood": {"reach": 3000, "sights": ["St Peter and St Paul", "Meeting House", "Ringwood Brewery", "Greyfriars", "The White Hart", "Ringwood Gateway", "Ringwood Recreation Centre", "Ringwood School"]},
+  "Walton-on-Thames": {"reach": 3000, "sights": ["St Mary", "The Heart", "Xcel", "The Old Manor House", "Riverhouse", "St Erconwald", "Walton-on-Thames", "The Playhouse"]},
+  "Staines-upon-Thames": {"reach": 3000, "sights": ["Staines Town Hall", "St Mary", "Two Rivers", "St Peter", "Elmsleigh", "Staines Library", "The Swan", "Staines"]},
+  "Egham": {"reach": 3000, "sights": ["Founder's Building", "Air Forces Memorial", "Magna Carta", "St John", "The Emily Wilding Davison", "Royal Holloway", "Kennedy", "Runnymede"]},
+  "Weybridge": {"reach": 3000, "sights": ["Brooklands Museum", "Mercedes-Benz World", "St James", "St Charles Borromeo", "Cecil Hepworth", "Oatlands Park", "Weybridge Library", "Ship"]},
+  "Battle": {"reach": 3000, "sights": ["Battle Abbey", "Gatehouse", "St Mary", "Battle Museum", "The Almonry", "Memorial Hall", "Dormitory", "The Kings Head"]}
 }
