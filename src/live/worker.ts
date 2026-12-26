@@ -44,13 +44,20 @@ async function tile(url: string, tries = 3): Promise<ArrayBuffer | null> {
 async function make({ region, style, tiles, eye }: Ask): Promise<Omit<Made, "job">> {
   const cell = cellOf(region.id)!, k = 2 ** (DETAIL - ZOOM), { center, reach } = region, half = halfOf(reach), across = Math.round((2 * half) / 32) + 1;
   const spots = Array.from({ length: k * k }, (_, i) => ({ x: cell.x * k + (i % k), y: cell.y * k + Math.floor(i / k) }));
+  const read = async (s: { x: number; y: number }) => ({ ...s, data: await tile(tiles.replace("{z}", String(DETAIL)).replace("{x}", String(s.x)).replace("{y}", String(s.y))) });
+  const has = (t: Awaited<ReturnType<typeof read>>): t is typeof t & { data: ArrayBuffer } => Boolean(t.data);
   const t0 = performance.now();
   const [got, up] = await Promise.all([
-    Promise.all(spots.map(async (s) => ({ ...s, data: await tile(tiles.replace("{z}", String(DETAIL)).replace("{x}", String(s.x)).replace("{y}", String(s.y))) }))),
+    Promise.all(spots.map(read)),
     heightsFor(center, half, across),
   ]);
   let thinned = false;
-  const t1 = performance.now(), found = elementsOf(got.filter((t): t is typeof t & { data: ArrayBuffer } => Boolean(t.data)), (all) => { const some = thin(all, eye ?? region.center); ({ thinned } = some); return some.kept; }, eye ?? region.center), t2 = performance.now();
+  const t1 = performance.now(), found = elementsOf(got.filter(has), (all) => { const some = thin(all, eye ?? region.center); ({ thinned } = some); return some.kept; }, eye ?? region.center), t2 = performance.now();
+  // The neighbors are usually on their way already, for their own squares. Without them the building only stays plain.
+  if (found.beside.length) {
+    const next: Awaited<ReturnType<typeof read>>[] = await Promise.all(found.beside.slice(0, 6).map(read)).catch(() => []);
+    found.hear(next.filter(has));
+  }
   // The sea is flat, and the terrain tiles hold its bed.
   if (found.sea) {
     const p = project(center), line = (e: Element) => (e.geometry ?? e.members!.find((m) => m.role === "outer")!.geometry).map(p.to), isles = (e: Element) => (e.members ?? []).filter((m) => m.role === "inner").map((m) => insideOf(m.geometry.map(p.to)));

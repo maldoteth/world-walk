@@ -44,8 +44,8 @@ export function churches(scene: Scene, told: Map<string, Element>, group: number
     if (p[2] !== FLAT || !holy(p)) return true;
     const ring = ringOf(p), high = highOf(p), d = across(ring);
     if (p[1]) {
-      // The highest piece, when it is round.
-      if (d < 5 || round(ring) < 0.88 || scene.parts.some((o) => o !== p && Number(o[1]) >= Number(p[0]) - 2 && Math.hypot(Number(o[10]) - ring[0][0], Number(o[11]) - ring[0][1]) < d * 2.4)) return true;
+      // The highest piece, when it is round. In Britain, where towers have no roof to see, it stays flat.
+      if (!spire || d < 5 || round(ring) < 0.88 || scene.parts.some((o) => o !== p && Number(o[1]) >= Number(p[0]) - 2 && Math.hypot(Number(o[10]) - ring[0][0], Number(o[11]) - ring[0][1]) < d * 2.4)) return true;
       p[2] = d < 9 ? HIP : DOME;
       p[3] = Math.min(Number(p[0]) - Number(p[1]), half(d / 2));
       p[7] ||= pick(covers(roll(1, 2)), roll(1, 3));
@@ -63,7 +63,7 @@ export function churches(scene: Scene, told: Map<string, Element>, group: number
     const put = (top: number, roof: number, rise: number, r: P[], base = 0, turn = 0) => added.push([half(top), base ? half(base) : 0, roof, half(rise), turn, base ? PLAIN : look, wall, cover, own, p[9], ...flat(r)]);
     if (high >= 12 && d >= 9 && round(ring) > 0.88) {
       // A low round church has a pointed roof. A high one is a drum with a dome, and the largest have a lantern on top.
-      if (high < d * 1.1) return void put(high, HIP, Math.min(high * 0.4, d * 0.24), ring);
+      if (!spire || high < d * 1.1) return void put(high, HIP, Math.min(high * 0.4, d * 0.24), ring);
       domed(high, ring, d > 25, put);
       return false;
     }

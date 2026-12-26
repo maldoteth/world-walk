@@ -12,6 +12,8 @@ export type Element = { type: "way" | "relation" | "node"; id: number; tags: Tag
 export type Shop = { id: string; name: string; kind: string; at: [number, number] };
 export type Named = { name: string; kind: string; at: [number, number] };
 export type Found = { buildings: Element[]; parts: Element[]; ground: Element[]; shops: Shop[]; named: Named[]; sea: boolean; /** Outlines of the areas where people live, and of those with shops and offices. */ homes: LatLon[][]; shopping: LatLon[][] };
+/** What `elementsOf` found, with the tiles next door that may know what a building on the edge is, and how to tell it once they are here. */
+export type Read = Found & { beside: { x: number; y: number }[]; hear: (tiles: { x: number; y: number; data: ArrayBuffer }[]) => void };
 
 const place = ([x, y]: Point): LatLon => ({ lat: latOf(y, WORLD), lon: lonOf(x, WORLD) });
 /** One number for each spot on the grid all tiles share, so roads that meet there join up. */
@@ -76,7 +78,7 @@ const GREEN: Record<string, Tags> = {
 const text = (v: unknown) => (typeof v === "string" && v ? v : undefined);
 
 type Sight = LatLon & { name: string; kind: string; faith?: string };
-const HOLY = /^(church|mosque|temple)$/, STEP = 1.5 / 111_320;
+const SIGHT = /^(place_of_worship|castle|town_hall|museum|college|attraction|monument)$/, HOLY = /^(church|mosque|temple)$/, STEP = 1.5 / 111_320;
 /** Gives a building the name and the kind of the sight inside it, so a cathedral has bare stone walls and not rows of windows. `outlines` are the whole buildings that somebody drew in pieces. */
 function name(buildings: Element[], spots: Sight[], outlines: Element[]) {
   const boxed = (b: Element) => { const g = b.geometry ?? b.members![0].geometry; return { b, g, w: Math.min(...g.map((q) => q.lon)), e: Math.max(...g.map((q) => q.lon)), s: Math.min(...g.map((q) => q.lat)), n: Math.max(...g.map((q) => q.lat)) }; };
@@ -118,12 +120,12 @@ function name(buildings: Element[], spots: Sight[], outlines: Element[]) {
 /** How many houses of the same height are read from a tile that is far away. */
 const FAR = 3500;
 /** Reads the tiles of one square of the world. `choose` picks the buildings to keep, before the slower work on each. `eye` is where someone is about to stand. */
-export function elementsOf(tiles: { x: number; y: number; data: ArrayBuffer }[], choose = (all: Element[]) => all, eye?: [lat: number, lon: number]): Found {
+export function elementsOf(tiles: { x: number; y: number; data: ArrayBuffer }[], choose = (all: Element[]) => all, eye?: [lat: number, lon: number]): Read {
   const found: Found = { buildings: [], parts: [], ground: [], shops: [], named: [], sea: false, homes: [], shopping: [] };
   /** Buildings on the edge of a tile are in both tiles, whole or in part. Each is kept once, and a whole one wins over its parts. */
   const houses = new Map<string, { ring: Point[]; element: Element }>(), cut: { ring: Point[]; element: Element }[] = [];
   /** Churches, castles and other sights, to tell the buildings they stand in what they are. */
-  const spots: Sight[] = [], outlines: Element[] = [];
+  const spots: Sight[] = [], outlines: Element[] = [], here = new Set(tiles.map((t) => `${t.x} ${t.y}`)), beside = new Map<string, { x: number; y: number }>();
   let made = 0;
   const areaOf = (outer: Point[], holes: Point[][], tags: Tags, id: number): Element => {
     const ring = (r: Point[]) => [...r, r[0]].map(place);
@@ -152,7 +154,10 @@ export function elementsOf(tiles: { x: number; y: number; data: ArrayBuffer }[],
 
     each("building", ({ properties: p, extent }, points) => {
       // Its detailed parts are there instead.
-      if (p.hide_3d) return void polygons(points.map((r) => r.slice(0, -1))).forEach(([outer]) => outlines.push(areaOf(outer, [], {}, ++made)));
+      if (p.hide_3d) return void polygons(points.map((r) => r.slice(0, -1))).forEach(([outer]) => {
+        outlines.push(areaOf(outer, [], {}, ++made));
+        for (const [a, b] of outer) { const x = Math.floor(a / SIDE), y = Math.floor(b / SIDE), k = `${x} ${y}`; if (!here.has(k)) beside.set(k, { x, y }); }
+      });
       const tags: Tags = { building: "yes" }, high = Number(p.render_height), low = Number(p.render_min_height), edge = (4 / 256) * extent - 1;
       // 5 stands for "nobody wrote it down".
       if (high > 0 && high !== 5) tags.height = String(high);
@@ -201,7 +206,7 @@ export function elementsOf(tiles: { x: number; y: number; data: ArrayBuffer }[],
       const name = text(p["name:latin"]) ?? text(p.name), [q] = points[0] ?? [];
       if (!name || !q || q[0] < own[0] || q[0] >= own[2] || q[1] < own[1] || q[1] >= own[3]) return;
       const { lat, lon } = place(q);
-      if (/^(place_of_worship|castle|town_hall|museum|college|attraction|monument)$/.test(String(p.class))) spots.push({ lat, lon, name, kind: String(p.class), faith: text(p.subclass) });
+      if (SIGHT.test(String(p.class))) spots.push({ lat, lon, name, kind: String(p.class), faith: text(p.subclass) });
       if (/^(shop|cafe|restaurant|fast_food|bar|beer|bakery|grocery|clothing_store|alcohol_shop|ice_cream|pharmacy|bank|cinema|laundry|hairdresser|music|art_gallery|butcher|florist|furniture|books|library|post|lodging|theatre)$/.test(String(p.class))) found.shops.push({ id: `n${id || ++made}`, name, kind: String(p.subclass ?? p.class), at: [lat, lon] });
     });
     each("place", ({ properties: p }, points) => {
@@ -217,5 +222,17 @@ export function elementsOf(tiles: { x: number; y: number; data: ArrayBuffer }[],
   }
   found.buildings = choose(found.buildings);
   name(found.buildings, spots, outlines);
-  return found;
+  /** A cathedral on the edge can have its name in the square next door. */
+  const hear: Read["hear"] = (next) => {
+    const more: Sight[] = [];
+    for (const { x, y, data } of next) {
+      const layer = new VectorTile(new PbfReader(new Uint8Array(data))).layers.poi;
+      for (let i = 0; layer && i < layer.length; i++) {
+        const feature = layer.feature(i), { properties: p } = feature, called = text(p["name:latin"]) ?? text(p.name), q = feature.loadGeometry()[0]?.[0], k = SIDE / feature.extent;
+        if (called && q && SIGHT.test(String(p.class))) more.push({ ...place([x * SIDE + q.x * k, y * SIDE + q.y * k]), name: called, kind: String(p.class), faith: text(p.subclass) });
+      }
+    }
+    if (more.some((s) => s.kind === "place_of_worship")) name(found.buildings, [...spots, ...more], outlines);
+  };
+  return Object.assign(found, { beside: [...beside.values()], hear });
 }
