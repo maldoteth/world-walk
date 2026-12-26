@@ -1,0 +1,131 @@
+{
+  "id": "gb/petworth",
+  "name": "Petworth",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Petworth",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Petworth",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Petworth",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Petworth",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Petworth",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Petworth",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Petworth",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Petworth",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Petworth",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Petworth",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Petworth",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Petworth",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Petworth",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Petworth",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Petworth",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Petworth",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Petworth",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Petworth",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.98629,
+    -0.61013
+  ],
+  "reach": 2500,
+  "population": 3049,
+  "populationSource": "https://www.wikidata.org/wiki/Q2526099",
+  "qualifies": "Approved in World Walk's own list of small towns. OpenCities has not been asked yet",
+  "osm": "relation/2996901",
+  "wikidata": "Q2526099",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 1078,
+    "drawn": 1078,
+    "recorded": 0,
+    "floors": 2,
+    "guessed": 1076,
+    "sections": 19,
+    "bridges": 0,
+    "trees": 44716,
+    "mappedTrees": 117
+  },
+  "relief": 110,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w853698681","name":"Petworth House","names":{"zh":"佩特沃斯大宅","es":"Petworth House","fr":"Petworth House","ja":"ペトワース・ハウス","de":"Petworth House","pt":"Petworth House","it":"Petworth House","pl":"Petworth House","ru":"Петуорт-хаус","he":"בית פטוורת'"}},
+    {"id":"w104135315","name":"Petworth Cottage Museum","names":{}},
+    {"id":"w104135329","name":"The Sacred Heart","names":{}},
+    {"id":"w104137823","name":"Petworth Town Hall","names":{}},
+    {"id":"w104164549","name":"The Angel Inn","names":{}}
+  ]
+}
