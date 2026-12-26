@@ -1,0 +1,131 @@
+{
+  "id": "gb/brighton",
+  "name": "Brighton",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Brighton and Hove",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Brighton and Hove",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Brighton and Hove",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Brighton and Hove",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Brighton and Hove",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Brighton and Hove",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Brighton and Hove",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Brighton and Hove",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Brighton and Hove",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Brighton and Hove",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Brighton and Hove",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Brighton and Hove",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Brighton and Hove",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Brighton and Hove",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Brighton and Hove",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Brighton and Hove",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Brighton and Hove",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Brighton and Hove",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.82147,
+    -0.14008
+  ],
+  "reach": 5000,
+  "population": 277103,
+  "populationSource": "https://www.wikidata.org/wiki/Q1022488",
+  "qualifies": "Brighton has about 277,103 people.",
+  "osm": "relation/114085",
+  "wikidata": "Q1022488",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 76399,
+    "drawn": 26000,
+    "recorded": 6492,
+    "floors": 4472,
+    "guessed": 15036,
+    "sections": 12695,
+    "bridges": 103,
+    "trees": 85381,
+    "mappedTrees": 36227
+  },
+  "relief": 151,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w338139685","name":"Royal Pavilion","names":{"zh":"皇家穹顶宫","es":"Royal Pavilion","fr":"Brighton Pavilion","ja":"ロイヤル・パビリオン","de":"Royal Pavilion","pt":"Royal Pavilion","it":"Royal Pavilion","ko":"로열 파빌리언","pl":"Royal Pavilion","ru":"Королевский павильон","he":"הביתן המלכותי","fi":"Royal Pavilion","ar":"الجناح الملكي","id":"Royal Pavilion","tr":"Kraliyet Köşkü"}},
+    {"id":"r9045189","name":"Brighton i360","names":{"zh":"英國航空i360","es":"Brighton i360","fr":"Brighton i360","ja":"ブリテッィシュ・エアウェイズi360","de":"Brighton i360","ko":"브리티시 에어웨이스 i360","fi":"Brighton i360"}},
+    {"id":"w106362943","name":"St Bartholomew's Church","names":{"zh":"圣巴多罗买堂","hi":"सेंट बार्थोलोम्यू चर्च"}},
+    {"id":"r7186637","name":"The Brighton Dome","names":{"zh":"布賴頓巨蛋廳","ja":"ブライトン・ドーム","de":"Brighton Dome","he":"ברייטון דום","fi":"Brighton Dome"}},
+    {"id":"w363304177","name":"The Grand Hotel","names":{"zh":"布莱顿格兰德酒店","fr":"Grand Hotel"}}
+  ]
+}
