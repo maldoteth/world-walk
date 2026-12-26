@@ -1,0 +1,11 @@
+{"source":"OpenStreetMap contributors","license":"ODbL","read":"2026-12-26","timeZone":"Europe/London","raised":{},"buried":[],"shops":[
+{"id":"n4323236654","name":"Carnarvon Arms","kind":"pub","at":[51.33413,-1.34436],"address":"Winchester Road"},
+{"id":"n461833284","name":"Carpenters Arms","kind":"pub","at":[51.34394,-1.33673],"address":"Harts Lane"},
+{"id":"w1072356055","name":"Red House","kind":"pub","at":[51.33809,-1.37595],"address":"Andover Road","website":"https://www.thehighclereredhouse.com/","checked":"2022-08-26"},
+{"id":"w1292083960","name":"Shell","kind":"convenience","at":[51.34741,-1.34194]},
+{"id":"w1332901850","name":"Woolton Hill Post Office","kind":"convenience","at":[51.35789,-1.37437],"address":"Broadlayings","website":"https://www.postoffice.co.uk/branch-finder/2079399/woolton-hill","checked":"2020-02-20"},
+{"id":"w1332916056","name":"Malverleys Farm & Shop","kind":"restaurant","at":[51.34957,-1.40611],"cuisine":"local","website":"https://www.malverleys.co.uk/"},
+{"id":"w186527907","name":"Yew Tree Inn","kind":"pub","at":[51.32759,-1.38036],"address":"Andover Road","website":"https://www.theyewtree.co.uk/"},
+{"id":"w23592618","name":"McDonald's","kind":"fast_food","at":[51.34862,-1.34125],"cuisine":"burger","website":"https://www.mcdonalds.com/gb/en-gb/location/newbury/newbury-3/tothill-services/8260953.html","hours":"24/7","checked":"2024-08-31"},
+{"id":"w481554439","name":"Starbucks","kind":"cafe","at":[51.34852,-1.34277],"cuisine":"coffee_shop","website":"https://www.starbucks.com/store-locator/store/1019406/newbury-bypass-tothill-tothills-service-area-newbury-newbury-eng-rg-20-9-"}
+]}

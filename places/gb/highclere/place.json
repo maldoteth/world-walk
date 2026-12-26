@@ -1,0 +1,135 @@
+{
+  "id": "gb/highclere",
+  "name": "Highclere",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Highclere",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Highclere",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Highclere",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Highclere",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Highclere",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Highclere",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Highclere",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Highclere",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Highclere",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Highclere",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Highclere",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Highclere",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Highclere",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Highclere",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Highclere",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Highclere",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Highclere",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Highclere",
+      "region": "England"
+    },
+    "th": {
+      "name": "Highclere",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.3317,
+    -1.364
+  ],
+  "reach": 3000,
+  "population": 1631,
+  "populationSource": "https://www.wikidata.org/wiki/Q5757909",
+  "qualifies": "Approved in World Walk's own list of small towns. OpenCities has not been asked yet",
+  "osm": "relation/3818419",
+  "wikidata": "Q5757909",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 740,
+    "drawn": 740,
+    "recorded": 3,
+    "floors": 4,
+    "guessed": 733,
+    "sections": 15,
+    "bridges": 21,
+    "trees": 52068,
+    "mappedTrees": 146
+  },
+  "relief": 141,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w111866467","name":"Highclere Castle","names":{"zh":"海克利爾城堡","es":"Castillo de Highclere","fr":"Château de Highclere","ja":"ハイクレア城","de":"Highclere Castle","pt":"Castelo de Highclere","it":"Highclere Castle","pl":"Highclere Castle","ru":"Замок Хайклер","he":"ארמון הייקלר","fi":"Highclere Castle","id":"Highclere Castle","tr":"Highclere Kalesi"}},
+    {"id":"w265223530","name":"Sandham Memorial Chapel","names":{"hi":"सैंडहैम स्मारक चैपल"}},
+    {"id":"w186524185","name":"Church of St Michael Archangel","names":{}},
+    {"id":"w186527907","name":"Yew Tree Inn"},
+    {"id":"w128873662","name":"Heaven's Gate"}
+  ]
+}
