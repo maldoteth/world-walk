@@ -46,5 +46,17 @@
   "Staines-upon-Thames": {"reach": 3000, "sights": ["Staines Town Hall", "St Mary", "Two Rivers", "St Peter", "Elmsleigh", "Staines Library", "The Swan", "Staines"]},
   "Egham": {"reach": 3000, "sights": ["Founder's Building", "Air Forces Memorial", "Magna Carta", "St John", "The Emily Wilding Davison", "Royal Holloway", "Kennedy", "Runnymede"]},
   "Weybridge": {"reach": 3000, "sights": ["Brooklands Museum", "Mercedes-Benz World", "St James", "St Charles Borromeo", "Cecil Hepworth", "Oatlands Park", "Weybridge Library", "Ship"]},
-  "Battle": {"reach": 3000, "sights": ["Battle Abbey", "Gatehouse", "St Mary", "Battle Museum", "The Almonry", "Memorial Hall", "Dormitory", "The Kings Head"]}
+  "Battle": {"reach": 3000, "sights": ["Battle Abbey", "Gatehouse", "St Mary", "Battle Museum", "The Almonry", "Memorial Hall", "Dormitory", "The Kings Head"]},
+  "Arundel": {"reach": 3000, "sights": ["Arundel Castle", "Arundel Cathedral", "Cathedral", "St Nicholas", "Arundel Museum", "WWT Arundel", "Arundel Lido", "Town Hall", "Norfolk Arms", "Swan"], "small": true},
+  "Rye": {"reach": 3000, "sights": ["Ypres Tower", "St Mary", "Lamb House", "Mermaid Inn", "The Mermaid", "Landgate", "Rye Heritage", "Rye Art Gallery", "Rye Windmill", "Town Hall"], "small": true},
+  "Midhurst": {"reach": 2500, "sights": ["Cowdray", "Cowdray Ruins", "Spread Eagle", "St Mary Magdalene", "Midhurst Rother", "The Angel", "Old Town Hall", "Grange"], "small": true},
+  "Petworth": {"reach": 2500, "sights": ["Petworth House", "St Mary", "Leconfield Hall", "Petworth Cottage Museum", "Newlands House", "Sacred Heart", "Town Hall", "Angel"], "small": true},
+  "Lyndhurst": {"reach": 2500, "sights": ["St Michael", "New Forest Heritage Centre", "New Forest Centre", "Queen's House", "Verderers", "Crown", "Lyndhurst Community", "Foxlease", "Bolton's Bench"], "small": true},
+  "Esher": {"reach": 3000, "sights": ["Sandown Park", "St George", "Claremont", "Christ Church", "Waynflete", "Wayneflete Tower", "Civic Centre", "Everyman", "The Bear"]},
+  "Chertsey": {"reach": 3000, "sights": ["Chertsey Museum", "St Peter", "Chertsey Bridge", "Botleys", "Hardwick", "The Crown", "Chertsey Hall", "Abbeyfields", "Chertsey"]},
+  "Oxted": {"reach": 3000, "sights": ["Everyman", "St Mary", "Titsey", "All Saints", "Oxted School", "The Old Bell", "Master Park", "Community Hall", "Oxted"]},
+  "Caterham": {"reach": 3000, "sights": ["Soper Hall", "St Mary", "St Lawrence", "East Surrey Museum", "Miller Centre", "Church Walk", "St John", "Caterham School", "Caterham"]},
+  "New Milton": {"reach": 3000, "sights": ["New Milton Water Tower", "Water Tower", "Forest Arts Centre", "St Mary Magdalene", "Chewton Glen", "Sammy Miller", "Memorial Centre", "Durlston Court", "New Milton"]},
+  "Crowborough": {"reach": 3000, "sights": ["All Saints", "Crowborough Community", "The Broadway", "Beacon Academy", "Crowborough Cross", "St John", "Windlesham Manor", "Pine Grove", "Crowborough"]},
+  "Newhaven": {"reach": 3000, "sights": ["Newhaven Fort", "St Michael", "Newhaven Museum", "Paradise Park", "Hillcrest", "Ferry Terminal", "Newhaven Town", "Bridge Hotel", "Newhaven"]}
 }
