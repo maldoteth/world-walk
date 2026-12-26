@@ -1,0 +1,135 @@
+{
+  "id": "gb/winchelsea",
+  "name": "Winchelsea",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Winchelsea",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Winchelsea",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Winchelsea",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Winchelsea",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Winchelsea",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Winchelsea",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Winchelsea",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Winchelsea",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Winchelsea",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Winchelsea",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Winchelsea",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Winchelsea",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Winchelsea",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Winchelsea",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Winchelsea",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Winchelsea",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Winchelsea",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Winchelsea",
+      "region": "England"
+    },
+    "th": {
+      "name": "Winchelsea",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.92438,
+    0.70862
+  ],
+  "reach": 3000,
+  "population": 600,
+  "populationSource": "https://www.wikidata.org/wiki/Q1026871",
+  "qualifies": "Approved in World Walk's own list of small towns. OpenCities has not been asked yet",
+  "osm": "node/21262936",
+  "wikidata": "Q1026871",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 2488,
+    "drawn": 2488,
+    "recorded": 0,
+    "floors": 12,
+    "guessed": 2476,
+    "sections": 18,
+    "bridges": 0,
+    "trees": 32266,
+    "mappedTrees": 358
+  },
+  "relief": 57,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"r14609464","name":"St Thomas the Martyr","names":{}},
+    {"id":"w121943359","name":"Strand Gate","names":{}},
+    {"id":"w121943356","name":"Pipewell Gate"},
+    {"id":"w1188945083","name":"Court Hall"},
+    {"id":"w977991743","name":"The New Gate","names":{}}
+  ]
+}
