@@ -1,6 +1,7 @@
 """Church towers and spires. The map draws a church as one outline, so its tower gets lost in the roofs. The laser scan has the shape and height of each one.
 
-python3 steeples.py ../../places/gb/dorking   adds them to a town that is already built.
+python3 steeples.py ../../places/gb/dorking            adds them to a town that is already built.
+python3 steeples.py ../../places/gb/dorking --spires   only puts spires in place of thin poles, without the scan.
 """
 import json, math, sys
 import numpy as np
@@ -9,12 +10,37 @@ from shapely.geometry import Polygon
 import survey
 
 LEAD, SHINGLE, STONE = "#83888c", "#6f665d", "#aaa08e"  # Usual colors, because no source has them church by church.
+BRICK, SANDSTONE = "#9a5a45", "#b5a07e"  # src/house.ts knows these two, and gives such a wall church windows.
 HOLY = {"church", "place_of_worship", "chapel", "cathedral", "temple", "mosque", "synagogue", "monastery", "abbey", "convent", "priory", "religious", "shrine", "crematorium"}
 ring_of = lambda row: np.reshape(row[10:], (-1, 2)) / 2
 # Towers that the map draws too narrow or leaves out, measured in the scan one by one: the middle in meters east and north of the town's center, the direction, half its width, and the heights of its walls, its parapet, the tip of its low roof and its corner pinnacles.
 TOWERS = {
     "w297282956": dict(at=(161.0, -190.7), turn=-6, half=3.4, walls=18.1, parapet=19.1, tip=20.7, corners=20.8, cap="#8a5a48"),  # St Mary, Hailsham
 }
+
+# Spires that the survey left out as mistakes, or mistook for a flat top: as above, with the tip of the spire. Heights come from what the scan did keep, from the church's own records, or from open photos beside a wall of known height. `foot` is a wider lowest stage, `pins` the height of the small spires on its corners, and `nave` a pitched roof the map drew flat.
+SPIRES = {
+    "w825472926": dict(at=(-311.0, -309.5), half=3.9, walls=15, tip=35, cover=SHINGLE),  # All Hallows, Whitchurch
+    "w574752038": dict(at=(52.0, -62.0), half=3.6, walls=12, tip=29, cover=SHINGLE),  # St Mary, Billingshurst
+    "w305141239": dict(at=(-2477.5, 1064.0), half=3.3, walls=21.5, tip=41.5, cover=STONE),  # Holy Trinity, Hurstpierpoint
+    "w122748316": dict(at=(-117.0, -361.7), half=4.3, walls=17, tip=44, cover=SHINGLE),  # St Mary, Horsham
+    "w370731945": dict(at=(-114.5, 68.5), half=3.3, walls=22, tip=41, cover=STONE),  # Christ Church, Esher
+    "w253017179": dict(at=(323.1, -41.6), half=3.9, walls=34, tip=53, cover="#a7a598", wall=BRICK, pins=5, foot=(4.7, 23)),  # St Saviour, Eastbourne
+    "w360740826": dict(at=(2029.4, -929.6), half=3.4, walls=33, tip=55, cover="#b3a081", wall=SANDSTONE, pins=8, nave=(18.5, 8)),  # St John, Redhill
+    "w61184262": dict(at=(-162.5, 348.1), half=2.6, walls=20, tip=37, cover="#b9a988", wall=SANDSTONE, pins=5),  # St Saviour, Guildford
+    "w693107790": dict(at=(-372.5, -15.8), half=3.8, walls=25, tip=47, cover=STONE, pins=5),  # St Thomas, Winchester
+    "w860374295": dict(at=(103.3, 246.2), half=3.4, walls=15, tip=38, cover=SHINGLE),  # St Peter and St Paul, Wadhurst
+    "w92167523": dict(at=(-611.3, -117.5), half=3.0, walls=18, tip=33, cover=SHINGLE),  # Christ Church, Winchester
+    "w98747702": dict(at=(-112.1, 153.1), half=4.0, walls=18, tip=32, cover=SHINGLE),  # St Dunstan, Mayfield
+    "w99034881": dict(at=(-3063.4, 2971.1), half=3.9, walls=20, tip=38, cover=SHINGLE),  # St Denys, Rotherfield
+}
+# Churches of red brick, as open photos show.
+RED = {"w173944252", "w360737460", "w147537172"}  # Bagshot, Windlesham and Lightwater
+# Churches that the map calls something else, because people live or work in them now.
+FORMER = {"w693107790", "w93264030", "w882340501", "w882340502"}
+# Thin turrets that really are thin: a cupola, a bell turret or a stair, not a spire.
+THIN = {"w137526152", "w512065892", "w360731795", "w878737642", "w185770316", "w392131250", "w237304639"}
+STONY = {"w204393292", "w236656141", "w149787178", "w881298084"}  # Spires of stone. The others are shingled, as most are here.
 
 
 def turned(ring):
@@ -80,6 +106,71 @@ def named(parts):
     return out
 
 
+def spired(parts):
+    """The spires in SPIRES, and one in place of every tall pole on a tower. A laser pulse seldom hits a slim spire, so the scan shows its middle and leaves out its sides."""
+    level = lambda v: round(float(v) * 2, 1)
+    byid = {}
+    # A chimney stands on something, and a church has none.
+    parts = [[*row[:5], 3, "#cfc3ac", *row[7:]] if row[9] in FORMER else row for row in parts if row[9] not in FORMER or not row[1] or row[5] == 3 and row[6] == "#cfc3ac"]
+    parts = [[*row[:6], BRICK, *row[7:]] if row[9] in RED and row[5] == 3 else row for row in parts]
+    for row in parts:
+        if row[9] and row[5] == 3:
+            byid.setdefault(row[9], []).append(row)
+    todo = {}
+    for key, rows in byid.items():
+        a, c = turned(ring_of(max(rows, key=lambda q: Polygon(ring_of(q)).area)))
+        if key in SPIRES:
+            todo[key] = dict(SPIRES[key], a=a, c=c)
+            continue
+        for pole in rows:
+            under = [q for q in rows if q[0] == pole[1] and not q[1]]
+            over = [q for q in rows if q[1] == pole[0]]
+            if key in THIN or pole[2] or len(pole) != 26 or not under or not over:
+                continue
+            tip, high = over[0][0] / 2, (over[0][0] - pole[1]) / 2
+            if high < 5.35:
+                continue
+            m, r = Polygon(ring_of(under[0])).centroid, math.sqrt(Polygon(ring_of(under[0])).area) / 2
+            # The box that fits a spire best is narrower than the tower under it.
+            half = max(r, min(0.11 * tip, r + 0.8))
+            todo[key] = dict(at=(m.x, m.y), half=half, walls=max(tip - 1.6 * high, 0.38 * tip), tip=tip, cover=STONE if key in STONY else SHINGLE, a=a, c=c)
+    out, at_once = [], {}
+    for key, t in todo.items():
+        a, c, h, m = t["a"], t["c"], t["half"], np.array(t["at"])
+        corner = math.tan(math.pi / 8)
+        square = lambda s, o=m: np.array([o + a * p * s + c * q * s for p, q in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
+        eight = lambda s, o=m: np.array([o + a * p * s + c * q * s for p, q in ((-1, -corner), (-corner, -1), (corner, -1), (1, -corner), (1, corner), (corner, 1), (-corner, 1), (-1, corner))])
+        base = byid[key][0]
+        wall = t.get("wall", base[6])
+        new = at_once[key] = []
+        part = lambda top, low, kind, rise, ring, cover=t["cover"]: new.append([level(top), level(low), kind, level(rise), 0, 3, wall, cover, base[8], key, *(level(v) for v in ring.ravel())])
+        part(t["walls"], 0, 0, 0, square(h))
+        part(t["tip"], t["walls"], 1, t["tip"] - t["walls"], eight(h * 1.03))
+        # The corners of the tower, where eight sides become four.
+        part(t["walls"] + 1.3 * h, t["walls"], 1, 1.3 * h, square(h * 1.03))
+        if "foot" in t:
+            wide, top = t["foot"]
+            part(top + wide * 1.3, 0, 1, wide * 1.3, square(wide), base[7])
+        for p, q in ((-1, -1), (1, -1), (1, 1), (-1, 1)) if "pins" in t else ():
+            spot = m + (a * p + c * q) * (h - 0.35)
+            part(t["walls"] + t["pins"] * 0.35, t["walls"] - 1, 0, 0, eight(0.55, spot))
+            part(t["walls"] + t["pins"], t["walls"] + t["pins"] * 0.35, 1, t["pins"] * 0.65, eight(0.6, spot))
+        t["under"] = Polygon(square(h + 0.5))
+    for row in parts:
+        t = todo.get(row[9]) if row[5] == 3 else None
+        if t:
+            out.extend(at_once.pop(row[9], ()))
+            old = Polygon(ring_of(row))
+            if old.intersection(t["under"]).area > 0.5 * old.area:
+                continue
+            if "wall" in t:
+                row = [*row[:6], t["wall"], *row[7:]]
+            if "nave" in t and not row[2] and old.area > 200:
+                row = [level(t["nave"][0]), 0, 3, level(t["nave"][1]), 0, *row[5:]]
+        out.append(row)
+    return out
+
+
 def capped(parts, uses):
     """Church towers that the roofs already show, with a low roof that slopes to all sides. One long slope is right for a house, but never for a tower."""
     out, n = [], 0
@@ -105,7 +196,7 @@ def add(parts, scan, half, uses, skip=()):
     keys = list(group)
     done = {row[8] for row in parts if row[5] == 3 and row[1] and row[2] in (1, 2)}  # Those that have one already.
     if not keys:
-        return named(parts), []
+        return spired(named(parts)), []
     shape = [shapely.union_all([Polygon(ring_of(r)).buffer(0.05) for r in group[k]]) for k in keys]
     walls_up = [row for row in parts if not row[1]]
     every = [Polygon(ring_of(row)) for row in walls_up]
@@ -174,15 +265,18 @@ def add(parts, scan, half, uses, skip=()):
             row = [level(roof), 0, *(row[2:5] if rise else (0, 0, 0)), *row[5:]]
             row[3] = rise
         out.append(row)
-    return named(out + more), found
+    return spired(named(out + more)), found
 
 
 if __name__ == "__main__":
     folder = sys.argv[1]
     scene, place = json.load(open(f"{folder}/scene.json")), json.load(open(f"{folder}/place.json"))
-    half, scan = survey.grids(place["center"], place["reach"])
     names = json.load(open(f"{folder}/facts.json"))
-    scene["parts"], found = add(scene["parts"], scan, half, names)
+    if "--spires" in sys.argv:
+        scene["parts"], found = spired(scene["parts"]), []
+    else:
+        half, scan = survey.grids(place["center"], place["reach"])
+        scene["parts"], found = add(scene["parts"], scan, half, names)
     for f in found:
         print(names.get(f[0], {}).get("name", ""), *f)
     if "--look" not in sys.argv:

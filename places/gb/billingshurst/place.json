@@ -1,0 +1,183 @@
+{
+  "id": "gb/billingshurst",
+  "name": "Billingshurst",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Billingshurst",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Billingshurst",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Billingshurst",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Billingshurst",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Billingshurst",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Billingshurst",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Billingshurst",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "빌링스허스트",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Billingshurst",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Billingshurst",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Billingshurst",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Billingshurst",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Billingshurst",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Billingshurst",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Billingshurst",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Billingshurst",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Billingshurst",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Billingshurst",
+      "region": "England"
+    },
+    "th": {
+      "name": "Billingshurst",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.02291,
+    -0.45158
+  ],
+  "reach": 3000,
+  "population": null,
+  "populationSource": null,
+  "qualifies": "Approved in World Walk's own list of small towns. OpenCities has not been asked yet",
+  "osm": "node/232422172",
+  "wikidata": null,
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 2787,
+    "drawn": 4515,
+    "sections": 13512,
+    "bridges": 0,
+    "trees": 90000,
+    "mappedTrees": 624,
+    "measured": 4274,
+    "notMeasured": 241,
+    "scanned": 1728,
+    "chimneys": 4217,
+    "guessed": 241
+  },
+  "relief": 56,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Copernicus Sentinel-2",
+      "license": "Copernicus Sentinel data terms",
+      "url": "https://dataspace.copernicus.eu",
+      "used": "Colors of the ground. Contains modified Copernicus Sentinel data 2022 and 2023"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w574752038",
+      "name": "St Mary's Church",
+      "names": {}
+    },
+    {
+      "id": "w1122072696",
+      "name": "Billingshurst Unitarian Chapel",
+      "names": {}
+    },
+    {
+      "id": "w1039676731",
+      "name": "The Blue Idol",
+      "names": {}
+    },
+    {
+      "id": "w1122072685",
+      "name": "The Six Bells",
+      "names": {}
+    },
+    {
+      "id": "w1310802864",
+      "name": "Billingshurst Station",
+      "names": {}
+    }
+  ],
+  "walk": {
+    "at": [
+      51.024153,
+      -0.450657
+    ],
+    "facing": 294
+  },
+  "view": {
+    "at": [
+      51.021884,
+      -0.451488
+    ],
+    "facing": 40.0,
+    "distance": 150.0,
+    "rise": 0.3
+  }
+}

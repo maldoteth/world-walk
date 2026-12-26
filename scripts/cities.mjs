@@ -9,6 +9,8 @@ import { colors } from "./colors.mjs";
 import { fronts } from "./fronts.mjs";
 import { lawns } from "./gardens.mjs";
 import { greens } from "./greens.mjs";
+import { sheds } from "./sheds.mjs";
+import { terraces } from "./terraces.mjs";
 import { unseen } from "./unseen.mjs";
 import { verge } from "./verge.mjs";
 
@@ -29,6 +31,8 @@ for (const country of dirs(own)) for (const name of dirs(join(own, country))) {
   cpSync(join(own, country, name), to, { recursive: true });
   verge(to);
   colors(to);
+  sheds(to);
+  terraces(to);
   unseen(to);
   fronts(to, await lawns(to, JSON.parse(readFileSync(join(to, "place.json"), "utf8"))));
   await greens(to);

@@ -1,0 +1,192 @@
+{
+  "id": "gb/hartley-wintney",
+  "name": "Hartley Wintney",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Hartley Wintney",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Hartley Wintney",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Hartley Wintney",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Hartley Wintney",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Hartley Wintney",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Hartley Wintney",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Hartley Wintney",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Hartley Wintney",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Hartley Wintney",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Hartley Wintney",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Hartley Wintney",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Hartley Wintney",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Hartley Wintney",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Hartley Wintney",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Hartley Wintney",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Hartley Wintney",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Hartley Wintney",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Hartley Wintney",
+      "region": "England"
+    },
+    "th": {
+      "name": "Hartley Wintney",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.30615,
+    -0.89971
+  ],
+  "reach": 3000,
+  "population": 5925,
+  "populationSource": "https://www.wikidata.org/wiki/Q2174493",
+  "qualifies": "Hartley Wintney has about 5,925 people.",
+  "osm": "relation/3743080",
+  "wikidata": "Q2174493",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 3429,
+    "drawn": 4176,
+    "sections": 14914,
+    "bridges": 22,
+    "trees": 90000,
+    "mappedTrees": 4601,
+    "measured": 4123,
+    "notMeasured": 53,
+    "scanned": 747,
+    "chimneys": 5912,
+    "guessed": 53
+  },
+  "relief": 42,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Hampshire County Council, aerial photography 2013",
+      "license": "OGL-UK-3.0",
+      "url": "https://wiki.openstreetmap.org/wiki/Hampshire",
+      "used": "Photos of the ground and roof colors"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w110571049",
+      "name": "Bramshill House",
+      "names": {
+        "fr": "Bramshill",
+        "de": "Bramshill House",
+        "it": "Bramshill House",
+        "ar": "بيت برامشيل"
+      }
+    },
+    {
+      "id": "w110571053",
+      "name": "St Mary's Church",
+      "names": {
+        "ja": "セント・メアリー教会",
+        "de": "St Mary's Church, Hartley Wintney",
+        "hi": "सेंट मेरी चर्च, हार्टली विंटनी"
+      }
+    },
+    {
+      "id": "w93526733",
+      "name": "St John's Church",
+      "names": {}
+    },
+    {
+      "id": "w186288016",
+      "name": "West Green House",
+      "names": {}
+    },
+    {
+      "id": "w107281812",
+      "name": "Victoria Hall",
+      "names": {}
+    }
+  ],
+  "walk": {
+    "at": [
+      51.306637,
+      -0.899255
+    ],
+    "facing": 224
+  },
+  "view": {
+    "at": [
+      51.306443,
+      -0.899554
+    ],
+    "facing": 224,
+    "distance": 360,
+    "rise": 0.4
+  }
+}

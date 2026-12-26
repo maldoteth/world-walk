@@ -1,0 +1,183 @@
+{
+  "id": "gb/whitchurch",
+  "name": "Whitchurch",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Whitchurch",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Whitchurch",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Whitchurch",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Whitchurch",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Whitchurch",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Whitchurch",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Whitchurch",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Whitchurch",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Whitchurch",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Whitchurch",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Whitchurch",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Whitchurch",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Whitchurch",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Whitchurch",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Whitchurch",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Whitchurch",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Whitchurch",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Whitchurch",
+      "region": "England"
+    },
+    "th": {
+      "name": "Whitchurch",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.22989,
+    -1.33844
+  ],
+  "reach": 3000,
+  "population": 5521,
+  "populationSource": "https://www.openstreetmap.org/relation/3818893",
+  "qualifies": "Whitchurch has about 5,521 people.",
+  "osm": "relation/3818893",
+  "wikidata": "Q632258",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 1721,
+    "drawn": 2150,
+    "sections": 9354,
+    "bridges": 21,
+    "trees": 66317,
+    "mappedTrees": 154,
+    "measured": 2082,
+    "notMeasured": 68,
+    "scanned": 429,
+    "chimneys": 2298,
+    "guessed": 68
+  },
+  "relief": 65,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Hampshire County Council, aerial photography 2013",
+      "license": "OGL-UK-3.0",
+      "url": "https://wiki.openstreetmap.org/wiki/Hampshire",
+      "used": "Photos of the ground and roof colors"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w502102951",
+      "name": "Whitchurch Silk Mill",
+      "names": {}
+    },
+    {
+      "id": "w825472926",
+      "name": "All Hallows Church",
+      "names": {}
+    },
+    {
+      "id": "w98067089",
+      "name": "Town Mill",
+      "names": {}
+    },
+    {
+      "id": "w559396524",
+      "name": "St Andrew's Church, Hurstbourne Priors",
+      "names": {}
+    },
+    {
+      "id": "w420571197",
+      "name": "St Nicholas' Church, Freefolk",
+      "names": {}
+    }
+  ],
+  "walk": {
+    "at": [
+      51.230181,
+      -1.338634
+    ],
+    "facing": 241
+  },
+  "view": {
+    "at": [
+      51.227579,
+      -1.339463
+    ],
+    "facing": 20.0,
+    "distance": 200.0,
+    "rise": 0.45
+  }
+}

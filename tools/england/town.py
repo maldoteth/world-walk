@@ -197,6 +197,9 @@ def height(row, x, y):
 # Walls that the map has no color for, where a listing or an openly licensed photo shows it. A second value is how the wall looks: 3 is plain, 5 is a house.
 KNOWN = {
     "r1612834": ("#b3a184",),  # Sackville College, sandstone
+    "w122223511": ("#a5987a",),  # Beside Parham House, sandstone
+    "w122223510": ("#a5987a",),  # Beside Parham House, sandstone
+    "w926576585": ("#a5987a",),  # Beside Parham House, sandstone
     "w130594434": ("#e9e3d2",),  # Old College, Sandhurst: painted stucco
     "w375731974": ("#b3a284", 5),  # The abbot's house of Battle Abbey, sandstone
     "w853698680": ("#b3a184",),  # The older wing beside Petworth House, sandstone
@@ -383,7 +386,7 @@ WALLS = [
 # Typical roofs where there is no photo: clay tiles, slates and brown concrete tiles, and felt, gravel or metal on flat ones.
 TILES = [(0.40, ["#8f5c49", "#99654f", "#84574a", "#a06d56"]), (0.36, ["#666a70", "#70737a", "#5e6268"]), (0.24, ["#7d6a5c", "#86725f", "#716358"])]
 # Old towns of the Weald, where clay tiles were made nearby and most roofs still have them.
-CLAY = {"rye", "midhurst", "petworth", "battle", "pulborough", "forest-row"}
+CLAY = {"rye", "midhurst", "petworth", "battle", "pulborough", "forest-row", "wadhurst", "mayfield", "robertsbridge"}
 CLAYS = [(0.80, TILES[0][1]), (0.10, TILES[1][1]), (0.10, TILES[2][1])]
 LEVEL = ["#a8a49c", "#96938d", "#b7b3aa", "#8a8782"]
 

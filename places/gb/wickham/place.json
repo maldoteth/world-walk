@@ -1,0 +1,188 @@
+{
+  "id": "gb/wickham",
+  "name": "Wickham",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Wickham",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Wickham",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Wickham",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Wickham",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Wickham",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Wickham",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Wickham",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Wickham",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Wickham",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Wickham",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Wickham",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Wickham",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Wickham",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Wickham",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Wickham",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Wickham",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Wickham",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Wickham",
+      "region": "England"
+    },
+    "th": {
+      "name": "Wickham",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.9003,
+    -1.1873
+  ],
+  "reach": 3000,
+  "population": 2173,
+  "populationSource": "https://www.wikidata.org/wiki/Q642227",
+  "qualifies": "Approved in World Walk's own list of small towns. OpenCities has not been asked yet",
+  "osm": "relation/1583895",
+  "wikidata": "Q642227",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 2565,
+    "drawn": 3211,
+    "sections": 9233,
+    "bridges": 0,
+    "trees": 90000,
+    "mappedTrees": 327,
+    "measured": 2960,
+    "notMeasured": 251,
+    "scanned": 646,
+    "chimneys": 3575,
+    "guessed": 251
+  },
+  "relief": 65,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Hampshire County Council, aerial photography 2013",
+      "license": "OGL-UK-3.0",
+      "url": "https://wiki.openstreetmap.org/wiki/Hampshire",
+      "used": "Photos of the ground and roof colors"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w152617307",
+      "name": "St Nicholas' Church",
+      "names": {}
+    },
+    {
+      "id": "w314828808",
+      "name": "Chesapeake Mill",
+      "names": {
+        "zh": "切萨皮克磨坊",
+        "fr": "Moulin à eau de Chesapeake Mill",
+        "pl": "Chesapeake Mill",
+        "id": "Kilang Chesapeake"
+      }
+    },
+    {
+      "id": "w314194877",
+      "name": "Old House Hotel",
+      "names": {}
+    },
+    {
+      "id": "w315380463",
+      "name": "Shedfield Church",
+      "names": {}
+    },
+    {
+      "id": "w1316624269",
+      "name": "Rookesbury Hall",
+      "names": {}
+    }
+  ],
+  "walk": {
+    "at": [
+      50.899535,
+      -1.188115
+    ],
+    "facing": 135
+  },
+  "view": {
+    "at": [
+      50.900361,
+      -1.189424
+    ],
+    "facing": 135.0,
+    "distance": 260.0,
+    "rise": 0.42
+  }
+}

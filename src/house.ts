@@ -30,11 +30,13 @@ export function houseWalls(outline: THREE.Vector2[], upTo: (p: THREE.Vector2) =>
     if (len < 0.01) return;
     const n = [(b.y - a.y) / len, 0, (b.x - a.x) / len], ha = upTo(a), hb = upTo(b);
     const g = ground((a.x + b.x) / 2, -(a.y + b.y) / 2) - foot;
-    const kind: number = quiet ? QUIET : big ? (len < 1.7 ? PLAIN : floor > HALL && eaves - g < LOW ? SHED : OFFICE) : len < 1.7 || base ? BLANK : shop && len > 3 ? SHOP : Math.max(ha, hb) > eaves + 0.3 ? GABLE : 0;
+    // A wall that ends under a roof's sloping side is pointed. One that is about level is a front or back like any other, up to its own top.
+    const level = len > 7 && Math.abs(ha - hb) < 0.12 * len, top = level ? Math.max(eaves, Math.min(ha, hb)) : eaves, pointed = !level && Math.max(ha, hb) > eaves + 0.3;
+    const kind: number = quiet ? QUIET : big ? (len < 1.7 ? PLAIN : floor > HALL && eaves - g < LOW ? SHED : OFFICE) : len < 1.7 || base ? BLANK : shop && len > 3 ? SHOP : pointed ? GABLE : 0;
     let from = kind + ((i * 40) % 800), to = from + Math.max(1, Math.round(len / BAY));
     if (faced && kind < BLANK) {
       // 1 along the front, -1 along the back.
-      const same = front ? ((b.x - a.x) * front.x + (b.y - a.y) * front.y) / len : -1, street = front !== null && (same > 0.94 || (corner && same > -0.5)), pointed = Math.max(ha, hb) > eaves + 0.3;
+      const same = front ? ((b.x - a.x) * front.x + (b.y - a.y) * front.y) / len : -1, street = front !== null && (same > 0.94 || (corner && same > -0.5));
       const own = Math.abs(Math.sin(a.x * 12.9898 + a.y * 78.233) * 43758.5453) % 1, bays = to - from;
       if (street && shop && len > 3) { from = SHOP + 40 * (1 + Math.floor(own * 18)); to = from + 2 * Math.max(1, Math.round(len / 5)); }
       else {
@@ -43,7 +45,7 @@ export function houseWalls(outline: THREE.Vector2[], upTo: (p: THREE.Vector2) =>
         to = from + bays;
       }
     }
-    about[3] = eaves - g;
+    about[3] = top - g;
     for (const [p, up, u] of [[a, base, from], [b, base, to], [b, hb, to], [a, base, from], [b, hb, to], [a, ha, from]] as const) put([p.x, p.y, up], n, u, Math.max(0.01, up - g + 10), paint);
   });
 }
@@ -141,8 +143,11 @@ export const houseWall = /* glsl */ `
     float red = paint.r - paint.b, bright = dot(paint, vec3(0.3, 0.59, 0.11));
     bool brick = red > 0.14 && bright < 0.74, smoothWall = !brick && bright > 0.74;
     // The map gives churches a pale stone. Here they are flint and rubble, with pointed windows.
-    bool church = sort > 3.5 && sort < 4.5 && !brick && bright > 0.70 && bright < 0.82;
-    if (church) { smoothWall = false; paint = mix(paint, vec3(0.62, 0.59, 0.53), 0.75); }
+    // Two wall colors stand for churches known to be brick or sandstone: see SPIRES in tools/england/steeples.py.
+    bool holy = sort > 3.5 && sort < 4.5 && min(distance(vPaint, vec3(0.604, 0.353, 0.271)), distance(vPaint, vec3(0.710, 0.627, 0.494))) < 0.015;
+    bool church = holy || sort > 3.5 && sort < 4.5 && !brick && bright > 0.70 && bright < 0.82;
+    if (holy) smoothWall = false;
+    else if (church) { smoothWall = false; paint = mix(paint, vec3(0.62, 0.59, 0.53), 0.75); }
     // Golden stone, for the few old houses that are known to have it.
     bool cut = !brick && !smoothWall && red > 0.10 && sort < 2.5;
     // Flint is for cottages. Taller gray houses are rendered.
@@ -169,14 +174,15 @@ export const houseWall = /* glsl */ `
       vec2 sheet = vec2(u * 2.0, y / 1.65), rim = min(fract(sheet), 1.0 - fract(sheet)) * vec2(1.25, 1.65);
       paint *= (0.93 + 0.1 * wear) * (1.0 + 0.05 * near * (hash(vec3(floor(sheet), seed)) - 0.5) + 0.05 * close * (grain(vec2(run, y) * 26.0) - 0.5));
       paint *= 1.0 - 0.26 * near * (1.0 - smoothstep(0.03, 0.10, px)) * (1.0 - smoothstep(0.008, 0.014 + px, min(rim.x, rim.y)));
-      paint *= 1.0 - 0.12 * smoothstep(0.55, 0.95, grain(vec2(run * 1.9, y * 0.16) + seed)) * near;
+      paint *= 1.0 - 0.12 * smoothstep(0.55, 0.95, grain(vec2(run * 1.9, y * 0.16) + seed)) * smoothstep(0.4, 0.8, grain(vec2(run * 0.17, y * 0.1 + seed))) * near;
     } else if (smoothWall) {
       // Render, in the soft colors that people paint it. It is never quite even, and rain leaves streaks.
       float shade2 = hash(vec3(seed, 5.5, 2.0));
       paint *= shade2 < 0.46 ? vec3(1.0) : shade2 < 0.64 ? vec3(1.0, 0.955, 0.87) : shade2 < 0.73 ? vec3(0.98, 0.90, 0.87) : shade2 < 0.82 ? vec3(0.86, 0.93, 0.98) : shade2 < 0.92 ? vec3(0.99, 0.94, 0.78) : vec3(0.87, 0.94, 0.87);
       paint *= 0.90 + 0.12 * wear;
       paint *= 1.0 + close * (0.09 * (grain(vec2(run, y) * 8.0 + seed) - 0.5) + 0.07 * (grain(vec2(run, y) * 34.0) - 0.5));
-      paint *= 1.0 - 0.17 * smoothstep(0.52, 0.95, grain(vec2(run * 2.3, y * 0.2) + seed)) * near * smoothstep(0.0, 1.5, y);
+      // The streaks keep to a few damp patches. All over a wall, they look like ribbed concrete.
+      paint *= 1.0 - 0.13 * smoothstep(0.55, 0.95, grain(vec2(run * 2.3, y * 0.2) + seed)) * smoothstep(0.55, 0.85, grain(vec2(run * 0.21, y * 0.12 + seed))) * near * smoothstep(0.0, 1.5, y);
       // Grooves like blocks of stone on some ground floors.
       if (!blank && y < 2.9 && tall > 7.0 && hash(vec3(seed, 6.6, 3.0)) > 0.55) { float py = fwidth(y); paint *= 1.0 - 0.16 * near * (1.0 - smoothstep(0.05, 0.14, py)) * (1.0 - smoothstep(0.008, 0.016 + py, min(fract(y / 0.41), 1.0 - fract(y / 0.41)) * 0.41)); }
       if (y < 0.42) paint *= hash(vec3(seed, 4.4, 1.0)) > 0.5 ? 0.45 : 0.86;

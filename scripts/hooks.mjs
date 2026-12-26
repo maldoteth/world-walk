@@ -54,6 +54,8 @@ export const HOOKS = {
     // Churches, barns and garages have no rows of house windows, but the same bricks and flints. Offices, schools and sheds have their own.
     ["  const tops = new Map<number, number>();", "  const ours = parts.some((p) => p[5] === 5 || p[5] === 6 || p[5] >= FACED), tops = new Map<number, number>();"],
     ["const facade = LOOKS[look] ?? likely;", "const quiet = ours && look === 3, big = ours && look === 4, facade = quiet || big || look >= FACED ? HOUSE : LOOKS[look] ?? likely;"],
+    // A tall spire is a roof, not a wall with windows.
+    ["&& facade !== FACADE.plain;\n      const side", "&& facade !== FACADE.plain && !quiet;\n      const side"],
     ["const about = [(group * 7.31) % 97,", "const about = [((group + plotOf(look) * 0.618) * 7.31) % 97,"],
     ["    let bays = single ?", "    if (facade === HOUSE) { houseWalls(outline, upTo, { eaves, base, foot, look, quiet, big, ground, about, paint: wallPaint, put }); continue; }\n    let bays = single ?"],
   ],

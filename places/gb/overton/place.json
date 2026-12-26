@@ -1,0 +1,183 @@
+{
+  "id": "gb/overton",
+  "name": "Overton",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Overton",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Overton",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Overton",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Overton",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Overton",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Overton",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Overton",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Overton",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Overton",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Overton",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Overton",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Overton",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Overton",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "أوفرتون",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Overton",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Overton",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Overton",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Overton",
+      "region": "England"
+    },
+    "th": {
+      "name": "Overton",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.24442,
+    -1.26449
+  ],
+  "reach": 3000,
+  "population": 46665,
+  "populationSource": "https://www.openstreetmap.org/relation/3815554",
+  "qualifies": "Overton has about 46,665 people.",
+  "osm": "relation/3815554",
+  "wikidata": "Q1854735",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 1642,
+    "drawn": 2028,
+    "sections": 8333,
+    "bridges": 0,
+    "trees": 62861,
+    "mappedTrees": 205,
+    "measured": 1855,
+    "notMeasured": 173,
+    "scanned": 386,
+    "chimneys": 1917,
+    "guessed": 173
+  },
+  "relief": 69,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Hampshire County Council, aerial photography 2013",
+      "license": "OGL-UK-3.0",
+      "url": "https://wiki.openstreetmap.org/wiki/Hampshire",
+      "used": "Photos of the ground and roof colors"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w537375284",
+      "name": "St Mary's Church",
+      "names": {}
+    },
+    {
+      "id": "w1099445711",
+      "name": "Berrydown Court",
+      "names": {}
+    },
+    {
+      "id": "w454917987",
+      "name": "Laverstoke House",
+      "names": {}
+    },
+    {
+      "id": "w537375279",
+      "name": "Holy Trinity and St Andrew's Church, Ashe",
+      "names": {}
+    },
+    {
+      "id": "w1063739606",
+      "name": "The Greyhound Inn",
+      "names": {}
+    }
+  ],
+  "walk": {
+    "at": [
+      51.24401,
+      -1.263457
+    ],
+    "facing": 267
+  },
+  "view": {
+    "at": [
+      51.243997,
+      -1.263887
+    ],
+    "facing": 267,
+    "distance": 360,
+    "rise": 0.4
+  }
+}

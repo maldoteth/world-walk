@@ -174,15 +174,17 @@ export function fronts(folder, green) {
       }
     }
     homes += next - 1;
+    // Houses that share one long, level roofline were built together, and still look alike.
+    const mean = walls.reduce((sum, p) => sum + p[0] * Math.abs(size(rings.get(p))), 0) / area / 4, uneven = Math.sqrt(walls.reduce((sum, p) => sum + (p[0] - mean) ** 2 * Math.abs(size(rings.get(p))), 0) / area / 4), alike = area > 600 && mean > 17 && uneven < 4;
     const looks = new Map(), base = c[6], town = chance(`${group}look`);
     const own = (number, b, x, y) => {
       if (looks.has(number)) return looks.get(number);
       const r = chance(`${group}/${number}`), q = chance(`${number}/${group}`), pale = PALE.includes(base);
-      let wall = !base ? base : old ? (r < (pale ? 0.5 : 0.3) ? base : r < 0.62 ? pick(BRICK, q) : r < 0.92 ? pick(PALE, q) : pick(BUFF, q)) : r < 0.84 ? base : pick(pale ? BRICK : PALE, q);
-      const own = chance(`${number}:${group}`), oak = weald ? 0.10 : 0.06, hung = oak + (weald ? 0.24 : 0), boards = hung + (eastern ? 0.16 : 0), finish = !old || !base ? PLAIN : own < oak ? OAK : own < hung ? HUNG : own < boards ? BOARDS : PLAIN;
+      let wall = !base || alike ? base : old ? (r < (pale ? 0.5 : 0.3) ? base : r < 0.62 ? pick(BRICK, q) : r < 0.92 ? pick(PALE, q) : pick(BUFF, q)) : r < 0.84 ? base : pick(pale ? BRICK : PALE, q);
+      const own = chance(`${number}:${group}`), oak = weald ? 0.10 : 0.06, hung = oak + (weald ? 0.24 : 0), boards = hung + (eastern ? 0.16 : 0), finish = !old || !base || alike ? PLAIN : own < oak ? OAK : own < hung ? HUNG : own < boards ? BOARDS : PLAIN;
       if (finish === OAK || finish === BOARDS) wall = pick(PALE, q);
       else if (finish === HUNG && !PALE.includes(wall)) wall = pick(BRICK, q);
-      else if (old && chalk && base && own > 0.86) wall = pick(FLINT, q);
+      else if (old && chalk && base && !alike && own > 0.86) wall = pick(FLINT, q);
       const shop = c[5] === SHOP && (near.at(x, y).some((s) => Math.abs((s[0] - x) * b.way[0] + (s[1] - y) * b.way[1]) < wide * 0.55 && Math.hypot(s[0] - x, s[1] - y) < 24) || (old && Math.hypot(x, y) < 460 && town < 0.8 && q < 0.45));
       const look = { wall, shop, finish, door: null, shade: 1 + (chance(`${number}roof${group}`) - 0.5) * (old ? 0.24 : 0.08) };
       looks.set(number, look);

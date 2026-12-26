@@ -1,0 +1,188 @@
+{
+  "id": "gb/shere",
+  "name": "Shere",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Shere",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Shere",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Shere",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Shere",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Shere",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Shere",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Shere",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Shere",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Shere",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Shere",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Shere",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Shere",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Shere",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Shere",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Shere",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Shere",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Shere",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Shere",
+      "region": "England"
+    },
+    "th": {
+      "name": "Shere",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.21925,
+    -0.46477
+  ],
+  "reach": 3000,
+  "population": 3771,
+  "populationSource": "https://www.wikidata.org/wiki/Q2188542",
+  "qualifies": "Approved in World Walk's own list of small towns. OpenCities has not been asked yet",
+  "osm": "relation/3006930",
+  "wikidata": "Q2188542",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 3184,
+    "drawn": 3393,
+    "sections": 8976,
+    "bridges": 0,
+    "trees": 90000,
+    "mappedTrees": 134,
+    "measured": 3213,
+    "notMeasured": 180,
+    "scanned": 209,
+    "chimneys": 3812,
+    "guessed": 180
+  },
+  "relief": 142,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Surrey County Council, Surrey Air Survey",
+      "license": "ODbL-1.0",
+      "url": "https://wiki.openstreetmap.org/wiki/Surrey_Air_Survey",
+      "used": "Photos of the ground and roof colors"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w470848054",
+      "name": "St James' Church",
+      "names": {}
+    },
+    {
+      "id": "w26157829",
+      "name": "Albury Park",
+      "names": {
+        "zh": "奧爾伯里公園",
+        "ja": "オルベリー・パーク"
+      }
+    },
+    {
+      "id": "w128619590",
+      "name": "St Peter and St Paul's Church, Albury Park",
+      "names": {
+        "hi": "पुराना सेंट पीटर एंड सेंट पॉल्स गिरजाघर, एल्बरी"
+      }
+    },
+    {
+      "id": "w26157823",
+      "name": "Apostles' Chapel",
+      "names": {}
+    },
+    {
+      "id": "w523401631",
+      "name": "Gomshall Mill",
+      "names": {}
+    }
+  ],
+  "walk": {
+    "at": [
+      51.219814,
+      -0.464654
+    ],
+    "facing": 19
+  },
+  "view": {
+    "at": [
+      51.218302,
+      -0.463506
+    ],
+    "facing": 20.0,
+    "distance": 200.0,
+    "rise": 0.45
+  }
+}

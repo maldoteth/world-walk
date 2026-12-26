@@ -1,0 +1,183 @@
+{
+  "id": "gb/henfield",
+  "name": "Henfield",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Henfield",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Henfield",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Henfield",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Henfield",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Henfield",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Henfield",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Henfield",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "헨필드",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Henfield",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Henfield",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Henfield",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Henfield",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Henfield",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Henfield",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Henfield",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Henfield",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Henfield",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Henfield",
+      "region": "England"
+    },
+    "th": {
+      "name": "Henfield",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.93074,
+    -0.27499
+  ],
+  "reach": 3000,
+  "population": 6186,
+  "populationSource": "https://www.wikidata.org/wiki/Q847159",
+  "qualifies": "Henfield has about 6,186 people.",
+  "osm": "relation/2934411",
+  "wikidata": "Q847159",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 4651,
+    "drawn": 4915,
+    "sections": 15496,
+    "bridges": 1,
+    "trees": 66260,
+    "mappedTrees": 817,
+    "measured": 4751,
+    "notMeasured": 164,
+    "scanned": 264,
+    "chimneys": 4175,
+    "guessed": 164
+  },
+  "relief": 34,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Copernicus Sentinel-2",
+      "license": "Copernicus Sentinel data terms",
+      "url": "https://dataspace.copernicus.eu",
+      "used": "Colors of the ground. Contains modified Copernicus Sentinel data 2022 and 2023"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w617398692",
+      "name": "St Peter's Church",
+      "names": {}
+    },
+    {
+      "id": "w990932570",
+      "name": "Woods Mill",
+      "names": {}
+    },
+    {
+      "id": "w365766090",
+      "name": "Shermanbury Place",
+      "names": {}
+    },
+    {
+      "id": "w795662712",
+      "name": "St Peter's Church, Woodmancote",
+      "names": {}
+    },
+    {
+      "id": "w555009095",
+      "name": "The White Hart",
+      "names": {}
+    }
+  ],
+  "walk": {
+    "at": [
+      50.93068,
+      -0.272308
+    ],
+    "facing": 186
+  },
+  "view": {
+    "at": [
+      50.930413,
+      -0.272354
+    ],
+    "facing": 186,
+    "distance": 360,
+    "rise": 0.4
+  }
+}

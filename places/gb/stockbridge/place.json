@@ -1,0 +1,183 @@
+{
+  "id": "gb/stockbridge",
+  "name": "Stockbridge",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Stockbridge",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Stockbridge",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Stockbridge",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Stockbridge",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Stockbridge",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Stockbridge",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Stockbridge",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Stockbridge",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Stockbridge",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Stockbridge",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Stockbridge",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Stockbridge",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Stockbridge",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Stockbridge",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Stockbridge",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Stockbridge",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Stockbridge",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Stockbridge",
+      "region": "England"
+    },
+    "th": {
+      "name": "Stockbridge",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.11408,
+    -1.49298
+  ],
+  "reach": 3000,
+  "population": 759,
+  "populationSource": "https://www.openstreetmap.org/relation/3902283",
+  "qualifies": "Approved in World Walk's own list of small towns. OpenCities has not been asked yet",
+  "osm": "relation/3902283",
+  "wikidata": "Q547492",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 786,
+    "drawn": 1008,
+    "sections": 3879,
+    "bridges": 0,
+    "trees": 64591,
+    "mappedTrees": 148,
+    "measured": 942,
+    "notMeasured": 66,
+    "scanned": 222,
+    "chimneys": 1273,
+    "guessed": 66
+  },
+  "relief": 92,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Hampshire County Council, aerial photography 2013",
+      "license": "OGL-UK-3.0",
+      "url": "https://wiki.openstreetmap.org/wiki/Hampshire",
+      "used": "Photos of the ground and roof colors"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "r12888151",
+      "name": "Marsh Court",
+      "names": {}
+    },
+    {
+      "id": "w564008164",
+      "name": "The Grosvenor",
+      "names": {}
+    },
+    {
+      "id": "w415660645",
+      "name": "Stockbridge Town Hall",
+      "names": {}
+    },
+    {
+      "id": "w564008155",
+      "name": "Old St Peter's Church",
+      "names": {}
+    },
+    {
+      "id": "w915968109",
+      "name": "Houghton Lodge",
+      "names": {}
+    }
+  ],
+  "walk": {
+    "at": [
+      51.11401,
+      -1.491519
+    ],
+    "facing": 280
+  },
+  "view": {
+    "at": [
+      51.113776,
+      -1.489405
+    ],
+    "facing": 280.0,
+    "distance": 300.0,
+    "rise": 0.42
+  }
+}
