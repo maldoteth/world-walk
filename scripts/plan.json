@@ -10,5 +10,17 @@
   "Chichester": {"reach": 3000, "sights": ["Chichester Cathedral", "Chichester Cross", "Market Cross", "Festival Theatre", "Pallant House", "Novium", "Council House", "Butter Market"]},
   "Eastbourne": {"reach": 4000, "sights": ["Eastbourne Pier", "Towner", "Congress Theatre", "Grand Hotel", "Winter Garden", "Bandstand", "Redoubt", "Wish Tower"]},
   "Hastings": {"reach": 4000, "sights": ["Hastings Castle", "Hastings Pier", "Hastings Contemporary", "White Rock Theatre", "St Clement", "Fishermen", "Shipwreck", "Marine Court"]},
-  "Worthing": {"reach": 4000, "sights": ["Worthing Pier", "Dome Cinema", "Worthing Museum", "Connaught Theatre", "Pavilion Theatre", "Town Hall", "Bayside", "Beach House"]}
+  "Worthing": {"reach": 4000, "sights": ["Worthing Pier", "Dome Cinema", "Worthing Museum", "Connaught Theatre", "Pavilion Theatre", "Town Hall", "Bayside", "Beach House"]},
+  "Crawley": {"reach": 4500, "sights": ["The Hawth", "County Mall", "St John the Baptist", "Crawley Museum", "Broadfield Stadium", "Ifield"]},
+  "Horsham": {"reach": 3500, "sights": ["Horsham Museum", "The Capitol", "St Mary", "Christ's Hospital", "Town Hall", "Swan Walk"]},
+  "Reigate": {"reach": 3500, "sights": ["Reigate Priory", "Old Town Hall", "St Mary", "Reigate Windmill", "Reigate Grammar", "The Harlequin"]},
+  "Epsom": {"reach": 3500, "sights": ["Epsom Downs", "Grandstand", "Epsom Playhouse", "Clock Tower", "St Martin", "Ebbisham", "Durdans"]},
+  "Camberley": {"reach": 3500, "sights": ["Royal Military Academy", "Old College", "New College", "Camberley Theatre", "Staff College", "St Michael", "The Square"]},
+  "Aldershot": {"reach": 3500, "sights": ["Aldershot Military Museum", "Princes Hall", "Royal Garrison Church", "Cathedral of St Michael", "Recreation Ground", "Observatory"]},
+  "Farnborough": {"reach": 3500, "sights": ["Farnborough Abbey", "St Michael", "Air Sciences", "Empress", "Airship", "Farnborough Hill", "Farnborough International"]},
+  "Fareham": {"reach": 3500, "sights": ["Westbury Manor", "Ferneham Hall", "Cams Hall", "St Peter and St Paul", "Holy Trinity", "Fareham Live"]},
+  "Gosport": {"reach": 3500, "sights": ["Submarine Museum", "Explosion", "Holy Trinity", "Fort Brockhurst", "Royal Hospital Haslar", "Discovery Centre"]},
+  "Andover": {"reach": 3500, "sights": ["St Mary", "Guildhall", "Museum of the Iron Age", "The Lights", "Andover Museum", "Chantry"]},
+  "Bognor Regis": {"reach": 3500, "sights": ["Butlin", "Regis Centre", "Picturedrome", "Hotham Park House", "Royal Norfolk", "St John"]},
+  "Lewes": {"reach": 3000, "sights": ["Lewes Castle", "Anne of Cleves", "Harvey", "Southover Grange", "Town Hall", "Depot", "Crown Court", "St Michael"]}
 }
