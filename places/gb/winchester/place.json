@@ -92,17 +92,23 @@
   "maintainers": [
     "maldoteth"
   ],
-  "photos": null,
+  "photos": [
+    700,
+    1610,
+    3675
+  ],
   "counts": {
     "mapped": 9106,
-    "drawn": 9106,
-    "recorded": 1,
-    "floors": 106,
-    "guessed": 8999,
-    "sections": 85,
+    "drawn": 12734,
+    "sections": 44080,
     "bridges": 62,
-    "trees": 51360,
-    "mappedTrees": 529
+    "trees": 90000,
+    "mappedTrees": 529,
+    "measured": 12546,
+    "notMeasured": 187,
+    "scanned": 3627,
+    "chimneys": 19967,
+    "guessed": 187
   },
   "relief": 110,
   "built": "2026-12-26",
@@ -115,26 +121,77 @@
       "used": "Buildings, streets, water, parks"
     },
     {
-      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
-      "license": "Various open licenses",
-      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
-      "used": "Ground heights"
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Hampshire County Council, aerial photography 2013",
+      "license": "OGL-UK-3.0",
+      "url": "https://wiki.openstreetmap.org/wiki/Hampshire",
+      "used": "Photos of the ground and roof colors"
     }
   ],
   "landmarks": [
-    {"id":"w41766672","name":"Winchester Cathedral","names":{"zh":"温彻斯特座堂","es":"Catedral de Winchester","fr":"Cathédrale de Winchester","ja":"ウィンチェスター大聖堂","de":"Kathedrale von Winchester","pt":"Catedral de Winchester","it":"Cattedrale di Winchester","ko":"윈체스터 대성당","hi":"विंचेस्टर कैथेड्रल","pl":"Katedra w Winchester","ru":"Уинчестерский собор","he":"קתדרלת וינצ'סטר","fi":"Winchesterin tuomiokirkko","tr":"Winchester Katedrali"}},
-    {"id":"w101101053","name":"The Great Hall","names":{"tr":"Winchester Kalesi"}},
-    {"id":"w1282015509","name":"Winchester College Chapel","names":{}},
-    {"id":"w100098771","name":"Hospital of St Cross","names":{}},
-    {"id":"w374179295","name":"City Mill","names":{}}
+    {
+      "id": "w41766672",
+      "name": "Winchester Cathedral",
+      "names": {
+        "zh": "温彻斯特座堂",
+        "es": "Catedral de Winchester",
+        "fr": "Cathédrale de Winchester",
+        "ja": "ウィンチェスター大聖堂",
+        "de": "Kathedrale von Winchester",
+        "pt": "Catedral de Winchester",
+        "it": "Cattedrale di Winchester",
+        "ko": "윈체스터 대성당",
+        "hi": "विंचेस्टर कैथेड्रल",
+        "pl": "Katedra w Winchester",
+        "ru": "Уинчестерский собор",
+        "he": "קתדרלת וינצ'סטר",
+        "fi": "Winchesterin tuomiokirkko",
+        "tr": "Winchester Katedrali"
+      }
+    },
+    {
+      "id": "w101101053",
+      "name": "The Great Hall",
+      "names": {
+        "tr": "Winchester Kalesi"
+      }
+    },
+    {
+      "id": "w1282015509",
+      "name": "Winchester College Chapel",
+      "names": {}
+    },
+    {
+      "id": "w100098771",
+      "name": "Hospital of St Cross",
+      "names": {}
+    },
+    {
+      "id": "w374179295",
+      "name": "City Mill",
+      "names": {}
+    }
   ],
   "view": {
     "at": [
-      51.0607,
-      -1.3131
+      51.06074,
+      -1.31327
     ],
-    "facing": 130,
-    "distance": 420,
-    "rise": 0.32
+    "facing": 62,
+    "distance": 330,
+    "rise": 0.38
+  },
+  "walk": {
+    "at": [
+      51.06103,
+      -1.31489
+    ],
+    "facing": 107,
+    "rise": -0.05
   }
 }

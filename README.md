@@ -29,6 +29,7 @@ The rooms people meet in are a Cloudflare Worker in `rooms/`. Run it with `npx w
 
 - [OpenCities](https://github.com/william-wei-zhu/opencities), MIT. City data under the [ODbL](https://opendatacommons.org/licenses/odbl/).
 - Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL. Tiles by [OpenFreeMap](https://openfreemap.org) © [OpenMapTiles](https://openmaptiles.org).
+- Roofs, chimneys, trees and ground in our English towns from the Environment Agency's [National LIDAR Programme](https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme), and photos from above by Hampshire County Council. Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). `tools/england` turns them into a town.
 - Heights from [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) by Mapzen, with their [sources](https://github.com/tilezen/joerd/blob/master/docs/attribution.md).
 - Characters and movement from [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox), MIT.
 - Search by [Photon](https://photon.komoot.io), with [Open-Meteo](https://open-meteo.com) and [Wikipedia](https://www.wikipedia.org) as backup.

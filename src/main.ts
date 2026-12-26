@@ -280,4 +280,4 @@ async function main() {
   go.disabled = false; go.textContent = "Start walking";
 }
 main().catch((e) => { console.error(e); $("go").textContent = "This didn't load"; toast(/3D/.test(String(e)) ? "This browser can't show 3D. Try turning on hardware acceleration." : "Something didn't load. Refresh to try again.", true); });
-if (import.meta.env.DEV) Object.assign(window, { walk: { status: () => roam?.status(), at: () => shown?.view.pass()?.at, walker: () => walker, crowd } });
+if (import.meta.env.DEV) Object.assign(window, { walk: { status: () => roam?.status(), at: () => shown?.view.pass()?.at, walker: () => walker, crowd, view: () => shown?.view } });

@@ -98,7 +98,7 @@ export function people(layer: HTMLElement, onTag: (p: Person) => void) {
           else { if (body.was) avatar.land(); if (pace > 0.6) avatar.play("run", pace > 30 ? 1.8 : 1.1, pace > 30 ? 0.16 : -0.1); else avatar.play("idle"); }
           body.was = air;
         }
-        avatar.step(dt, stage!.light);
+        avatar.step(dt);
       }
       up.set(x, y + 2.25, z);
       const away = up.distanceTo(eye.copy(stage!.camera.position));

@@ -1,0 +1,447 @@
+"""Rebuilds a town's roofs, heights, ground and trees from the laser scan, and its colors from the aerial photo.
+
+    python3 town.py ../../places/gb/winchester hampshire
+"""
+import json, math, os, pickle, sys, time
+from multiprocessing import Pool
+import numpy as np
+import shapely
+import shapely.affinity
+from PIL import Image
+from scipy import ndimage
+from shapely.geometry import Polygon
+import photos, survey
+from roofs import FLAT, GABLE, HIP, SLOPE, Finder, longest, rows_of
+
+STEP = 16  # Meters between the ground's heights.
+G = {}
+
+
+def outlines(scene):
+    """Every building's whole outline by its map id, in meters."""
+    own, seen, stay = {}, {}, []
+    for id, _, *r in scene["buildings"]:
+        own[id] = (Polygon(np.array(r, float).reshape(-1, 2) / 2), _)
+    for p in scene["parts"]:
+        seen.setdefault(p[9], []).append(p)
+    for id, rows in seen.items():
+        whole = shapely.union_all([Polygon(np.array(p[10:], float).reshape(-1, 2) / 2).buffer(0.05) for p in rows]).buffer(-0.05)
+        if whole.geom_type == "Polygon" and whole.area > 20:
+            own[id] = (Polygon(whole.exterior).simplify(0.1), max(p[0] for p in rows))
+        else:
+            stay += rows
+    return own, {"tints": {id: (rows[0][6], rows[0][7], rows[0][5]) for id, rows in seen.items()}, "stay": stay}
+
+
+def settle(polys):
+    """How far to move one group of touching outlines so they stand where the scan saw walls. Volunteers draw from slanted photos, so many are 1 to 3 m off."""
+    half, scan = G["half"], G["scan"]
+    whole = shapely.union_all([p if p.is_valid else p.buffer(0) for p in polys])
+    x0, y0, x1, y1 = whole.bounds
+    if max(abs(x0), abs(y0), abs(x1), abs(y1)) > half - 12:
+        return 0.0, 0.0
+    step = max(1.0, math.sqrt((x1 - x0) * (y1 - y0) / 6000))
+    X, Y = np.meshgrid(np.arange(x0 - 3, x1 + 3, step), np.arange(y0 - 3, y1 + 3, step))
+    X, Y = X.ravel(), Y.ravel()
+    inner, outer = shapely.contains_xy(whole.buffer(-0.3), X, Y), shapely.contains_xy(whole.buffer(2.2).difference(whole.buffer(0.4)), X, Y)
+    if inner.sum() < 8 or outer.sum() < 8:
+        return 0.0, 0.0
+    c0, r0 = int(x0 + half) - 10, int(half - y1) - 10
+    c1, r1 = int(x1 + half) + 11, int(half - y0) + 11
+    h = np.nan_to_num(scan["last"][r0:r1, c0:c1] - scan["ground"][r0:r1, c0:c1]).clip(0, 6)
+    h[np.nan_to_num(scan["plants"][r0:r1, c0:c1]) > 1] = 1.5  # Trees say nothing either way.
+    def score(dx, dy):
+        at = lambda k: ndimage.map_coordinates(h, [half - Y[k] - dy - r0 - 0.5, X[k] + dx + half - c0 - 0.5], order=1, mode="nearest").mean()
+        return at(inner) - at(outer) - 0.09 * math.hypot(dx, dy)
+    best = max((score(dx, dy), dx, dy) for dx in range(-4, 5) for dy in range(-4, 5) if dx * dx + dy * dy <= 17)
+    best = max([best] + [(score(best[1] + a, best[2] + b), best[1] + a, best[2] + b) for a in (-0.5, 0, 0.5) for b in (-0.5, 0, 0.5) if a or b])
+    return (best[1], best[2]) if best[0] > score(0, 0) + 0.12 else (0.0, 0.0)
+
+
+def groups(own):
+    """Outlines that touch, together."""
+    ids = list(own)
+    tree = shapely.STRtree([own[i][0] for i in ids])
+    a, b = tree.query([own[i][0].buffer(0.15) for i in ids], predicate="intersects")
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    _, label = connected_components(coo_matrix((np.ones(len(a)), (a, b)), shape=(len(ids),) * 2))
+    out = {}
+    for i, l in zip(ids, label):
+        out.setdefault(l, []).append(i)
+    return list(out.values())
+
+
+def unmapped(own):
+    """Houses that the scan saw and nobody has mapped yet: spots well above the ground that are smooth, solid and not plants, squared off along their own walls."""
+    from PIL import ImageDraw
+    half, scan = G["half"], G["scan"]
+    n = 2 * half
+    h = np.nan_to_num(scan["last"] - scan["ground"])
+    drawn = Image.new("L", (n, n))
+    pen = ImageDraw.Draw(drawn)
+    for p in own:
+        pen.polygon([(x + half, half - y) for x, y in p.buffer(1.2).exterior.coords] if p.buffer(1.2).geom_type == "Polygon" else [(0, 0), (1, 0), (0, 1)], fill=1)
+    # A roof is a plane, so its height bends little from cell to cell. A crown bends everywhere, and lets some light through to a lower echo.
+    bend = ndimage.uniform_filter(np.abs(ndimage.laplace(np.nan_to_num(scan["last"]))).clip(0, 6), 3)
+    through = ndimage.uniform_filter((np.nan_to_num(scan["first"] - scan["last"]) > 0.7).astype(np.float32), 3)
+    up = (h > 2.1) & (h < 40) & (np.nan_to_num(scan["plants"]) < 1.2) & (np.asarray(drawn) == 0)
+    solid = ndimage.binary_opening(up & (through < 0.45), np.ones((3, 3)))
+    label, count = ndimage.label(solid)
+    out = []
+    for k, box in enumerate(ndimage.find_objects(label), 1):
+        r, c = box
+        m = np.pad(label[box] == k, 3)
+        size = m.sum()
+        if size < 24 or min(r.start, c.start) < 5 or max(r.stop, c.stop) > n - 5 or np.median(bend[box][label[box] == k]) > 2.6:
+            continue
+        rr, cc = np.nonzero(m)
+        X, Y = cc + c.start - 3 + 0.5 - half, half - (rr + r.start - 3) - 0.5
+        # The turn that makes its edges sharpest is the way its walls run.
+        def tight(a):
+            u, v = X * math.cos(a) + Y * math.sin(a), Y * math.cos(a) - X * math.sin(a)
+            return np.ptp(np.quantile(u, (0.01, 0.99))) * np.ptp(np.quantile(v, (0.01, 0.99)))
+        a = min(np.radians(np.arange(0, 90, 3)), key=tight)
+        co, si = math.cos(a), math.sin(a)
+        u, v = X * co + Y * si, Y * co - X * si
+        U, V = np.meshgrid(np.arange(u.min() - 3, u.max() + 4), np.arange(v.min() - 3, v.max() + 4))
+        gx, gy = U * co - V * si, U * si + V * co
+        z = ndimage.map_coordinates(m.astype(np.float32), [half - gy - 0.5 - r.start + 3, gx + half - 0.5 - c.start + 3], order=1) > 0.5
+        z = ndimage.binary_opening(ndimage.binary_closing(z, np.ones((3, 3))), np.ones((4, 4)))
+        parts, many = ndimage.label(z)
+        for q in range(1, many + 1):
+            jj, ii = np.nonzero(parts == q)
+            if len(jj) < 24:
+                continue
+            shape = shapely.union_all(shapely.box(U[0, ii] - 0.5, V[jj, 0] - 0.5, U[0, ii] + 0.5, V[jj, 0] + 0.5))
+            if shape.geom_type != "Polygon":
+                continue
+            whole = shapely.box(*shape.bounds)
+            shape = whole if shape.area > 0.86 * whole.area else Polygon(shape.exterior).simplify(0.05)
+            if shape.area < 0.45 * whole.area and len(shape.exterior.coords) > 14:
+                continue  # Ragged, so more likely a hedge or a pile than a house.
+            ring = np.asarray(shape.exterior.coords)[:-1]
+            out.append(Polygon(np.stack([ring[:, 0] * co - ring[:, 1] * si, ring[:, 0] * si + ring[:, 1] * co], 1)))
+    return out
+
+
+def moved(ids_polys):
+    ids, polys = ids_polys
+    dx, dy = settle(polys)
+    return [(i, dx, dy) for i in ids]
+
+
+def hills(ground, half):
+    """The bare ground every few meters, as OpenCities stores it, and a reader for heights between them."""
+    across = 2 * math.ceil(half / STEP) + 1
+    at = np.linspace(-half, half, across)
+    soft = ndimage.gaussian_filter(np.nan_to_num(ground, nan=float(np.nanmedian(ground))), STEP / 4)
+    X, Y = np.meshgrid(at, at)
+    z = ndimage.map_coordinates(soft, [(Y + half - 0.5).clip(0, 2 * half - 1), (X + half - 0.5).clip(0, 2 * half - 1)], order=1)
+    low = round(float(z.min()), 1)
+    dm = np.round((z - low) * 10).astype(int).ravel()
+    return {"half": half, "across": across, "low": low, "steps": [int(dm[0]), *np.diff(dm).tolist()]}, dm.reshape(across, across) / 10
+
+
+def under(up, half, x, y):
+    """The drawn ground, on the same two triangles a cell that the viewer uses. Meters above the map's zero."""
+    n = up.shape[0]
+    cell = 2 * half / (n - 1)
+    c, r = np.clip((x + half) / cell, 0, n - 1.001), np.clip((half - y) / cell, 0, n - 1.001)
+    i, j = c.astype(int), r.astype(int)
+    u, v = c - i, r - j
+    a, b, d, e = up[j, i], up[j, i + 1], up[j + 1, i], up[j + 1, i + 1]
+    return np.where(u + v <= 1, a + (b - a) * u + (d - a) * v, e + (d - e) * (1 - u) + (b - e) * (1 - v))
+
+
+def axes(ring):
+    """The directions along and across an outline, the way the viewer picks them."""
+    d = np.roll(ring, -1, 0) - ring
+    l = np.hypot(*d.T)
+    a = d[np.argmax(l)] / l.max()
+    c = np.array([-a[1], a[0]])
+    return (c, a) if np.ptp(ring @ c) > np.ptp(ring @ a) else (a, c)
+
+
+def height(row, x, y):
+    """How high one roof is over some spots."""
+    top, rise, kind, turn, ring, _ = row
+    P, eaves = np.stack([x, y], 1), top - rise
+    if kind == FLAT:
+        return np.full(len(x), top)
+    if kind == SLOPE:
+        b = math.radians(turn)
+        down = np.array([math.sin(b), math.cos(b)])
+        t = ring @ down
+        return eaves + rise * (t.max() - P @ down) / (np.ptp(t) or 1)
+    a, c = axes(ring)
+    if kind == GABLE and turn:
+        a, c = c, a
+    v, u = ring @ c, ring @ a
+    H, L = np.ptp(v) / 2, np.ptp(u) / 2
+    t = 1 - np.abs(P @ c - (v.min() + v.max()) / 2) / H
+    if kind == HIP:
+        R = L - H if L > H * 1.4 else 0
+        t = np.minimum(t, (L - np.abs(P @ a - (u.min() + u.max()) / 2)) / (L - R))
+    return eaves + rise * t.clip(0, 1)
+
+
+def color(poly):
+    """The usual color of a roof in the photo, without its shadows."""
+    for img, half in G["photos"]:
+        x0, y0, x1, y1 = poly.bounds
+        if max(abs(x0), abs(x1), abs(y0), abs(y1)) > half:
+            continue
+        k = img.shape[0] / (2 * half)
+        c0, c1, r0, r1 = int((x0 + half) * k), int((x1 + half) * k) + 1, int((half - y1) * k), int((half - y0) * k) + 1
+        X, Y = np.meshgrid((np.arange(c0, c1) + 0.5) / k - half, half - (np.arange(r0, r1) + 0.5) / k)
+        inner = poly.buffer(-0.6)
+        use = shapely.contains_xy(inner if inner.area > 6 else poly, X, Y)
+        px = img[r0:r1, c0:c1][use[: img.shape[0] - r0, : img.shape[1] - c0]]
+        if len(px) < 6:
+            return None
+        light = px.astype(float).sum(1)
+        mid = px[(light > np.quantile(light, 0.4)) & (light < np.quantile(light, 0.9))]
+        return np.median(mid if len(mid) else px, 0)
+    return None
+
+
+def one(job):
+    """All sections of one building, with heights above the sea."""
+    id, poly, guess = job
+    f, half = G["finder"], G["half"]
+    if not poly.is_valid:
+        poly = poly.buffer(0)
+        if poly.geom_type != "Polygon":
+            return id, None
+    got = f.points(poly)
+    if got is None:
+        return id, None
+    x, y, z = got
+    c, r = (x + half).astype(int), (half - y).astype(int)
+    g, plants = f.scan["ground"][r, c], f.scan["plants"][r, c]
+    base = float(np.median(g))
+    # Leaves over a roof are left out where enough of the roof is clear.
+    clear = ~(np.nan_to_num(plants) > 1.5) & (z - g > 1.2)
+    if clear.sum() < max(5, 0.25 * len(z)):
+        return id, None
+    pieces = []
+    area = poly.area
+    depth = 1 if area < 45 else 2 if area < 120 else 4 if area < 500 else 6
+    f.split(poly, x[clear], y[clear], z[clear], depth, pieces, area)
+    good = [p for p in pieces if p[1]]
+    if not good:
+        return id, None
+    rows, model = [], []
+    for piece, fit in pieces:
+        if fit is None:
+            # Too small to measure, so it takes the lowest eaves around it.
+            low = min(q[1][0][3] if q[1][0][1] in (GABLE, HIP, FLAT) else float(q[1][0][5].min()) for q in good)
+            ring = np.asarray(shapely.geometry.polygon.orient(piece).exterior.coords)[:-1]
+            rows.append([low, 0.0, FLAT, 0, ring, piece])
+            continue
+        ring, kind, eaves, rise, turn = rows_of(piece, fit)
+        if kind == SLOPE:
+            b = math.radians(turn)
+            down = ring @ np.array([math.sin(b), math.cos(b)])
+            inner = np.stack([x, y], 1)[shapely.contains_xy(piece, x, y)] @ np.array([math.sin(b), math.cos(b)])
+            tilt = fit[0][4]
+            m = fit[0][5]
+            # The plane's height where it was measured, carried out to the walls.
+            pts = np.stack([x[clear], y[clear]], 1)[shapely.contains_xy(piece, x[clear], y[clear])] @ np.array([math.sin(b), math.cos(b)])
+            mid_z, mid_d = float(np.mean(m)), float(pts.mean()) if len(pts) else float(down.mean())
+            high, low = mid_z + (mid_d - down.min()) * tilt, mid_z - (down.max() - mid_d) * tilt
+            rise = min(high - low, 12)
+            rows.append([low + rise, rise, SLOPE, turn, ring, piece])
+        elif kind == GABLE:
+            d = longest(np.asarray(piece.exterior.coords)[:-1])
+            u = np.array([math.cos(d), math.sin(d)])
+            w = np.array([-u[1], u[0]])
+            along = u if (np.ptp(ring @ u) >= np.ptp(ring @ w)) != bool(turn) else w
+            rows.append([eaves + rise, rise, GABLE, 0 if abs(axes(ring)[0] @ along) > 0.707 else 1, ring, piece])
+        else:
+            rows.append([eaves + rise, rise, kind, 0, ring, piece])
+    # Chimneys: spots on the first echo that stand clear of the roof that was just found.
+    x0, y0, x1, y1 = poly.bounds
+    c0, c1, r0, r1 = max(0, int(x0 + half) - 1), int(x1 + half) + 2, max(0, int(half - y1) - 1), int(half - y0) + 2
+    F, P = np.nan_to_num(f.scan["first"][r0:r1, c0:c1]), np.nan_to_num(f.scan["plants"][r0:r1, c0:c1])
+    chimneys = []
+    if min(F.shape) > 3 and area > 28:
+        rr, cc = np.nonzero((F == ndimage.maximum_filter(F, 3)) & (P < 1))
+        X, Y = cc + c0 + 0.5 - half, half - rr - r0 - 0.5
+        up = np.full(len(X), np.nan)
+        for row in rows:
+            on = shapely.contains_xy(row[5].buffer(0.2), X, Y)
+            up[on] = np.fmax(up[on], height(row, X[on], Y[on]))
+        over = F[rr, cc] - up
+        for k in np.argsort(-np.nan_to_num(over)):
+            if not 0.6 < over[k] < 4 or len(chimneys) >= max(1, area / 40):
+                break
+            if F[rr[k], cc[k]] - base > 4 and all(math.hypot(X[k] - q[0], Y[k] - q[1]) > 2.6 for q in chimneys):
+                chimneys.append((float(X[k]), float(Y[k]), float(F[rr[k], cc[k]]), float(up[k])))
+    err = float(np.mean([p[1][0][0] for p in good]))
+    return id, (rows, chimneys, base, err)
+
+
+def setup(center, reach, folder):
+    half, scan = survey.grids(center, reach)
+    G.update(half=half, scan=scan, finder=Finder(scan, half))
+
+
+# Typical walls of southern English towns: how common each is, with its shades. Nobody recorded these house by house.
+WALLS = [
+    (0.50, ["#a1735c", "#936551", "#ab8068", "#8d6350", "#ad8a74"]),  # Red brick
+    (0.14, ["#b9a17c", "#ab946f", "#c0ab88"]),  # Buff and yellow brick
+    (0.22, ["#ebe5d6", "#e6ddc7", "#f0ede5", "#dfd9cc", "#e5d9c3"]),  # Render and lime wash
+    (0.14, ["#a39c8f", "#978f83", "#aca596"]),  # Flint and stone
+]
+
+
+def wall(rand, area, tall, old):
+    if area > 900:
+        return ["#b5b1a8", "#a8745c", "#c9c5bb", "#9a9f9f"][int(rand[0] * 4)]
+    r = rand[0] - (0.12 if old else 0)
+    for share, shades in WALLS:
+        if r < share:
+            return shades[int(rand[1] * len(shades))]
+        r -= share
+    return WALLS[3 if old else 0][1][0]
+
+
+def shops(folder, place):
+    """Where the open map has a shop on the street, in meters."""
+    try:
+        file = json.load(open(f"{folder}/street.json"))
+    except FileNotFoundError:
+        return []
+    lat, lon = place["center"]
+    return [shapely.Point((s["at"][1] - lon) * survey.METERS * math.cos(math.radians(lat)), (s["at"][0] - lat) * survey.METERS) for s in file["shops"]]
+
+
+def trees(blocked):
+    """The top of every tree the scan saw, with its real height. A crown is about a third as wide as the tree is tall, so lower bumps on it aren't trees of their own."""
+    half, h = G["half"], np.nan_to_num(G["scan"]["plants"]).astype(np.float32)
+    h[blocked] = 0
+    soft = ndimage.gaussian_filter(h, 0.8)
+    out, taken = [], np.zeros(h.shape, bool)
+    for low, high, size in ((14, 45, 9), (8, 14, 6), (4.5, 8, 4), (2.6, 4.5, 3)):
+        r, c = np.nonzero((soft == ndimage.maximum_filter(soft, size)) & (h >= low) & (h < high) & ~taken)
+        out.append(np.stack([c + 0.5 - half, half - r - 0.5, h[r, c]], 1))
+        d = int(size * 0.4)
+        for a in range(-d, d + 1):
+            for b in range(-d, d + 1):
+                if a * a + b * b <= d * d:
+                    taken[(r + a).clip(0, h.shape[0] - 1), (c + b).clip(0, h.shape[1] - 1)] = True
+    return np.concatenate(out)
+
+
+def main():
+    folder, area = sys.argv[1], sys.argv[2]
+    place, scene = json.load(open(f"{folder}/place.json")), json.load(open(f"{folder}/scene.json"))
+    t = time.time()
+    setup(place["center"], place["reach"], folder)
+    half = G["half"]
+    scene["hills"], up = {**scene.get("hills", {}), **(got := hills(G["scan"]["ground"], half))[0]}, got[1]
+    zero = scene["hills"]["low"]
+    G["photos"] = [(np.asarray(Image.open(f"{folder}/{n}.webp").convert("RGB")), w) for n, w in zip(("near", "mid", "far"), place["photos"])]
+    own, kept = outlines(scene)
+    # `--again` keeps the roofs from last time, to try other colors or rules quickly.
+    memory = f"{survey.CACHE}/roofs-{place['id'].replace('/', '-')}.pkl"
+    if "--again" in sys.argv and os.path.exists(memory):
+        jobs, block, found, roof = pickle.load(open(memory, "rb"))
+    else:
+        with Pool(4) as crew:
+            blocks = groups(own)
+            move = {i: (dx, dy) for got in crew.imap_unordered(moved, [(g, [own[i][0] for i in g]) for g in blocks], chunksize=16) for i, dx, dy in got}
+            far = np.hypot(*np.array(list(move.values())).T)
+            print("moved", (far > 0).mean().round(2), "of the outlines, usually", np.median(far[far > 0]), "m,", round(time.time() - t), "s", flush=True)
+            jobs = {id: (shapely.affinity.translate(p, *move[id]), h) for id, (p, h) in own.items()}
+            block = {i: k for k, g in enumerate(blocks) for i in g}
+            extra = [p for p in unmapped([p for p, _ in jobs.values()]) if shapely.box(-place["reach"], -place["reach"], place["reach"], place["reach"]).contains(p)]
+            for k, p in enumerate(extra):
+                jobs[-1 - k], block[-1 - k] = (p, 12), len(blocks) + k
+            print(len(extra), "houses that nobody has mapped yet,", round(time.time() - t), "s", flush=True)
+            found = dict(crew.imap_unordered(one, [(id, p, h) for id, (p, h) in jobs.items()], chunksize=24))
+            roof = dict(zip(jobs, crew.map(color, [p for p, _ in jobs.values()], chunksize=200)))
+        print("roofs", round(time.time() - t), "s", sum(v is None for v in found.values()), "left as they were", flush=True)
+        pickle.dump((jobs, block, found, roof), open(memory, "wb"))
+    parts, plain, group, stacks, errors = list(kept["stay"]), [], max([p[8] for p in kept["stay"]], default=0) + 1, 0, []
+    sold = shapely.STRtree(shops(folder, place) or [shapely.Point(1e9, 1e9)])
+    flat = lambda ring: [round(float(v) * 2, 1) for v in np.asarray(ring).ravel()]
+    for id, (poly, guess) in jobs.items():
+        got, center = found[id], poly.centroid
+        rand = np.random.default_rng(block[id] + 11).random(4)
+        ring = np.asarray(shapely.geometry.polygon.orient(poly).exterior.coords)[:-1]
+        if got is None:
+            if not isinstance(id, int):
+                plain.append([id, guess, *[round(v) for v in flat(ring)]])
+            continue
+        rows, chimneys, base, err = got
+        if isinstance(id, int) and rows and max(r[0] for r in rows) - base < 2:
+            continue
+        errors.append(err)
+        old = math.hypot(center.x, center.y) < 500
+        tint = kept["tints"].get(id, ("", "", 0))
+        paint = tint[0] or wall(rand, poly.area, max(r[0] for r in rows) - base, old)
+        cover = "#%02x%02x%02x" % tuple(int(v) for v in roof[id]) if roof[id] is not None else ""
+        everything = [r[4] for r in rows]
+        boxes = []
+        # OpenCities' own windows suit big blocks. Houses get brick, sashes and front doors, and shopfronts where the map has a shop.
+        wide = poly.area > 900 or max(r[0] for r in rows) - base > 19
+        look = 4 if wide else 6 if len(sold.query(poly.buffer(2), predicate="intersects")) else 5
+        look = 3 if tint[2] == 3 else look  # Churches and the like have no rows of house windows.
+        level_roof = sum(r[5].area for r in rows if r[2] == FLAT) > poly.area * 0.6
+        if wide or level_roof:
+            chimneys = []
+        a, c = axes(ring)
+        for x, y, top, foot in chimneys:
+            w, d = (0.55, 0.32)
+            boxes.append((np.array([[x, y] + a * p * d + c * q * w for p, q in ((-1, -1), (1, -1), (1, 1), (-1, 1))]), top + 0.25, foot - 0.8))
+        for b in boxes:
+            if shapely.geometry.polygon.LinearRing(b[0]).is_ccw is False:
+                b[0][:] = b[0][::-1]
+        corners = np.concatenate(everything + [b[0] for b in boxes])
+        level = float(under(up, half, corners[:, 0], corners[:, 1]).mean()) + zero
+        for top, rise, kind, turn, r, piece in rows:
+            own_color = cover
+            if len(rows) > 1 and piece.area > 30 and (q := color(piece)) is not None:
+                own_color = "#%02x%02x%02x" % tuple(int(v) for v in q)
+            parts.append([max(3, round((top - level) * 2, 1)), 0, kind, round(rise * 2, 1), turn, look if poly.area > 24 else 3, paint, own_color, group, 0 if isinstance(id, int) else id, *flat(r)])
+        for b, top, foot in boxes:
+            parts.append([round((top - level) * 2, 1), max(1, round((foot - level) * 2, 1)), 0, 0, 0, 5, "#9a6450" if rand[2] < 0.8 else "#b3a184", "#6d5a50", group, 0 if isinstance(id, int) else id, *flat(b)])
+            # Two clay pots on each stack, where people walk.
+            if math.hypot(center.x, center.y) < 800:
+                m, l = b.mean(0), c * 0.27
+                for side in (-1, 1):
+                    pot = np.array([m + l * side + a * p * 0.11 + c * q * 0.11 for p, q in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
+                    pot = pot if shapely.geometry.polygon.LinearRing(pot).is_ccw else pot[::-1]
+                    parts.append([round((top - level) * 2 + 0.9, 1), round((top - level) * 2, 1), 0, 0, 0, 3, "#b4704f", "#3b2f2a", group, 0 if isinstance(id, int) else id, *flat(pot)])
+        stacks += len(boxes)
+        group += 1
+    scene["buildings"], scene["parts"] = plain, parts
+    pen = Image.new("L", (2 * half, 2 * half))
+    from PIL import ImageDraw
+    draw = ImageDraw.Draw(pen)
+    for poly, _ in jobs.values():
+        draw.polygon([(x + half, half - y) for x, y in poly.exterior.coords], fill=1)
+    spots = trees(np.asarray(pen) > 0)
+    spots = spots[np.abs(spots[:, :2]).max(1) < place["reach"]]
+    if len(spots) > 90000:
+        spots = spots[np.argsort(np.hypot(spots[:, 0], spots[:, 1]) - spots[:, 2] * 60)[:90000]]
+    np.stack([spots[:, 0] * 2, spots[:, 1] * 2, spots[:, 2] * 10], 1).round().astype("<i2").tofile(f"{folder}/trees.bin")
+    c = place["counts"]
+    for k in ("floors", "guessed", "recorded"):
+        c.pop(k, None)
+    c.update(drawn=group + len(plain), measured=len(errors), notMeasured=len(plain), scanned=sum(1 for i in found if isinstance(i, int) and found[i]), sections=len(parts), chimneys=stacks, trees=len(spots), guessed=len(plain))
+    names = {q["name"] for q in place["sources"]}
+    for q in (survey.SOURCE, photos.SETS[area]["source"]):
+        if q["name"] not in names:
+            place["sources"].append(q)
+    place["sources"] = [q for q in place["sources"] if not q["name"].startswith("Terrain Tiles")]
+    json.dump(scene, open(f"{folder}/scene.json", "w"), separators=(",", ":"), ensure_ascii=False)
+    json.dump(place, open(f"{folder}/place.json", "w"), indent=2, ensure_ascii=False)
+    print(c, "usually off by", round(float(np.median(errors)), 2), "m", round(time.time() - t), "s")
+
+
+if __name__ == "__main__":
+    main()

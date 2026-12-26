@@ -1,0 +1,7 @@
+numpy
+scipy
+shapely>=2.1
+pillow
+tifffile
+imagecodecs
+convertbng

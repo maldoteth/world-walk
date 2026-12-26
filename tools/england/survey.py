@@ -1,0 +1,112 @@
+"""The Environment Agency's laser scan of England, as grids of one meter around a town's center.
+
+The National LIDAR Programme flew all of England from 2016 on, and shares it under the Open Government Licence. Its bulk download has files of 5 km,
+and its fair use policy asks automatic readers to stay under 10 requests a minute, so files are fetched one at a time with a pause.
+"""
+import io, json, logging, os, time, urllib.error, urllib.request, zipfile
+import numpy as np
+from convertbng.cutil import convert_to_osgb36
+
+logging.getLogger("tifffile").setLevel(logging.CRITICAL)
+CACHE = os.environ.get("SURVEY", "/tmp/lidar")
+STORE = "https://environment.data.gov.uk/tiles/collections/survey"
+METERS = 111320
+# The first one that can be read wins. The composite is older scans pieced together, and stands in where a file is missing.
+KINDS = {
+    "first": ["national_lidar_programme_first_return_dsm", "lidar_composite_first_return_dsm"],
+    "last": ["national_lidar_programme_dsm", "lidar_composite_last_return_dsm"],
+    "ground": ["national_lidar_programme_dtm", "lidar_composite_dtm"],
+    "plants": ["national_lidar_programme_vom"],
+}
+SOURCE = {"name": "Environment Agency, National LIDAR Programme", "license": "OGL-UK-3.0", "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme", "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"}
+AGENT = {"User-Agent": "opencities-builder"}
+
+
+def grid_of(lat, lon):
+    e, n = convert_to_osgb36(np.atleast_1d(np.asarray(lon, float)), np.atleast_1d(np.asarray(lat, float)))
+    return np.asarray(e), np.asarray(n)
+
+
+def files_for(center, half):
+    """What the store has for a square: {(product, tile): newest year}."""
+    lat, lon = center
+    dy, dx = half / METERS, half / (METERS * np.cos(np.radians(lat)))
+    ring = [[lon - dx, lat - dy], [lon + dx, lat - dy], [lon + dx, lat + dy], [lon - dx, lat + dy], [lon - dx, lat - dy]]
+    ask = urllib.request.Request(f"{STORE}/search", json.dumps({"type": "Polygon", "coordinates": [ring]}).encode(), {"Content-Type": "application/geo+json", **AGENT})
+    found = {}
+    for r in json.load(urllib.request.urlopen(ask, timeout=60))["results"]:
+        k = (r["product"]["id"], r["tile"]["id"])
+        if r["resolution"]["id"] == "1" and k[0] in sum(KINDS.values(), []):
+            found[k] = max(found.get(k, ""), r["year"]["id"])
+    return found
+
+
+def fetch(product, year, tile):
+    path = f"{CACHE}/{product}-{year}-{tile}.zip"
+    if not os.path.exists(path):
+        for _ in range(3):
+            try:
+                data = urllib.request.urlopen(urllib.request.Request(f"{STORE}/{product}/{year}/1/{tile}", headers=AGENT), timeout=500).read()
+                open(path + ".part", "wb").write(data)
+                os.rename(path + ".part", path)
+                break
+            except urllib.error.HTTPError as e:
+                print("  ", product, tile, e.code, flush=True)
+                if e.code == 404:
+                    break
+                time.sleep(40)
+        time.sleep(7)
+    return path if os.path.exists(path) else None
+
+
+def read(path):
+    """A file's heights with its west and north edge on the National Grid."""
+    import tifffile
+    z = zipfile.ZipFile(path)
+    tif = next(n for n in z.namelist() if n.endswith(".tif"))
+    with tifffile.TiffFile(io.BytesIO(z.read(tif))) as t:
+        page = t.pages[0]
+        a, tie, step = page.asarray(), page.tags["ModelTiepointTag"].value, page.tags["ModelPixelScaleTag"].value
+    a = a.astype(np.float32)
+    a[a < -100] = np.nan
+    return a, tie[3] - tie[0] * step[0], tie[4] + tie[1] * step[1], step[0]
+
+
+def grids(center, reach):
+    """Every kind of height on one local grid: one meter a cell, rows from the north, in the map's own flat coordinates."""
+    half = round(reach * 1.05)
+    n, (lat0, lon0) = half * 2, center
+    kept = f"{CACHE}/grid-{lat0}-{lon0}-{half}.npz"
+    if os.path.exists(kept):
+        return half, dict(np.load(kept))
+    # The two grids differ by a slow curve, so a spot every 100 m and straight lines between are right to a few millimeters.
+    knots = np.linspace(-half, half, int(2 * half / 100) + 2)
+    x, y = np.meshgrid(knots, knots[::-1])
+    e, nn = grid_of((lat0 + y / METERS).ravel(), (lon0 + x / (METERS * np.cos(np.radians(lat0)))).ravel())
+    from scipy.interpolate import RegularGridInterpolator as Lines
+    mid = (np.arange(n) + 0.5 - half).astype(np.float32)
+    rows = lambda v: np.concatenate([Lines((-knots[::-1], knots), v.reshape(x.shape))(np.stack(np.meshgrid(mid[r : r + 1000], mid, indexing="ij"), -1).reshape(-1, 2)).reshape(-1, n) for r in range(0, n, 1000)])
+    E, N = rows(e), rows(nn)
+    found, out = files_for(center, half), {}
+    for kind, products in KINDS.items():
+        to, tiles = np.full((n, n), np.nan, np.float32), sorted({t for p, t in found if p in products})
+        for tile in tiles:
+            path = next((f for p in products if (p, tile) in found and (f := fetch(p, found[p, tile], tile))), None)
+            if not path:
+                continue
+            a, west, north, step = read(path)
+            i, j = ((E - west) / step).astype(np.int32), ((north - N) / step).astype(np.int32)
+            ok = (E >= west) & (N <= north) & (i < a.shape[1]) & (j < a.shape[0]) & np.isnan(to)
+            to[ok] = a[j[ok], i[ok]]
+        out[kind] = to
+        print(kind, f"{np.isnan(to).mean():.1%} empty", np.nanmin(to), np.nanmax(to), flush=True)
+    np.savez(kept, **out)
+    return half, out
+
+
+if __name__ == "__main__":
+    import sys
+    p = json.load(open(sys.argv[1] + "/place.json"))
+    t = time.time()
+    half, g = grids(p["center"], p["reach"])
+    print(half, {k: v.shape for k, v in g.items()}, round(time.time() - t))

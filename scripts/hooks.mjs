@@ -27,6 +27,20 @@ export const HOOKS = {
     ['import { type Area, inside, within } from "./area-window.ts";', 'import { type Area, inside, rankOf, within } from "./area-window.ts";'],
     ["const deep = inside(a, at);", "const deep = rankOf(a.id, inside(a, at), true);"],
   ],
+  // British houses: brick, render and flint, sash windows, doors, shopfronts and tiled roofs. See src/house.ts.
+  "engine/parts.ts": [
+    ['import { FACADE } from "./shaders.ts";', 'import { FACADE } from "./shaders.ts";\nimport { HOUSE, houseWalls } from "world-walk/house.ts";'],
+    ["const LOOKS = [null, FACADE.glass, FACADE.ribbon, FACADE.plain, FACADE.punched];", "const LOOKS = [null, FACADE.glass, FACADE.ribbon, FACADE.plain, FACADE.punched, HOUSE, HOUSE];"],
+    ["    let bays = single ?", "    if (facade === HOUSE) { houseWalls(outline, upTo, { eaves, base, foot, shop: look === 6, ground, about, paint: wallPaint, put }); continue; }\n    let bays = single ?"],
+  ],
+  "engine/shaders.ts": [
+    ["/** Late afternoon light, shared by every city. */", 'import { houseRoof, houseTools, houseWall } from "world-walk/house.ts";\n\n/** Late afternoon light, shared by every city. */'],
+    ["  // How much of a pixel this wide falls between a and b in each repeat.", "  ${houseTools}\n  // How much of a pixel this wide falls between a and b in each repeat."],
+    ["    bool roof = vWall.y < 0.0;\n    // The back of a parapet", "    bool roof = vWall.y < 0.0, house = facade > 6.5;\n    // The back of a parapet"],
+    ["      // Weathering, which fades before it could shimmer.", "      ${houseRoof}\n      // Weathering, which fades before it could shimmer."],
+    ["    } else if (inner) paint *= 0.9;\n", "    } else if (inner) paint *= 0.9;\n    ${houseWall}\n"],
+    ["    if (facade > 5.5) lit = mix(", "    if (facade > 5.5 && !house) lit = mix("],
+  ],
   // Which side people drive on, for places that aren't in a country's folder.
   "engine/traffic.ts": [["export const drivesLeft = (id: string) => LEFT.has(id.split(\"/\")[0]);", "export const drivesLeft = (id: string) => LEFT.has(id.startsWith(\"live/\") ? id.split(\"/\")[1] : id.split(\"/\")[0]);"]],
 };
