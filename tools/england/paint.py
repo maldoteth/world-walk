@@ -137,15 +137,17 @@ def picture(scene, scan, half, read, patches, wide):
     gray = real.mean(-1, keepdims=True)
     real = gray + (real - gray) * np.clip(34 / np.maximum(np.ptp(real, axis=-1, keepdims=True), 1), 0.45, 1)
     open_land = np.clip(1 - quarter(built | walk, 22) * 4.5, 0, 1)[..., None]
-    texture = 1 + 0.16 * (small - 0.5) + 0.14 * (big - 0.5) + 0.34 * fine
+    # Grass and shingle are rough. Paving and tarmac are nearly even.
+    rough = np.where(grass, 1, np.where(walk, 0.3, 0.35 + 0.55 * open_land[..., 0]))
+    texture = 1 + 0.14 * (big - 0.5) + rough * (0.16 * (small - 0.5) + 0.34 * fine)
     turf = c(118, 131, 76) * (0.86 + 0.3 * big[..., None]) + c(16, 6, -8) * (mid[..., None] - 0.5) * 2
     turf = turf * 0.62 + np.clip(real, 60, 190) * 0.38
-    paved = c(158, 150, 138) + c(20, 15, 8) * (mid[..., None] - 0.5) * 2
+    paved = c(143, 138, 130) + c(16, 12, 7) * (mid[..., None] - 0.5) * 2
     paved = paved * np.clip(0.75 + 0.5 * light / max(0.05, float(np.median(light))), 0.8, 1.16)
     out = np.where(grass[..., None], turf, paved)
     out = out * (1 - open_land) + real * open_land
-    out[walk] = c(163, 157, 147)
-    out[street] = c(124, 121, 118)
+    out[walk] = c(150, 147, 141)
+    out[street] = c(116, 114, 112)
     out *= texture[..., None]
     # Joints and patches where the roads were dug up.
     out[street] *= (1 + 0.10 * (mid[street] > 0.72) - 0.08 * (small[street] < 0.2))[:, None]

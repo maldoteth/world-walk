@@ -1,5 +1,5 @@
 {
-"w3451897":{"name":"Brighton Pier","architect":"R St George Moore","use":"attraction","wikidata":"Q2745160"},
+"w3451897":{"name":"Brighton Palace Pier","architect":"R St George Moore","use":"attraction","wikidata":"Q2745160"},
 "w19785241":{"name":"Withdean Sports Complex","website":"https://www.freedom-leisure.co.uk/centres.asp?section=662"},
 "w25419841":{"name":"Chalvington Close","height":10.8,"use":"dormitory"},
 "w33526229":{"name":"Nuffield Health Brighton Hospital","height":16,"use":"hospital","website":"https://www.nuffieldhealth.com/hospitals/brighton"},
@@ -753,7 +753,7 @@
 "w338024640":{"name":"Royal View","height":17.6,"use":"apartments"},
 "w338028169":{"name":"Huxley Building","height":24.4,"use":"university"},
 "w338120962":{"name":"American Express Europe HQ","use":"company"},
-"w338139685":{"name":"Royal Pavilion","height":12,"use":"attraction","wikidata":"Q62364"},
+"w338139685":{"name":"Royal Pavilion","use":"attraction","wikidata":"Q62364"},
 "w338667159":{"name":"Tithe Barn","use":"university"},
 "w347918041":{"name":"Charles Lodge","height":10.8,"use":"commercial"},
 "w360172587":{"name":"Dudeney Lodge","height":55,"use":"apartments"},

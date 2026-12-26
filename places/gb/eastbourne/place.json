@@ -92,17 +92,23 @@
   "maintainers": [
     "maldoteth"
   ],
-  "photos": null,
+  "photos": [
+    800,
+    1840,
+    4200
+  ],
   "counts": {
     "mapped": 16735,
-    "drawn": 16735,
-    "recorded": 571,
-    "floors": 1137,
-    "guessed": 15027,
-    "sections": 1583,
+    "drawn": 24440,
+    "sections": 55102,
     "bridges": 3,
-    "trees": 55543,
-    "mappedTrees": 3527
+    "trees": 90000,
+    "mappedTrees": 3527,
+    "measured": 24309,
+    "notMeasured": 122,
+    "scanned": 7706,
+    "chimneys": 18609,
+    "guessed": 122
   },
   "relief": 168,
   "built": "2026-12-26",
@@ -115,10 +121,16 @@
       "used": "Buildings, streets, water, parks"
     },
     {
-      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
-      "license": "Various open licenses",
-      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
-      "used": "Ground heights"
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Copernicus Sentinel-2",
+      "license": "Copernicus Sentinel data terms",
+      "url": "https://dataspace.copernicus.eu",
+      "used": "Colors of the ground. Contains modified Copernicus Sentinel data 2022 and 2023"
     }
   ],
   "landmarks": [

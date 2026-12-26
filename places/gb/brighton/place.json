@@ -92,17 +92,23 @@
   "maintainers": [
     "maldoteth"
   ],
-  "photos": null,
+  "photos": [
+    1000,
+    2300,
+    5250
+  ],
   "counts": {
     "mapped": 76399,
-    "drawn": 26000,
-    "recorded": 6492,
-    "floors": 4472,
-    "guessed": 15036,
-    "sections": 12695,
+    "drawn": 42132,
+    "sections": 78493,
     "bridges": 103,
-    "trees": 85381,
-    "mappedTrees": 36227
+    "trees": 90000,
+    "mappedTrees": 36227,
+    "measured": 41810,
+    "notMeasured": 189,
+    "scanned": 16121,
+    "chimneys": 16396,
+    "guessed": 189
   },
   "relief": 151,
   "built": "2026-12-26",
@@ -115,10 +121,34 @@
       "used": "Buildings, streets, water, parks"
     },
     {
-      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
-      "license": "Various open licenses",
-      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
-      "used": "Ground heights"
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/brighton_pavilion.py",
+      "used": "Shape of Royal Pavilion"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/brighton_i360.py",
+      "used": "Shape of Brighton i360"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/brighton_palace_pier.py",
+      "used": "Shape of Brighton Palace Pier"
+    },
+    {
+      "name": "Copernicus Sentinel-2",
+      "license": "Copernicus Sentinel data terms",
+      "url": "https://dataspace.copernicus.eu",
+      "used": "Colors of the ground. Contains modified Copernicus Sentinel data 2022 and 2023"
     }
   ],
   "landmarks": [
