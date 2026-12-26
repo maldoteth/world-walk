@@ -1,0 +1,132 @@
+{
+  "id": "gb/portsmouth",
+  "name": "Portsmouth",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "朴茨茅斯",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Portsmouth",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Portsmouth",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "ポーツマス",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Portsmouth",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Portsmouth",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Portsmouth",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "포츠머스",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Portsmouth",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Portsmouth",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Портсмут",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "פורטסמות'",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Portsmouth",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "بورتسموث",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Portsmouth",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Portsmouth",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Portsmouth",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Portsmouth",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.80002,
+    -1.09061
+  ],
+  "reach": 5000,
+  "elevation": 0,
+  "population": 198974,
+  "populationSource": "https://www.openstreetmap.org/relation/127167",
+  "qualifies": "Portsmouth has about 198,974 people.",
+  "osm": "relation/127167",
+  "wikidata": "Q72259",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 41602,
+    "drawn": 26000,
+    "recorded": 6,
+    "floors": 281,
+    "guessed": 25713,
+    "sections": 355,
+    "bridges": 75,
+    "trees": 43024,
+    "mappedTrees": 3949
+  },
+  "relief": 13,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"r11106560","name":"Spinnaker Tower","names":{"zh":"斯賓納克塔","es":"Spinnaker Tower","fr":"Spinnaker Tower","ja":"スピンネーカー・タワー","de":"Spinnaker Tower","pt":"Spinnaker Tower","it":"Spinnaker Tower","pl":"Spinnaker Tower","ru":"Spinnaker Tower","tr":"Spinnaker Tower"}},
+    {"id":"w303687511","name":"Mary Rose Museum","names":{"es":"Mary Rose Museum","ja":"メアリー・ローズ博物館","de":"Mary Rose Museum"}},
+    {"id":"r16431","name":"Southsea Castle","names":{"fr":"Château de Southsea","ja":"サウスシー城","de":"Southsea Castle","he":"מצודת סאות'סי","tr":"Southsea Kalesi"}},
+    {"id":"w32394291","name":"Portsmouth Guildhall"},
+    {"id":"w436412285","name":"Kings Theatre","names":{"he":"תיאטרון קינגס","ar":"مسرح الملوك، ساوث سي","id":"Kings Theatre"}}
+  ]
+}
