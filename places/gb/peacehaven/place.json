@@ -1,0 +1,131 @@
+{
+  "id": "gb/peacehaven",
+  "name": "Peacehaven",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Peacehaven",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Peacehaven",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Peacehaven",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Peacehaven",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Peacehaven",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Peacehaven",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Peacehaven",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Peacehaven",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Peacehaven",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Peacehaven",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Peacehaven",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Peacehaven",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Peacehaven",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Peacehaven",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Peacehaven",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Peacehaven",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Peacehaven",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Peacehaven",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.79622,
+    -0.00275
+  ],
+  "reach": 3000,
+  "population": 15436,
+  "populationSource": "https://www.wikidata.org/wiki/Q1935259",
+  "qualifies": "Peacehaven has about 15,436 people.",
+  "osm": "relation/2310291",
+  "wikidata": "Q1935259",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 14340,
+    "drawn": 14340,
+    "recorded": 325,
+    "floors": 1837,
+    "guessed": 12178,
+    "sections": 3949,
+    "bridges": 0,
+    "trees": 22776,
+    "mappedTrees": 2903
+  },
+  "relief": 111,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w881274708","name":"St Laurence","names":{}},
+    {"id":"w793891598","name":"Ascension Church","names":{}},
+    {"id":"w177176396","name":"Meridian Shopping Centre"},
+    {"id":"w1287366679","name":"Telscombe Parish Hall"},
+    {"id":"w461907615","name":"The Immaculate Conception of Our Lady"}
+  ]
+}
