@@ -106,5 +106,17 @@
   "Mayfield": {"reach": 3000, "sights": ["Old Palace", "St Dunstan", "Middle House", "Convent", "Mayfield"], "small": true},
   "Robertsbridge": {"reach": 3000, "sights": ["St Mary", "Robertsbridge Abbey", "Seven Stars", "George", "Salehurst", "Hodson", "Robertsbridge"], "small": true},
   "Hamble-le-Rice": {"reach": 3000, "sights": ["St Andrew", "Royal Victoria", "Netley Chapel", "Bugle", "Royal Southern", "Hamble"], "small": true},
-  "Chiddingfold": {"reach": 3000, "sights": ["St Mary", "Crown Inn", "Swan", "Ramster", "Chiddingfold"], "small": true}
+  "Chiddingfold": {"reach": 3000, "sights": ["St Mary", "Crown Inn", "Swan", "Ramster", "Chiddingfold"], "small": true},
+  "Lee-on-the-Solent": {"reach": 3000, "sights": ["Hovercraft Museum", "Daedalus", "St Faith", "Titchfield Haven", "Lee Tower", "Lee-on-the-Solent"]},
+  "Highclere": {"reach": 3000, "sights": ["Highclere Castle", "Sandham Memorial Chapel", "St Michael", "Yew Tree", "Heaven's Gate", "Highclere"], "small": true},
+  "Virginia Water": {"reach": 3000, "sights": ["Holloway Sanatorium", "Wentworth", "Christ Church", "Virginia Park", "Wheatsheaf", "Virginia Water"], "small": true},
+  "Pevensey": {"reach": 3000, "sights": ["Pevensey Castle", "St Nicolas", "St Mary", "Mint House", "Royal Oak", "Martello", "Pevensey"], "small": true},
+  "Alfriston": {"reach": 3000, "sights": ["St Andrew", "Clergy House", "Star Inn", "Wilmington Priory", "George Inn", "Drusillas", "Alfriston"], "small": true},
+  "Bosham": {"reach": 3000, "sights": ["Holy Trinity", "Bosham Sailing Club", "Anchor Bleu", "Quay Meadow", "Bosham Walk", "Bosham"], "small": true},
+  "Herstmonceux": {"reach": 3000, "sights": ["Herstmonceux Castle", "Isaac Newton", "Observatory", "All Saints", "Windmill Hill", "Herstmonceux"], "small": true},
+  "Bodiam": {"reach": 3000, "sights": ["Bodiam Castle", "St Giles", "Bodiam", "Court Lodge", "Castle Inn", "Quarry Farm"], "small": true},
+  "Emsworth": {"reach": 3000, "sights": ["St James", "Tide Mill", "Emsworth Museum", "Emsworth Yacht", "Slipper Mill", "Emsworth"]},
+  "Hythe": {"reach": 3000, "sights": ["St John", "Hythe Pier", "Marsh House", "Forest Lodge", "Waterside", "Hythe"]},
+  "Odiham": {"reach": 3000, "sights": ["All Saints", "Odiham Castle", "Bell", "George", "Robert May", "Odiham"], "small": true},
+  "Winchelsea": {"reach": 3000, "sights": ["St Thomas", "Strand Gate", "Camber Castle", "Pipewell Gate", "Court Hall", "New Gate", "Winchelsea"], "small": true}
 }

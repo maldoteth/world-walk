@@ -117,5 +117,13 @@
   {"name":"Mayfield","county":"Sussex","at":[51.01935,0.26198]},
   {"name":"Robertsbridge","county":"Sussex","at":[50.98564,0.47445]},
   {"name":"Hamble-le-Rice","county":"Hampshire","at":[50.85916,-1.31447]},
-  {"name":"Chiddingfold","county":"Surrey","at":[51.11054,-0.6282]}
+  {"name":"Chiddingfold","county":"Surrey","at":[51.11054,-0.6282]},
+  {"name":"Lee-on-the-Solent","county":"Hampshire","at":[50.8036,-1.1995]},
+  {"name":"Highclere","county":"Hampshire","at":[51.3317,-1.364]},
+  {"name":"Virginia Water","county":"Surrey","at":[51.402,-0.568]},
+  {"name":"Pevensey","county":"Sussex","at":[50.818,0.338]},
+  {"name":"Alfriston","county":"Sussex","at":[50.808,0.159]},
+  {"name":"Bosham","county":"Sussex","at":[50.83,-0.858]},
+  {"name":"Herstmonceux","county":"Sussex","at":[50.88,0.33]},
+  {"name":"Bodiam","county":"Sussex","at":[51.005,0.543]}
 ]
