@@ -53,6 +53,7 @@ jobs:
         with: { name: south }
       - run: npm ci --no-audit --no-fund
       - run: npm run cities
+        env: { MAPS: 1 }
       - name: Cut out the area around the town
         run: |
           sudo apt-get update -q && sudo apt-get install -yq osmium-tool

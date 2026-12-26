@@ -21,7 +21,8 @@ if (!existsSync(join(up, ".git"))) { rmSync(up, { recursive: true, force: true }
 run(up, "git", "fetch", "--depth", "1", "origin", process.env.OPENCITIES || "main");
 run(up, "git", "reset", "--hard", "FETCH_HEAD");
 run(up, "git", "clean", "-fdq", "places");
-for (const file of Object.keys(HOOKS)) hook(file, readFileSync(join(up, "packages/opencities/src", file), "utf8"));
+// The "Build towns" action only makes maps, so it sets MAPS and goes on when a hook doesn't fit.
+if (!process.env.MAPS) for (const file of Object.keys(HOOKS)) hook(file, readFileSync(join(up, "packages/opencities/src", file), "utf8"));
 
 const own = join(here, "places"), dirs = (p) => (existsSync(p) ? readdirSync(p, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name) : []), added = [];
 for (const country of dirs(own)) for (const name of dirs(join(own, country))) {

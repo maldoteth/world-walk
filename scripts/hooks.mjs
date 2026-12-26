@@ -99,7 +99,8 @@ export const HOOKS = {
     // Britain's roads are gray, and its aerial photos show them the color of sand.
     ["uPhoto: ready, uTown:", "uPhoto: ready, uGray: { value: base.includes(\"/gb/\") ? 1 : 0 }, uFresh: { value: fresh }, uTown:"],
     // How much green the photo has lost. See scripts/greens.mjs.
-    ["first, scenery, town = 1 }: Extras & { town?: number }", "first, scenery, fresh = 0, town = 1 }: Extras & { town?: number; fresh?: number }"],
+    ["first, scenery, town = 1", "first, scenery, fresh = 0, town = 1"],
+    ["}: Extras & { town?: number", "}: Extras & { fresh?: number; town?: number"],
     [", cells = new Set<Cell>();", ", cells = new Set<Cell>(), around = { value: new THREE.Vector4() };\n  let wood: ReturnType<typeof grove> | undefined;"],
     // Broad trees are ours. Palms, conifers and the other shapes that OpenCities knows are drawn its way, by the same material.
     ["const g = treeGeometry(fine, shape);", "const mine = !conifers && broad(shape), g = mine ? (ours ??= farTrees())[fine ? 0 : 1] : treeGeometry(fine, Math.abs(shape));\n    g.userData.mine = mine;"],
