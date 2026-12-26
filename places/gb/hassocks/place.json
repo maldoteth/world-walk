@@ -1,0 +1,135 @@
+{
+  "id": "gb/hassocks",
+  "name": "Hassocks",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Hassocks",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Hassocks",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Hassocks",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Hassocks",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Hassocks",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Hassocks",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Hassocks",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "해소크스",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Hassocks",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Hassocks",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Hassocks",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Hassocks",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Hassocks",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Hassocks",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Hassocks",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Hassocks",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Hassocks",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Hassocks",
+      "region": "England"
+    },
+    "th": {
+      "name": "Hassocks",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.92428,
+    -0.14533
+  ],
+  "reach": 3000,
+  "population": 7000,
+  "populationSource": "https://www.openstreetmap.org/relation/2868170",
+  "qualifies": "Hassocks has about 7,000 people.",
+  "osm": "relation/2868170",
+  "wikidata": "Q1869251",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 6017,
+    "drawn": 6017,
+    "recorded": 133,
+    "floors": 65,
+    "guessed": 5819,
+    "sections": 199,
+    "bridges": 21,
+    "trees": 50030,
+    "mappedTrees": 892
+  },
+  "relief": 190,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w954232944","name":"Jack Windmill"},
+    {"id":"w954232943","name":"Jill Windmill"},
+    {"id":"w618785310","name":"Danny House","names":{"es":"Danny House","ja":"ダニー・ハウス","de":"Danny House"}},
+    {"id":"w332513241","name":"Hurstpierpoint College Chapel","names":{}},
+    {"id":"w305141239","name":"Holy Trinity Church","names":{}}
+  ]
+}
