@@ -1,0 +1,135 @@
+{
+  "id": "gb/wickham",
+  "name": "Wickham",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Wickham",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Wickham",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Wickham",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Wickham",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Wickham",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Wickham",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Wickham",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Wickham",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Wickham",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Wickham",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Wickham",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Wickham",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Wickham",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Wickham",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Wickham",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Wickham",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Wickham",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Wickham",
+      "region": "England"
+    },
+    "th": {
+      "name": "Wickham",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.9003,
+    -1.1873
+  ],
+  "reach": 3000,
+  "population": 2173,
+  "populationSource": "https://www.wikidata.org/wiki/Q642227",
+  "qualifies": "Approved in World Walk's own list of small towns. OpenCities has not been asked yet",
+  "osm": "relation/1583895",
+  "wikidata": "Q642227",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 2565,
+    "drawn": 2565,
+    "recorded": 0,
+    "floors": 22,
+    "guessed": 2543,
+    "sections": 6,
+    "bridges": 0,
+    "trees": 52967,
+    "mappedTrees": 327
+  },
+  "relief": 65,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w314828808","name":"Chesapeake Mill","names":{"zh":"切萨皮克磨坊","fr":"Moulin à eau de Chesapeake Mill","pl":"Chesapeake Mill","id":"Kilang Chesapeake"}},
+    {"id":"w314194877","name":"Quob Park 'Old House Hotel & Spa'"},
+    {"id":"w1316624269","name":"Rookesbury Hall"},
+    {"id":"w156577739","name":"Knowle Village Hall"},
+    {"id":"w174216096","name":"The Wickham Centre"}
+  ]
+}
