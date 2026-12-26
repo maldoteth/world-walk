@@ -1,0 +1,131 @@
+{
+  "id": "gb/southampton",
+  "name": "Southampton",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "南安普敦",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Southampton",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Southampton",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "サウサンプトン",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Southampton",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Southampton",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Southampton",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "사우샘프턴",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "साउथैम्प्टन",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Southampton",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Саутгемптон",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "סאות'המפטון",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Southampton",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "سوثهامبتون",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Southampton",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Southampton",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Southampton",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Southampton",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.90255,
+    -1.40419
+  ],
+  "reach": 5000,
+  "population": 228600,
+  "populationSource": "https://www.openstreetmap.org/relation/127864",
+  "qualifies": "Southampton has about 228,600 people.",
+  "osm": "relation/127864",
+  "wikidata": "Q79848",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 90745,
+    "drawn": 26000,
+    "recorded": 15,
+    "floors": 1125,
+    "guessed": 24860,
+    "sections": 239,
+    "bridges": 206,
+    "trees": 56503,
+    "mappedTrees": 5253
+  },
+  "relief": 68,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w27050359","name":"The Bargate","names":{"zh":"巴蓋特","de":"Bargate"}},
+    {"id":"w251061517","name":"SeaCity Museum","names":{"zh":"南安普顿海事博物馆","fr":"SeaCity Museum","de":"SeaCity Museum","it":"SeaCity Museum"}},
+    {"id":"w184120201","name":"Tudor House Museum","names":{"zh":"都铎故居博物馆","es":"Casa Museo Tudor","fr":"Tudor House and Garden","de":"Southampton Tudor House and Garden"}},
+    {"id":"w27334243","name":"St Michael's Church","names":{"de":"St. Michael's Kirche","hi":"सेंट माइकल चर्च, साउथहैम्प्टन"}},
+    {"id":"r3369797","name":"Southampton Civic Centre","names":{"zh":"南安普顿市政中心","de":"Civic Centre"}}
+  ]
+}
