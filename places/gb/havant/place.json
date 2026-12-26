@@ -1,0 +1,130 @@
+{
+  "id": "gb/havant",
+  "name": "Havant",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Havant",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Havant",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Havant",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Havant",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Havant",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Havant",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Havant",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Havant",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Havant",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Havant",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Havant",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Havant",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Havant",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Havant",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Havant",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Havant",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Havant",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Havant",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.85194,
+    -0.98212
+  ],
+  "reach": 3500,
+  "population": 116488,
+  "populationSource": "https://www.openstreetmap.org/relation/127165",
+  "qualifies": "Havant has about 116,488 people.",
+  "osm": "relation/127165",
+  "wikidata": "Q4946344",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 14452,
+    "drawn": 14452,
+    "recorded": 0,
+    "floors": 177,
+    "guessed": 14275,
+    "sections": 88,
+    "bridges": 120,
+    "trees": 54545,
+    "mappedTrees": 3495
+  },
+  "relief": 56,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w92959772","name":"St. Faith's Church, Havant","names":{}},
+    {"id":"w101446560","name":"The Spring Arts & Heritage Centre","names":{}},
+    {"id":"w96217136","name":"Meridian Shopping Centre"},
+    {"id":"w110690775","name":"Leigh Park Library","names":{}}
+  ]
+}
