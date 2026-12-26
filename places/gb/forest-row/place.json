@@ -1,0 +1,133 @@
+{
+  "id": "gb/forest-row",
+  "name": "Forest Row",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Forest Row",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Forest Row",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Forest Row",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Forest Row",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Forest Row",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Forest Row",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Forest Row",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Forest Row",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Forest Row",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Forest Row",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Forest Row",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Forest Row",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Forest Row",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Forest Row",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Forest Row",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Forest Row",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Forest Row",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Forest Row",
+      "region": "England"
+    },
+    "th": {
+      "name": "Forest Row",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.09826,
+    0.0334
+  ],
+  "reach": 3000,
+  "population": 4135,
+  "populationSource": "https://www.openstreetmap.org/node/1957290466",
+  "qualifies": "Approved in World Walk's own list of small towns. OpenCities has not been asked yet",
+  "osm": "node/1957290466",
+  "wikidata": null,
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 6200,
+    "drawn": 6200,
+    "recorded": 11,
+    "floors": 104,
+    "guessed": 6085,
+    "sections": 54,
+    "bridges": 7,
+    "trees": 47653,
+    "mappedTrees": 131
+  },
+  "relief": 135,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w511256425","name":"Brambletye Hotel"},
+    {"id":"w359782689","name":"Holy Trinity","names":{}},
+    {"id":"w511256259","name":"Forest Row Village Hall"}
+  ]
+}
