@@ -1,0 +1,133 @@
+{
+  "id": "gb/hamble-le-rice",
+  "name": "Hamble-le-Rice",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Hamble-le-Rice",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Hamble-le-Rice",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Hamble-le-Rice",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Hamble-le-Rice",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Hamble-le-Rice",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Hamble-le-Rice",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Hamble-le-Rice",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Hamble-le-Rice",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Hamble-le-Rice",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Hamble-le-Rice",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Hamble-le-Rice",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Hamble-le-Rice",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Hamble-le-Rice",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Hamble-le-Rice",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Hamble-le-Rice",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Hamble-le-Rice",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Hamble-le-Rice",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Hamble-le-Rice",
+      "region": "England"
+    },
+    "th": {
+      "name": "Hamble-le-Rice",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.85916,
+    -1.31447
+  ],
+  "reach": 3000,
+  "population": 4650,
+  "populationSource": "https://www.wikidata.org/wiki/Q1439543",
+  "qualifies": "Hamble-le-Rice is a college town.",
+  "osm": "relation/3334962",
+  "wikidata": "Q1439543",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 11186,
+    "drawn": 11186,
+    "recorded": 3,
+    "floors": 64,
+    "guessed": 11119,
+    "sections": 40,
+    "bridges": 7,
+    "trees": 51169,
+    "mappedTrees": 158
+  },
+  "relief": 47,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w810457566","name":"Priory Church of St. Andrew the Apostle","names":{}},
+    {"id":"w23490269","name":"Royal Victoria Hospital Museum","names":{"es":"Netley Hospital","fr":"Hôpital militaire de Netley","ja":"ネトリー病院","de":"Netley Hospital","pt":"Hospital Militar Royal Victoria","it":"Netley Hospital","he":"בית החולים נטלי"}},
+    {"id":"w60834552","name":"Hamblemeads"}
+  ]
+}
