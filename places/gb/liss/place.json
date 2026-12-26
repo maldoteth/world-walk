@@ -1,0 +1,134 @@
+{
+  "id": "gb/liss",
+  "name": "Liss",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Liss",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Liss",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Liss",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Liss",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Liss",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Liss",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Liss",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Liss",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Liss",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Liss",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Liss",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Liss",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Liss",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Liss",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Liss",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Liss",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Liss",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Liss",
+      "region": "England"
+    },
+    "th": {
+      "name": "Liss",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.04254,
+    -0.89192
+  ],
+  "reach": 3000,
+  "population": 6347,
+  "populationSource": "https://www.wikidata.org/wiki/Q2681239",
+  "qualifies": "Liss has about 6,347 people.",
+  "osm": "relation/3344969",
+  "wikidata": "Q2681239",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 2855,
+    "drawn": 2855,
+    "recorded": 0,
+    "floors": 14,
+    "guessed": 2841,
+    "sections": 8,
+    "bridges": 36,
+    "trees": 50257,
+    "mappedTrees": 376
+  },
+  "relief": 93,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w503041606","name":"St. Mary Magdalen","names":{}},
+    {"id":"w325664057","name":"St Peter's","names":{}},
+    {"id":"w325076704","name":"Liss Triangle Community Centre"},
+    {"id":"w31062321","name":"St Mary's Church, Liss","names":{}}
+  ]
+}
