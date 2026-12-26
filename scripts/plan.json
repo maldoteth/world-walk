@@ -64,7 +64,7 @@
   "Horley": {"reach": 3000, "sights": ["St Bartholomew", "Ye Olde Six Bells", "Six Bells", "The Archway Theatre", "St Francis", "Horley Station", "Oakwood School", "Horley"]},
   "Cranleigh": {"reach": 3000, "sights": ["St Nicolas", "Cranleigh Arts Centre", "Cranleigh School", "Cranleigh Village Hospital", "Stocklund House", "Glebelands", "Cranleigh"]},
   "Cobham": {"reach": 3000, "sights": ["Cobham Mill", "St Andrew", "Gothic Temple", "Painshill", "Church Stile House", "Cobham Park", "Reed's School", "Sacred Heart", "Cobham"]},
-  "Totton": {"reach": 3000, "sights": ["Eling Tide Mill", "St Mary", "Eling Experience", "Totton Stadium", "Testwood", "St Winfrid", "Totton College", "Hanger Farm", "Totton"]},
+  "Totton": {"reach": 3000, "sights": ["Eling Tide Mill", "St Mary", "Eling Experience", "Totton Stadium", "Testwood", "St Winfrid", "Totton College", "Hanger Farm", "Totton"], "small": true},
   "Waterlooville": {"reach": 3000, "sights": ["St George", "Sacred Heart", "Merchistoun Hall", "Wellington Way", "Oaklands", "Purbrook Park", "St John", "Waterlooville"]},
   "Hedge End": {"reach": 3000, "sights": ["Utilita Bowl", "The Ageas Bowl", "St John", "St Luke", "All Saints", "Botley Mill", "Berry Theatre", "Wildern", "Hedge End"]},
   "Steyning": {"reach": 2500, "sights": ["St Andrew", "Bramber Castle", "St Mary's House", "Old Market House", "Steyning Museum", "Steyning Grammar School", "St Nicholas", "St Botolph", "Steyning"]},

@@ -20,7 +20,7 @@ let ask = null;
 for (const words of [plan.ask, `${name}, ${town.county}`, name, `${name}, England`, `City of ${name}`, `${name} City Centre`, `${name} city`].filter(Boolean)) {
   const hit = await lookUp(`${words}, United Kingdom`).catch((e) => ({ kind: e.message }));
   console.log(`"${words}": ${hit ? `${hit.kind}, ${hit.name}, ${hit.population ?? "no"} people, ${hit.osm}` : "nothing"}`);
-  if (hit?.kind === "city" && hit.name.includes(name) && hit.population) { ask = `${words}, United Kingdom`; break; }
+  if (hit?.kind === "city" && hit.name.includes(name) && (hit.population || plan.small)) { ask = `${words}, United Kingdom`; break; }
 }
 if (!ask) throw new Error(`${name} was not found as a town`);
 // OpenCities takes towns of 5,000 people or more. We also map smaller ones here, and say so in the place itself.
