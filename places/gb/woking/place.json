@@ -1,0 +1,131 @@
+{
+  "id": "gb/woking",
+  "name": "Woking",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "沃金",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Woking",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Woking",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "ウォキング",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Woking",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Woking",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Woking",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "워킹",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Woking",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Woking",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Уокинг",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Woking",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Woking",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "ووكينغ",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Woking",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Woking",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Woking",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Woking",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.32018,
+    -0.55648
+  ],
+  "reach": 3500,
+  "population": 62796,
+  "populationSource": "https://www.wikidata.org/wiki/Q646225",
+  "qualifies": "Woking has about 62,796 people.",
+  "osm": "node/12981759",
+  "wikidata": "Q646225",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 24408,
+    "drawn": 24408,
+    "recorded": 4,
+    "floors": 1552,
+    "guessed": 22852,
+    "sections": 88,
+    "bridges": 11,
+    "trees": 53947,
+    "mappedTrees": 3184
+  },
+  "relief": 36,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w311111824","name":"Shah Jahan Mosque","names":{"zh":"沙賈漢清真寺","de":"Shah-Jahan-Moschee","ar":"مسجد شاه جهان","id":"Masjid Shah Jahan, Woking","tr":"Şah Cihan Camii"}},
+    {"id":"w150364761","name":"The Lightbox","names":{"ja":"ザ・ライトボックス"}},
+    {"id":"w1237383632","name":"Victoria Place"},
+    {"id":"w149998242","name":"Christ Church","names":{"hi":"क्राइस्ट चर्च, वोकिंग"}},
+    {"id":"w150364765","name":"DoubleTree by Hilton Hotel Woking","names":{}}
+  ]
+}
