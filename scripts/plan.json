@@ -58,5 +58,17 @@
   "Caterham": {"reach": 3000, "sights": ["Soper Hall", "St Mary", "St Lawrence", "East Surrey Museum", "Miller Centre", "Church Walk", "St John", "Caterham School", "Caterham"]},
   "New Milton": {"reach": 3000, "sights": ["New Milton Water Tower", "Water Tower", "Forest Arts Centre", "St Mary Magdalene", "Chewton Glen", "Sammy Miller", "Memorial Centre", "Durlston Court", "New Milton"]},
   "Crowborough": {"reach": 3000, "sights": ["All Saints", "Crowborough Community", "The Broadway", "Beacon Academy", "Crowborough Cross", "St John", "Windlesham Manor", "Pine Grove", "Crowborough"]},
-  "Newhaven": {"reach": 3000, "sights": ["Newhaven Fort", "St Michael", "Newhaven Museum", "Paradise Park", "Hillcrest", "Ferry Terminal", "Newhaven Town", "Bridge Hotel", "Newhaven"]}
+  "Newhaven": {"reach": 3000, "sights": ["Newhaven Fort", "St Michael", "Newhaven Museum", "Paradise Park", "Hillcrest", "Ferry Terminal", "Newhaven Town", "Bridge Hotel", "Newhaven"]},
+  "Uckfield": {"reach": 3000, "sights": ["Holy Cross", "The Picture House", "Picture House", "Bridge Cottage", "Civic Centre", "Uckfield College", "The Maiden's Head", "Buxted Park", "Uckfield"]},
+  "Hailsham": {"reach": 3500, "sights": ["St Mary", "Hailsham Pavilion", "Michelham Priory", "The Pavilion", "Hailsham Community College", "The Grenadier", "Emmanuel", "Hailsham"]},
+  "Horley": {"reach": 3000, "sights": ["St Bartholomew", "Ye Olde Six Bells", "Six Bells", "The Archway Theatre", "St Francis", "Horley Station", "Oakwood School", "Horley"]},
+  "Cranleigh": {"reach": 3000, "sights": ["St Nicolas", "Cranleigh Arts Centre", "Cranleigh School", "Cranleigh Village Hospital", "Stocklund House", "Glebelands", "Cranleigh"]},
+  "Cobham": {"reach": 3000, "sights": ["Cobham Mill", "St Andrew", "Gothic Temple", "Painshill", "Church Stile House", "Cobham Park", "Reed's School", "Sacred Heart", "Cobham"]},
+  "Totton": {"reach": 3000, "sights": ["Eling Tide Mill", "St Mary", "Eling Experience", "Totton Stadium", "Testwood", "St Winfrid", "Totton College", "Hanger Farm", "Totton"]},
+  "Waterlooville": {"reach": 3000, "sights": ["St George", "Sacred Heart", "Merchistoun Hall", "Wellington Way", "Oaklands", "Purbrook Park", "St John", "Waterlooville"]},
+  "Hedge End": {"reach": 3000, "sights": ["Utilita Bowl", "The Ageas Bowl", "St John", "St Luke", "All Saints", "Botley Mill", "Berry Theatre", "Wildern", "Hedge End"]},
+  "Steyning": {"reach": 2500, "sights": ["St Andrew", "Bramber Castle", "St Mary's House", "Old Market House", "Steyning Museum", "Steyning Grammar School", "St Nicholas", "St Botolph", "Steyning"]},
+  "Heathfield": {"reach": 3000, "sights": ["All Saints", "Gibraltar Tower", "St Richard", "Heathfield Community", "The Star", "Heathfield Chapel", "Union Church", "Heathfield"]},
+  "Polegate": {"reach": 3000, "sights": ["Polegate Windmill", "Windmill", "St John", "St Mary", "Polegate Station", "Willingdon", "Hampden Park", "Polegate"]},
+  "Banstead": {"reach": 3000, "sights": ["All Saints", "Banstead Community Hall", "St Paul", "Banstead Library", "Banstead Station", "The Woolpack", "St Peter", "Banstead"]}
 }
