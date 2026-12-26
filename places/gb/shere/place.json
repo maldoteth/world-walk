@@ -1,0 +1,135 @@
+{
+  "id": "gb/shere",
+  "name": "Shere",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Shere",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Shere",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Shere",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Shere",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Shere",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Shere",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Shere",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Shere",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Shere",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Shere",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Shere",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Shere",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Shere",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Shere",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Shere",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Shere",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Shere",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Shere",
+      "region": "England"
+    },
+    "th": {
+      "name": "Shere",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.21925,
+    -0.46477
+  ],
+  "reach": 3000,
+  "population": 3771,
+  "populationSource": "https://www.wikidata.org/wiki/Q2188542",
+  "qualifies": "Approved in World Walk's own list of small towns. OpenCities has not been asked yet",
+  "osm": "relation/3006930",
+  "wikidata": "Q2188542",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 3184,
+    "drawn": 3184,
+    "recorded": 2,
+    "floors": 12,
+    "guessed": 3170,
+    "sections": 15,
+    "bridges": 0,
+    "trees": 52307,
+    "mappedTrees": 134
+  },
+  "relief": 142,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w26157829","name":"Albury Park","names":{"zh":"奧爾伯里公園","ja":"オルベリー・パーク"}},
+    {"id":"w537776119","name":"The William Bray"},
+    {"id":"w523401631","name":"Gomshall Mill"},
+    {"id":"w128619590","name":"St Peter and St Paul's Church","names":{"hi":"पुराना सेंट पीटर एंड सेंट पॉल्स गिरजाघर, एल्बरी"}},
+    {"id":"w537662547","name":"Shere Surgery"}
+  ]
+}
