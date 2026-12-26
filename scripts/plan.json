@@ -1,0 +1,14 @@
+{
+  "Winchester": { "reach": 3500, "sights": ["Winchester Cathedral", "The Great Hall", "Winchester College", "Wolvesey Castle", "City Mill", "Guildhall", "Hospital of St Cross", "Winchester Science Centre"] },
+  "Southampton": { "reach": 5000, "sights": ["Bargate", "SeaCity Museum", "Tudor House", "St Mary's Stadium", "St Michael", "Civic Centre", "Ocean Terminal", "Mayflower Theatre", "Guildhall"] },
+  "Portsmouth": { "reach": 5000, "sights": ["Spinnaker Tower", "Mary Rose", "Southsea Castle", "Portsmouth Cathedral", "Guildhall", "The D-Day Story", "Fratton Park", "Kings Theatre"] },
+  "Basingstoke": { "reach": 4000, "sights": ["The Anvil", "Milestones", "Festival Place", "Willis Museum", "St Michael", "Haymarket", "Basing View"] },
+  "Guildford": { "reach": 3500, "sights": ["Guildford Cathedral", "Guildford Castle", "Guildhall", "Abbot's Hospital", "Yvonne Arnaud", "G Live", "Holy Trinity", "Guildford Museum"] },
+  "Woking": { "reach": 3500, "sights": ["Shah Jahan Mosque", "The Lightbox", "New Victoria Theatre", "Victoria Place", "Christ Church", "HG Wells", "Hilton"] },
+  "Farnham": { "reach": 3000, "sights": ["Farnham Castle", "St Andrew", "Museum of Farnham", "Farnham Maltings", "Farnham Pottery", "Bush Hotel", "Town Hall"] },
+  "Brighton": { "reach": 5000, "sights": ["Royal Pavilion", "Brighton Palace Pier", "British Airways i360", "i360", "St Bartholomew", "Brighton Dome", "The Grand", "Brighton Station", "Brighton Museum", "Volk"] },
+  "Chichester": { "reach": 3000, "sights": ["Chichester Cathedral", "Chichester Cross", "Market Cross", "Festival Theatre", "Pallant House", "Novium", "Council House", "Butter Market"] },
+  "Eastbourne": { "reach": 4000, "sights": ["Eastbourne Pier", "Towner", "Congress Theatre", "Grand Hotel", "Winter Garden", "Bandstand", "Redoubt", "Wish Tower"] },
+  "Hastings": { "reach": 4000, "sights": ["Hastings Castle", "Hastings Pier", "Hastings Contemporary", "White Rock Theatre", "St Clement", "Fishermen", "Shipwreck", "Marine Court"] },
+  "Worthing": { "reach": 4000, "sights": ["Worthing Pier", "Dome Cinema", "Worthing Museum", "Connaught Theatre", "Pavilion Theatre", "Town Hall", "Bayside", "Beach House"] }
+}

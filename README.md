@@ -22,6 +22,7 @@ The rooms people meet in are a Cloudflare Worker in `rooms/`. Run it with `npx w
 
 - `src/live` turns map tiles into places the OpenCities engine can open.
 - `scripts/hooks.mjs` holds the few small changes made to the engine. They're applied while building, so OpenCities stays untouched and easy to update. The build stops if one no longer fits.
+- `npm run cities` then `node scripts/build-town.mjs Winchester map.osm.pbf` builds a detailed town. The "Build towns" action does it on GitHub.
 - `places/` is for cities made here before they're part of OpenCities.
 
 ## Credits
