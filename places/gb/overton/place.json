@@ -1,0 +1,134 @@
+{
+  "id": "gb/overton",
+  "name": "Overton",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Overton",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Overton",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Overton",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Overton",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Overton",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Overton",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Overton",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Overton",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Overton",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Overton",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Overton",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Overton",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Overton",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "أوفرتون",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Overton",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Overton",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Overton",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Overton",
+      "region": "England"
+    },
+    "th": {
+      "name": "Overton",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.24442,
+    -1.26449
+  ],
+  "reach": 3000,
+  "population": 46665,
+  "populationSource": "https://www.openstreetmap.org/relation/3815554",
+  "qualifies": "Overton has about 46,665 people.",
+  "osm": "relation/3815554",
+  "wikidata": "Q1854735",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 1642,
+    "drawn": 1642,
+    "recorded": 0,
+    "floors": 3,
+    "guessed": 1639,
+    "sections": 4,
+    "bridges": 0,
+    "trees": 52327,
+    "mappedTrees": 205
+  },
+  "relief": 69,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w537375284","name":"St Mary's","names":{}},
+    {"id":"w454917987","name":"Laverstoke House","names":{}},
+    {"id":"w1087992290","name":"The Red Lion"},
+    {"id":"w1088596331","name":"Overton Surgery","names":{}}
+  ]
+}

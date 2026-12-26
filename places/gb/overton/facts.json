@@ -1,0 +1,22 @@
+{
+"w136093135":{"name":"Overton Town Meadow Hut","height":4,"use":"community_centre"},
+"w420567159":{"name":"Saint Mary the Virgin","use":"church","wikidata":"Q26384987"},
+"w420571197":{"name":"Saint Nicholas","use":"church","wikidata":"Q7594923"},
+"w454917987":{"name":"Laverstoke House","wikidata":"Q17532711"},
+"w537375279":{"name":"Holy Trinity And Saint Andrew","use":"church","wikidata":"Q26384959"},
+"w537375284":{"name":"St Mary's","use":"church","wikidata":"Q17532635"},
+"w927882760":{"name":"Ashe House","wikidata":"Q26623909"},
+"w927882770":{"name":"Ashe Court"},
+"w993011064":{"name":"Ashe Park","year":"1500-01-01"},
+"w1061190773":{"name":"Amore","use":"commercial"},
+"w1063038681":{"name":"St. Luke's Hall","use":"community_centre"},
+"w1063739606":{"name":"The Greyhound Inn","use":"pub","wikidata":"Q26384971"},
+"w1084511195":{"use":"residential","wikidata":"Q26450963"},
+"w1085520437":{"name":"Overton Fire Station","use":"fire_station"},
+"w1087992290":{"name":"The Red Lion","use":"pub"},
+"w1088596331":{"name":"Overton Surgery","use":"doctors","website":"https://www.watershipdownhealth.com/","wikidata":"Q131533722"},
+"w1099445711":{"name":"Berrydown Court","wikidata":"Q17528278"},
+"w1099445715":{"wikidata":"Q17528274"},
+"w1348462471":{"name":"Ken Hogan Pavilion","use":"sports_centre"},
+"w1383214420":{"name":"Berrydown Garage"}
+}
