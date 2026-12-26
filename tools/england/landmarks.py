@@ -13,6 +13,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 # Script: name, map id, spot, and the block it stands on: (west, south, east, north, turn) in meters from that spot, or a list of them, if parts of neighbors must go. Then any other map ids that it stands in for.
 MODELS = {
+    "farnborough": {
+        "farnborough_abbey": ("Saint Michael's Abbey", "w512065892", (51.297152, -0.749545), (-23, -11, 17, 11, 5)),
+    },
     "virginia-water": {
         "egham_founders": ("Royal Holloway, Founder's Building", "r3485140", (51.424786, -0.566705), (-79, -57, 79, 57, -46.6)),
         "virginia_water_sanatorium": ("Holloway Sanatorium", "r19739085", (51.404511, -0.560037), None),
@@ -88,9 +91,11 @@ MODELS = {
         "eastbourne_beachy_light": ("Beachy Head Lighthouse", "w1049367506", (50.733739, 0.241483), None),
     },
     "worthing": {
+        "worthing_dome": ("Dome Cinema", "w92033493", (50.810223, -0.368179), (-7, -17.5, 10.4, 25.8, 8.2)),
         "worthing_pier": ("Worthing Pier", "w92033496", (50.807957, -0.369259), (-13.5, -131, 35, 112, 12)),
     },
     "hastings": {
+        "hastings_marine_court": ("Marine Court", "w183832482", (50.851063, 0.556879), (-60, -7.5, 62, 9, 3.54)),
         "hastings_pier": ("Hastings Pier", "w416518866", (50.852146, 0.572371), (-27, -148, 45, 116, 11)),
     },
     "havant": {
@@ -195,7 +200,7 @@ MODELS = {
 }
 
 
-RUINS = {"odiham_castle", "pevensey_castle", "herstmonceux_castle", "lee_hovercraft", "highclere_castle", "bodiam_castle", "milford_hurst_castle", "milford_hurst_light", "hamble_netley_chapel", "beaulieu_palace", "farnham_castle", "hassocks_jill", "southampton_netley_abbey", "bishops_waltham_palace", "midhurst_cowdray", "steyning_bramber", "heathfield_gibraltar"}
+RUINS = {"farnborough_abbey", "odiham_castle", "pevensey_castle", "herstmonceux_castle", "lee_hovercraft", "highclere_castle", "bodiam_castle", "milford_hurst_castle", "milford_hurst_light", "hamble_netley_chapel", "beaulieu_palace", "farnham_castle", "hassocks_jill", "southampton_netley_abbey", "bishops_waltham_palace", "midhurst_cowdray", "steyning_bramber", "heathfield_gibraltar"}
 
 
 def clear(folder, spot, block, own, ruin=False):

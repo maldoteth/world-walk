@@ -137,6 +137,12 @@
       "license": "MIT",
       "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/worthing_pier.py",
       "used": "Shape of Worthing Pier"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/worthing_dome.py",
+      "used": "Shape of Dome Cinema"
     }
   ],
   "landmarks": [

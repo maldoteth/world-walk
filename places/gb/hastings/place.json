@@ -137,6 +137,12 @@
       "license": "MIT",
       "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/hastings_pier.py",
       "used": "Shape of Hastings Pier"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/hastings_marine_court.py",
+      "used": "Shape of Marine Court"
     }
   ],
   "landmarks": [
