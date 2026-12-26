@@ -1,0 +1,135 @@
+{
+  "id": "gb/storrington",
+  "name": "Storrington",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Storrington",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Storrington",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Storrington",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Storrington",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Storrington",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Storrington",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Storrington",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "스토링턴",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Storrington",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Storrington",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Storrington",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Storrington",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Storrington",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Storrington",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Storrington",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Storrington",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Storrington",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Storrington",
+      "region": "England"
+    },
+    "th": {
+      "name": "Storrington",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.91845,
+    -0.45555
+  ],
+  "reach": 3000,
+  "population": null,
+  "populationSource": null,
+  "qualifies": "Approved in World Walk's own list of small towns. OpenCities has not been asked yet",
+  "osm": "node/10006533",
+  "wikidata": "Q7620330",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 5210,
+    "drawn": 5210,
+    "recorded": 1,
+    "floors": 0,
+    "guessed": 5209,
+    "sections": 10,
+    "bridges": 4,
+    "trees": 51449,
+    "mappedTrees": 218
+  },
+  "relief": 184,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w116570253","name":"Parham House","names":{"fr":"Parham House","ja":"パーハム・パーク","de":"Parham House","ru":"Пэрэм-парк"}},
+    {"id":"w181682618","name":"St Mary's","names":{}},
+    {"id":"r9332195","name":"Our Lady of England Catholic Church","names":{"he":"מנזר גבירתנו מאנגליה"}},
+    {"id":"w192150939","name":"Sullington Parish Hall"},
+    {"id":"w517063538","name":"Storrington Library","names":{}}
+  ]
+}
