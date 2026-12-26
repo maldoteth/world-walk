@@ -1310,5 +1310,6 @@
 "r21767636":{"name":"Medical Wing","use":"hospital"},
 "r21767637":{"name":"Central Block","use":"hospital"},
 "r21767638":{"name":"Surgical Wing","use":"hospital"},
-"r22858949":{"name":"Inglewood Nursing Home","use":"social_facility","website":"https://inglewoodcare.co.uk/"}
+"r22858949":{"name":"Inglewood Nursing Home","use":"social_facility","website":"https://inglewoodcare.co.uk/"},
+"w177172792":{"name":"Eastbourne Pier"}
 }

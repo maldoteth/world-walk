@@ -36,6 +36,15 @@ MODELS = {
     "chichester": {
         "chichester_cathedral": ("Chichester Cathedral", "w59317197", (50.836258, -0.780701), (-63, -24, 64, 27, -5), "w93264040"),
     },
+    "eastbourne": {
+        "eastbourne_pier": ("Eastbourne Pier", "w177172792", (50.765981, 0.295174), (-26, -59, 17, 113, 53.13)),
+    },
+    "worthing": {
+        "worthing_pier": ("Worthing Pier", "w92033496", (50.807957, -0.369259), (-13.5, -131, 35, 112, 12)),
+    },
+    "hastings": {
+        "hastings_pier": ("Hastings Pier", "w416518866", (50.852146, 0.572371), (-27, -148, 45, 116, 11)),
+    },
     "guildford": {
         "guildford_cathedral": ("Guildford Cathedral", "w25219142", (51.241086, -0.589952), (-64, -24, 57, 24, -2.85)),
     },
