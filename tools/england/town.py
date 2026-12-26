@@ -13,7 +13,7 @@ from scipy import ndimage
 from scipy.spatial import cKDTree
 from shapely.geometry import Polygon
 import photos, survey
-from roofs import FLAT, GABLE, HIP, SLOPE, Finder, longest, rows_of
+from roofs import FLAT, GABLE, HIP, SLOPE, Finder, cut, longest, rows_of
 
 STEP = 16  # Meters between the ground's heights.
 MOST = 42000  # Buildings in one town.
@@ -196,6 +196,7 @@ def height(row, x, y):
 
 # Walls that the map has no color for, where a listing or an openly licensed photo shows it.
 KNOWN = {
+    "r1612834": "#b3a184",  # Sackville College, sandstone
     "w130594434": "#e9e3d2",  # Old College, Sandhurst: painted stucco
 }
 
@@ -224,6 +225,28 @@ def color(poly):
     return None
 
 
+def wings(poly):
+    """A building around a courtyard, as separate wings. One roof can't go around a hole."""
+    holes = [Polygon(r) for r in poly.interiors if Polygon(r).area > 12]
+    if not holes:
+        return [poly]
+    angle = longest(np.asarray(poly.exterior.coords)[:-1])
+    yard = max(holes, key=lambda p: p.area)
+    flat = shapely.affinity.rotate(yard, -angle, origin=(0, 0), use_radians=True)
+    x0, y0, x1, y1 = flat.bounds
+    out = [poly]
+    # The cuts run along the courtyard's long sides, past its bays and porches.
+    lines = np.arange(x0 + 0.1, x1, 0.2)
+    deep = np.array([flat.intersection(shapely.LineString([(u, y0 - 1), (u, y1 + 1)])).length for u in lines])
+    wide = lines[deep > 0.6 * deep.max()]
+    for at in (wide[0] - 0.1, wide[-1] + 0.1):
+        out = [q for p in out for side in cut(p, angle, at, True) for q in side]
+    # A cut that just misses a wall leaves a strip as thin as paper.
+    thick = [p.buffer(-0.35, join_style=2).buffer(0.35, join_style=2) for p in out]
+    out = [q for p in thick for q in getattr(p, "geoms", [p]) if q.area > 1.5]
+    return [q for p in out for q in ([p] if len(p.interiors) == len(poly.interiors) else wings(p))] or [poly]
+
+
 def one(job):
     """All sections of one building, with heights above the sea."""
     id, poly, guess = job
@@ -245,8 +268,13 @@ def one(job):
         return id, None
     pieces = []
     area = poly.area
-    depth = 1 if area < 45 else 2 if area < 120 else 4 if area < 500 else 6
-    f.split(poly, x[clear], y[clear], z[clear], depth, pieces, area)
+    for wing in wings(poly):
+        depth = 1 if wing.area < 45 else 2 if wing.area < 120 else 4 if wing.area < 500 else 6
+        inside = shapely.contains_xy(wing, x[clear], y[clear])
+        if inside.sum() >= 5:
+            f.split(wing, x[clear][inside], y[clear][inside], z[clear][inside], depth, pieces, wing.area)
+        else:
+            pieces.append((wing, None))
     good = [p for p in pieces if p[1]]
     if not good:
         return id, None
@@ -392,6 +420,13 @@ def wall(rand, area, tall, old, front=False):
     return WALLS[3 if old else 0][1][0]
 
 
+def stout(ring):
+    """How many times longer than wide an outline is."""
+    a, c = axes(ring)
+    long, wide = sorted((np.ptp(ring @ a), np.ptp(ring @ c)), reverse=True)
+    return long / max(wide, 0.1)
+
+
 def shops(folder, place):
     """Where the open map has a shop on the street, in meters."""
     try:
@@ -485,6 +520,8 @@ def main():
     group = len(number) + 1
     sold = shapely.STRtree(shops(folder, place) or [shapely.Point(1e9, 1e9)])
     sea = shore(G["scan"]["ground"], half)
+    holy = [id for id in jobs if kept["tints"].get(id, ("", "", 0))[2] == 3]
+    chapels = shapely.STRtree([jobs[id][0] for id in holy])
     flat = lambda ring: [round(float(v) * 2, 1) for v in np.asarray(ring).ravel()]
     far = sorted((math.hypot(*jobs[id][0].centroid.coords[0]), len(got[1])) for id, got in found.items() if got and got[1])
     count = np.cumsum([n for _, n in far]) if far else np.zeros(1)
@@ -503,6 +540,12 @@ def main():
         errors.append(err)
         old = math.hypot(center.x, center.y) < 500
         tint = kept["tints"].get(id, ("", "", 0))
+        # A slim square tower that the map draws apart from its church is part of it.
+        tall = max(r[0] for r in rows) - base
+        if tint[2] != 3 and tall > max(12, 2 * math.sqrt(poly.area)) and stout(ring) < 1.4:
+            for k in chapels.query(poly.buffer(0.6), predicate="intersects"):
+                if found[holy[k]] and tall > 1.3 * (max(r[0] for r in found[holy[k]][0]) - found[holy[k]][2]):
+                    tint = kept["tints"][holy[k]]
         tint = (KNOWN.get(id, tint[0]), *tint[1:])
         front = sea(center.x, center.y) < (450 if poly.area < 900 else 250)
         paint = tint[0] or wall(rand, poly.area, max(r[0] for r in rows) - base, old, front)
@@ -510,10 +553,13 @@ def main():
         everything = [r[4] for r in rows]
         boxes = []
         # OpenCities' own windows suit big blocks. Houses get brick, sashes and front doors, and shopfronts where the map has a shop.
-        wide = poly.area > 900 or max(r[0] for r in rows) - base > 19
+        broad = max(w.area for w in wings(poly if poly.is_valid else poly.buffer(0)))
+        level_roof = sum(r[5].area for r in rows if r[2] == FLAT) > poly.area * 0.6
+        # In an old town center, a wide outline under pitched roofs is a row of houses that the map draws as one.
+        row = old and not level_roof and broad < 2600 and tall < 14
+        wide = broad > 900 and not row or tall > 19
         look = 4 if wide else 6 if len(sold.query(poly.buffer(2), predicate="intersects")) else 5
         look = 3 if tint[2] == 3 else look  # Churches and the like have no rows of house windows.
-        level_roof = sum(r[5].area for r in rows if r[2] == FLAT) > poly.area * 0.6
         if wide or level_roof or math.hypot(center.x, center.y) > smoke:
             chimneys = []
         a, c = axes(ring)

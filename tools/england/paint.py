@@ -18,7 +18,7 @@ from photos import save
 
 # Clear summer days, by satellite square.
 STORE = "/vsicurl/https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs"
-SCENES = {"west": "30/U/XB/2023/5/S2B_30UXB_20230526_0_L2A", "middle": "30/U/YB/2022/6/S2A_30UYB_20220622_0_L2A", "east": "31/U/CS/2022/6/S2A_31UCS_20220622_0_L2A"}
+SCENES = {"far west": "30/U/WB/2023/5/S2B_30UWB_20230526_0_L2A", "west": "30/U/XB/2023/5/S2B_30UXB_20230526_0_L2A", "middle": "30/U/YB/2022/6/S2A_30UYB_20220622_0_L2A", "east": "31/U/CS/2022/6/S2A_31UCS_20220622_0_L2A"}
 SOURCE = {"name": "Copernicus Sentinel-2", "license": "Copernicus Sentinel data terms", "url": "https://dataspace.copernicus.eu", "used": "Colors of the ground. Contains modified Copernicus Sentinel data 2022 and 2023"}
 SIZE = 3584
 
@@ -35,7 +35,7 @@ def satellite(center, half):
         with rasterio.Env(GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR"):
             out = {}
             for band in ("TCI", "B04", "B08"):
-                with rasterio.open(f"{STORE}/{SCENES['west' if lon < -0.08 else 'middle' if lon < 0.23 else 'east']}/{band}.tif") as f:
+                with rasterio.open(f"{STORE}/{SCENES['far west' if lon < -1.52 else 'west' if lon < -0.08 else 'middle' if lon < 0.23 else 'east']}/{band}.tif") as f:
                     x, y = transform("EPSG:4326", f.crs, [lon, lon, lon + 0.01], [lat, lat + 0.01, lat])
                     r, c = f.index(x[0], y[0])
                     out[band] = f.read(window=Window(c - n, r - n, 2 * n, 2 * n), boundless=True)

@@ -1,0 +1,202 @@
+{
+  "id": "gb/romsey",
+  "name": "Romsey",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Romsey",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Romsey",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Romsey",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Romsey",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Romsey",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Romsey",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Romsey",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Romsey",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Romsey",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Romsey",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Romsey",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Romsey",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Romsey",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Romsey",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Romsey",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Romsey",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Romsey",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Romsey",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.98915,
+    -1.49989
+  ],
+  "reach": 3000,
+  "population": 19441,
+  "populationSource": "https://www.openstreetmap.org/relation/3906316",
+  "qualifies": "Romsey has about 19,441 people.",
+  "osm": "relation/3906316",
+  "wikidata": "Q1234718",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 11913,
+    "drawn": 12086,
+    "sections": 27562,
+    "bridges": 4,
+    "trees": 90000,
+    "mappedTrees": 2328,
+    "measured": 11336,
+    "notMeasured": 750,
+    "scanned": 173,
+    "chimneys": 8404,
+    "guessed": 750
+  },
+  "relief": 61,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Hampshire County Council, aerial photography 2013",
+      "license": "OGL-UK-3.0",
+      "url": "https://wiki.openstreetmap.org/wiki/Hampshire",
+      "used": "Photos of the ground and roof colors"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/romsey_abbey.py",
+      "used": "Shape of Romsey Abbey"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w63585820",
+      "name": "Romsey Abbey",
+      "names": {
+        "zh": "拉姆齐修道院",
+        "es": "Abadía de Romsey",
+        "fr": "Abbaye de Romsey",
+        "ja": "ラムジー修道院",
+        "de": "Romsey Abbey Church",
+        "pt": "Romsey Abbey",
+        "hi": "रॉमसी एबी",
+        "he": "מנזר רומזי",
+        "tr": "Romsey Abbey"
+      }
+    },
+    {
+      "id": "w681357294",
+      "name": "King John's House",
+      "names": {}
+    },
+    {
+      "id": "w904670837",
+      "name": "Broadlands House",
+      "names": {
+        "zh": "布羅德蘭",
+        "fr": "Broadlands",
+        "ja": "ブロードランズ",
+        "de": "Broadlands",
+        "pt": "Broadlands",
+        "he": "ברודלנדס"
+      }
+    },
+    {
+      "id": "w476124961",
+      "name": "Sadler's Mill",
+      "names": {}
+    },
+    {
+      "id": "w729976573",
+      "name": "Romsey Signal Box",
+      "names": {}
+    }
+  ],
+  "view": {
+    "at": [
+      50.98955,
+      -1.5008
+    ],
+    "facing": 25,
+    "distance": 300,
+    "rise": 0.38
+  },
+  "walk": {
+    "at": [
+      50.98955,
+      -1.50036
+    ],
+    "facing": 282
+  }
+}

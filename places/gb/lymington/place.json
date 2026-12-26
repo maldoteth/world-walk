@@ -1,0 +1,181 @@
+{
+  "id": "gb/lymington",
+  "name": "Lymington",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Lymington",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Lymington",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Lymington",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Lymington",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Lymington",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Lymington",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Lymington",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Lymington",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Lymington",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Lymington",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Lymington",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Lymington",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Lymington",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "ليمينغتون",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Lymington",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Lymington",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Lymington",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Lymington",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.75837,
+    -1.54268
+  ],
+  "reach": 3000,
+  "population": 14000,
+  "populationSource": "https://www.openstreetmap.org/relation/9273998",
+  "qualifies": "Lymington has about 14,000 people.",
+  "osm": "relation/9273998",
+  "wikidata": "Q1018133",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 8512,
+    "drawn": 9920,
+    "sections": 23531,
+    "bridges": 1,
+    "trees": 62246,
+    "mappedTrees": 558,
+    "measured": 7454,
+    "notMeasured": 2466,
+    "scanned": 1408,
+    "chimneys": 6392,
+    "guessed": 2466
+  },
+  "relief": 37,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Hampshire County Council, aerial photography 2013",
+      "license": "OGL-UK-3.0",
+      "url": "https://wiki.openstreetmap.org/wiki/Hampshire",
+      "used": "Photos of the ground and roof colors"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "r2167464",
+      "name": "Church of St Thomas the Apostle",
+      "names": {
+        "hi": "सेंट थॉमस द एपोस्टल गिरजाघर"
+      }
+    },
+    {
+      "id": "w412836226",
+      "name": "St Barbe Museum and Art Gallery",
+      "names": {}
+    },
+    {
+      "id": "w162077937",
+      "name": "Royal Lymington Yacht Club",
+      "names": {}
+    },
+    {
+      "id": "w162073138",
+      "name": "Lymington Town Station",
+      "names": {}
+    },
+    {
+      "id": "w1275396024",
+      "name": "The Old Toll House",
+      "names": {}
+    }
+  ],
+  "view": {
+    "at": [
+      50.7582,
+      -1.5425
+    ],
+    "facing": 70,
+    "distance": 400,
+    "rise": 0.38
+  },
+  "walk": {
+    "at": [
+      50.75795,
+      -1.54365
+    ],
+    "facing": 258
+  }
+}

@@ -18,6 +18,9 @@ MODELS = {
         "winchester_great_hall": ("The Great Hall", "w101101053", (51.062642, -1.319743), None),
         "winchester_college_chapel": ("Winchester College Chapel", "w1282015509", (51.057879, -1.313157), (-15.5, -9.5, 46, 5.5, -18.3)),
     },
+    "romsey": {
+        "romsey_abbey": ("Romsey Abbey", "w63585820", (50.989645, -1.501264), (-47, -22, 31, 23, 1.5)),
+    },
     "southampton": {
         "southampton_bargate": ("The Bargate", "w27050359", (50.902700, -1.404151), (-9, -10, 13, 6, 0)),
     },
@@ -44,6 +47,15 @@ MODELS = {
     },
     "hastings": {
         "hastings_pier": ("Hastings Pier", "w416518866", (50.852146, 0.572371), (-27, -148, 45, 116, 11)),
+    },
+    "havant": {
+        "langstone_mill": ("Langstone Mill", "w92959603", (50.839526, -0.978783), (-13, -11, 10.2, 5, 15)),
+    },
+    "littlehampton": {
+        "littlehampton_cafe": ("East Beach Café", "w558874942", (50.802625, -0.532913), (-22, -11, 22, 6, 0)),
+    },
+    "bexhill-on-sea": {
+        "bexhill_pavilion": ("De La Warr Pavilion", "w247116304", (50.837750, 0.471700), (-67.5, -42, 50, -6.5, 0)),
     },
     "lewes": {
         "lewes_castle": ("Lewes Castle", "w256167880", (50.872835, 0.007516), None),
