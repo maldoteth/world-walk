@@ -1,0 +1,187 @@
+{
+  "id": "gb/littlehampton",
+  "name": "Littlehampton",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Littlehampton",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Littlehampton",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Littlehampton",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Littlehampton",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Littlehampton",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Littlehampton",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Littlehampton",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "리틀햄프턴",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Littlehampton",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Littlehampton",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Littlehampton",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Littlehampton",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Littlehampton",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Littlehampton",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Littlehampton",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Littlehampton",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Littlehampton",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Littlehampton",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.80957,
+    -0.54245
+  ],
+  "reach": 3000,
+  "population": 32291,
+  "populationSource": "https://www.wikidata.org/wiki/Q990112",
+  "qualifies": "Littlehampton has about 32,291 people.",
+  "osm": "relation/2958850",
+  "wikidata": "Q990112",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 8440,
+    "drawn": 13223,
+    "sections": 35816,
+    "bridges": 7,
+    "trees": 41926,
+    "mappedTrees": 1100,
+    "measured": 12680,
+    "notMeasured": 537,
+    "scanned": 4783,
+    "chimneys": 13135,
+    "guessed": 537
+  },
+  "relief": 13,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Copernicus Sentinel-2",
+      "license": "Copernicus Sentinel data terms",
+      "url": "https://dataspace.copernicus.eu",
+      "used": "Colors of the ground. Contains modified Copernicus Sentinel data 2022 and 2023"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/littlehampton_cafe.py",
+      "used": "Shape of East Beach Café"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w558874942",
+      "name": "East Beach Café",
+      "names": {
+        "fr": "East Beach Café"
+      }
+    },
+    {
+      "id": "w519390278",
+      "name": "St Mary the Virgin Church",
+      "names": {}
+    },
+    {
+      "id": "w617400474",
+      "name": "Littlehampton Lifeboat Station",
+      "names": {}
+    },
+    {
+      "id": "w436157287",
+      "name": "The Windmill",
+      "names": {}
+    },
+    {
+      "id": "w559226464",
+      "name": "St Peter and St Paul's Church, Rustington",
+      "names": {}
+    }
+  ],
+  "view": {
+    "at": [
+      50.8045,
+      -0.5395
+    ],
+    "facing": 345,
+    "distance": 430,
+    "rise": 0.38
+  },
+  "walk": {
+    "at": [
+      50.80238,
+      -0.53345
+    ],
+    "facing": 62
+  }
+}

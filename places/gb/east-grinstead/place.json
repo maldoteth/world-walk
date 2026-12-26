@@ -1,0 +1,183 @@
+{
+  "id": "gb/east-grinstead",
+  "name": "East Grinstead",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "East Grinstead",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "East Grinstead",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "East Grinstead",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "East Grinstead",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "East Grinstead",
+      "region": "England"
+    },
+    "pt": {
+      "name": "East Grinstead",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "East Grinstead",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "이스트그린스테드",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "East Grinstead",
+      "region": "England"
+    },
+    "pl": {
+      "name": "East Grinstead",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "East Grinstead",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "East Grinstead",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "East Grinstead",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "East Grinstead",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "East Grinstead",
+      "region": "England"
+    },
+    "tr": {
+      "name": "East Grinstead",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "East Grinstead",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "East Grinstead",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.12858,
+    -0.01429
+  ],
+  "reach": 3000,
+  "population": 26383,
+  "populationSource": "https://www.openstreetmap.org/relation/2865609",
+  "qualifies": "East Grinstead has about 26,383 people.",
+  "osm": "relation/2865609",
+  "wikidata": "Q1277887",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 13557,
+    "drawn": 14347,
+    "sections": 36567,
+    "bridges": 29,
+    "trees": 90000,
+    "mappedTrees": 365,
+    "measured": 14061,
+    "notMeasured": 285,
+    "scanned": 790,
+    "chimneys": 12398,
+    "guessed": 285
+  },
+  "relief": 72,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Copernicus Sentinel-2",
+      "license": "Copernicus Sentinel data terms",
+      "url": "https://dataspace.copernicus.eu",
+      "used": "Colors of the ground. Contains modified Copernicus Sentinel data 2022 and 2023"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "r1612834",
+      "name": "Sackville College",
+      "names": {
+        "de": "Sackville College"
+      }
+    },
+    {
+      "id": "w116465452",
+      "name": "St Swithun's Church",
+      "names": {
+        "hi": "सेंट स्विथन चर्च"
+      }
+    },
+    {
+      "id": "w538381016",
+      "name": "East Court Mansion",
+      "names": {}
+    },
+    {
+      "id": "w223114776",
+      "name": "East Grinstead Museum",
+      "names": {}
+    },
+    {
+      "id": "w57899078",
+      "name": "Saint Hill Manor",
+      "names": {}
+    }
+  ],
+  "view": {
+    "at": [
+      51.1243,
+      -0.0054
+    ],
+    "facing": 310,
+    "distance": 330,
+    "rise": 0.4
+  },
+  "walk": {
+    "at": [
+      51.12392,
+      -0.00655
+    ],
+    "facing": 93
+  }
+}

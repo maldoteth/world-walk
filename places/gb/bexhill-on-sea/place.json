@@ -1,0 +1,191 @@
+{
+  "id": "gb/bexhill-on-sea",
+  "name": "Bexhill-on-Sea",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Bexhill-on-Sea",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Bexhill-on-Sea",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Bexhill-on-Sea",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Bexhill-on-Sea",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Bexhill-on-Sea",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Bexhill-on-Sea",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Bexhill-on-Sea",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Bexhill-on-Sea",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Bexhill-on-Sea",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Bexhill-on-Sea",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Bexhill-on-Sea",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Bexhill-on-Sea",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Bexhill-on-Sea",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Bexhill-on-Sea",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Bexhill-on-Sea",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Bexhill-on-Sea",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Bexhill-on-Sea",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Bexhill-on-Sea",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.84196,
+    0.47091
+  ],
+  "reach": 3500,
+  "population": 43107,
+  "populationSource": "https://www.openstreetmap.org/node/33698959",
+  "qualifies": "Bexhill-on-Sea has about 43,107 people.",
+  "osm": "node/33698959",
+  "wikidata": "Q853012",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    700,
+    1610,
+    3675
+  ],
+  "counts": {
+    "mapped": 22377,
+    "drawn": 22597,
+    "sections": 58214,
+    "bridges": 33,
+    "trees": 86782,
+    "mappedTrees": 3154,
+    "measured": 20895,
+    "notMeasured": 1630,
+    "scanned": 220,
+    "chimneys": 21032,
+    "guessed": 1630
+  },
+  "relief": 53,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/bexhill_pavilion.py",
+      "used": "Shape of De La Warr Pavilion"
+    },
+    {
+      "name": "Copernicus Sentinel-2",
+      "license": "Copernicus Sentinel data terms",
+      "url": "https://dataspace.copernicus.eu",
+      "used": "Colors of the ground. Contains modified Copernicus Sentinel data 2022 and 2023"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w247116304",
+      "name": "De La Warr Pavilion",
+      "names": {
+        "es": "Pabellón De La Warr",
+        "de": "De La Warr Pavilion",
+        "ar": "جناح ديلاوور"
+      }
+    },
+    {
+      "id": "w355574218",
+      "name": "The Colonnade",
+      "names": {}
+    },
+    {
+      "id": "w248040708",
+      "name": "Bexhill Museum",
+      "names": {
+        "fr": "Bexhill Museum"
+      }
+    },
+    {
+      "id": "w367347041",
+      "name": "St Peter's Church",
+      "names": {}
+    },
+    {
+      "id": "w356350002",
+      "name": "Bexhill Town Hall",
+      "names": {}
+    }
+  ],
+  "view": {
+    "at": [
+      50.8377,
+      0.4715
+    ],
+    "facing": 345,
+    "distance": 330,
+    "rise": 0.36
+  },
+  "walk": {
+    "at": [
+      50.83714,
+      0.47127
+    ],
+    "facing": 32
+  }
+}

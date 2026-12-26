@@ -1,0 +1,179 @@
+{
+  "id": "gb/eastleigh",
+  "name": "Eastleigh",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Eastleigh",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Eastleigh",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Eastleigh",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Eastleigh",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Eastleigh",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Eastleigh",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Eastleigh",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Eastleigh",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Eastleigh",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Eastleigh",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Eastleigh",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Eastleigh",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Eastleigh",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Eastleigh",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Eastleigh",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Eastleigh",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Eastleigh",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Eastleigh",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.96918,
+    -1.35175
+  ],
+  "reach": 3500,
+  "population": 123160,
+  "populationSource": "https://www.openstreetmap.org/relation/127815",
+  "qualifies": "Eastleigh has about 123,160 people.",
+  "osm": "relation/127815",
+  "wikidata": "Q894083",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    700,
+    1610,
+    3675
+  ],
+  "counts": {
+    "mapped": 37465,
+    "drawn": 31457,
+    "sections": 61503,
+    "bridges": 166,
+    "trees": 90000,
+    "mappedTrees": 1174,
+    "measured": 30905,
+    "notMeasured": 552,
+    "scanned": 5457,
+    "chimneys": 18640,
+    "guessed": 552
+  },
+  "relief": 64,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Hampshire County Council, aerial photography 2013",
+      "license": "OGL-UK-3.0",
+      "url": "https://wiki.openstreetmap.org/wiki/Hampshire",
+      "used": "Photos of the ground and roof colors"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w147626624",
+      "name": "The Point",
+      "names": {}
+    },
+    {
+      "id": "w371584976",
+      "name": "Southampton Airport",
+      "names": {}
+    },
+    {
+      "id": "w860403999",
+      "name": "St Nicolas Church, North Stoneham",
+      "names": {}
+    },
+    {
+      "id": "w154800252",
+      "name": "South Stoneham House",
+      "names": {}
+    },
+    {
+      "id": "w4651181",
+      "name": "The Swan Centre",
+      "names": {}
+    }
+  ],
+  "view": {
+    "at": [
+      50.9692,
+      -1.3548
+    ],
+    "facing": 330,
+    "distance": 360,
+    "rise": 0.4
+  },
+  "walk": {
+    "at": [
+      50.96965,
+      -1.35575
+    ],
+    "facing": 352
+  }
+}
