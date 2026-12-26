@@ -1,0 +1,204 @@
+{
+  "id": "gb/beaulieu",
+  "name": "Beaulieu",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Beaulieu",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Beaulieu",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Beaulieu",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Beaulieu",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Beaulieu",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Beaulieu",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Beaulieu",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Beaulieu",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Beaulieu",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Beaulieu",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Бьюли",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Beaulieu",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Beaulieu",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Beaulieu",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Beaulieu",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Beaulieu",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Beaulieu",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Beaulieu",
+      "region": "England"
+    },
+    "th": {
+      "name": "Beaulieu",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.81841,
+    -1.45192
+  ],
+  "reach": 3000,
+  "population": 758,
+  "populationSource": "https://www.wikidata.org/wiki/Q186954",
+  "qualifies": "Approved in World Walk's own list of small towns. OpenCities has not been asked yet",
+  "osm": "relation/3943671",
+  "wikidata": "Q186954",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 398,
+    "drawn": 932,
+    "sections": 3196,
+    "bridges": 0,
+    "trees": 90000,
+    "mappedTrees": 159,
+    "measured": 876,
+    "notMeasured": 56,
+    "scanned": 534,
+    "chimneys": 1296,
+    "guessed": 56
+  },
+  "relief": 39,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Hampshire County Council, aerial photography 2013",
+      "license": "OGL-UK-3.0",
+      "url": "https://wiki.openstreetmap.org/wiki/Hampshire",
+      "used": "Photos of the ground and roof colors"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/beaulieu_palace.py",
+      "used": "Shape of Palace House"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w116514593",
+      "name": "Palace House",
+      "names": {
+        "zh": "比尤利宮別墅",
+        "fr": "Château de Beaulieu",
+        "ja": "ビューリー・パレス・ハウス",
+        "de": "Beaulieu Palace House",
+        "ru": "Замок Бьюли"
+      }
+    },
+    {
+      "id": "w46916894",
+      "name": "National Motor Museum",
+      "names": {
+        "zh": "博利厄國家汽車博物館",
+        "es": "National Motor Museum, Beaulieu",
+        "fr": "Musée automobile de Beaulieu",
+        "ja": "国立自動車博物館",
+        "de": "National Motor Museum",
+        "it": "National Motor Museum",
+        "ru": "Национальный автомобильный музей",
+        "fi": "National Motor Museum"
+      }
+    },
+    {
+      "id": "w143377812",
+      "name": "Beaulieu Abbey Church",
+      "names": {}
+    },
+    {
+      "id": "w80364123",
+      "name": "Buckler's Hard Museum",
+      "names": {}
+    },
+    {
+      "id": "w46922473",
+      "name": "Montagu Arms Hotel",
+      "names": {}
+    }
+  ],
+  "walk": {
+    "at": [
+      50.817697,
+      -1.451969
+    ],
+    "facing": 5
+  },
+  "view": {
+    "at": [
+      50.820032,
+      -1.451932
+    ],
+    "facing": 45,
+    "distance": 130,
+    "rise": 0.24
+  }
+}

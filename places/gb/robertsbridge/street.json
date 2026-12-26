@@ -1,0 +1,19 @@
+{"source":"OpenStreetMap contributors","license":"ODbL","read":"2026-12-26","timeZone":"Europe/London","raised":{},"buried":["w744176491"],"shops":[
+{"id":"n13675083569","name":"Morrisons Daily","kind":"convenience","at":[50.96829,0.47826],"website":"https://www.morrisons.com/storefinder/30339/morrisons-daily-robertsbridge","hours":"Mo-Su 06:00-22:00"},
+{"id":"n14180108933","name":"Subaru","kind":"car","at":[50.98548,0.47001]},
+{"id":"n1832206468","name":"Boots","kind":"pharmacy","at":[50.98656,0.47464],"website":"https://www.boots.com/stores/5393-robertsbridge-tn32-5ae"},
+{"id":"n2338671694","name":"Robertsbridge Village Store","kind":"convenience","at":[50.98514,0.47287],"address":"12-14 Station Road","website":"https://www.postoffice.co.uk/branchfinder2/1919253/robertsbridge"},
+{"id":"n4929428601","name":"Bistro @ the Station","kind":"cafe","at":[51.01063,0.44221],"address":"Station Approach","checked":"2023-08-17"},
+{"id":"n5091422383","name":"F J Jarvis & Sons","kind":"butcher","at":[51.00805,0.4365]},
+{"id":"n692183465","name":"The George Inn","kind":"pub","at":[50.9843,0.4746],"address":"High Street","website":"https://www.thegeorgerobertsbridge.co.uk/"},
+{"id":"n6943809906","name":"One Stop","kind":"supermarket","at":[50.98598,0.47439],"address":"39 High Street","website":"https://www.onestop.co.uk/store-finder/?search=robertsbridge","hours":"Mo-Su 07:00-22:00"},
+{"id":"n6946079481","name":"New Spice Restaurant","kind":"restaurant","at":[50.98665,0.47468],"cuisine":"indian","address":"13 High Street","website":"https://www.newspiceclub.co.uk/"},
+{"id":"n8511646734","name":"Judges Bakery","kind":"bakery","at":[50.98554,0.47426]},
+{"id":"n907104183","name":"Robertsbridge CA The Bike Shop","kind":"bicycle","at":[50.98515,0.47304]},
+{"id":"w607130124","name":"The Curlew","kind":"restaurant","at":[51.00969,0.51591]},
+{"id":"w683495902","name":"Prokil","kind":"trade","at":[51.01027,0.44413]},
+{"id":"w722592153","name":"The Ostrich","kind":"pub","at":[50.98454,0.46958],"address":"Station Road","website":"https://ostrichhotel.co.uk/"},
+{"id":"w742711197","name":"Salehurst Halt","kind":"pub","at":[50.99073,0.4902],"address":"Church Lane","website":"https://salehursthalt.co.uk/"},
+{"id":"w744176489","name":"John's Cross Inn","kind":"pub","at":[50.96458,0.48125]},
+{"id":"w862465459","name":"Route 1066 Cafe","kind":"cafe","at":[50.96819,0.47821],"website":"https://www.route1066cafe.co.uk/"}
+]}

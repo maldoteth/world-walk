@@ -1,0 +1,186 @@
+{
+  "id": "gb/southwater",
+  "name": "Southwater",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Southwater",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Southwater",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Southwater",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Southwater",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Southwater",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Southwater",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Southwater",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "사우스워터",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Southwater",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Southwater",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Southwater",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Southwater",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Southwater",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Southwater",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Southwater",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Southwater",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Southwater",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Southwater",
+      "region": "England"
+    },
+    "th": {
+      "name": "Southwater",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.02421,
+    -0.35232
+  ],
+  "reach": 3000,
+  "population": 11948,
+  "populationSource": "https://www.wikidata.org/wiki/Q2693675",
+  "qualifies": "Southwater has about 11,948 people.",
+  "osm": "relation/2951347",
+  "wikidata": "Q2693675",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 4785,
+    "drawn": 5698,
+    "sections": 15334,
+    "bridges": 12,
+    "trees": 90000,
+    "mappedTrees": 470,
+    "measured": 5494,
+    "notMeasured": 193,
+    "scanned": 913,
+    "chimneys": 5273,
+    "guessed": 193
+  },
+  "relief": 66,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Copernicus Sentinel-2",
+      "license": "Copernicus Sentinel data terms",
+      "url": "https://dataspace.copernicus.eu",
+      "used": "Colors of the ground. Contains modified Copernicus Sentinel data 2022 and 2023"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w323451437",
+      "name": "Christ's Hospital",
+      "names": {}
+    },
+    {
+      "id": "w218147542",
+      "name": "Denne Park House",
+      "names": {}
+    },
+    {
+      "id": "w323241873",
+      "name": "St Nicolas' Church, Itchingfield",
+      "names": {}
+    },
+    {
+      "id": "w564466482",
+      "name": "Holy Innocents' Church",
+      "names": {
+        "it": "Chiesa dei Santi Innocenti",
+        "hi": "होली इनोसेंट्स चर्च, साउथवॉटर"
+      }
+    },
+    {
+      "id": "w285886578",
+      "name": "The Bax Castle",
+      "names": {}
+    }
+  ],
+  "walk": {
+    "at": [
+      51.024362,
+      -0.350635
+    ],
+    "facing": 356
+  },
+  "view": {
+    "at": [
+      51.043509,
+      -0.363769
+    ],
+    "facing": 20,
+    "distance": 230,
+    "rise": 0.33
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "id": "gb/lingfield",
+  "name": "Lingfield",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Lingfield",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Lingfield",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Lingfield",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Lingfield",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Lingfield",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Lingfield",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Lingfield",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Lingfield",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Lingfield",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Lingfield",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Lingfield",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Lingfield",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Lingfield",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Lingfield",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Lingfield",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Lingfield",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Lingfield",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Lingfield",
+      "region": "England"
+    },
+    "th": {
+      "name": "Lingfield",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.17558,
+    -0.01017
+  ],
+  "reach": 3000,
+  "population": 4467,
+  "populationSource": "https://www.openstreetmap.org/relation/2559951",
+  "qualifies": "Lingfield is a college town.",
+  "osm": "relation/2559951",
+  "wikidata": "Q736186",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 1090,
+    "drawn": 3402,
+    "sections": 11450,
+    "bridges": 0,
+    "trees": 90000,
+    "mappedTrees": 149,
+    "measured": 3365,
+    "notMeasured": 37,
+    "scanned": 2312,
+    "chimneys": 4790,
+    "guessed": 37
+  },
+  "relief": 84,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Surrey County Council, Surrey Air Survey",
+      "license": "ODbL-1.0",
+      "url": "https://wiki.openstreetmap.org/wiki/Surrey_Air_Survey",
+      "used": "Photos of the ground and roof colors"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/lingfield_temple.py",
+      "used": "Shape of London England Temple"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w178997642",
+      "name": "St Peter and St Paul's Church",
+      "names": {}
+    },
+    {
+      "id": "w186367197",
+      "name": "London England Temple",
+      "names": {}
+    },
+    {
+      "id": "w371694305",
+      "name": "College of St Barnabas",
+      "names": {}
+    },
+    {
+      "id": "w371610245",
+      "name": "Greathed Manor",
+      "names": {}
+    },
+    {
+      "id": "w104025110",
+      "name": "Haxted Watermill",
+      "names": {}
+    }
+  ],
+  "walk": {
+    "at": [
+      51.174414,
+      -0.017633
+    ],
+    "facing": 77
+  },
+  "view": {
+    "at": [
+      51.162364,
+      -0.052657
+    ],
+    "facing": 60,
+    "distance": 190,
+    "rise": 0.27
+  }
+}

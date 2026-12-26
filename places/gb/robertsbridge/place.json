@@ -1,0 +1,183 @@
+{
+  "id": "gb/robertsbridge",
+  "name": "Robertsbridge",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Robertsbridge",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Robertsbridge",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Robertsbridge",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Robertsbridge",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Robertsbridge",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Robertsbridge",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Robertsbridge",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Robertsbridge",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Robertsbridge",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Robertsbridge",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Robertsbridge",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Robertsbridge",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Robertsbridge",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Robertsbridge",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Robertsbridge",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Robertsbridge",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Robertsbridge",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Robertsbridge",
+      "region": "England"
+    },
+    "th": {
+      "name": "Robertsbridge",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.98564,
+    0.47445
+  ],
+  "reach": 3000,
+  "population": 2624,
+  "populationSource": "https://www.wikidata.org/wiki/Q7352064",
+  "qualifies": "Approved in World Walk's own list of small towns. OpenCities has not been asked yet",
+  "osm": "node/29703122",
+  "wikidata": "Q7352064",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 1224,
+    "drawn": 1663,
+    "sections": 5870,
+    "bridges": 0,
+    "trees": 90000,
+    "mappedTrees": 1301,
+    "measured": 1643,
+    "notMeasured": 20,
+    "scanned": 439,
+    "chimneys": 2053,
+    "guessed": 20
+  },
+  "relief": 88,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Copernicus Sentinel-2",
+      "license": "Copernicus Sentinel data terms",
+      "url": "https://dataspace.copernicus.eu",
+      "used": "Colors of the ground. Contains modified Copernicus Sentinel data 2022 and 2023"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w56157091",
+      "name": "St Mary's Church, Salehurst",
+      "names": {}
+    },
+    {
+      "id": "w98311045",
+      "name": "Etchingham Church",
+      "names": {}
+    },
+    {
+      "id": "w722592153",
+      "name": "The Ostrich",
+      "names": {}
+    },
+    {
+      "id": "w742711197",
+      "name": "Salehurst Halt",
+      "names": {}
+    },
+    {
+      "id": "w607130124",
+      "name": "The Curlew",
+      "names": {}
+    }
+  ],
+  "walk": {
+    "at": [
+      50.986723,
+      0.474878
+    ],
+    "facing": 201
+  },
+  "view": {
+    "at": [
+      50.986471,
+      0.474726
+    ],
+    "facing": 201,
+    "distance": 360,
+    "rise": 0.4
+  }
+}

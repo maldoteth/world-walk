@@ -1,0 +1,210 @@
+{
+  "id": "gb/milford-on-sea",
+  "name": "Milford on Sea",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Milford-on-Sea",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Milford-on-Sea",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Milford-on-Sea",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Milford-on-Sea",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Milford-on-Sea",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Milford-on-Sea",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Milford-on-Sea",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Milford-on-Sea",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Milford-on-Sea",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Milford-on-Sea",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Milford-on-Sea",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Milford-on-Sea",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Milford-on-Sea",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Milford-on-Sea",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Milford-on-Sea",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Milford-on-Sea",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Milford-on-Sea",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Milford-on-Sea",
+      "region": "England"
+    },
+    "th": {
+      "name": "Milford-on-Sea",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.72599,
+    -1.58917
+  ],
+  "reach": 3000,
+  "population": 4732,
+  "populationSource": "https://www.wikidata.org/wiki/Q24279397",
+  "qualifies": "Approved in World Walk's own list of small towns. OpenCities has not been asked yet",
+  "osm": "relation/3949124",
+  "wikidata": "Q24279397",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 3459,
+    "drawn": 4882,
+    "sections": 12014,
+    "bridges": 1,
+    "trees": 37685,
+    "mappedTrees": 132,
+    "measured": 3443,
+    "notMeasured": 1438,
+    "scanned": 1423,
+    "chimneys": 3561,
+    "guessed": 1438
+  },
+  "relief": 34,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Hampshire County Council, aerial photography 2013",
+      "license": "OGL-UK-3.0",
+      "url": "https://wiki.openstreetmap.org/wiki/Hampshire",
+      "used": "Photos of the ground and roof colors"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/milford_hurst_castle.py",
+      "used": "Shape of Hurst Castle"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/milford_hurst_light.py",
+      "used": "Shape of Hurst Point Lighthouse"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "r3851561",
+      "name": "Hurst Castle",
+      "names": {
+        "zh": "赫尔斯特城堡",
+        "fr": "Hurst Castle",
+        "ja": "ハースト城",
+        "de": "Hurst Castle",
+        "it": "Hurst Castle",
+        "pl": "Zamek Hurst",
+        "fi": "Hurstin linna"
+      }
+    },
+    {
+      "id": "w128637893",
+      "name": "Hurst Point Lighthouse",
+      "names": {
+        "es": "Faro de Punta de Hurst",
+        "fr": "Phare de Hurst Point",
+        "de": "Hurst Point Lighthouse",
+        "it": "Faro di Hurst Point",
+        "pl": "Latarnia morska Hurst Point",
+        "ru": "Маяк Харст-Пойнт"
+      }
+    },
+    {
+      "id": "w635626717",
+      "name": "All Saints Church",
+      "names": {}
+    },
+    {
+      "id": "w637478355",
+      "name": "The Beach House",
+      "names": {}
+    },
+    {
+      "id": "r13003490",
+      "name": "Newlands Manor",
+      "names": {}
+    }
+  ],
+  "walk": {
+    "at": [
+      50.725475,
+      -1.588883
+    ],
+    "facing": 103
+  },
+  "view": {
+    "at": [
+      50.707901,
+      -1.549976
+    ],
+    "facing": 222,
+    "distance": 300,
+    "rise": 0.27
+  }
+}

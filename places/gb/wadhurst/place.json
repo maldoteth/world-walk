@@ -1,0 +1,183 @@
+{
+  "id": "gb/wadhurst",
+  "name": "Wadhurst",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Wadhurst",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Wadhurst",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Wadhurst",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Wadhurst",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Wadhurst",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Wadhurst",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Wadhurst",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Wadhurst",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Wadhurst",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Wadhurst",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Wadhurst",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Wadhurst",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Wadhurst",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Wadhurst",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Wadhurst",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Wadhurst",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Wadhurst",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Wadhurst",
+      "region": "England"
+    },
+    "th": {
+      "name": "Wadhurst",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.0605,
+    0.3384
+  ],
+  "reach": 3000,
+  "population": 4915,
+  "populationSource": "https://www.wikidata.org/wiki/Q2560226",
+  "qualifies": "Wadhurst is a college town.",
+  "osm": "relation/2832718",
+  "wikidata": "Q2560226",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 594,
+    "drawn": 2204,
+    "sections": 7453,
+    "bridges": 0,
+    "trees": 90000,
+    "mappedTrees": 0,
+    "measured": 2191,
+    "notMeasured": 13,
+    "scanned": 1610,
+    "chimneys": 3387,
+    "guessed": 13
+  },
+  "relief": 103,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Copernicus Sentinel-2",
+      "license": "Copernicus Sentinel data terms",
+      "url": "https://dataspace.copernicus.eu",
+      "used": "Colors of the ground. Contains modified Copernicus Sentinel data 2022 and 2023"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w860374295",
+      "name": "St Peter and St Paul's Church",
+      "names": {}
+    },
+    {
+      "id": "w699234863",
+      "name": "Wadhurst Castle",
+      "names": {}
+    },
+    {
+      "id": "w1015672276",
+      "name": "The Greyhound",
+      "names": {}
+    },
+    {
+      "id": "w165936521",
+      "name": "Wadhurst Village Hall",
+      "names": {}
+    },
+    {
+      "id": "w166001631",
+      "name": "St John the Baptist's Church, Tidebrook",
+      "names": {}
+    }
+  ],
+  "walk": {
+    "at": [
+      51.062375,
+      0.339092
+    ],
+    "facing": 308
+  },
+  "view": {
+    "at": [
+      51.062717,
+      0.340047
+    ],
+    "facing": 330,
+    "distance": 220,
+    "rise": 0.34
+  }
+}

@@ -30,6 +30,13 @@ export const groundTools = /* glsl */ `
 `;
 export const groundNear = /* glsl */ `
     {
+      // The map knows where the parks and meadows are. One that a dry summer bleached in the photo is green again, while pale paths and sand stay. Gardens and verges are on no map, but their straw has less blue in it than tarmac has.
+      float light = dot(real, vec3(0.3, 0.59, 0.11));
+      float park = smoothstep(0.10, 0.22, (plain.g - max(plain.r, plain.b)) / max(plain.g, 0.01)) * (1.0 - smoothstep(0.62, 0.80, light));
+      float garden = 0.7 * (1.0 - smoothstep(0.70, 0.79, real.b / max(real.g, 0.001))) * (1.0 - smoothstep(0.50, 0.66, light));
+      real = mix(real, light * vec3(0.84, 0.97, 0.62), 0.85 * uFresh * max(park, garden) * smoothstep(-0.015, 0.045, real.r - real.g));
+    }
+    {
       // Lawns, gardens and the floor of a wood get back the green that a dry summer or an old camera took from the photo. Bright fields need less of it.
       vec3 dull = vec3((real.r + real.g + real.b) / 3.0), own = real - dull;
       float leaf = uFresh * smoothstep(0.05, 0.18, 3.0 * own.g / max(dull.r, 0.08)) * smoothstep(-0.024, 0.016, real.g - real.r) * (1.0 - 0.5 * smoothstep(0.38, 0.6, dull.r));

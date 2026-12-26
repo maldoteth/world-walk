@@ -35,7 +35,9 @@ SPIRES = {
     "w99034881": dict(at=(-3063.4, 2971.1), half=3.9, walls=20, tip=38, cover=SHINGLE),  # St Denys, Rotherfield
 }
 # Churches of red brick, as open photos show.
-RED = {"w173944252", "w360737460", "w147537172"}  # Bagshot, Windlesham and Lightwater
+RED = {"w173944252", "w360737460", "w147537172", "w246638124"}  # Bagshot, Windlesham, Lightwater and Christ's Hospital
+# A front with two equal towers of which the scan caught one: how far off the other stands, in meters.
+TWINS = {"w246638124": (-8.6, 2.9)}  # The chapel of Christ's Hospital
 # Churches that the map calls something else, because people live or work in them now.
 FORMER = {"w693107790", "w93264030", "w882340501", "w882340502"}
 # Thin turrets that really are thin: a cupola, a bell turret or a stair, not a spire.
@@ -106,6 +108,18 @@ def named(parts):
     return out
 
 
+def twinned(parts):
+    """The second tower of every church in TWINS, unless it is there."""
+    out = list(parts)
+    for row in parts:
+        if row[9] in TWINS and row[5] == 3 and Polygon(ring_of(row)).area < 30:
+            new = [*row[:10], *(round(v + 2 * TWINS[row[9]][i % 2], 1) for i, v in enumerate(row[10:]))]
+            spot = Polygon(ring_of(new)).centroid
+            if not any(q[9] == row[9] and q[:2] == row[:2] and Polygon(ring_of(q)).centroid.distance(spot) < 1.5 for q in out) and not any(q[9] == row[9] and q[:2] == row[:2] and q is not row and Polygon(ring_of(q)).area < 30 for q in parts):
+                out.append(new)
+    return out
+
+
 def spired(parts):
     """The spires in SPIRES, and one in place of every tall pole on a tower. A laser pulse seldom hits a slim spire, so the scan shows its middle and leaves out its sides."""
     level = lambda v: round(float(v) * 2, 1)
@@ -113,6 +127,7 @@ def spired(parts):
     # A chimney stands on something, and a church has none.
     parts = [[*row[:5], 3, "#cfc3ac", *row[7:]] if row[9] in FORMER else row for row in parts if row[9] not in FORMER or not row[1] or row[5] == 3 and row[6] == "#cfc3ac"]
     parts = [[*row[:6], BRICK, *row[7:]] if row[9] in RED and row[5] == 3 else row for row in parts]
+    parts = twinned(parts)
     for row in parts:
         if row[9] and row[5] == 3:
             byid.setdefault(row[9], []).append(row)

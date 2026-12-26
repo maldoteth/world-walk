@@ -1,0 +1,186 @@
+{
+  "id": "gb/mayfield",
+  "name": "Mayfield",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Mayfield",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Mayfield",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Mayfield",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Mayfield",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Mayfield",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Mayfield",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Mayfield",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Mayfield",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Mayfield",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Mayfield",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Mayfield",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Mayfield",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Mayfield",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Mayfield",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Mayfield",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Mayfield",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Mayfield",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Mayfield",
+      "region": "England"
+    },
+    "th": {
+      "name": "Mayfield",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.01935,
+    0.26198
+  ],
+  "reach": 3000,
+  "population": null,
+  "populationSource": null,
+  "qualifies": "Approved in World Walk's own list of small towns. OpenCities has not been asked yet",
+  "osm": "node/29284309",
+  "wikidata": null,
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 1477,
+    "drawn": 2332,
+    "sections": 8560,
+    "bridges": 0,
+    "trees": 90000,
+    "mappedTrees": 54,
+    "measured": 2302,
+    "notMeasured": 30,
+    "scanned": 855,
+    "chimneys": 3482,
+    "guessed": 30
+  },
+  "relief": 107,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Copernicus Sentinel-2",
+      "license": "Copernicus Sentinel data terms",
+      "url": "https://dataspace.copernicus.eu",
+      "used": "Colors of the ground. Contains modified Copernicus Sentinel data 2022 and 2023"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w98747702",
+      "name": "St Dunstan's Church",
+      "names": {
+        "hi": "सेंट डनस्टन, मेफ़ील्ड चर्च",
+        "id": "Gereja St. Dunstan, Mayfield"
+      }
+    },
+    {
+      "id": "w188982090",
+      "name": "The Middle House",
+      "names": {}
+    },
+    {
+      "id": "w99034881",
+      "name": "St Denys' Church, Rotherfield",
+      "names": {}
+    },
+    {
+      "id": "w188982089",
+      "name": "St Thomas of Canterbury",
+      "names": {}
+    },
+    {
+      "id": "w189036047",
+      "name": "Rose and Crown",
+      "names": {}
+    }
+  ],
+  "walk": {
+    "at": [
+      51.020465,
+      0.261416
+    ],
+    "facing": 261
+  },
+  "view": {
+    "at": [
+      51.020727,
+      0.260574
+    ],
+    "facing": 20,
+    "distance": 220,
+    "rise": 0.36
+  }
+}

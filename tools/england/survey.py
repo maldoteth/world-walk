@@ -11,7 +11,7 @@ logging.getLogger("tifffile").setLevel(logging.CRITICAL)
 CACHE = os.environ.get("SURVEY", "/tmp/lidar")
 STORE = "https://environment.data.gov.uk/tiles/collections/survey"
 METERS = 111320
-# The first one that can be read wins. The composite is older scans pieced together, and stands in where a file is missing.
+# The first one that can be read wins. The composite is older scans pieced together, and stands in where a file is missing or has a hole.
 KINDS = {
     "first": ["national_lidar_programme_first_return_dsm", "lidar_composite_first_return_dsm"],
     "last": ["national_lidar_programme_dsm", "lidar_composite_last_return_dsm"],
@@ -121,13 +121,17 @@ def grids(center, reach):
     for kind, products in KINDS.items():
         to, tiles = np.full((n, n), np.nan, np.float32), sorted({t for p, t in found if p in products})
         for tile in tiles:
-            files = (fetch(p, found[p, tile], tile) for p in products if (p, tile) in found)
-            if (got := next((r for f in files if f and (r := read(f))), None)) is None:
-                continue
-            a, west, north, step = got
-            i, j = ((E - west) / step).astype(np.int32), ((north - N) / step).astype(np.int32)
-            ok = (E >= west) & (N <= north) & (i < a.shape[1]) & (j < a.shape[0]) & np.isnan(to)
-            to[ok] = a[j[ok], i[ok]]
+            for p in products:
+                if (p, tile) not in found or not (f := fetch(p, found[p, tile], tile)) or not (got := read(f)):
+                    continue
+                a, west, north, step = got
+                i, j = ((E - west) / step).astype(np.int32), ((north - N) / step).astype(np.int32)
+                own = (E >= west) & (N <= north) & (i < a.shape[1]) & (j < a.shape[0])
+                ok = own & np.isnan(to)
+                to[ok] = a[j[ok], i[ok]]
+                # The end of Hurst Spit, with its castle, is missing from the new scan and there in the older ones.
+                if np.isnan(to[own]).mean() < 0.02:
+                    break
         out[kind] = to
         print(kind, f"{np.isnan(to).mean():.1%} empty", np.nanmin(to), np.nanmax(to), flush=True)
     np.savez(kept, **out)

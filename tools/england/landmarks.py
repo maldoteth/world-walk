@@ -29,6 +29,16 @@ MODELS = {
         "portsmouth_spinnaker": ("Spinnaker Tower", "r11106560", (50.795562, -1.108447), None),
         "portsmouth_victory": ("HMS Victory", "w32393527", (50.801719, -1.109529), None),
     },
+    "lingfield": {
+        "lingfield_temple": ("London England Temple", "w186367197", (51.162608, -0.052120), (-27, -14, 34, 18, 9)),
+    },
+    "milford-on-sea": {
+        "milford_hurst_castle": ("Hurst Castle", "r3851561", (50.706369, -1.55299), (-118, -28, 238, 141, 0)),
+        "milford_hurst_light": ("Hurst Point Lighthouse", "w128637893", (50.7079511, -1.5503313), (-18, -14, 4, 12, 0)),
+    },
+    "hamble-le-rice": {
+        "hamble_netley_chapel": ("Netley Hospital Chapel", "w23490269", (50.866585, -1.341583), (-19, -22, 24, 11, 42.3)),
+    },
     "woking": {
         "woking_mosque": ("Shah Jahan Mosque", "w311111824", (51.322651, -0.544516), None),
     },
@@ -151,7 +161,7 @@ MODELS = {
 }
 
 
-RUINS = {"beaulieu_palace", "farnham_castle", "hassocks_jill", "southampton_netley_abbey", "bishops_waltham_palace", "midhurst_cowdray", "steyning_bramber", "heathfield_gibraltar"}
+RUINS = {"milford_hurst_castle", "milford_hurst_light", "hamble_netley_chapel", "beaulieu_palace", "farnham_castle", "hassocks_jill", "southampton_netley_abbey", "bishops_waltham_palace", "midhurst_cowdray", "steyning_bramber", "heathfield_gibraltar"}
 
 
 def clear(folder, spot, block, own, ruin=False):

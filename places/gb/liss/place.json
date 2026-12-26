@@ -1,0 +1,183 @@
+{
+  "id": "gb/liss",
+  "name": "Liss",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Liss",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Liss",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Liss",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Liss",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Liss",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Liss",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Liss",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Liss",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Liss",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Liss",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Liss",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Liss",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Liss",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Liss",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Liss",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Liss",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Liss",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Liss",
+      "region": "England"
+    },
+    "th": {
+      "name": "Liss",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.04254,
+    -0.89192
+  ],
+  "reach": 3000,
+  "population": 6347,
+  "populationSource": "https://www.wikidata.org/wiki/Q2681239",
+  "qualifies": "Liss has about 6,347 people.",
+  "osm": "relation/3344969",
+  "wikidata": "Q2681239",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 2855,
+    "drawn": 3434,
+    "sections": 11214,
+    "bridges": 36,
+    "trees": 90000,
+    "mappedTrees": 376,
+    "measured": 3360,
+    "notMeasured": 74,
+    "scanned": 579,
+    "chimneys": 3948,
+    "guessed": 74
+  },
+  "relief": 93,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Hampshire County Council, aerial photography 2013",
+      "license": "OGL-UK-3.0",
+      "url": "https://wiki.openstreetmap.org/wiki/Hampshire",
+      "used": "Photos of the ground and roof colors"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w31062321",
+      "name": "St Mary's Church",
+      "names": {}
+    },
+    {
+      "id": "w325664057",
+      "name": "St Peter's Church",
+      "names": {}
+    },
+    {
+      "id": "w1003656060",
+      "name": "The Harrow Inn",
+      "names": {}
+    },
+    {
+      "id": "w172141698",
+      "name": "St John the Baptist's Church, Greatham",
+      "names": {}
+    },
+    {
+      "id": "w327669702",
+      "name": "The Jolly Drover",
+      "names": {}
+    }
+  ],
+  "walk": {
+    "at": [
+      51.042755,
+      -0.891701
+    ],
+    "facing": 269
+  },
+  "view": {
+    "at": [
+      51.042748,
+      -0.892129
+    ],
+    "facing": 269,
+    "distance": 360,
+    "rise": 0.4
+  }
+}

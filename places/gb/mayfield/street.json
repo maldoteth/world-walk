@@ -1,0 +1,17 @@
+{"source":"OpenStreetMap contributors","license":"ODbL","read":"2026-12-26","timeZone":"Europe/London","raised":{},"buried":[],"shops":[
+{"id":"n14316280752","name":"Mayfield Garage","kind":"car_repair","at":[51.02041,0.26255]},
+{"id":"n1704465795","name":"The Shopping Basket","kind":"convenience","at":[51.01984,0.25685],"address":"Station Road"},
+{"id":"n1704465805","name":"Middle House Kitchen & Deli","kind":"yes","at":[51.02042,0.2605]},
+{"id":"n1704465812","name":"Londis","kind":"convenience","at":[51.02042,0.26198]},
+{"id":"n1781071630","name":"Paul Bysouth Funeral Directors","kind":"funeral_directors","at":[51.02049,0.26103]},
+{"id":"n1781071631","name":"Spiceway","kind":"restaurant","at":[51.02049,0.26096]},
+{"id":"n4469847373","name":"St Denys Pharmacy","kind":"pharmacy","at":[51.04561,0.21962],"address":"24 High Street"},
+{"id":"n4469847375","name":"Forge Barbers And Hair Salon","kind":"hairdresser","at":[51.04528,0.2194]},
+{"id":"n4826550104","name":"Hospice In The Weald Furniture Shop","kind":"charity","at":[51.00971,0.23088]},
+{"id":"n4826550105","name":"Heals Local Shop & Cafe","kind":"cafe","at":[51.0096,0.23062],"address":"Mayfield Road"},
+{"id":"n5319066932","name":"Breakfast Club","kind":"cafe","at":[51.02082,0.26287],"address":"Fletching Street"},
+{"id":"n622477930","name":"King's Arms","kind":"pub","at":[51.04574,0.21982],"address":"High Street"},
+{"id":"n622477931","name":"Catts Inn","kind":"pub","at":[51.04618,0.21968],"address":"High Street"},
+{"id":"w188982090","name":"The Middle House","kind":"pub","at":[51.02032,0.26147]},
+{"id":"w189036047","name":"Rose and Crown","kind":"pub","at":[51.02189,0.26828],"address":"Fletching Street","website":"https://www.roseandcrownmayfield.co.uk/"}
+]}

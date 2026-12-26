@@ -10,7 +10,7 @@ from ruins import Ruins
 
 TURN = 9.3
 S = Stone()
-COLORS = {"stone": "#a39c89", "ashlar": "#bfb49b", "glass": "#2a2f33", "slab": "#8f8b80"}
+COLORS = {"stone": "#867d69", "ashlar": "#9f947b", "glass": "#2a2f33", "slab": "#8f8b80"}
 broken = Ruins(S, 1239, 0, -4.0)
 point, flat = "point", "flat"
 

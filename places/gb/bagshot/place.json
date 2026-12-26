@@ -1,0 +1,183 @@
+{
+  "id": "gb/bagshot",
+  "name": "Bagshot",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Bagshot",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Bagshot",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Bagshot",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Bagshot",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Bagshot",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Bagshot",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Bagshot",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Bagshot",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Bagshot",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Bagshot",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Bagshot",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Bagshot",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Bagshot",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Bagshot",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Bagshot",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Bagshot",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Bagshot",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Bagshot",
+      "region": "England"
+    },
+    "th": {
+      "name": "Bagshot",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.36116,
+    -0.69226
+  ],
+  "reach": 3000,
+  "population": 5592,
+  "populationSource": "https://www.openstreetmap.org/node/40758946",
+  "qualifies": "Bagshot has about 5,592 people.",
+  "osm": "node/40758946",
+  "wikidata": "Q4842133",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 3031,
+    "drawn": 10009,
+    "sections": 30564,
+    "bridges": 70,
+    "trees": 90000,
+    "mappedTrees": 38,
+    "measured": 9970,
+    "notMeasured": 39,
+    "scanned": 6978,
+    "chimneys": 14373,
+    "guessed": 39
+  },
+  "relief": 85,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Surrey County Council, Surrey Air Survey",
+      "license": "ODbL-1.0",
+      "url": "https://wiki.openstreetmap.org/wiki/Surrey_Air_Survey",
+      "used": "Photos of the ground and roof colors"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w173944252",
+      "name": "St Anne's Church",
+      "names": {}
+    },
+    {
+      "id": "r2265600",
+      "name": "Pennyhill Park",
+      "names": {}
+    },
+    {
+      "id": "w360737460",
+      "name": "St John the Baptist's Church, Windlesham",
+      "names": {}
+    },
+    {
+      "id": "w147537172",
+      "name": "All Saints' Church, Lightwater",
+      "names": {}
+    },
+    {
+      "id": "w1140195519",
+      "name": "Frimley Hall Hotel",
+      "names": {}
+    }
+  ],
+  "walk": {
+    "at": [
+      51.361305,
+      -0.693114
+    ],
+    "facing": 219
+  },
+  "view": {
+    "at": [
+      51.360647,
+      -0.699251
+    ],
+    "facing": 200,
+    "distance": 240,
+    "rise": 0.33
+  }
+}

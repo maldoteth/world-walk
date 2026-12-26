@@ -1,0 +1,183 @@
+{
+  "id": "gb/east-wittering",
+  "name": "East Wittering",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "East Wittering",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "East Wittering",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "East Wittering",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "East Wittering",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "East Wittering",
+      "region": "England"
+    },
+    "pt": {
+      "name": "East Wittering",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "East Wittering",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "East Wittering",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "East Wittering",
+      "region": "England"
+    },
+    "pl": {
+      "name": "East Wittering",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "East Wittering",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "East Wittering",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "East Wittering",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "East Wittering",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "East Wittering",
+      "region": "England"
+    },
+    "tr": {
+      "name": "East Wittering",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "East Wittering",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "East Wittering",
+      "region": "England"
+    },
+    "th": {
+      "name": "East Wittering",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.76697,
+    -0.87322
+  ],
+  "reach": 3000,
+  "population": 5025,
+  "populationSource": "https://www.wikidata.org/wiki/Q5329704",
+  "qualifies": "East Wittering has about 5,025 people.",
+  "osm": "relation/2990912",
+  "wikidata": "Q5329704",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 4176,
+    "drawn": 5987,
+    "sections": 14744,
+    "bridges": 0,
+    "trees": 34251,
+    "mappedTrees": 1,
+    "measured": 5083,
+    "notMeasured": 904,
+    "scanned": 1811,
+    "chimneys": 4735,
+    "guessed": 904
+  },
+  "relief": 12,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Copernicus Sentinel-2",
+      "license": "Copernicus Sentinel data terms",
+      "url": "https://dataspace.copernicus.eu",
+      "used": "Colors of the ground. Contains modified Copernicus Sentinel data 2022 and 2023"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w778324144",
+      "name": "St Peter and St Paul's Church, West Wittering",
+      "names": {}
+    },
+    {
+      "id": "w791799073",
+      "name": "St Anne's Church",
+      "names": {}
+    },
+    {
+      "id": "w102225903",
+      "name": "Earnley Church",
+      "names": {}
+    },
+    {
+      "id": "w791799071",
+      "name": "St Peter's Church",
+      "names": {}
+    },
+    {
+      "id": "w1329111889",
+      "name": "The Thatched Tavern",
+      "names": {}
+    }
+  ],
+  "walk": {
+    "at": [
+      50.768871,
+      -0.871876
+    ],
+    "facing": 276
+  },
+  "view": {
+    "at": [
+      50.7689,
+      -0.8723
+    ],
+    "facing": 276,
+    "distance": 360,
+    "rise": 0.4
+  }
+}
