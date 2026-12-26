@@ -1,0 +1,130 @@
+{
+  "id": "gb/dorking",
+  "name": "Dorking",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Dorking",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Dorking",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Dorking",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Dorking",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Dorking",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Dorking",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Dorking",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "도킹",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Dorking",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Dorking",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Dorking",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Dorking",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Dorking",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "دوركينغ",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Dorking",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Dorking",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Dorking",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Dorking",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.23253,
+    -0.33066
+  ],
+  "reach": 3000,
+  "population": 17098,
+  "populationSource": "https://www.openstreetmap.org/relation/9274288",
+  "qualifies": "Dorking has about 17,098 people.",
+  "osm": "relation/9274288",
+  "wikidata": "Q540333",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 8409,
+    "drawn": 8409,
+    "recorded": 1,
+    "floors": 22,
+    "guessed": 8386,
+    "sections": 26,
+    "bridges": 0,
+    "trees": 51901,
+    "mappedTrees": 308
+  },
+  "relief": 150,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w39887901","name":"St. Martin's Church","names":{"hi":"सेंट मार्टिन गिरजाघर, डॉर्किंग"}},
+    {"id":"w27680292","name":"Dorking Halls"},
+    {"id":"r1858411","name":"Denbies Vineyard HQ and restaurant"},
+    {"id":"w27680323","name":"Pippbrook House","names":{}}
+  ]
+}
