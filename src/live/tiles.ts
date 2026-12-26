@@ -5,13 +5,13 @@ import { DETAIL, latOf, lonOf } from "./grid.ts";
 
 const SIDE = 4096, WORLD = 2 ** DETAIL * SIDE;
 type Point = [x: number, y: number];
-type LatLon = { lat: number; lon: number };
+export type LatLon = { lat: number; lon: number };
 type Tags = Record<string, string>;
 type Member = { type: "way"; role: "outer" | "inner"; geometry: LatLon[] };
 export type Element = { type: "way" | "relation" | "node"; id: number; tags: Tags; geometry?: LatLon[]; nodes?: number[]; members?: Member[]; lat?: number; lon?: number };
 export type Shop = { id: string; name: string; kind: string; at: [number, number] };
 export type Named = { name: string; kind: string; at: [number, number] };
-export type Found = { buildings: Element[]; parts: Element[]; ground: Element[]; shops: Shop[]; named: Named[]; sea: boolean; /** Outlines of the areas where people live. */ homes: LatLon[][] };
+export type Found = { buildings: Element[]; parts: Element[]; ground: Element[]; shops: Shop[]; named: Named[]; sea: boolean; /** Outlines of the areas where people live, and of those with shops and offices. */ homes: LatLon[][]; shopping: LatLon[][] };
 
 const place = ([x, y]: Point): LatLon => ({ lat: latOf(y, WORLD), lon: lonOf(x, WORLD) });
 /** One number for each spot on the grid all tiles share, so roads that meet there join up. */
@@ -92,9 +92,9 @@ function name(buildings: Element[], spots: Sight[]) {
   for (let round = 0; corners.size && round < 6; round++) for (const { b, g } of boxes) if (b.tags.height && b.tags.building === "yes" && g.filter((q) => corners.has(key(q))).length > 1) { b.tags.building = "church"; g.forEach((q) => corners.add(key(q))); }
 }
 
-/** Reads the tiles of one square of the world. */
-export function elementsOf(tiles: { x: number; y: number; data: ArrayBuffer }[]): Found {
-  const found: Found = { buildings: [], parts: [], ground: [], shops: [], named: [], sea: false, homes: [] };
+/** Reads the tiles of one square of the world. `choose` picks the buildings to keep, before the slower work on each. */
+export function elementsOf(tiles: { x: number; y: number; data: ArrayBuffer }[], choose = (all: Element[]) => all): Found {
+  const found: Found = { buildings: [], parts: [], ground: [], shops: [], named: [], sea: false, homes: [], shopping: [] };
   /** Buildings on the edge of a tile are in both tiles, whole or in part. Each is kept once, and a whole one wins over its parts. */
   const houses = new Map<string, { ring: Point[]; element: Element }>(), cut: { ring: Point[]; element: Element }[] = [];
   /** Churches, castles and other sights, to tell the buildings they stand in what they are. */
@@ -164,7 +164,8 @@ export function elementsOf(tiles: { x: number; y: number; data: ArrayBuffer }[])
     each("landuse", ({ properties: p }, points) => {
       const tags = GREEN[String(p.class)];
       if (tags) areas(points, tags);
-      if (p.class === "residential") for (const [outer] of polygons(points.map((r) => r.slice(0, -1)))) { const o = clipRing(outer, own); if (o.length > 2) found.homes.push(o.map(place)); }
+      const lived = p.class === "residential" ? found.homes : p.class === "retail" || p.class === "commercial" ? found.shopping : null;
+      if (lived) for (const [outer] of polygons(points.map((r) => r.slice(0, -1)))) { const o = clipRing(outer, own); if (o.length > 2) lived.push(o.map(place)); }
     });
     each("poi", ({ id, properties: p }, points) => {
       const name = text(p["name:latin"]) ?? text(p.name), [q] = points[0] ?? [];
@@ -184,6 +185,7 @@ export function elementsOf(tiles: { x: number; y: number; data: ArrayBuffer }[])
     const x = ring.reduce((n, q) => n + q[0], 0) / ring.length, y = ring.reduce((n, q) => n + q[1], 0) / ring.length;
     if (!near.some(([a, b, c, d]) => x >= a && x <= c && y >= b && y <= d)) found.buildings.push(element);
   }
+  found.buildings = choose(found.buildings);
   name(found.buildings, spots);
   return found;
 }

@@ -10,13 +10,15 @@ import { cellOf, DETAIL, ZOOM } from "./grid.ts";
 import { heightsFor } from "./heights.ts";
 import { elementsOf, type Element, type Named } from "./tiles.ts";
 import { lanes } from "./lanes.ts";
+import { elsewhere } from "./elsewhere.ts";
+import { thin } from "./thin.ts";
 import "./styles.ts";
 
 // Drives and car park lanes. OpenCities leaves them out, and five meters would make them streets for people on foot, with stone slabs.
 (ROADS as Record<string, number>).service ??= 4;
 
-export type Ask = { job: number; region: Region; style: string; tiles: string };
-export type Made = { job: number; error?: string; place?: Record<string, unknown>; files?: Record<string, string>; /** The streets, to draw over the ground's own colors. */ roads?: number[][]; blocks?: number[][]; trees?: ArrayBuffer; named?: Named[]; took?: Record<string, number> };
+export type Ask = { job: number; region: Region; style: string; tiles: string; /** Where someone is about to stand, in or near this square. */ eye?: [number, number] };
+export type Made = { job: number; error?: string; place?: Record<string, unknown>; files?: Record<string, string>; /** The streets, to draw over the ground's own colors. */ roads?: number[][]; blocks?: number[][]; trees?: ArrayBuffer; named?: Named[]; /** Where every house was kept, if there were too many for all of the square. */ thinned?: [number, number]; took?: Record<string, number> };
 
 // The builder hands trees over as a Node buffer.
 (globalThis as unknown as { Buffer: unknown }).Buffer = { from: (b: ArrayBuffer) => b };
@@ -39,7 +41,7 @@ async function tile(url: string, tries = 3): Promise<ArrayBuffer | null> {
   } catch (e) { if (k >= tries) throw e; await new Promise((r) => setTimeout(r, 500 * 2 ** k)); }
 }
 
-async function make({ region, style, tiles }: Ask): Promise<Omit<Made, "job">> {
+async function make({ region, style, tiles, eye }: Ask): Promise<Omit<Made, "job">> {
   const cell = cellOf(region.id)!, k = 2 ** (DETAIL - ZOOM), { center, reach } = region, half = halfOf(reach), across = Math.round((2 * half) / 32) + 1;
   const spots = Array.from({ length: k * k }, (_, i) => ({ x: cell.x * k + (i % k), y: cell.y * k + Math.floor(i / k) }));
   const t0 = performance.now();
@@ -47,7 +49,8 @@ async function make({ region, style, tiles }: Ask): Promise<Omit<Made, "job">> {
     Promise.all(spots.map(async (s) => ({ ...s, data: await tile(tiles.replace("{z}", String(DETAIL)).replace("{x}", String(s.x)).replace("{y}", String(s.y))) }))),
     heightsFor(center, half, across),
   ]);
-  const t1 = performance.now(), found = elementsOf(got.filter((t): t is typeof t & { data: ArrayBuffer } => Boolean(t.data))), t2 = performance.now();
+  let thinned = false;
+  const t1 = performance.now(), found = elementsOf(got.filter((t): t is typeof t & { data: ArrayBuffer } => Boolean(t.data)), (all) => { const some = thin(all, eye ?? region.center); ({ thinned } = some); return some.kept; }), t2 = performance.now();
   // The sea is flat, and the terrain tiles hold its bed.
   if (found.sea) {
     const p = project(center), line = (e: Element) => (e.geometry ?? e.members!.find((m) => m.role === "outer")!.geometry).map(p.to), isles = (e: Element) => (e.members ?? []).filter((m) => m.role === "inner").map((m) => insideOf(m.geometry.map(p.to)));
@@ -60,9 +63,12 @@ async function make({ region, style, tiles }: Ask): Promise<Omit<Made, "job">> {
     }
   }
   const low = Math.floor(up.reduce((a, b) => Math.min(a, b), Infinity)), hills = { half, across, low, steps: stepsOf(up, low) };
-  const { scene, trees: planted, counts } = buildScene({ center, reach, kind: "city", map: { buildings: found.buildings, parts: found.parts, ground: found.ground, beyond: false }, hills: hills as never, home: undefined });
-  // Houses, shops and gardens as they usually are in Britain. See british.ts.
-  const trees = region.id.startsWith("live/gb/") ? british(scene as never, new Int16Array(planted as unknown as ArrayBuffer), found, center).buffer as ArrayBuffer : (planted as unknown as ArrayBuffer);
+  const { scene, trees: planted, counts } = buildScene({ center, reach, kind: "city", map: { buildings: found.buildings, parts: found.parts, ground: found.ground, beyond: false }, hills: hills as never, home: undefined, most: Infinity });
+  // Houses, shops and gardens as they usually are in Britain and Ireland, and as they usually are elsewhere. See british.ts and elsewhere.ts.
+  // Places of worship have bare walls in OpenCities. Elsewhere they get arched windows. See src/fronts.ts.
+  const isles = /^live\/(gb|ie)\//.test(region.id), wild = new Int16Array(planted as unknown as ArrayBuffer);
+  if (!isles) for (const p of scene.parts as (number | string)[][]) if (p[5] === 3) p[5] = 7;
+  const trees = (isles ? british(scene as never, wild, found, center) : elsewhere(scene as never, wild, found, center, style, eye)).buffer as ArrayBuffer;
   const blocks = [...(scene.buildings as number[][]).map((r) => r.slice(2)), ...(scene.parts as number[][]).map((r) => r.slice(10))];
   scene.roads = lanes(scene.roads as number[][], blocks) as never;
   const edge = half * 2;
@@ -74,7 +80,7 @@ async function make({ region, style, tiles }: Ask): Promise<Omit<Made, "job">> {
   for (const [id, parts] of details) files[`squares/${made}/${id}.json`] = JSON.stringify(parts);
   files["street.json"] = JSON.stringify({ timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone, shops: found.shops });
   const place = { id: region.id, name: region.name, region: null, country: "", kind: "city", center, reach, style, maintainers: [], photos: [0.01, 0.02, half], sources: SOURCES, counts, squares: { made, spots: list } };
-  return { place, files, roads: scene.roads as number[][], blocks, trees, named: found.named, took: { fetch: t1 - t0, read: t2 - t1, build: t3 - t2, cut: performance.now() - t3 } };
+  return { place, files, roads: scene.roads as number[][], blocks, trees, named: found.named, thinned: thinned ? eye ?? region.center : undefined, took: { fetch: t1 - t0, read: t2 - t1, build: t3 - t2, cut: performance.now() - t3 } };
 }
 
 self.onmessage = async ({ data }: MessageEvent<Ask>) => {

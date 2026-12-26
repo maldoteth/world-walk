@@ -36,22 +36,26 @@ export const HOOKS = {
     ['import { type Area, inside, within } from "./area-window.ts";', 'import { type Area, inside, rankOf, within } from "./area-window.ts";'],
     ["const deep = inside(a, at);", "const deep = rankOf(a.id, inside(a, at), true);"],
   ],
+  "engine/facades.ts": [["export const BAY = [3.4, 1.9, 4.2, 2.8, 3, 3];", 'import { SACRED } from "world-walk/fronts.ts";\nexport const BAY: number[] = Object.assign([3.4, 1.9, 4.2, 2.8, 3, 3], { [SACRED]: 3 });']],
   // British houses: brick, render and flint, sash windows, doors, shopfronts and tiled roofs. See src/house.ts.
   "engine/parts.ts": [
-    ['import { FACADE } from "./shaders.ts";', 'import { FACADE } from "./shaders.ts";\nimport { HOUSE, houseWalls } from "world-walk/house.ts";'],
-    ["const LOOKS = [null, FACADE.glass, FACADE.ribbon, FACADE.plain, FACADE.punched];", "const LOOKS = [null, FACADE.glass, FACADE.ribbon, FACADE.plain, FACADE.punched, HOUSE, HOUSE];"],
+    ['import { FACADE } from "./shaders.ts";', 'import { FACADE } from "./shaders.ts";\nimport { SACRED } from "world-walk/fronts.ts";\nimport { HOUSE, houseWalls } from "world-walk/house.ts";'],
+    ["const LOOKS = [null, FACADE.glass, FACADE.ribbon, FACADE.plain, FACADE.punched];", "const LOOKS = [null, FACADE.glass, FACADE.ribbon, FACADE.plain, FACADE.punched, HOUSE, HOUSE, SACRED];"],
     // Churches, barns and garages have no rows of house windows, but the same bricks and flints. Offices, schools and sheds have their own.
-    ["  const tops = new Map<number, number>();", "  const ours = parts.some((p) => p[5] > 4), tops = new Map<number, number>();"],
+    ["  const tops = new Map<number, number>();", "  const ours = parts.some((p) => p[5] === 5 || p[5] === 6), tops = new Map<number, number>();"],
     ["const facade = LOOKS[look] ?? likely;", "const quiet = ours && look === 3, big = ours && look === 4, facade = quiet || big ? HOUSE : LOOKS[look] ?? likely;"],
     ["    let bays = single ?", "    if (facade === HOUSE) { houseWalls(outline, upTo, { eaves, base, foot, shop: look === 6, quiet, big, ground, about, paint: wallPaint, put }); continue; }\n    let bays = single ?"],
   ],
   "engine/shaders.ts": [
-    ["/** Late afternoon light, shared by every city. */", 'import { houseRoof, houseTools, houseWall } from "world-walk/house.ts";\nimport { treeAside, treeFacing, treeGreen, treeLeaves } from "world-walk/trees.ts";\nimport { groundNear, groundTools } from "world-walk/ground.ts";\nimport { paint, paving, streetTools, tarmac } from "world-walk/street.ts";\n\n/** Late afternoon light, shared by every city. */'],
+    ["/** Late afternoon light, shared by every city. */", 'import { houseRoof, houseTools, houseWall } from "world-walk/house.ts";\nimport { treeAside, treeFacing, treeGreen, treeLeaves } from "world-walk/trees.ts";\nimport { bare, fronts } from "world-walk/fronts.ts";\nimport { groundNear, groundTools } from "world-walk/ground.ts";\nimport { paint, paving, streetTools, tarmac } from "world-walk/street.ts";\n\n/** Late afternoon light, shared by every city. */'],
     ["  // How much of a pixel this wide falls between a and b in each repeat.", "  ${houseTools}\n  // How much of a pixel this wide falls between a and b in each repeat."],
     ["    bool roof = vWall.y < 0.0;\n    // The back of a parapet", "    bool roof = vWall.y < 0.0, house = facade > 6.5;\n    // The back of a parapet"],
     ["      // Weathering, which fades before it could shimmer.", "      ${houseRoof}\n      // Weathering, which fades before it could shimmer."],
     ["    } else if (inner) paint *= 0.9;\n", "    } else if (inner) paint *= 0.9;\n    ${houseWall}\n"],
     ["  #ifdef MODEL\n  #define ROOF 0.25\n  #else\n  #define ROOF 0.9\n  #endif\n", "  uniform float uModel;\n  #define ROOF (0.9 - 0.65 * uModel)\n"],
+    // The rest of the world up close: window frames, shutters, doors and shopfronts. See src/fronts.ts.
+    ["      // A cap along the top, with its shadow just below.\n", "      ${fronts}\n      // A cap along the top, with its shadow just below.\n"],
+    ["      if (facade < 4.5) paint *= 1.0 - 0.3 * band(vWall.y / 0.6, 0.0, 0.45, w);\n", "      if (facade < 4.5) paint *= 1.0 - 0.3 * band(vWall.y / 0.6, 0.0, 0.45, w);\n      ${bare}\n"],
     ["    if (facade > 5.5) lit = mix(", "    if (facade > 5.5 && !house) lit = mix("],
     ["      c = vec3(0.245, 0.250, 0.262) * (1.0 + 0.22 * grain);\n", "      ${tarmac}\n"],
     ["      // Dashes between lanes, which stop before a crossing.\n", "      ${paint}\n      // Dashes between lanes, which stop before a crossing.\n"],

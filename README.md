@@ -20,7 +20,7 @@ npm run dev
 
 The rooms people meet in are a Cloudflare Worker in `rooms/`. Run it with `npx wrangler dev -c rooms/wrangler.jsonc` and start the app with `VITE_ROOMS=localhost:8787`.
 
-- `src/live` turns map tiles into places the OpenCities engine can open.
+- `src/live` turns map tiles into places the OpenCities engine can open. The open map seldom says what a house looks like, so roofs, walls and fronts are the usual ones for that part of the world, and streets without any mapped houses get typical rows. None of that is a record of a real building.
 - `scripts/hooks.mjs` holds the few small changes made to the engine. They're applied while building, so OpenCities stays untouched and easy to update. The build stops if one no longer fits.
 - `npm run cities` then `node scripts/build-town.mjs Winchester map.osm.pbf` builds a detailed town. The "Build towns" action does it on GitHub.
 - `places/` is for cities made here before they're part of OpenCities.

@@ -1,21 +1,22 @@
 // The open map knows where every house in Britain stands, but seldom its height, its roof or what it is made of. This gives each one what is usual where it stands:
 // terraces under one long ridge, pairs with hipped roofs, wings, extensions and garages, shops in the middle of town, and trees in the gardens.
 // Every street keeps its own style. None of it is recorded anywhere, so it is a likely guess, the same one every time.
+import { ROADS } from "opencities/builder/roads.mjs";
 import type { Element, Found } from "./tiles.ts";
 
-type P = [x: number, y: number];
+export type P = [x: number, y: number];
 type Row = [id: string | 0, height2: number, ...ring: number[]];
-type Part = (number | string)[];
-type Scene = { buildings: Row[]; parts: Part[]; roads: number[][]; gone?: number[]; green: number[][]; water: number[][] };
+export type Part = (number | string)[];
+export type Scene = { buildings: Row[]; parts: Part[]; roads: number[][]; gone?: number[]; green: number[][]; water: number[][] };
 /** Roofs and walls as OpenCities numbers them, with 5 and 6 for our own houses and shops. */
 const FLAT = 0, HIP = 1, GABLE = 3, SLOPE = 4, PLAIN = 3, BLOCK = 4, HOUSE = 5, SHOP = 6;
-const METERS = 111_320;
+export const METERS = 111_320;
 
-const roll = (n: number, k: number) => { const s = Math.sin(n * 12.9898 + k * 78.233) * 43758.5453; return s - Math.floor(s); };
-const pick = <T,>(list: readonly T[], r: number) => list[Math.min(list.length - 1, Math.floor(r * list.length))];
-const area = (r: P[]) => r.reduce((s, [x, y], i) => { const [a, b] = r[(i + 1) % r.length]; return s + x * b - a * y; }, 0) / 2;
-const middle = (r: P[]): P => { let x = 0, y = 0; for (const q of r) { x += q[0]; y += q[1]; } return [x / r.length, y / r.length]; };
-const flat = (r: P[]) => r.flatMap(([x, y]) => [Math.round(x * 10) / 10, Math.round(y * 10) / 10]);
+export const roll = (n: number, k: number) => { const s = Math.sin(n * 12.9898 + k * 78.233) * 43758.5453; return s - Math.floor(s); };
+export const pick = <T,>(list: readonly T[], r: number) => list[Math.min(list.length - 1, Math.floor(r * list.length))];
+export const area = (r: P[]) => r.reduce((s, [x, y], i) => { const [a, b] = r[(i + 1) % r.length]; return s + x * b - a * y; }, 0) / 2;
+export const middle = (r: P[]): P => { let x = 0, y = 0; for (const q of r) { x += q[0]; y += q[1]; } return [x / r.length, y / r.length]; };
+export const flat = (r: P[]) => r.flatMap(([x, y]) => [Math.round(x * 10) / 10, Math.round(y * 10) / 10]);
 
 const RED = ["#a1735c", "#936551", "#ab8068", "#8d6350", "#a5705a"], BUFF = ["#b9a17c", "#ab946f", "#c0ab88"], RENDER = ["#ebe5d6", "#e6ddc7", "#f0ede5", "#dfd9cc", "#e5d9c3"], FLINT = ["#a39c8f", "#978f83", "#aca596"];
 const HONEY = ["#c9b48a", "#c2ac83", "#d0bd96"], GRIT = ["#a58f72", "#9b866b", "#ae9a7e"], GRANITE = ["#a7a29a", "#98948d", "#b3aca2"];
@@ -35,14 +36,14 @@ function stoneOf([lat, lon]: P): [string[], number] {
 }
 
 /** Which way the longest wall runs, and how far the outline reaches along and across it. */
-function frame(ring: P[]) {
+export function frame(ring: P[]) {
   let long = 0, ax = 1, ay = 0;
   ring.forEach(([x, y], i) => { const [a, b] = ring[(i + 1) % ring.length], l = Math.hypot(a - x, b - y); if (l > long) { long = l; ax = (a - x) / l; ay = (b - y) / l; } });
   let l0 = Infinity, l1 = -Infinity, w0 = Infinity, w1 = -Infinity;
   for (const [x, y] of ring) { const l = x * ax + y * ay, w = y * ax - x * ay; l0 = Math.min(l0, l); l1 = Math.max(l1, l); w0 = Math.min(w0, w); w1 = Math.max(w1, w); }
   return { ax, ay, l0, l1, w0, w1, long: l1 - l0, wide: w1 - w0, at: (l: number, w: number): P => [l * ax - w * ay, l * ay + w * ax] };
 }
-const fill = (ring: P[]) => { const f = frame(ring); return Math.abs(area(ring)) / (f.long * f.wide || 1); };
+export const fill = (ring: P[]) => { const f = frame(ring); return Math.abs(area(ring)) / (f.long * f.wide || 1); };
 
 /** The part of an outline on one side of a line. */
 function side(ring: P[], [x, y]: P, nx: number, ny: number) {
@@ -55,7 +56,7 @@ function side(ring: P[], [x, y]: P, nx: number, ny: number) {
   return out.filter((q, i) => { const n = out[(i + 1) % out.length]; return Math.hypot(q[0] - n[0], q[1] - n[1]) > 0.2; });
 }
 /** Splits an L, a T or a house with an extension into its wings, each close to a rectangle. */
-function wings(ring: P[], depth = 0): P[][] {
+export function wings(ring: P[], depth = 0): P[][] {
   const whole = Math.abs(area(ring)), full = fill(ring);
   if (full > 0.87 || depth > 2 || ring.length < 5 || whole < 80) return [ring];
   const f = frame(ring), way = Math.sign(area(ring));
@@ -77,7 +78,7 @@ function wings(ring: P[], depth = 0): P[][] {
 }
 
 /** Spots by the square of ground they are in. */
-class Grid<T> {
+export class Grid<T> {
   private cells = new Map<number, T[]>();
   constructor(private size: number) {}
   private key(x: number, y: number) { return Math.floor(x / this.size) * 100_003 + Math.floor(y / this.size); }
@@ -86,7 +87,7 @@ class Grid<T> {
 }
 
 /** Areas, to ask whether a spot is in one of them. */
-function areas(rings: P[][]) {
+export function areas(rings: P[][]) {
   const all = rings.filter((r) => r.length > 2).map((r) => ({ r, x0: Math.min(...r.map((q) => q[0])), y0: Math.min(...r.map((q) => q[1])), x1: Math.max(...r.map((q) => q[0])), y1: Math.max(...r.map((q) => q[1])) }));
   return (x: number, y: number) => all.some(({ r, x0, y0, x1, y1 }) => {
     if (x < x0 || x > x1 || y < y0 || y > y1) return false;
@@ -95,29 +96,44 @@ function areas(rings: P[][]) {
     return is;
   });
 }
-const pairs = (l: number[]) => { const out: P[] = []; for (let i = 0; i + 1 < l.length; i += 2) out.push([l[i], l[i + 1]]); return out; };
+export const pairs = (l: number[]) => { const out: P[] = []; for (let i = 0; i + 1 < l.length; i += 2) out.push([l[i], l[i + 1]]); return out; };
 
 /** Ground that is in use, in squares of four meters. */
 const SIDE = 8;
-class Used {
-  private cells = new Set<number>();
-  private key(x: number, y: number) { return (Math.round(x / SIDE) + 50_000) * 100_000 + Math.round(y / SIDE) + 50_000; }
-  has(x: number, y: number) { return this.cells.has(this.key(x, y)); }
-  add(x: number, y: number) { this.cells.add(this.key(x, y)); }
+export class Used {
+  private wide: number;
+  private cells: Uint8Array;
+  /** `half` is how far a square can reach from its middle. */
+  constructor(private side = SIDE, private half = 11_000) { this.wide = Math.ceil((half * 2) / side) + 2; this.cells = new Uint8Array(this.wide * this.wide); }
+  private key(x: number, y: number) { return x > -this.half && x < this.half && y > -this.half && y < this.half ? Math.round((x + this.half) / this.side) * this.wide + Math.round((y + this.half) / this.side) : -1; }
+  has(x: number, y: number) { return this.cells[this.key(x, y)] === 1; }
+  add(x: number, y: number) { const k = this.key(x, y); if (k >= 0) this.cells[k] = 1; }
+  /** Every street, with its pavements. */
+  streets(roads: number[][]) {
+    for (const [w, ...l] of roads) for (let i = 0; i + 3 < l.length; i += 2) {
+      const [x, y, a, b] = l.slice(i, i + 4), d = Math.hypot(a - x, b - y) || 1, dx = (a - x) / d, dy = (b - y) / d;
+      for (let s = 0; s <= d; s += this.side * 0.7) for (let o = -w - 4; o <= w + 4; o += this.side * 0.8) this.add(x + dx * s - dy * o, y + dy * s + dx * o);
+    }
+  }
   /** Every spot of a box that is turned like an outline, with a margin. */
-  static over(ring: P[], more: number, f: (x: number, y: number) => void) { const b = frame(ring); for (let l = b.l0 - more; l <= b.l1 + more; l += SIDE * 0.7) for (let w = b.w0 - more; w <= b.w1 + more; w += SIDE * 0.7) f(...b.at(l, w)); }
+  over(ring: P[], more: number, f: (x: number, y: number) => void) { const b = frame(ring); for (let l = b.l0 - more; l <= b.l1 + more; l += this.side * 0.7) for (let w = b.w0 - more; w <= b.w1 + more; w += this.side * 0.7) f(...b.at(l, w)); }
 }
 
+/** Houses in a row, meters each, meters between rows, how deep they are, how far they stand from the pavement, and how many more rows stand behind them. */
+export type Plots = (kind: number) => [many: number, wide: number, gap: number, deep: number, front: number, behind: number];
+const WIDE = ROADS as Record<string, number>;
+const BRITISH: Plots = (kind) => (kind < 0.5 ? [2, 6.6, 5, 8.4, 3.5, 0] : kind < 0.78 ? [1, 9.6, 4.6, 8.6, 3.5, 0] : [4, 5.4, 4, 8.8, 3.5, 0]);
 /** Streets where people live and nobody has mapped a house yet. Each gets the houses that such a street usually has. */
-function missing(found: Found, to: (q: [number, number]) => P, mapped: { ring: P[]; size: number; mid: P }[], used: Used, never: (x: number, y: number) => boolean) {
-  const living = areas(found.homes.map((r) => r.map((q) => to([q.lat, q.lon])))), known = new Grid<P>(90), out: P[][] = [];
+export function missing(found: Found, to: (q: [number, number]) => P, mapped: { ring: P[]; size: number; mid: P }[], used: Used, never: (x: number, y: number) => boolean, living: (x: number, y: number) => boolean, { plots = BRITISH, streets = /^residential$/, most = Infinity, packed = false } = {}) {
+  // Meters that must be free around new houses, and that they keep free. Houses that share a wall only mind their own middle.
+  const [clear, keep] = packed ? [-3.5, -1] : [1, 2];
+  const known = new Grid<P>(90), out: P[][] = [];
   for (const { size, mid } of mapped) if (size > 34) known.add(...mid, mid);
   for (const e of found.ground) {
-    if (e.tags.highway !== "residential" || e.tags.bridge || e.tags.tunnel || !e.geometry) continue;
-    const line = e.geometry.map((q) => to([q.lat, q.lon])), street = Math.round(line[0][0] / 200) * 7919 + Math.round(line[0][1] / 200) * 104_729, kind = roll(street, 40), back = 2 * (3 + 2 + 3.5 + 3 * roll(street, 41));
-    // Houses in a row, meters each, meters between rows, and how deep they are.
-    const [many, wide, gap, deep] = kind < 0.5 ? [2, 6.6, 5, 8.4] : kind < 0.78 ? [1, 9.6, 4.6, 8.6] : [4, 5.4, 4, 8.8], all = many * wide * 2, step = all + gap * 2;
-    for (const s of [1, -1]) {
+    if (!streets.test(e.tags.highway ?? "") || e.tags.bridge || e.tags.tunnel || !e.geometry) continue;
+    const line = e.geometry.map((q) => to([q.lat, q.lon])), street = Math.round(line[0][0] / 200) * 7919 + Math.round(line[0][1] / 200) * 104_729, [many, wide, gap, deep, front, behind] = plots(roll(street, 40)), all = many * wide * 2, step = all + gap * 2;
+    for (const s of [1, -1]) for (let row = 0; row <= behind && out.length < most; row++) {
+      const back = 2 * (Math.max(3, (WIDE[e.tags.highway!] ?? 6) / 2) + 2 + front * (1 + 0.86 * roll(street, 41)) + row * (deep + 2.5));
       let next = step * 0.7, walked = 0;
       line.slice(1).forEach((b, i) => {
         const a = line[i], long = Math.hypot(b[0] - a[0], b[1] - a[1]);
@@ -127,17 +143,59 @@ function missing(found: Found, to: (q: [number, number]) => P, mapped: { ring: P
           const jog = 2 * (roll(n, 42) - 0.5), box = (l0: number, l1: number, w0: number, w1: number): P[] => { const r = [at(l0, w0), at(l1, w0), at(l1, w1), at(l0, w1)]; return area(r) < 0 ? r.reverse() : r; };
           const whole = box(-all / 2, all / 2, back + jog, back + jog + deep * 2);
           let free = true;
-          Used.over(whole, 1, (x, y) => { free &&= !used.has(x, y); });
+          used.over(whole, clear, (x, y) => { free &&= !used.has(x, y); });
           if (!free) continue;
-          Used.over(whole, 2, (x, y) => used.add(x, y));
+          used.over(whole, keep, (x, y) => used.add(x, y));
           for (let k = 0; k < many; k++) out.push(box(-all / 2 + k * wide * 2, -all / 2 + (k + 1) * wide * 2, back + jog, back + jog + deep * 2));
-          if (many < 3 && roll(n, 43) < 0.4) out.push(box(all / 2 + 1.4, all / 2 + 7.4, back + jog + 6, back + jog + 17));
+          if (many < 3 && !packed && roll(n, 43) < 0.4) out.push(box(all / 2 + 1.4, all / 2 + 7.4, back + jog + 6, back + jog + 17));
         }
         walked += long;
       });
     }
   }
   return out;
+}
+
+/** Meters as the half meters that OpenCities counts in. */
+export const half = (v: number) => Math.round(v * 20) / 10;
+
+/** The sections of a square, with each church as a nave with a steep roof, lower wings, and a tower at the west end. */
+export function churches(scene: Scene, told: Map<string, Element>, group: number, look: number, walls: string[], covers: (r: number) => string[], spire = 0): Part[] {
+  const added: Part[] = [];
+  const kept = scene.parts.filter((p) => {
+    if (p[2] !== FLAT || p[1] || !/^(church|chapel|cathedral)$/.test(told.get(String(p[9]))?.tags.building ?? "")) return true;
+    const ring: P[] = [], own = ++group, n = own;
+    for (let i = 10; i + 1 < p.length; i += 2) ring.push([Number(p[i]), Number(p[i + 1])]);
+    const wall = pick(walls, roll(n, 1)), cover = pick(covers(roll(n, 2)), roll(n, 3)), size = Math.abs(area(ring)) / 4;
+    const put = (top: number, roof: number, rise: number, r: P[], base = 0) => added.push([half(top), base ? half(base) : 0, roof, half(rise), 0, base ? PLAIN : look, wall, cover, own, p[9], ...flat(r)]);
+    // A cathedral is higher than a parish church, and those of other countries have a roof on their tower.
+    const parts = wings(ring).sort((a, b) => Math.abs(area(b)) - Math.abs(area(a))), high = size < 160 ? 3.6 : (size > 2200 ? 14 : 5.5) + 2.5 * roll(n, 4) + (spire ? 2 : 0);
+    parts.forEach((r, k) => { const f = frame(r), rise = Math.min(size > 2200 ? 9 : 7, (f.wide / 4) * (spire ? 0.5 + spire / 24 : 1.1)), low = k ? high * 0.72 : high; if (fill(r) > 0.72) put(low + rise, GABLE, rise, r); else put(low + 1, FLAT, 0, r); });
+    if (size > 160) {
+      const f = frame(parts[0]), wide = Math.min(size > 2200 ? 20 : 11, f.wide * (spire ? 0.5 : 0.62)), west = f.ax > 0 ? 1 : -1, l = west > 0 ? f.l0 : f.l1, w = (f.w0 + f.w1) / 2, box: P[] = [f.at(l, w - wide / 2), f.at(l + west * wide, w - wide / 2), f.at(l + west * wide, w + wide / 2), f.at(l, w + wide / 2)], up = high + (size > 2200 ? 18 : 9) + 5 * roll(n, 5), cap = spire * (wide / 11);
+      if (area(box) * area(ring) < 0) box.reverse();
+      put(up, FLAT, 0, box);
+      if (cap) put(up + cap, HIP, cap, box, up);
+    }
+    return false;
+  });
+  return [...kept, ...added];
+}
+
+/** Which houses touch, so they are one terrace. `shares` is the way the longest wall between two of them runs. */
+export function terraces(all: { ring: P[]; size: number }[], most = 420) {
+  const row = all.map((_, i) => i), root = (i: number): number => (row[i] === i ? i : (row[i] = root(row[i])));
+  const corners = new Map<string, number[]>(), key = ([x, y]: P) => `${Math.round(x)},${Math.round(y)}`;
+  all.forEach((b, i) => { if (b.size < most) for (const q of b.ring) { const k = key(q), l = corners.get(k); if (l) l.push(i); else corners.set(k, [i]); } });
+  for (const l of corners.values()) for (const i of l) row[root(i)] = root(l[0]);
+  const members = new Map<number, number>();
+  all.forEach((_, i) => members.set(root(i), (members.get(root(i)) ?? 0) + 1));
+  const shares = (ring: P[]): P | null => {
+    let way: P | null = null, longest = 0;
+    ring.forEach((q, k) => { const r = ring[(k + 1) % ring.length], l = Math.hypot(r[0] - q[0], r[1] - q[1]); if (l > longest && l > 6 && (corners.get(key(q))?.length ?? 0) > 1 && (corners.get(key(r))?.length ?? 0) > 1) { longest = l; way = [(r[0] - q[0]) / l, (r[1] - q[1]) / l]; } });
+    return way;
+  };
+  return { root, members, shares };
 }
 
 /** Changes the plain blocks of a British square into houses, and returns its trees with those of the gardens and lanes added. */
@@ -150,21 +208,12 @@ export function british(scene: Scene, trees: Int16Array, found: Found, center: P
 
   // Never in a house, on a road, in water or in the park.
   const used = new Used(), wet = areas(scene.water.map(pairs)), park = areas(scene.green.map(pairs));
-  for (const [w, ...l] of scene.roads) for (let i = 0; i + 3 < l.length; i += 2) {
-    const [x, y, a, b] = l.slice(i, i + 4), d = Math.hypot(a - x, b - y) || 1, dx = (a - x) / d, dy = (b - y) / d;
-    for (let s = 0; s <= d; s += SIDE * 0.7) for (let o = -w - 4; o <= w + 4; o += SIDE * 0.8) used.add(x + dx * s - dy * o, y + dy * s + dx * o);
-  }
+  used.streets(scene.roads);
   const block = (id: string | 0, high: number, ring: P[], n: number) => ({ id, high, known: Boolean(told.get(String(id))?.tags.height), ring, n, size: Math.abs(area(ring)) / 4, mid: middle(ring) });
   const all = scene.buildings.map(([id, height2, ...list], n) => block(id, height2 / 2, pairs(list), n));
-  for (const { ring } of all) Used.over(ring, 4, (x, y) => used.add(x, y));
-  for (const ring of missing(found, to, all, used, (x, y) => wet(x, y) || park(x, y))) all.push(block(0, 7, ring, all.length));
-  // Houses that touch are one terrace.
-  const row = all.map((_, i) => i), root = (i: number): number => (row[i] === i ? i : (row[i] = root(row[i])));
-  const corners = new Map<string, number[]>(), key = ([x, y]: P) => `${Math.round(x)},${Math.round(y)}`;
-  all.forEach((b, i) => { if (b.size < 420) for (const q of b.ring) { const k = key(q), l = corners.get(k); if (l) l.push(i); else corners.set(k, [i]); } });
-  for (const l of corners.values()) for (const i of l) row[root(i)] = root(l[0]);
-  const members = new Map<number, number>();
-  all.forEach((_, i) => members.set(root(i), (members.get(root(i)) ?? 0) + 1));
+  for (const { ring } of all) used.over(ring, 4, (x, y) => used.add(x, y));
+  for (const ring of missing(found, to, all, used, (x, y) => wet(x, y) || park(x, y), areas(found.homes.map((r) => r.map((q) => to([q.lat, q.lon])))))) all.push(block(0, 7, ring, all.length));
+  const { root, members, shares } = terraces(all);
 
   // Houses in a terrace are as high as the ones in it that the map knows.
   const highs = new Map<number, number[]>();
@@ -177,7 +226,6 @@ export function british(scene: Scene, trees: Int16Array, found: Found, center: P
 
   let group = scene.parts.reduce((n, p) => Math.max(n, Number(p[8])), 0);
   const rarely = Math.min(1, 9000 / Math.max(1, all.length)), added: Part[] = [], garden: { at: P; out: P; reach: number; n: number }[] = [];
-  const half = (v: number) => Math.round(v * 20) / 10;
   all.forEach((b, i) => {
     const { ring, size, mid, n } = b, mine = root(i), together = members.get(mine)!, lead = all[mine], own = ++group;
     // A street, and the time it was built.
@@ -224,8 +272,7 @@ export function british(scene: Scene, trees: Int16Array, found: Found, center: P
     const storeys = sells || (old && one < 0.35) ? 3 : 2, low = !old && together < 2 && size > 75 && roll(street, 9) < 0.16 && roll(n, 11) < 0.8;
     let eaves = low ? 2.6 : storeys === 3 ? 7.4 + roll(mine, 12) : victorian ? 5.6 + 0.5 * roll(mine, 12) : 4.9 + 0.4 * roll(mine, 12);
     // Walls shared with the neighbors run across the ridge.
-    let shared: P | null = null, longest = 0;
-    if (together > 1) ring.forEach((q, k) => { const r = ring[(k + 1) % ring.length], l = Math.hypot(r[0] - q[0], r[1] - q[1]); if (l > longest && l > 6 && corners.get(key(q))!.length > 1 && corners.get(key(r))!.length > 1) { longest = l; shared = [(r[0] - q[0]) / l, (r[1] - q[1]) / l]; } });
+    const shared = together > 1 ? shares(ring) : null;
 
     parts.forEach((r, k) => {
       const f = frame(r), big = Math.abs(area(r)), square = fill(r) > 0.72;
@@ -252,23 +299,7 @@ export function british(scene: Scene, trees: Int16Array, found: Found, center: P
     });
     if (size < 260 && roll(n, 20) < (old ? 0.12 : 0.62)) { const f = frame(parts[0]), s = roll(n, 21) < 0.5 ? 1 : -1; garden.push({ at: mid, out: [-f.ay * s, f.ax * s], reach: f.wide / 2 + 9 + 26 * roll(n, 22), n }); }
   });
-  // Churches: a nave with a steep roof, lower wings, and a tower at the west end.
-  const kept = scene.parts.filter((p) => {
-    if (p[2] !== FLAT || p[1] || !/^(church|chapel|cathedral)$/.test(told.get(String(p[9]))?.tags.building ?? "")) return true;
-    const ring: P[] = [], own = ++group, n = own;
-    for (let i = 10; i + 1 < p.length; i += 2) ring.push([Number(p[i]), Number(p[i + 1])]);
-    const wall = pick(CHURCH, roll(n, 1)), cover = pick(roll(n, 2) < 0.6 ? CLAY : SLATE, roll(n, 3)), size = Math.abs(area(ring)) / 4;
-    const put = (top: number, roof: number, rise: number, r: P[]) => added.push([half(top), 0, roof, half(rise), 0, PLAIN, wall, cover, own, p[9], ...flat(r)]);
-    if (size > 2500) return true;
-    const parts = wings(ring).sort((a, b) => Math.abs(area(b)) - Math.abs(area(a))), high = size < 160 ? 3.6 : 5.5 + 2.5 * roll(n, 4);
-    parts.forEach((r, k) => { const f = frame(r), rise = Math.min(7, (f.wide / 4) * 1.1), low = k ? high * 0.72 : high; if (fill(r) > 0.72) put(low + rise, GABLE, rise, r); else put(low + 1, FLAT, 0, r); });
-    if (size > 160) {
-      const f = frame(parts[0]), wide = Math.min(11, f.wide * 0.62), west = f.ax > 0 ? 1 : -1, l = west > 0 ? f.l0 : f.l1, w = (f.w0 + f.w1) / 2, box: P[] = [f.at(l, w - wide / 2), f.at(l + west * wide, w - wide / 2), f.at(l + west * wide, w + wide / 2), f.at(l, w + wide / 2)];
-      put(high + 9 + 5 * roll(n, 5), FLAT, 0, area(box) * area(ring) < 0 ? box.reverse() : box);
-    }
-    return false;
-  });
-  scene.parts = [...kept, ...added];
+  scene.parts = [...churches(scene, told, group, PLAIN, CHURCH, (r) => (r < 0.6 ? CLAY : SLATE)), ...added];
   scene.buildings = [];
   delete scene.gone;
 

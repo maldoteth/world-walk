@@ -32,12 +32,19 @@ function next() {
 const hire = () => new Worker(new URL("./worker.ts", import.meta.url), { type: "module" });
 
 const ready = new Map<string, Promise<Made>>();
+let eye: [number, number] | undefined;
+/** Says where someone is about to stand, so a crowded city has all its houses there. A square that left some of them out is made again. */
+export async function lookAt(at: [number, number]) {
+  eye = at;
+  const { id } = regionOf(cellAt(at)), { thinned } = (await ready.get(id)?.catch(() => null)) ?? {};
+  if (thinned && metersBetween(thinned, at) > 500) { ready.delete(id); for (const k of painting.keys()) if (k.startsWith(`${id} `)) painting.delete(k); }
+}
 /** Makes a square once, and keeps it for a while. */
 export function cell(id: string) {
   let made = ready.get(id);
   if (made) { ready.delete(id); ready.set(id, made); return made; }
   const at = cellOf(id)!, region = regionOf(at);
-  made = new Promise<Made>((done, fail) => { queue.push({ ask: { region, style: styleFor(region.center, known) }, done, fail }); next(); });
+  made = new Promise<Made>((done, fail) => { queue.push({ ask: { region, style: styleFor(region.center, known), eye }, done, fail }); next(); });
   ready.set(id, made);
   made.catch(() => ready.delete(id));
   for (const old of ready.keys()) { if (ready.size <= KEEP) break; ready.delete(old); }
@@ -115,6 +122,7 @@ export function serve(base: string, all: Region[], looks: Known[]) {
 /** Where to begin in a town: at the spot picked for it by hand, or else in its busiest street. `own` says it is the spot its map starts at by itself. */
 export async function beginIn(town: [number, number], area: Region, base: string): Promise<Begin & { own?: boolean }> {
   try {
+    await lookAt(town);
     if (!isLive(area.id)) {
       const { walk } = (await fetch(`${base}/${area.id}/place.json`).then((r) => r.json())) as { walk?: Begin };
       // A large map holds more than one town.

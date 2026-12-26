@@ -2,7 +2,7 @@ import { type CityView, isRide, mountCity, PAINTS, type Region, regions, type Sh
 import { AIR, apart, cleanName, HOVER, type Online, type Person, type Spot } from "../rooms/protocol.ts";
 import { type Hit, searching } from "./find.ts";
 import { cellAt, isLive, metersBetween, regionOf, regionsAround } from "./live/grid.ts";
-import { beginIn, nameAt, serve } from "./live/serve.ts";
+import { beginIn, lookAt, nameAt, serve } from "./live/serve.ts";
 import type { Known } from "./live/styles.ts";
 import { coatNumber, people, wayNumber } from "./people.ts";
 import { online, rooms } from "./rooms.ts";
@@ -81,6 +81,12 @@ function wander(at: [number, number]) {
     },
   });
 }
+/** The main street of a town, or the very spot of anything else. */
+async function startOf({ at, town }: Hit, area: Region): ReturnType<typeof beginIn> {
+  if (town) return beginIn(at, area, BASE);
+  await lookAt(at);
+  return { at };
+}
 /** Goes anywhere: across the street or to the other side of the world. */
 async function travel(to: Hit) {
   if (moving) return;
@@ -89,7 +95,7 @@ async function travel(to: Hit) {
   moving = true;
   toast(`Going to ${to.name}`, true);
   try {
-    const { at, facing } = to.town ? await beginIn(to.at, regionAt(to.at), BASE) : { at: to.at, facing: undefined };
+    const { at, facing } = await startOf(to, regionAt(to.at));
     const angle = Math.random() * 2 * Math.PI, step = (1.2 + Math.random() * 1.8) / 111_320, spot: [number, number] = [at[0] + Math.sin(angle) * step, at[1] + (Math.cos(angle) * step) / Math.cos((at[0] * Math.PI) / 180)];
     if (metersBetween(middle, spot) > 40_000) wander(spot);
     let ok = await roam!.go(spot);
@@ -240,7 +246,7 @@ async function begin() {
   name = cleanName(field.value);
   saved.set("name", name); saved.set("look", look);
   try {
-    const there = target ? regionAt(target.at) : region, begins = target?.town ? await beginIn(target.at, there, BASE) : null, aim = begins?.at ?? target?.at;
+    const there = target ? regionAt(target.at) : region, begins = target ? await startOf(target, there) : null, aim = begins?.at ?? target?.at;
     if (there.id !== region.id) { go.textContent = `Building ${target!.name}`; await open(there, begins?.own ? undefined : aim); }
     // Seen from its own opening view, a map puts people at its own starting spot by itself.
     const at = begins?.own && home ? undefined : aim;
@@ -290,7 +296,7 @@ async function main() {
   const first = target ? regionAt(target.at) : (own ?? cities.find((c) => c.id === "gb/london") ?? regionOf(cellAt([51.5, -0.12])));
   const go = $<HTMLButtonElement>("go");
   try {
-    const begins = target?.town ? await beginIn(target.at, first, BASE) : null;
+    const begins = target ? await startOf(target, first) : null;
     await open(first, begins?.own ? undefined : begins?.at ?? target?.at);
   } catch (e) { console.error(e); target = null; await open(cities.find((c) => c.id === "gb/london")!); toast("That place didn't open, so here is London."); }
   go.disabled = false; go.textContent = "Start walking";
