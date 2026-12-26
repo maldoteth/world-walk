@@ -1,0 +1,131 @@
+{
+  "id": "gb/caterham",
+  "name": "Caterham",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Caterham",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Caterham",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Caterham",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Caterham",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Caterham",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Caterham",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Caterham",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Caterham",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Caterham",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Caterham",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Caterham",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Caterham",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Caterham",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Caterham",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Caterham",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Caterham",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Caterham",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Caterham",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.28221,
+    -0.07725
+  ],
+  "reach": 3000,
+  "population": 21030,
+  "populationSource": "https://www.openstreetmap.org/node/94176427",
+  "qualifies": "Caterham has about 21,030 people.",
+  "osm": "node/94176427",
+  "wikidata": "Q1996975",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 1368,
+    "drawn": 1368,
+    "recorded": 0,
+    "floors": 35,
+    "guessed": 1333,
+    "sections": 38,
+    "bridges": 30,
+    "trees": 52698,
+    "mappedTrees": 631
+  },
+  "relief": 133,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w888911272","name":"Soper Hall"},
+    {"id":"w260631268","name":"St Mary's","names":{}},
+    {"id":"w260631269","name":"St Lawrence's","names":{}},
+    {"id":"w181643022","name":"St John The Evangelist","names":{}},
+    {"id":"w544416061","name":"Caterham School Sports Centre"}
+  ]
+}
