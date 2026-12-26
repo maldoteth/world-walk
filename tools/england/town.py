@@ -10,6 +10,7 @@ import shapely
 import shapely.affinity
 from PIL import Image
 from scipy import ndimage
+from scipy.spatial import cKDTree
 from shapely.geometry import Polygon
 import photos, survey
 from roofs import FLAT, GABLE, HIP, SLOPE, Finder, longest, rows_of
@@ -401,6 +402,33 @@ def shops(folder, place):
     return [shapely.Point((s["at"][1] - lon) * survey.METERS * math.cos(math.radians(lat)), (s["at"][0] - lat) * survey.METERS) for s in file["shops"]]
 
 
+def crowns(parts, spots, named=()):
+    """The scan sometimes takes a dense tree for a small tall house, or measures the tree that leans over a shed. Nothing that stands alone is that thin, so the first are left out and the second become sheds."""
+    own = {}
+    for row in parts:
+        own.setdefault(row[8], []).append(row)
+    outline = {k: shapely.union_all([Polygon(np.reshape(r[10:], (-1, 2)) / 2).buffer(0.05) for r in rows]) for k, rows in own.items()}
+    keys, high = list(own), {k: max(r[0] for r in rows) / 2 for k, rows in own.items()}
+    thin = [k for k in keys if high[k] > 6.8 and outline[k].area < 80 and high[k] > 1.15 * math.sqrt(outline[k].area) and own[k][0][9] not in named]
+    tree, wood = shapely.STRtree([outline[k] for k in keys]), cKDTree(spots[:, :2])
+    gone, low = set(), set()
+    for k in thin:
+        if len(tree.query(outline[k].buffer(0.7), predicate="intersects")) > 1:
+            continue
+        c = outline[k].centroid
+        beside = [i for i in wood.query_ball_point((c.x, c.y), 9) if spots[i, 2] > 0.5 * high[k]]
+        if not own[k][0][9]:
+            gone.add(k)
+        elif beside and high[k] > 1.4 * math.sqrt(outline[k].area):
+            low.add(k)
+    out = []
+    for row in parts:
+        if row[8] in gone or (row[8] in low and row[1]):
+            continue
+        out.append([5.2, 0, 0, 0, 0, *row[5:]] if row[8] in low else row)
+    return out, len(gone), len(low)
+
+
 def trees(blocked):
     """The top of every tree the scan saw, with its real height. A crown is about a third as wide as the tree is tall, so lower bumps on it aren't trees of their own."""
     half, h = G["half"], np.nan_to_num(G["scan"]["plants"]).astype(np.float32)
@@ -525,6 +553,8 @@ def main():
     spots = spots[np.abs(spots[:, :2]).max(1) < place["reach"]]
     if len(spots) > 90000:
         spots = spots[np.argsort(np.hypot(spots[:, 0], spots[:, 1]) - spots[:, 2] * 60)[:90000]]
+    scene["parts"], fewer, lower = crowns(parts, spots, {q["id"] for q in place["landmarks"]})
+    print(fewer, "trees that looked like houses left out,", lower, "sheds under trees", flush=True)
     np.stack([spots[:, 0] * 2, spots[:, 1] * 2, spots[:, 2] * 10], 1).round().astype("<i2").tofile(f"{folder}/trees.bin")
     c = place["counts"]
     for k in ("floors", "guessed", "recorded"):

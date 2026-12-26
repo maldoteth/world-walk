@@ -99,14 +99,14 @@
   ],
   "counts": {
     "mapped": 9106,
-    "drawn": 12734,
-    "sections": 44080,
+    "drawn": 12676,
+    "sections": 43938,
     "bridges": 62,
     "trees": 90000,
     "mappedTrees": 529,
     "measured": 12546,
     "notMeasured": 187,
-    "scanned": 3627,
+    "scanned": 3573,
     "chimneys": 19967,
     "guessed": 187
   },

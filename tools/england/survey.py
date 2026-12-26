@@ -87,6 +87,9 @@ def plants(g):
     from scipy import ndimage
     p = g["plants"]
     p[p > 80] = np.nan
+    # A few files hold trees of 40 m where the scan itself saw 7, so no tree is taller than what the scan saw.
+    seen = g["first"] - g["ground"]
+    np.copyto(p, np.maximum(seen, 0), where=np.nan_to_num(p - seen) > 2.5)
     if (gap := np.isnan(p)).mean() < 0.003:
         return
     first, ground = np.nan_to_num(g["first"]), np.nan_to_num(g["ground"])

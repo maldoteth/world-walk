@@ -42,6 +42,7 @@ export const HOOKS = {
     ["    bool roof = vWall.y < 0.0;\n    // The back of a parapet", "    bool roof = vWall.y < 0.0, house = facade > 6.5;\n    // The back of a parapet"],
     ["      // Weathering, which fades before it could shimmer.", "      ${houseRoof}\n      // Weathering, which fades before it could shimmer."],
     ["    } else if (inner) paint *= 0.9;\n", "    } else if (inner) paint *= 0.9;\n    ${houseWall}\n"],
+    ["  #ifdef MODEL\n  #define ROOF 0.25\n  #else\n  #define ROOF 0.9\n  #endif\n", "  uniform float uModel;\n  #define ROOF (0.9 - 0.65 * uModel)\n"],
     ["    if (facade > 5.5) lit = mix(", "    if (facade > 5.5 && !house) lit = mix("],
     ["      c = vec3(0.245, 0.250, 0.262) * (1.0 + 0.22 * grain);\n", "      ${tarmac}\n"],
     ["      // Dashes between lanes, which stop before a crossing.\n", "      ${paint}\n      // Dashes between lanes, which stop before a crossing.\n"],
@@ -80,12 +81,18 @@ export const HOOKS = {
   "engine/build.ts": [
     // Tarmac, paving and road paint as they are in Britain. See src/street.ts.
     ["skin: { defines: extra.defines, uniforms: { ...extra.uniforms, ...sun } },", "skin: localSkin({ defines: extra.defines, uniforms: { ...extra.uniforms, ...sun } }, extras.base),"],
-    ['import { type Car', 'import { ahead } from "world-walk/ahead.ts";\nimport { FROM_ABOVE, farCar } from "world-walk/cars.ts";\nimport { localSkin } from "world-walk/street.ts";\nimport { type Car'],
+    ['import { type Car', 'import { ahead } from "world-walk/ahead.ts";\nimport { FROM_ABOVE, farCar } from "world-walk/cars.ts";\nimport { oneWall, sameLamps } from "world-walk/smooth.ts";\nimport { localSkin } from "world-walk/street.ts";\nimport { type Car'],
     // Cars that look like cars from the air too. See src/cars.ts.
     ["const body: THREE.BufferGeometry = new THREE.BoxGeometry(3.8, 3, 9).translate(0, 1.6, 0);", "const body: THREE.BufferGeometry = farCar();"],
     ["seat.scale.setScalar(real ? 0.5 : 1);", "seat.scale.setScalar(real ? 0.5 : FROM_ABOVE);"],
     // Only the wall in front is painted. See src/ahead.ts.
     ["      solid.renderOrder = 10;\n", "      ahead(solid);\n"],
+    // One program for every wall, because a laptop needs seconds to make each. What stood apart is now a number, and a wall that fades in uses the same one.
+    ["new THREE.ShaderMaterial({ defines: { ...defines, ...extra.defines }, vertexShader: buildingVertex", "oneWall({ defines: { PAINT: 1, ...extra.defines }, vertexShader: buildingVertex"],
+    ["uniforms: { ...lit, ...extra.uniforms, uShow: show }, side: THREE.DoubleSide, transparent: show.value < 1 });", "uniforms: { ...lit, ...extra.uniforms, uShow: show, uModel: { value: defines.MODEL ?? 0 } }, side: THREE.DoubleSide, transparent: show.value < 1 });"],
+    ["  const scene = new THREE.Scene();\n", "  const scene = sameLamps(new THREE.Scene());\n"],
+    // Smaller bites, so a town that arrives while someone walks doesn't stop them.
+    ["      to = Math.min(from + 1500, parts.length);\n", "      to = Math.min(from + 600, parts.length);\n"],
     ["    moveCars(cars, dt, rules, lanes);\n    cars.forEach((c, i) => {\n", "    moveCars(cars, dt, rules, lanes);\n    let seen = 0;\n    turn++;\n    cars.forEach((c, i) => {\n      // Out of sight, so now and then is often enough.\n      if (real && apart[i] > 700 && (turn + i) % 16) return;\n"],
     ["  const drive = (dt: number) => {\n", "  const apart = new Float32Array(cars.length);\n  let turn = 0;\n  const drive = (dt: number) => {\n"],
     ["      traffic.setMatrixAt(i, seat.matrix);\n", "      apart[i] = Math.hypot(x - sky.position.x, z - sky.position.z);\n      if (!real || apart[i] < 600) { traffic.setMatrixAt(seen, seat.matrix); traffic.setColorAt(seen++, paints[i % paints.length]); }\n"],

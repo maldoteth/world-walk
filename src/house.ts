@@ -4,7 +4,7 @@ import type { Ground } from "opencities/engine/hills.ts";
 /** Facade number of a British house. OpenCities uses 0 to 6, and has room for one more. */
 export const HOUSE = 7;
 /** From this much floor, in square meters, and up to this height, a big building is a shed: a supermarket, a warehouse or a sports hall. */
-const HALL = 2200, LOW = 12;
+const HALL = 2200, LOW = 11.5;
 /** Added to the bay along a wall, to say what kind of wall it is. */
 const GABLE = 1000, SHOP = 2000, BLANK = 3000, QUIET = 4000, OFFICE = 5000, SHED = 6000, PLAIN = 7000;
 /** Meters between windows. */
@@ -30,10 +30,11 @@ export function houseWalls(outline: THREE.Vector2[], upTo: (p: THREE.Vector2) =>
 
 /** Shared by walls and roofs. */
 export const houseTools = /* glsl */ `
-  float grain(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); float s = 17.3;
-    return mix(mix(hash(vec3(i, s)), hash(vec3(i + vec2(1.0, 0.0), s)), f.x), mix(hash(vec3(i + vec2(0.0, 1.0), s)), hash(vec3(i + vec2(1.0, 1.0), s)), f.x), f.y); }
+  // Both are short on purpose. The card writes them out dozens of times, and a laptop needs seconds to make the whole program.
+  float grain(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+    vec4 h = fract(sin(dot(i, vec2(12.9898, 78.233)) + vec4(652.5387, 665.5285, 730.7717, 743.7615)) * 43758.5453); vec2 m = mix(h.xz, h.yw, f.x); return mix(m.x, m.y, f.y); }
   // 1 between two edges, with an edge as wide as a pixel.
-  float gate(float x, float a, float b, float w) { return smoothstep(a - w * 0.5, a + w * 0.5, x) * (1.0 - smoothstep(b - w * 0.5, b + w * 0.5, x)); }
+  float gate(float x, float a, float b, float w) { return clamp(min(x - a, b - x) / w + 0.5, 0.0, 1.0); }
 `;
 
 /** Tiles in courses, over the colors that the photo has there. */

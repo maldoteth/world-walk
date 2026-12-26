@@ -1,0 +1,187 @@
+{
+  "id": "gb/aldershot",
+  "name": "Aldershot",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Aldershot",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Aldershot",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Aldershot",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Aldershot",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Aldershot",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Aldershot",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Aldershot",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Aldershot",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Aldershot",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Aldershot",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Aldershot",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Aldershot",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Aldershot",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "ألدرشوت",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Aldershot",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Aldershot",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Aldershot",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Aldershot",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.24943,
+    -0.76303
+  ],
+  "reach": 3500,
+  "population": 57211,
+  "populationSource": "https://www.wikidata.org/wiki/Q646980",
+  "qualifies": "Aldershot has about 57,211 people.",
+  "osm": "node/1688815997",
+  "wikidata": "Q646980",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    700,
+    1610,
+    3675
+  ],
+  "counts": {
+    "mapped": 35011,
+    "drawn": 29247,
+    "sections": 61564,
+    "bridges": 101,
+    "trees": 90000,
+    "mappedTrees": 1541,
+    "measured": 28424,
+    "notMeasured": 980,
+    "scanned": 3247,
+    "chimneys": 18870,
+    "guessed": 980
+  },
+  "relief": 102,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Hampshire County Council, aerial photography 2013",
+      "license": "OGL-UK-3.0",
+      "url": "https://wiki.openstreetmap.org/wiki/Hampshire",
+      "used": "Photos of the ground and roof colors"
+    },
+    {
+      "name": "Surrey County Council, Surrey Air Survey",
+      "license": "ODbL-1.0",
+      "url": "https://wiki.openstreetmap.org/wiki/Surrey_Air_Survey",
+      "used": "Photos of the ground and roof colors"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w438217527",
+      "name": "Royal Garrison Church of All Saints",
+      "names": {
+        "hi": "रॉयल गैरिसन चर्च"
+      },
+      "wikidata": "Q7374206"
+    },
+    {
+      "id": "w438215980",
+      "name": "Cathedral of St Michael and St George"
+    },
+    {
+      "id": "w439368658",
+      "name": "Aldershot Observatory",
+      "names": {
+        "fr": "Observatoire Aldershot",
+        "ja": "アルダーショット天文台",
+        "it": "Osservatorio Aldershot",
+        "ar": "مرصد ألدرشوت"
+      },
+      "wikidata": "Q4713736"
+    },
+    {
+      "id": "w50245215",
+      "name": "Prince Consort's Library",
+      "wikidata": "Q7243870"
+    },
+    {
+      "id": "w156011614",
+      "name": "Princes Hall",
+      "names": {},
+      "wikidata": "Q7244448"
+    }
+  ],
+  "view": {
+    "at": [
+      51.2521,
+      -0.7775
+    ],
+    "facing": 60,
+    "distance": 380,
+    "rise": 0.42
+  }
+}
