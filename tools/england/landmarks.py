@@ -18,6 +18,9 @@ MODELS = {
         "winchester_great_hall": ("The Great Hall", "w101101053", (51.062642, -1.319743), None),
         "winchester_college_chapel": ("Winchester College Chapel", "w1282015509", (51.057879, -1.313157), (-15.5, -9.5, 46, 5.5, -18.3)),
     },
+    "southampton": {
+        "southampton_bargate": ("The Bargate", "w27050359", (50.902700, -1.404151), (-9, -10, 13, 6, 0)),
+    },
     "portsmouth": {
         "portsmouth_spinnaker": ("Spinnaker Tower", "r11106560", (50.795562, -1.108447), None),
         "portsmouth_victory": ("HMS Victory", "w32393527", (50.801719, -1.109529), None),

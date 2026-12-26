@@ -92,17 +92,23 @@
   "maintainers": [
     "maldoteth"
   ],
-  "photos": null,
+  "photos": [
+    1000,
+    2300,
+    5250
+  ],
   "counts": {
     "mapped": 90745,
-    "drawn": 26000,
-    "recorded": 15,
-    "floors": 1125,
-    "guessed": 24860,
-    "sections": 239,
+    "drawn": 41999,
+    "sections": 66980,
     "bridges": 206,
-    "trees": 56503,
-    "mappedTrees": 5253
+    "trees": 90000,
+    "mappedTrees": 5253,
+    "measured": 41800,
+    "notMeasured": 198,
+    "scanned": 16000,
+    "chimneys": 15415,
+    "guessed": 198
   },
   "relief": 68,
   "built": "2026-12-26",
@@ -115,10 +121,22 @@
       "used": "Buildings, streets, water, parks"
     },
     {
-      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
-      "license": "Various open licenses",
-      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
-      "used": "Ground heights"
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Hampshire County Council, aerial photography 2013",
+      "license": "OGL-UK-3.0",
+      "url": "https://wiki.openstreetmap.org/wiki/Hampshire",
+      "used": "Photos of the ground and roof colors"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/southampton_bargate.py",
+      "used": "Shape of The Bargate"
     }
   ],
   "landmarks": [

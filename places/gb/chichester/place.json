@@ -92,7 +92,11 @@
   "maintainers": [
     "maldoteth"
   ],
-  "photos": null,
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
   "counts": {
     "mapped": 6917,
     "drawn": 11625,
@@ -127,6 +131,12 @@
       "license": "MIT",
       "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/chichester_cathedral.py",
       "used": "Shape of Chichester Cathedral"
+    },
+    {
+      "name": "Copernicus Sentinel-2",
+      "license": "Copernicus Sentinel data terms",
+      "url": "https://dataspace.copernicus.eu",
+      "used": "Colors of the ground. Contains modified Copernicus Sentinel data 2022 and 2023"
     }
   ],
   "landmarks": [

@@ -16,6 +16,7 @@ from roofs import FLAT, GABLE, HIP, SLOPE, Finder, longest, rows_of
 
 STEP = 16  # Meters between the ground's heights.
 MOST = 42000  # Buildings in one town.
+STACKS = 24000  # Chimneys in one town. A big town keeps those nearest its center, so it still opens within 10 MB.
 G = {}
 
 
@@ -293,8 +294,38 @@ def one(job):
     return id, (rows, chimneys, base, err)
 
 
-def setup(center, reach, folder):
+def drain(scan, half, land):
+    """Lowers the sea floor, and with it the decks of piers, which the scan took for ground. `land` is the coastline on the map, in half meters."""
+    g = scan["ground"]
+    low = np.nan_to_num(g[::10, ::10], nan=-9) < 0.6
+    sea, n = ndimage.label(low)
+    sizes = np.bincount(sea.ravel())
+    sizes[0] = 0
+    wet = (sizes > 10000)[sea]
+    if not wet.any():
+        return
+    pen = Image.new("L", (low.shape[1], low.shape[0]))
+    from PIL import ImageDraw
+    for ring in land:
+        ring = ring if isinstance(ring[0], (int, float)) else ring[0]
+        ImageDraw.Draw(pen).polygon([((x / 2 + half) / 10, (half - y / 2) / 10) for x, y in zip(ring[::2], ring[1::2])], fill=1)
+    dry, n = ndimage.label(~wet)
+    sizes = np.bincount(dry.ravel())
+    ashore = np.bincount(dry.ravel(), np.asarray(pen).ravel()) / np.maximum(sizes, 1)
+    wet |= ((sizes < 3000) & (ashore < 0.5) & (np.arange(n + 1) > 0))[dry]
+    if len(land):
+        wet |= ndimage.binary_dilation(wet, iterations=60) & (np.asarray(pen) == 0)
+    for r in range(wet.shape[0]):
+        row = np.repeat(wet[r], 10)[: g.shape[1]]
+        part = slice(r * 10, r * 10 + 10)
+        for k in ("ground", "first", "last"):
+            scan[k][part][:, row] = -2
+        scan["plants"][part][:, row] = 0
+
+
+def setup(center, reach, land):
     half, scan = survey.grids(center, reach)
+    drain(scan, half, land)
     G.update(half=half, scan=scan, finder=Finder(scan, half))
 
 
@@ -378,7 +409,7 @@ def main():
     folder, area = sys.argv[1], sys.argv[2]
     place, scene = json.load(open(f"{folder}/place.json")), json.load(open(f"{folder}/scene.json"))
     t = time.time()
-    setup(place["center"], place["reach"], folder)
+    setup(place["center"], place["reach"], scene.get("land", []))
     half = G["half"]
     scene["hills"], up = {**scene.get("hills", {}), **(got := hills(G["scan"]["ground"], half))[0]}, got[1]
     zero = scene["hills"]["low"]
@@ -414,6 +445,9 @@ def main():
     sold = shapely.STRtree(shops(folder, place) or [shapely.Point(1e9, 1e9)])
     sea = shore(G["scan"]["ground"], half)
     flat = lambda ring: [round(float(v) * 2, 1) for v in np.asarray(ring).ravel()]
+    far = sorted((math.hypot(*jobs[id][0].centroid.coords[0]), len(got[1])) for id, got in found.items() if got and got[1])
+    count = np.cumsum([n for _, n in far]) if far else np.zeros(1)
+    smoke = far[int(np.searchsorted(count, STACKS))][0] if count[-1] > STACKS else 1e9
     for id, (poly, guess) in jobs.items():
         got, center = found[id], poly.centroid
         rand = np.random.default_rng(block[id] + 11).random(4)
@@ -438,7 +472,7 @@ def main():
         look = 4 if wide else 6 if len(sold.query(poly.buffer(2), predicate="intersects")) else 5
         look = 3 if tint[2] == 3 else look  # Churches and the like have no rows of house windows.
         level_roof = sum(r[5].area for r in rows if r[2] == FLAT) > poly.area * 0.6
-        if wide or level_roof:
+        if wide or level_roof or math.hypot(center.x, center.y) > smoke:
             chimneys = []
         a, c = axes(ring)
         for x, y, top, foot in chimneys:
