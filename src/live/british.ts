@@ -26,7 +26,7 @@ const CLAY = ["#8f5c49", "#99654f", "#84574a", "#a06d56"], SLATE = ["#666a70", "
 function stoneOf([lat, lon]: P): [string[], number] {
   // Bath and the Cotswolds are honey-colored from end to end.
   if (Math.hypot(lat - 51.385, (lon + 2.36) * 0.62) < 0.05) return [HONEY, 0.86];
-  if (lat > 51.62 && lat < 52.1 && lon > -2.2 && lon < -1.62) return [HONEY, 0.7];
+  if (lat > 51.62 && lat < 52.1 && lon > -2.2 && lon < -1.62) return [HONEY, 0.9];
   if (lat > 55) return [GRANITE, 0.5];
   if (lat > 53.2 && lon < -1.3) return [GRIT, 0.34];
   if (lat > 51.2 && lat < 52.15 && lon > -2.6 && lon < -1.4) return [HONEY, 0.25];
@@ -144,7 +144,7 @@ function missing(found: Found, to: (q: [number, number]) => P, mapped: { ring: P
 export function british(scene: Scene, trees: Int16Array, found: Found, center: P): Int16Array {
   const [lat0, lon0] = center, kx = METERS * Math.cos((lat0 * Math.PI) / 180) * 2, to = ([lat, lon]: [number, number]): P => [(lon - lon0) * kx, (lat - lat0) * METERS * 2];
   const [stone, common] = stoneOf(center), told = new Map<string, Element>(found.buildings.map((e) => [`${e.type[0]}${e.id}`, e]));
-  const towns = found.named.filter((n) => /^(city|town|village|suburb)$/.test(n.kind)).map((n) => ({ at: to(n.at), old: n.kind === "city" ? 1300 : n.kind === "town" ? 640 : n.kind === "suburb" ? 200 : 260 }));
+  const towns = found.named.filter((n) => /^(city|town|village|suburb)$/.test(n.kind)).map((n) => ({ at: to(n.at), city: n.kind === "city", old: n.kind === "city" ? 1300 : n.kind === "town" ? 640 : n.kind === "suburb" ? 200 : 260 }));
   const shops = new Grid<P>(60);
   for (const s of found.shops) { const q = to(s.at); shops.add(...q, q); }
 
@@ -191,13 +191,23 @@ export function british(scene: Scene, trees: Int16Array, found: Found, center: P
 
     // Long and narrow in an old town: a whole terrace, crescent or row that the map has as one building.
     const around = ring.reduce((t, q, k) => { const r = ring[(k + 1) % ring.length]; return t + Math.hypot(r[0] - q[0], r[1] - q[1]) / 2; }, 0), deep = (size * 2) / around;
+    // Market towns are lower than cities, and their long buildings have pitched roofs over each wing.
+    const tall = common > 0.5 || towns.some((t) => t.city && Math.hypot(t.at[0] - mid[0], t.at[1] - mid[1]) < t.old * 2), high = tall ? 9.6 + 2.4 * roll(n, 8) : 6.2 + (roll(n, 8) < 0.3 ? 2.9 : 0.3);
+    if (size > 260 && size < 5000 && old && !tall && !b.known) {
+      const all = wings(ring), wide = all.map((r) => frame(r).wide / 2);
+      if (all.length < 9 && all.every((r, k) => fill(r) > 0.8 && wide[k] < 16)) {
+        const own = pick(roll(n, 24) < common ? stone : roll(n, 24) < 0.6 ? RED : roll(n, 24) < 0.8 ? BUFF : RENDER, roll(n, 9));
+        all.forEach((r, k) => put(high + Math.min(4.6, wide[k] * 0.34), 0, GABLE, Math.min(4.6, wide[k] * 0.34), 0, HOUSE, own, cover, r));
+        return;
+      }
+    }
     if (size > 700 && size < 9000 && deep < 17 && around > deep * 7 && (old || common > 0.5) && !(b.known && b.high > 17)) {
-      put(b.known ? b.high : 9.4 + 2.6 * roll(n, 8), 0, FLAT, 0, 0, HOUSE, pick(roll(n, 24) < common ? stone : victorian ? BUFF : RENDER, roll(n, 9)), pick(SLATE, roll(n, 10)), ring);
+      put(b.known ? b.high : high, 0, FLAT, 0, 0, HOUSE, pick(roll(n, 24) < common ? stone : victorian ? BUFF : RENDER, roll(n, 9)), pick(SLATE, roll(n, 10)), ring);
       return;
     }
     // Offices, schools, flats and sheds.
     if (size > 700 || (b.known && b.high > (together > 2 && size < 450 && (old || common > 0.5) ? 24 : 17))) {
-      const top = b.known ? b.high : size > 2200 ? 7 + 2.5 * roll(n, 8) : old ? 9.6 + 3.3 * Math.floor(roll(n, 8) * 2) : 7 + 3.2 * Math.floor(roll(n, 8) * 1.6);
+      const top = b.known ? b.high : size > 2200 ? 7 + 2.5 * roll(n, 8) : old ? (tall ? 9.6 + 3.3 * Math.floor(roll(n, 8) * 2) : high) : 7 + 3.2 * Math.floor(roll(n, 8) * 1.6);
       const own = roll(n, 24) < common * common * 1.2;
       put(top, 0, FLAT, 0, 0, own && old && top < 15 ? HOUSE : BLOCK, pick(own ? stone : BIG, roll(n, 9)), pick(LEVEL, roll(n, 10)), ring);
       return;

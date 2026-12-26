@@ -3,6 +3,9 @@ import type { Skin } from "opencities/engine/explore/streets.ts";
 /** Streets in Britain have their own paint and paving. `folder` is where the place's files are, such as places/gb/winchester. */
 export const localSkin = (skin: Skin, folder: string): Skin => (/(^|\/)gb\//.test(folder) ? { ...skin, defines: { ...skin.defines, BRITISH: 1 } } : skin);
 
+/** Country lanes have no pavement beside them. Their width ends in .01, see src/live/lanes.ts. */
+export const lane = (width: number) => Math.round((width % 1) * 100) === 1;
+
 /** The color of a street for people on foot: buff and gray slabs in rows across it, worn darker along the middle. */
 export const streetTools = /* glsl */ `
   vec3 slabbed(vec2 at, float close, float grain) {
@@ -34,9 +37,10 @@ export const tarmac = /* glsl */ `
 /** A broken line down the middle of ordinary streets, give way lines at the end of small ones, and double yellow lines along many curbs. */
 export const paint = /* glsl */ `
       #ifdef BRITISH
-      if (half_ >= 2.7 && half_ < 4.0) line = max(line, within(off, -1.0, 0.05) * within(fract(along / 6.0), 0.0, 0.36) * step(6.0, free));
+      bool rural = abs(fract(half_ * 2.0) - 0.01) < 0.004;
+      if (half_ >= 2.7 && half_ < 4.0 && !rural) line = max(line, within(off, -1.0, 0.05) * within(fract(along / 6.0), 0.0, 0.36) * step(6.0, free));
       if (half_ < 3.8 && !onFoot) line = max(line, max(within(free, 0.7, 0.9), within(free, 1.2, 1.4)) * within(fract(across / 0.9), 0.0, 0.66) * step(0.15, across) * step(off, half_ - 0.25));
-      float yellow = half_ > 2.6 ? max(within(off, half_ - 0.34, half_ - 0.26), within(off, half_ - 0.52, half_ - 0.44)) * step(1.6, free) * step(0.42, hash(floor(vPos.xz / 85.0) + step(0.0, across))) : 0.0;
+      float yellow = half_ > 2.6 && !rural ? max(within(off, half_ - 0.34, half_ - 0.26), within(off, half_ - 0.52, half_ - 0.44)) * step(1.6, free) * step(0.42, hash(floor(vPos.xz / 85.0) + step(0.0, across))) : 0.0;
       c = mix(c, vec3(0.83, 0.68, 0.18), yellow * worn * 0.9);
       #endif
 `;

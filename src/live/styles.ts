@@ -24,7 +24,7 @@ const TYPICAL: [lat: number, lon: number, style: string][] = [
   // Oceania
   [-37.5, 145, "sydney"], [-32, 116.5, "sydney"], [-27.5, 152.5, "sydney"], [-24, 134, "desert"], [-41.5, 173.5, "sydney"], [-18, 178, "honolulu"],
   // The Americas
-  [45.5, -73.5, "boston"], [51, -113, "vancouver"], [64, -150, "vancouver"], [44, -94, "chicago"], [39, -98, "dallas"], [33.7, -84.4, "newengland"], [28, -82, "honolulu"], [33.4, -112, "desert"], [35.7, -106, "maghreb"], [39.7, -105, "dallas"], [34, -118, "san-francisco"], [20, -99, "rome"], [21, -89, "rio"], [22, -80, "rio"], [18.5, -70, "rio"], [10, -84, "rio"], [6, -74.5, "rome"], [-1, -78.5, "rio"], [-12, -77, "desert"], [-15, -71, "maghreb"], [-17, -66, "maghreb"], [-3, -60, "rio"], [-15.8, -48, "rio"], [-34.6, -58.5, "paris"], [-33.5, -70.6, "rio"], [-31, -64, "rio"],
+  [45.5, -73.5, "boston"], [51, -113, "vancouver"], [64, -150, "vancouver"], [44, -94, "chicago"], [39, -98, "dallas"], [33.7, -84.4, "newengland"], [28, -82, "honolulu"], [33.4, -112, "desert"], [35.7, -106, "maghreb"], [39.7, -105, "dallas"], [34, -118, "san-francisco"], [20, -99, "rome"], [21, -89, "rio"], [22, -80, "rio"], [18.5, -70, "rio"], [10, -84, "rio"], [6, -74.5, "rome"], [-1, -78.5, "rio"], [-12, -77, "desert"], [-13.5, -72, "rome"], [-15, -71, "maghreb"], [-17, -66, "maghreb"], [-3, -60, "rio"], [-15.8, -48, "rio"], [-34.6, -58.5, "paris"], [-33.5, -70.6, "rio"], [-31, -64, "rio"],
 ];
 
 export type Known = { id: string; name: string; center: [number, number]; reach: number; style: string; kind?: string };

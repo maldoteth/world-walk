@@ -120,6 +120,11 @@ async function paint({ center, half, size, roads, blocks, roofs }: Asked): Promi
   crisp(got.out);
   const big = over(got.out), pen = big.pen, all = pen.getImageData(0, 0, size, size), d = all.data, meters = (half * 2) / size, k = size / (half * 4);
 
+  // Where nearly everything grows, so do gardens.
+  let lush = 0;
+  for (let i = 0; i < green.length; i += 4 * 61) lush += green[i];
+  lush = step(0.3, 0.6, lush / Math.ceil(green.length / (4 * 61)) / 255);
+
   // Between houses, a dot of the satellite is half roof and half garden. How green it is says how much of it is lawn, and chance decides where.
   const town = sheet(size / 4), near = new Uint8Array((size / 4) ** 2);
   town.pen.filter = `blur(${Math.round(9 / meters / 4)}px)`;
@@ -140,7 +145,7 @@ async function paint({ center, half, size, roads, blocks, roofs }: Asked): Promi
   for (let y = 0, i = 0; y < size; y++) for (let x = 0; x < size; x++, i += 4) {
     const built = near[(y >> 2) * (size >> 2) + (x >> 2)] / 255, dot = CHANCE[((y & 511) << 9) + (x & 511)], patch = wide(x, y);
     if (built > 0.02) {
-      const lawn = step(-0.06, 0.06, step(0.1, 0.5, green[i] / 255) - 0.5 + plots(x, y) * 0.95 + fine(x, y) * 0.4), light = (calm[i] * 0.3 + calm[i + 1] * 0.59 + calm[i + 2] * 0.11) / 255;
+      const lawn = step(-0.06, 0.06, step(0.1 - 0.06 * lush, 0.5 - 0.2 * lush, green[i] / 255) - 0.5 + plots(x, y) * 0.95 + fine(x, y) * 0.4), light = (calm[i] * 0.3 + calm[i + 1] * 0.59 + calm[i + 2] * 0.11) / 255;
       // Paving is what the ground around here is made of, only grayer.
       for (let c = 0; c < 3; c++) {
         const paved = calm[i + c] * 0.45 + 255 * light * [0.56, 0.55, 0.53][c], grass = 255 * light * [0.86, 1.02, 0.56][c];

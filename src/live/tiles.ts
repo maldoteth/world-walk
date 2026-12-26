@@ -67,7 +67,7 @@ function polygons(rings: Point[][]): Point[][][] {
   return out;
 }
 
-const ROADS: Record<string, string> = { motorway: "motorway", trunk: "trunk", primary: "primary", secondary: "secondary", tertiary: "tertiary", minor: "residential", busway: "residential", service: "living_street" };
+const ROADS: Record<string, string> = { motorway: "motorway", trunk: "trunk", primary: "primary", secondary: "secondary", tertiary: "tertiary", minor: "residential", busway: "residential", service: "service" };
 const GREEN: Record<string, Tags> = {
   wood: { natural: "wood" }, forest: { natural: "wood" },
   grass: { landuse: "grass" }, farmland: { landuse: "meadow" }, wetland: { landuse: "meadow" },
@@ -146,8 +146,6 @@ export function elementsOf(tiles: { x: number; y: number; data: ArrayBuffer }[])
       if (!highway || (kind === "service" && p.service)) return;
       if (p.ramp && kind !== "minor" && kind !== "service") highway += "_link";
       const tags: Tags = { highway };
-      // Four meters, because the engine lays stone slabs on the five of a street for people on foot. It wants a number here.
-      if (kind === "service") Object.assign(tags, { across: 4 });
       if (p.brunnel === "bridge") tags.bridge = "yes";
       if (p.brunnel === "tunnel") tags.tunnel = "yes";
       if (p.layer) tags.layer = String(p.layer);

@@ -77,6 +77,11 @@ export const HOOKS = {
     // Someone standing in the street sees less far between the houses than someone in the air.
     [": small ? [700, 3000, 1500] : [1300, 5200, 3000];", ": small ? [700, 3000, 1500] : eye.y - ground(eye.x, eye.z) < 60 ? [600, 5200, 1000] : [900, 5200, 3000];"],
   ],
+  // No pavement beside country lanes. See src/street.ts.
+  "engine/explore/streets.ts": [
+    ['import * as THREE from "three";\n', 'import * as THREE from "three";\nimport { lane } from "world-walk/street.ts";\n'],
+    ["if (!country && !inPark(", "if (!country && !lane(w) && !inPark("],
+  ],
   // Someone in the street sees the cars around them, not the hundreds behind the houses.
   "engine/build.ts": [
     // Tarmac, paving and road paint as they are in Britain. See src/street.ts.

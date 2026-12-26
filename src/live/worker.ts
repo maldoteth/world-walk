@@ -1,5 +1,6 @@
 // Makes one square of the world, away from the page so nothing on it stops while this works.
 import type { Region } from "opencities/engine";
+import { ROADS } from "opencities/builder/roads.mjs";
 import { buildScene, halfOf } from "opencities/builder/scene.mjs";
 import { boxOf, insideOf, project } from "opencities/builder/geo.mjs";
 import { cut } from "opencities/engine/squares.ts";
@@ -8,7 +9,11 @@ import { british } from "./british.ts";
 import { cellOf, DETAIL, ZOOM } from "./grid.ts";
 import { heightsFor } from "./heights.ts";
 import { elementsOf, type Element, type Named } from "./tiles.ts";
+import { lanes } from "./lanes.ts";
 import "./styles.ts";
+
+// Drives and car park lanes. OpenCities leaves them out, and five meters would make them streets for people on foot, with stone slabs.
+(ROADS as Record<string, number>).service ??= 4;
 
 export type Ask = { job: number; region: Region; style: string; tiles: string };
 export type Made = { job: number; error?: string; place?: Record<string, unknown>; files?: Record<string, string>; /** The streets, to draw over the ground's own colors. */ roads?: number[][]; blocks?: number[][]; trees?: ArrayBuffer; named?: Named[]; took?: Record<string, number> };
@@ -59,6 +64,7 @@ async function make({ region, style, tiles }: Ask): Promise<Omit<Made, "job">> {
   // Houses, shops and gardens as they usually are in Britain. See british.ts.
   const trees = region.id.startsWith("live/gb/") ? british(scene as never, new Int16Array(planted as unknown as ArrayBuffer), found, center).buffer as ArrayBuffer : (planted as unknown as ArrayBuffer);
   const blocks = [...(scene.buildings as number[][]).map((r) => r.slice(2)), ...(scene.parts as number[][]).map((r) => r.slice(10))];
+  scene.roads = lanes(scene.roads as number[][], blocks) as never;
   const edge = half * 2;
   // All of it is land, with the sea painted on top.
   Object.assign(scene, { land: [[-edge, -edge, edge, -edge, edge, edge, -edge, edge]], inland: !found.sea });
