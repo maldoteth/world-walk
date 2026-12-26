@@ -1,0 +1,131 @@
+{
+  "id": "gb/battle",
+  "name": "Battle",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Battle",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Battle",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Battle",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Battle",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Battle",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Battle",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Battle",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Battle",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Battle",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Battle",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Battle",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Battle",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Battle",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Battle",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Battle",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Battle",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Battle",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Battle",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.91735,
+    0.48391
+  ],
+  "reach": 3000,
+  "population": 6588,
+  "populationSource": "https://www.openstreetmap.org/node/713269",
+  "qualifies": "Battle has about 6,588 people.",
+  "osm": "node/713269",
+  "wikidata": null,
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 5265,
+    "drawn": 5265,
+    "recorded": 2,
+    "floors": 134,
+    "guessed": 5129,
+    "sections": 47,
+    "bridges": 0,
+    "trees": 58281,
+    "mappedTrees": 5449
+  },
+  "relief": 112,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w271728318","name":"Battle Abbey","names":{"zh":"战役修道院","es":"Abadía de Battle","fr":"Abbaye de Battle","ja":"バトルアビー","de":"Kloster Battle","pt":"Abadia de Battle","it":"Abbazia di Battle","ru":"Аббатство Баттл","ar":"دير باتل","id":"Biara Battle","tr":"Battle Manastırı"}},
+    {"id":"w795319756","name":"St Mary Magdalene","names":{}},
+    {"id":"r11555421","name":"The Almonry","names":{}},
+    {"id":"w271080100","name":"Battle Abbey Dormitory"},
+    {"id":"w849734711","name":"The King's Head","names":{}}
+  ]
+}
