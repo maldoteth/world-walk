@@ -22,12 +22,19 @@ export const onSharper = (renderer: THREE.WebGLRenderer, resize: () => void) => 
 /** What a program depends on: the surface, and what the shape brings along. */
 const kindOf = (o: Part, m: THREE.Material) => `${m.uuid}${o.isInstancedMesh ? "i" : ""}${o.instanceColor ? "c" : ""}${o.isSkinnedMesh ? "s" : ""}${o.receiveShadow ? "r" : ""}${o.geometry ? Object.keys(o.geometry.attributes).length : ""}`;
 
+/** Plain walls and roofs, for the seconds that a laptop needs to learn bricks, windows and shops. */
+const plain = new WeakMap<THREE.Material, THREE.Material>();
 /** Paint for walls that needs the same program whether they are fading in or standing there, and whether or not anybody recorded their color. */
 export function oneWall(paint: THREE.ShaderMaterialParameters) {
-  const m = new THREE.ShaderMaterial(paint);
-  // Three writes "opaque" into the program of anything else that isn't see-through.
-  if (!m.transparent) m.blending = THREE.NoBlending;
-  Object.assign(m.defaultAttributeValues, { aPaint: [0, 0, 0, 0] });
+  const make = (defines: object) => {
+    const m = new THREE.ShaderMaterial({ ...paint, defines: { ...paint.defines, ...defines } });
+    // Three writes "opaque" into the program of anything else that isn't see-through.
+    if (!m.transparent) m.blending = THREE.NoBlending;
+    Object.assign(m.defaultAttributeValues, { aPaint: [0, 0, 0, 0] });
+    return m;
+  }, m = make({}), simple = make({ LIGHT: 1 });
+  plain.set(m, simple);
+  m.addEventListener("dispose", () => simple.dispose());
   return m;
 }
 
@@ -41,7 +48,7 @@ export function sameLamps(scene: THREE.Scene) {
 }
 
 export function smooth(renderer: THREE.WebGLRenderer) {
-  const ready = new Set<string>(), waiting = new Map<string, number>(), held = new Map<Part, { mask: number; kinds: string[] }>(), fine = new WeakMap<Part, THREE.Material | THREE.Material[]>(), draw = renderer.render.bind(renderer);
+  const ready = new Set<string>(), learning = new Set<string>(), waiting = new Map<string, number>(), held = new Map<Part, { mask: number; kinds: string[]; simple?: THREE.Material; simpleKind?: string }>(), fine = new WeakMap<Part, THREE.Material | THREE.Material[]>(), draw = renderer.render.bind(renderer);
   let last = 0, gaps: number[] = [], calm = 0, tries = 0;
   // Three throws a program away once nothing uses it, and makes it again for the next street that arrives. Each is kept instead.
   const kept = new WeakSet<object>(), keep = () => { for (const p of (renderer.info.programs ?? []) as unknown as { usedTimes: number }[]) if (!kept.has(p)) { kept.add(p); p.usedTimes++; } };
@@ -64,7 +71,7 @@ export function smooth(renderer: THREE.WebGLRenderer) {
   renderer.render = (scene, camera) => {
     // Shadows and the painted ground are drawn once and kept, so nothing may be missing from them.
     if (renderer.getRenderTarget()) { draw(scene, camera); return keep(); }
-    const fresh: Part[] = [], now = performance.now(), standIn = standIns.get(scene);
+    const fresh: Part[] = [], first: Part[] = [], now = performance.now(), standIn = standIns.get(scene);
     let lamps = 0;
     if (standIn) standIn.visible = false;
     scene.traverseVisible((o: Part) => {
@@ -75,8 +82,10 @@ export function smooth(renderer: THREE.WebGLRenderer) {
       const kinds = (Array.isArray(o.material) ? o.material : [o.material]).map((m) => kindOf(o, m));
       if (kinds.every((k) => ready.has(k))) { fine.set(o, o.material); return; }
       if (kinds.some((k) => !ready.has(k) && !waiting.has(k))) fresh.push(o);
-      held.set(o, { mask: o.layers.mask, kinds });
+      const simple = Array.isArray(o.material) ? undefined : plain.get(o.material), simpleKind = simple && kindOf(o, simple);
+      held.set(o, { mask: o.layers.mask, kinds, simple, simpleKind });
       for (const k of kinds) if (!ready.has(k) && !waiting.has(k)) waiting.set(k, now);
+      if (simple && !ready.has(simpleKind!) && !learning.has(simpleKind!)) { learning.add(simpleKind!); first.push(o); }
     });
     if (standIn) standIn.visible = !lamps;
     for (const o of fresh) {
@@ -84,8 +93,22 @@ export function smooth(renderer: THREE.WebGLRenderer) {
       setTimeout(done, LONGEST);
       renderer.compileAsync(o, camera, scene as THREE.Scene).then(done, done);
     }
-    for (const o of held.keys()) o.layers.mask = 0;
+    // Until bricks and windows are ready, walls stand there in their plain color. That takes a moment too, and nothing hides what is behind them before.
+    for (const o of first) {
+      const { simple, simpleKind } = held.get(o)!, twin = new THREE.Mesh(o.geometry, simple);
+      twin.receiveShadow = o.receiveShadow;
+      const done = () => { ready.add(simpleKind!); };
+      renderer.compileAsync(twin, camera, scene as THREE.Scene).then(done, done);
+    }
+    const swapped: [Part, THREE.Material][] = [];
+    for (const [o, { mask, simple, simpleKind }] of held) {
+      const stands = simple && ready.has(simpleKind!);
+      o.layers.mask = stands ? mask : 0;
+      if (stands) { swapped.push([o, o.material as THREE.Material]); o.material = simple; }
+      else if ((o as Ahead).ahead) (o as Ahead).ahead!.visible = false;
+    }
     draw(scene, camera);
+    for (const [o, material] of swapped) o.material = material;
     keep();
     pace();
   };
