@@ -1,0 +1,134 @@
+{
+  "id": "gb/southwater",
+  "name": "Southwater",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Southwater",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Southwater",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Southwater",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Southwater",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Southwater",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Southwater",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Southwater",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "사우스워터",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Southwater",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Southwater",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Southwater",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Southwater",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Southwater",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Southwater",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Southwater",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Southwater",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Southwater",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Southwater",
+      "region": "England"
+    },
+    "th": {
+      "name": "Southwater",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.02421,
+    -0.35232
+  ],
+  "reach": 3000,
+  "population": 11948,
+  "populationSource": "https://www.wikidata.org/wiki/Q2693675",
+  "qualifies": "Southwater has about 11,948 people.",
+  "osm": "relation/2951347",
+  "wikidata": "Q2693675",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 4785,
+    "drawn": 4785,
+    "recorded": 12,
+    "floors": 11,
+    "guessed": 4762,
+    "sections": 131,
+    "bridges": 12,
+    "trees": 51329,
+    "mappedTrees": 470
+  },
+  "relief": 66,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w564466482","name":"Holy Innocents","names":{"it":"Chiesa dei Santi Innocenti","hi":"होली इनोसेंट्स चर्च, साउथवॉटर"}},
+    {"id":"w458927724","name":"Beeson House"},
+    {"id":"w562904111","name":"The Lintot"},
+    {"id":"w694470971","name":"Southwater Sports Club"}
+  ]
+}
