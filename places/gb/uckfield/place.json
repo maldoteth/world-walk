@@ -1,0 +1,131 @@
+{
+  "id": "gb/uckfield",
+  "name": "Uckfield",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Uckfield",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Uckfield",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Uckfield",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Uckfield",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Uckfield",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Uckfield",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Uckfield",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Uckfield",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Uckfield",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Uckfield",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Uckfield",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Uckfield",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Uckfield",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Uckfield",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Uckfield",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Uckfield",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Uckfield",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Uckfield",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.97094,
+    0.09634
+  ],
+  "reach": 3000,
+  "population": 15041,
+  "populationSource": "https://www.wikidata.org/wiki/Q1018490",
+  "qualifies": "Uckfield has about 15,041 people.",
+  "osm": "relation/2835677",
+  "wikidata": "Q1018490",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 8578,
+    "drawn": 8578,
+    "recorded": 57,
+    "floors": 357,
+    "guessed": 8164,
+    "sections": 203,
+    "bridges": 6,
+    "trees": 51304,
+    "mappedTrees": 204
+  },
+  "relief": 56,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w420045085","name":"Holy Cross","names":{}},
+    {"id":"w420010944","name":"The Picture House Uckfield"},
+    {"id":"w152300701","name":"Uckfield Civic Centre"},
+    {"id":"r21170095","name":"Buxted Park Hotel","names":{}},
+    {"id":"w403865122","name":"Uckfield"}
+  ]
+}
