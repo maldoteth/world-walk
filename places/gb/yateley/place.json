@@ -1,0 +1,131 @@
+{
+  "id": "gb/yateley",
+  "name": "Yateley",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Yateley",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Yateley",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Yateley",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Yateley",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Yateley",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Yateley",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Yateley",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Yateley",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Yateley",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Yateley",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Yateley",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Yateley",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Yateley",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Yateley",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Yateley",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Yateley",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Yateley",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Yateley",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.34024,
+    -0.82857
+  ],
+  "reach": 3000,
+  "population": 20333,
+  "populationSource": "https://www.wikidata.org/wiki/Q507125",
+  "qualifies": "Yateley has about 20,333 people.",
+  "osm": "relation/3741235",
+  "wikidata": "Q507125",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 5854,
+    "drawn": 5854,
+    "recorded": 6,
+    "floors": 1425,
+    "guessed": 4423,
+    "sections": 1267,
+    "bridges": 0,
+    "trees": 47206,
+    "mappedTrees": 188
+  },
+  "relief": 50,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w222030456","name":"St Peter's Church","names":{}},
+    {"id":"w618620669","name":"Yateley Hall","names":{}},
+    {"id":"w711528007","name":"Dog and Partridge","names":{}},
+    {"id":"w196877182","name":"Monteagle Surgery"},
+    {"id":"w711528009","name":"The White Lion","names":{}}
+  ]
+}
