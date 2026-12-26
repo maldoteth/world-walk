@@ -1,0 +1,131 @@
+{
+  "id": "gb/rye",
+  "name": "Rye",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Rye",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Rye",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Rye",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Rye",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Rye",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Rye",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Rye",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Rye",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Rye",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Rye",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Рай",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Rye",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Rye",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Rye",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Rye",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Rye",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Rye",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Rye",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.95118,
+    0.73278
+  ],
+  "reach": 3000,
+  "population": 4483,
+  "populationSource": "https://www.wikidata.org/wiki/Q1020800",
+  "qualifies": "Approved in World Walk's own list of small towns. OpenCities has not been asked yet",
+  "osm": "relation/2829061",
+  "wikidata": "Q1020800",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 3757,
+    "drawn": 3757,
+    "recorded": 0,
+    "floors": 11,
+    "guessed": 3746,
+    "sections": 18,
+    "bridges": 1,
+    "trees": 52363,
+    "mappedTrees": 812
+  },
+  "relief": 50,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w377126357","name":"St Mary's","names":{}},
+    {"id":"w244317183","name":"Lamb House","names":{"es":"Lamb House","fr":"Lamb House","ja":"ラム・ハウス","ko":"램 하우스","he":"לם האוז"}},
+    {"id":"w245628572","name":"The Landgate","names":{"de":"The Landgate"}},
+    {"id":"w244318969","name":"Rye Heritage Centre"},
+    {"id":"w244317186","name":"Rye Town Hall","names":{}}
+  ]
+}
