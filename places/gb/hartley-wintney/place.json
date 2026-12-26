@@ -1,0 +1,135 @@
+{
+  "id": "gb/hartley-wintney",
+  "name": "Hartley Wintney",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Hartley Wintney",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Hartley Wintney",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Hartley Wintney",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Hartley Wintney",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Hartley Wintney",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Hartley Wintney",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Hartley Wintney",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Hartley Wintney",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Hartley Wintney",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Hartley Wintney",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Hartley Wintney",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Hartley Wintney",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Hartley Wintney",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Hartley Wintney",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Hartley Wintney",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Hartley Wintney",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Hartley Wintney",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Hartley Wintney",
+      "region": "England"
+    },
+    "th": {
+      "name": "Hartley Wintney",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.30615,
+    -0.89971
+  ],
+  "reach": 3000,
+  "population": 5925,
+  "populationSource": "https://www.wikidata.org/wiki/Q2174493",
+  "qualifies": "Hartley Wintney has about 5,925 people.",
+  "osm": "relation/3743080",
+  "wikidata": "Q2174493",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 3429,
+    "drawn": 3429,
+    "recorded": 0,
+    "floors": 14,
+    "guessed": 3415,
+    "sections": 8,
+    "bridges": 22,
+    "trees": 55735,
+    "mappedTrees": 4601
+  },
+  "relief": 42,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w187202018","name":"Elvetham Manor"},
+    {"id":"w110571049","name":"Bramshill House","names":{"fr":"Bramshill","de":"Bramshill House","it":"Bramshill House","ar":"بيت برامشيل"}},
+    {"id":"w186288016","name":"West Green House","names":{}},
+    {"id":"w110571053","name":"St Mary","names":{"ja":"セント・メアリー教会","de":"St Mary's Church, Hartley Wintney","hi":"सेंट मेरी चर्च, हार्टली विंटनी"}},
+    {"id":"w93526733","name":"St John's Church","names":{}}
+  ]
+}
