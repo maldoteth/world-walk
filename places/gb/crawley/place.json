@@ -1,0 +1,129 @@
+{
+  "id": "gb/crawley",
+  "name": "Crawley",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Crawley",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Crawley",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Crawley",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Crawley",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Crawley",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Crawley",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Crawley",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "크롤리",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Crawley",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Crawley",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Crawley",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Crawley",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Crawley",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "كرولي",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Crawley",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Crawley",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Crawley",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Crawley",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.11034,
+    -0.18012
+  ],
+  "reach": 4500,
+  "population": 112448,
+  "populationSource": "https://www.openstreetmap.org/relation/114858",
+  "qualifies": "Crawley has about 112,448 people.",
+  "osm": "relation/114858",
+  "wikidata": "Q844908",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 58390,
+    "drawn": 26000,
+    "recorded": 20,
+    "floors": 13320,
+    "guessed": 12660,
+    "sections": 359,
+    "bridges": 78,
+    "trees": 62812,
+    "mappedTrees": 11681
+  },
+  "relief": 85,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"r2610641","name":"The Hawth","names":{}},
+    {"id":"w18096216","name":"County Mall"},
+    {"id":"w963375428","name":"Ifield Mill","names":{}}
+  ]
+}
