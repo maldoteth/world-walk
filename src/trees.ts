@@ -71,21 +71,137 @@ function leafy() {
 /** From the next street: the same boughs, as plain lumps. */
 function middling() {
   const out = start();
-  for (const b of BOUGHS) add(out, ball(b[3] > 0.2 ? 1 : 0, b, 1.06), 1);
+  for (const b of BOUGHS) add(out, ball(0, b, 1.08), 1);
   add(out, new THREE.CylinderGeometry(0.014, 0.028, 0.45, 4, 1, true).translate(0, 0.22, 0), 0);
   return finish(out);
 }
 
-/** From across town, where a tree is a few dots wide. */
-function plain() {
+/** From a few streets away, and from across town, where a tree is a few dots wide. The corners that belong to these say so, because close trees take their place. */
+function plain(crown: THREE.BufferGeometry) {
   const out = start();
-  add(out, new THREE.IcosahedronGeometry(1, 0).scale(0.35, 0.38, 0.35).translate(0, 0.61, 0), 1);
+  add(out, crown.scale(0.35, 0.38, 0.35).translate(0, 0.61, 0), 1);
   add(out, new THREE.CylinderGeometry(0.014, 0.028, 0.45, 3, 1, true).translate(0, 0.22, 0), 0);
+  out.card = out.card.map((_, i) => (i % 3 === 2 ? -1 : 0));
   return finish(out);
 }
 
-/** Broad trees: close, near and far. */
-export const broadTrees = () => [leafy(), middling(), plain()];
+/** From across town: a flat round crown. It lies level, which is the shape of its shadow, and `treeFacing` turns it to the camera. */
+function dot() {
+  const g = plain(new THREE.CircleGeometry(1, 6).rotateX(-Math.PI / 2).toNonIndexed()), corner = [0, 1, 2, 3, 4, 5].map((i) => (i * Math.PI) / 3);
+  // Four triangles are enough for six corners.
+  const crown = [[0, 1, 2], [0, 2, 3], [0, 3, 4], [0, 4, 5]].flat(), trunk = 18, out = start(), { position, normal, aLeaf, aCard } = g.attributes;
+  for (const k of crown) {
+    const x = Math.cos(corner[k]), y = Math.sin(corner[k]);
+    out.position.push(0.37 * x, 0.61, 0.37 * y);
+    out.normal.push(0, 1, 0);
+    out.leaf.push(1);
+    out.card.push(x, y, -2);
+  }
+  for (let i = trunk; i < position.count; i++) {
+    out.position.push(position.getX(i), position.getY(i), position.getZ(i));
+    out.normal.push(normal.getX(i), normal.getY(i), normal.getZ(i));
+    out.leaf.push(aLeaf.getX(i));
+    out.card.push(aCard.getX(i), aCard.getY(i), aCard.getZ(i));
+  }
+  g.dispose();
+  return finish(out);
+}
+
+/** Broad trees for the whole map, 800 meters of it at a time. */
+export const farTrees = () => [plain(new THREE.IcosahedronGeometry(1, 0)), dot()];
+
+/** Puts the trees of one square in an even mix, four numbers for each, so any first part of them is spread over all of it. */
+export function mixed(numbers: number[]) {
+  for (let i = numbers.length / 4 - 1; i > 0; i--) {
+    const j = Math.floor(roll(i, 21) * (i + 1));
+    for (let k = 0; k < 4; k++) [numbers[i * 4 + k], numbers[j * 4 + k]] = [numbers[j * 4 + k], numbers[i * 4 + k]];
+  }
+}
+/** Kilometers away, trees are smaller than a dot of the screen and the photo shows them too, so only some of them are drawn. */
+export function thin(g: THREE.BufferGeometry, away: number) {
+  const i = g as THREE.InstancedBufferGeometry, all: number = (i.userData.all ??= i.instanceCount);
+  i.instanceCount = Math.ceil(all * (away < 2600 ? 1 : 0.6));
+}
+
+/** Up to this many trees in view get leaves, and boughs. On a phone, and in a headset, which draws everything twice, a third of that. */
+const LEAFY = 240, BOUGHS_MOST = 1200;
+/** How far leaves and boughs may reach, in meters. Where trees are dense, they reach less far. */
+const NEAR = [150, 120, 95, 75, 58, 45, 34], MID = [900, 700, 540, 420, 330, 260, 200, 150];
+export type Wood = { middle: THREE.Vector3; /** Where each tree stands, how tall it is and its own number. */ spots: Float32Array; /** The ground under it. */ under: Float32Array };
+
+/** The trees around the eye, each with as much detail as anyone can see from there. Only these cost much to draw, so a forest is as light as a street. */
+export function grove(scene: THREE.Scene, material: THREE.Material, around: { value: THREE.Vector4 }, few: boolean) {
+  const woods = new Set<Wood>(), most = [LEAFY, BOUGHS_MOST].map((n) => (few ? Math.round(n / 3) : n));
+  const sets = [leafy(), middling()].map((shape, i) => {
+    const g = new THREE.InstancedBufferGeometry(), [tree, feet] = [4, 3].map((size) => new THREE.InstancedBufferAttribute(new Float32Array(most[i] * size), size).setUsage(THREE.DynamicDrawUsage));
+    for (const [name, values] of Object.entries(shape.attributes)) g.setAttribute(name, values);
+    g.setAttribute("aTree", tree).setAttribute("aGround", feet);
+    g.instanceCount = 0;
+    const mesh = new THREE.Mesh(g, material);
+    mesh.renderOrder = 11;
+    // It is always around the eye.
+    mesh.frustumCulled = false;
+    mesh.visible = false;
+    scene.add(mesh);
+    return { g, mesh, tree, feet };
+  });
+  const last = new THREE.Vector3(Infinity, 0, 0), looked = new THREE.Vector2();
+  let changed = true, found = new Float32Array(4096);
+  return {
+    add(w: Wood) { woods.add(w); changed = true; return w; },
+    remove(w: Wood) { woods.delete(w); changed = true; },
+    follow(eye: THREE.Vector3, target: THREE.Vector3) {
+      let ex = target.x - eye.x, ez = target.z - eye.z;
+      const level = Math.hypot(ex, ez);
+      // Looking straight down, every side is in view.
+      if (level < 0.35 * Math.abs(target.y - eye.y) || level < 0.01) ex = ez = 0; else { ex /= level; ez /= level; }
+      if (!changed && eye.distanceTo(last) < 4 && Math.hypot(ex - looked.x, ez - looked.y) < 0.07) return;
+      changed = false;
+      last.copy(eye);
+      looked.set(ex, ez);
+      const reach = MID[0], all: { spots: Float32Array; under: Float32Array; i: number }[] = [];
+      let n = 0;
+      const nears = NEAR.map(() => 0), mids = MID.map(() => 0);
+      for (const w of woods) {
+        // Half of a square's diagonal, and a bit.
+        if (Math.hypot(w.middle.x - eye.x, w.middle.z - eye.z) > reach + 580) continue;
+        for (let i = 0; i < w.spots.length / 4; i++) {
+          const x = w.spots[i * 4] - eye.x, z = w.spots[i * 4 + 1] - eye.z, flat = Math.hypot(x, z);
+          if (flat > reach) continue;
+          // What stands well outside the view costs nothing.
+          if ((ex || ez) && flat > 30 && x * ex + z * ez < flat * 0.4) continue;
+          const away = Math.hypot(flat, w.under[i * 3] - eye.y);
+          for (let k = 0; k < NEAR.length && away < NEAR[k]; k++) nears[k]++;
+          for (let k = 0; k < MID.length && away < MID[k]; k++) mids[k]++;
+          if (away >= reach) continue;
+          if (found.length < n + 1) { const more = new Float32Array(found.length * 2); more.set(found); found = more; }
+          found[n] = away;
+          all[n++] = { spots: w.spots, under: w.under, i };
+        }
+      }
+      const fits = (counts: number[], reaches: number[], limit: number) => { const k = counts.findIndex((c) => c <= limit); return k < 0 ? 0 : reaches[k]; };
+      const near = fits(nears, NEAR, most[0]), far = Math.max(near, fits(mids, MID, most[1]));
+      const put = [0, 0];
+      for (let k = 0; k < n; k++) {
+        const away = found[k];
+        if (away >= far) continue;
+        const s = away < near ? 0 : 1, { tree, feet } = sets[s], at = put[s];
+        if (at >= most[s]) continue;
+        put[s]++;
+        const { spots, under, i } = all[k];
+        for (let j = 0; j < 4; j++) tree.array[at * 4 + j] = spots[i * 4 + j];
+        for (let j = 0; j < 3; j++) feet.array[at * 3 + j] = under[i * 3 + j];
+      }
+      sets.forEach(({ g, mesh, tree, feet }, s) => {
+        g.instanceCount = put[s];
+        mesh.visible = put[s] > 0;
+        for (const a of [tree, feet]) { a.clearUpdateRanges(); a.addUpdateRange(0, put[s] * a.itemSize); a.needsUpdate = true; }
+      });
+      around.value.set(eye.x, eye.y, eye.z, far);
+    },
+    dispose() { for (const { g, mesh } of sets) { scene.remove(mesh); g.dispose(); } },
+  };
+}
 
 /** One spray of leaves, drawn once: how light each leaf is, and where there is none. */
 export function leafSpray() {
@@ -111,6 +227,21 @@ export function leafSpray() {
   t.anisotropy = 4;
   return t;
 }
+
+/** The flat crowns across town face the camera, and are lit as if they were round. */
+export const treeFacing = /* glsl */ `
+    if (aCard.z < -1.5) {
+      vec3 right = vec3(viewMatrix[0][0], viewMatrix[1][0], viewMatrix[2][0]), above = vec3(viewMatrix[0][1], viewMatrix[1][1], viewMatrix[2][1]), toward = vec3(viewMatrix[0][2], viewMatrix[1][2], viewMatrix[2][2]);
+      vec2 out2 = aCard.xy * aTree.z * uGrown * (0.85 + 0.4 * fract(aTree.w * 17.3)) * vec2(0.37, 0.385);
+      vPos = stand(vec3(0.0, 0.61, 0.0), turn) + right * out2.x + above * out2.y;
+      vNormal2 = right * aCard.x + above * aCard.y + toward * 0.75;
+    }
+`;
+
+/** The plain trees of the whole map step aside for the ones around the eye. */
+export const treeAside = /* glsl */ `
+    if (aCard.z < -0.5 && distance(vec3(aTree.x, aGround.x, aTree.y), uAround.xyz) < uAround.w) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
+`;
 
 /** Leaf by leaf close up, and greens that differ from tree to tree. */
 export const treeLeaves = /* glsl */ `

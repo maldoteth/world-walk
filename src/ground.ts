@@ -1,3 +1,14 @@
+import * as THREE from "three";
+
+/** How many squares of the ground, along each side, are drawn as one piece: about a kilometer. */
+const PIECE = 64;
+/** The ground in pieces, so the graphics card can leave out the ones that nobody sees. */
+export function inPieces(last: number, piece: (bounds: { x0: number; z0: number; x1: number; z1: number }) => THREE.Mesh) {
+  const all = new THREE.Object3D();
+  for (let z0 = 0; z0 < last; z0 += PIECE) for (let x0 = 0; x0 < last; x0 += PIECE) all.add(piece({ x0, z0, x1: Math.min(last, x0 + PIECE), z1: Math.min(last, z0 + PIECE) }));
+  return all;
+}
+
 /** Grass blades, gravel and worn tarmac close to a walker, in the colors that the photo has there. A photo from above has about two dots a meter, which is a smear at eye height. */
 export const groundTools = /* glsl */ `
   float speck(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
