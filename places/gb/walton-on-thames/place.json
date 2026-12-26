@@ -1,0 +1,131 @@
+{
+  "id": "gb/walton-on-thames",
+  "name": "Walton-on-Thames",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Walton-on-Thames",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Walton-on-Thames",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Walton-on-Thames",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Walton-on-Thames",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Walton-on-Thames",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Walton-on-Thames",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Walton-on-Thames",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Walton-on-Thames",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Walton-on-Thames",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Walton-on-Thames",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Walton-on-Thames",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Walton-on-Thames",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Walton-on-Thames",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Walton-on-Thames",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Walton-on-Thames",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Walton-on-Thames",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Walton-on-Thames",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Walton-on-Thames",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.38568,
+    -0.4198
+  ],
+  "reach": 3000,
+  "population": 22834,
+  "populationSource": "https://www.openstreetmap.org/relation/9274278",
+  "qualifies": "Walton-on-Thames has about 22,834 people.",
+  "osm": "relation/9274278",
+  "wikidata": "Q2003600",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 19398,
+    "drawn": 19398,
+    "recorded": 2,
+    "floors": 565,
+    "guessed": 18831,
+    "sections": 91,
+    "bridges": 23,
+    "trees": 55627,
+    "mappedTrees": 10436
+  },
+  "relief": 34,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w360910877","name":"St Mary's","names":{}},
+    {"id":"w23398437","name":"The Heart Car Park"},
+    {"id":"w4099545","name":"Xcel Leisure Centre"},
+    {"id":"w81643299","name":"The Old Manor House","names":{}},
+    {"id":"w58603938","name":"Riverhouse Barn","names":{}}
+  ]
+}
