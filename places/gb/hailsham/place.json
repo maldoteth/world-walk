@@ -1,0 +1,130 @@
+{
+  "id": "gb/hailsham",
+  "name": "Hailsham",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Hailsham",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Hailsham",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Hailsham",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Hailsham",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Hailsham",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Hailsham",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Hailsham",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Hailsham",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Hailsham",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Hailsham",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Hailsham",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Hailsham",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Hailsham",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Hailsham",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Hailsham",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Hailsham",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Hailsham",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Hailsham",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.8648,
+    0.25788
+  ],
+  "reach": 3500,
+  "population": 23000,
+  "populationSource": "https://www.wikidata.org/wiki/Q1017052",
+  "qualifies": "Hailsham has about 23,000 people.",
+  "osm": "relation/2854435",
+  "wikidata": "Q1017052",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 3755,
+    "drawn": 3755,
+    "recorded": 44,
+    "floors": 100,
+    "guessed": 3611,
+    "sections": 102,
+    "bridges": 0,
+    "trees": 53215,
+    "mappedTrees": 275
+  },
+  "relief": 50,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w215389150","name":"Michelham Priory","names":{"de":"Michelham Priory"}},
+    {"id":"w501166763","name":"The Pavilion","names":{}},
+    {"id":"w792937906","name":"Emmanuel","names":{}},
+    {"id":"w1021653669","name":"Hailsham Public Library","names":{}}
+  ]
+}
