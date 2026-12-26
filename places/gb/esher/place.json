@@ -1,0 +1,131 @@
+{
+  "id": "gb/esher",
+  "name": "Esher",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Esher",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Esher",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Esher",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Esher",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Esher",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Esher",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Esher",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "에셔",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Esher",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Esher",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Esher",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Esher",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Esher",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Esher",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Esher",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Esher",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Esher",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Esher",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.3694,
+    -0.36542
+  ],
+  "reach": 3000,
+  "population": 6743,
+  "populationSource": "https://www.openstreetmap.org/relation/9274285",
+  "qualifies": "Esher has about 6,743 people.",
+  "osm": "relation/9274285",
+  "wikidata": "Q637482",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 8910,
+    "drawn": 8910,
+    "recorded": 2,
+    "floors": 291,
+    "guessed": 8617,
+    "sections": 23,
+    "bridges": 19,
+    "trees": 53992,
+    "mappedTrees": 2107
+  },
+  "relief": 47,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w787861220","name":"St George's Church","names":{"hi":"सेंट जॉर्ज गिरजाघर, एशर"}},
+    {"id":"w48798170","name":"Claremont"},
+    {"id":"w370731945","name":"Christ Church","names":{}},
+    {"id":"w1097922579","name":"Wayneflete Tower","names":{}},
+    {"id":"w161672074","name":"Civic Centre"}
+  ]
+}
