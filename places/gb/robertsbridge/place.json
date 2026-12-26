@@ -1,0 +1,133 @@
+{
+  "id": "gb/robertsbridge",
+  "name": "Robertsbridge",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Robertsbridge",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Robertsbridge",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Robertsbridge",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Robertsbridge",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Robertsbridge",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Robertsbridge",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Robertsbridge",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Robertsbridge",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Robertsbridge",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Robertsbridge",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Robertsbridge",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Robertsbridge",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Robertsbridge",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Robertsbridge",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Robertsbridge",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Robertsbridge",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Robertsbridge",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Robertsbridge",
+      "region": "England"
+    },
+    "th": {
+      "name": "Robertsbridge",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.98564,
+    0.47445
+  ],
+  "reach": 3000,
+  "population": 2624,
+  "populationSource": "https://www.wikidata.org/wiki/Q7352064",
+  "qualifies": "Approved in World Walk's own list of small towns. OpenCities has not been asked yet",
+  "osm": "node/29703122",
+  "wikidata": "Q7352064",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 1224,
+    "drawn": 1224,
+    "recorded": 0,
+    "floors": 8,
+    "guessed": 1216,
+    "sections": 39,
+    "bridges": 0,
+    "trees": 46776,
+    "mappedTrees": 1301
+  },
+  "relief": 88,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w56157091","name":"St. Mary the Virgin","names":{}},
+    {"id":"w742711197","name":"Salehurst Halt","names":{}},
+    {"id":"w738936176","name":"Robertsbridge Mission Room","names":{"hi":"रॉबर्ट्सब्रिज यूनाइटेड रिफ़ॉर्म्ड चर्च"}}
+  ]
+}
