@@ -1,0 +1,135 @@
+{
+  "id": "gb/bagshot",
+  "name": "Bagshot",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Bagshot",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Bagshot",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Bagshot",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Bagshot",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Bagshot",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Bagshot",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Bagshot",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Bagshot",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Bagshot",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Bagshot",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Bagshot",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Bagshot",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Bagshot",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Bagshot",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Bagshot",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Bagshot",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Bagshot",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Bagshot",
+      "region": "England"
+    },
+    "th": {
+      "name": "Bagshot",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.36116,
+    -0.69226
+  ],
+  "reach": 3000,
+  "population": 5592,
+  "populationSource": "https://www.openstreetmap.org/node/40758946",
+  "qualifies": "Bagshot has about 5,592 people.",
+  "osm": "node/40758946",
+  "wikidata": "Q4842133",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 3031,
+    "drawn": 3031,
+    "recorded": 0,
+    "floors": 23,
+    "guessed": 3008,
+    "sections": 15,
+    "bridges": 70,
+    "trees": 52906,
+    "mappedTrees": 38
+  },
+  "relief": 85,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w173944252","name":"St Anne's Church","names":{}},
+    {"id":"r2265600","name":"Pennyhill Park"},
+    {"id":"w200145060","name":"Three Mariners"},
+    {"id":"w179279828","name":"The Cricketers"},
+    {"id":"w913651073","name":"Lightwater Surgery"}
+  ]
+}
