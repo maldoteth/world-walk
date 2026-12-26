@@ -1,0 +1,135 @@
+{
+  "id": "gb/pevensey",
+  "name": "Pevensey",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Pevensey",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Pevensey",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Pevensey",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Pevensey",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Pevensey",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Pevensey",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Pevensey",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Pevensey",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Pevensey",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Pevensey",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Pevensey",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Pevensey",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Pevensey",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Pevensey",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Pevensey",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Pevensey",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Pevensey",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Pevensey",
+      "region": "England"
+    },
+    "th": {
+      "name": "Pevensey",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.818,
+    0.338
+  ],
+  "reach": 3000,
+  "population": 3307,
+  "populationSource": "https://www.wikidata.org/wiki/Q734453",
+  "qualifies": "Approved in World Walk's own list of small towns. OpenCities has not been asked yet",
+  "osm": "relation/2851594",
+  "wikidata": "Q734453",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 3030,
+    "drawn": 3030,
+    "recorded": 236,
+    "floors": 277,
+    "guessed": 2517,
+    "sections": 266,
+    "bridges": 7,
+    "trees": 23925,
+    "mappedTrees": 1059
+  },
+  "relief": 27,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w1188274569","name":"Pevensey Castle Visitor Centre"},
+    {"id":"w860329697","name":"St. Nicolas","names":{"hi":"सेंट निकोलस चर्च, पेवेंसी"}},
+    {"id":"w860392748","name":"St. Mary's","names":{"hi":"सेंट मेरी गिरजाघर, वेस्टहैम"}},
+    {"id":"w1047154796","name":"The Royal Oak & Castle"},
+    {"id":"w620572339","name":"Martello Tower 64","names":{}}
+  ]
+}
