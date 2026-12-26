@@ -69,7 +69,12 @@ def read(path):
     tif = next((n for n in z.namelist() if n.lower().endswith((".tif", ".tiff"))), None)
     if not tif:
         return None
-    with tifffile.TiffFile(io.BytesIO(z.read(tif))) as t:
+    data = z.read(tif)
+    # The store holds a few files that are nothing but zeros.
+    if not data[:4].strip(b"\0"):
+        print("  ", os.path.basename(path), "is blank", flush=True)
+        return None
+    with tifffile.TiffFile(io.BytesIO(data)) as t:
         page = t.pages[0]
         a, tie, step = page.asarray(), page.tags["ModelTiepointTag"].value, page.tags["ModelPixelScaleTag"].value
     a = a.astype(np.float32)
@@ -113,10 +118,8 @@ def grids(center, reach):
     for kind, products in KINDS.items():
         to, tiles = np.full((n, n), np.nan, np.float32), sorted({t for p, t in found if p in products})
         for tile in tiles:
-            path = next((f for p in products if (p, tile) in found and (f := fetch(p, found[p, tile], tile))), None)
-            if not path:
-                continue
-            if (got := read(path)) is None:
+            files = (fetch(p, found[p, tile], tile) for p in products if (p, tile) in found)
+            if (got := next((r for f in files if f and (r := read(f))), None)) is None:
                 continue
             a, west, north, step = got
             i, j = ((E - west) / step).astype(np.int32), ((north - N) / step).astype(np.int32)

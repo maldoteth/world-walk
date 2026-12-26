@@ -4,10 +4,10 @@
 
 OpenStreetMap UK serves both sets. They are read once, a few at a time, and kept. A second set fills in where the first one ends.
 """
-import io, math, os, time, urllib.request
+import io, math, os, time, urllib.request, warnings
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 from scipy import ndimage
 from survey import AGENT, CACHE, METERS
 
@@ -61,6 +61,52 @@ def photo(name, center, half, size, middle=(0, 0)):
     # Shrinks first when the tiles are sharper than the photo, so nothing shimmers.
     out = Image.fromarray(big).transform((size, size), Image.Transform.EXTENT, (px[0] - x0 * 256 + 0.5, py[0] - y0 * 256 + 0.5, px[-1] - x0 * 256 + 0.5, py[-1] - y0 * 256 + 0.5), Image.Resampling.BICUBIC)
     return np.asarray(out), z, len(spots)
+
+
+def even(rgb, half, roads):
+    """Evens out sheets that were scanned differently, such as the blue-green ones in the east of Surrey.
+
+    Tarmac is gray and deep shade is nearly so, everywhere. So each area's roads and darkest spots say how far its colors are off.
+    """
+    c, size = rgb.astype(np.float32), rgb.shape[0]
+    step = 2 * half / size
+    side = max(8, round(36 / step))
+    n = size // side
+    blocks = lambda a: a[: n * side, : n * side].reshape(n, side, n, side, -1).swapaxes(1, 2).reshape(n, n, side * side, -1)
+    smooth = lambda a: ndimage.gaussian_filter(a, 1.1, mode="nearest")
+    spread = lambda v, w: np.stack([smooth(v[..., k] * w) / smooth(w) for k in range(3)], -1)
+    # A shadow under a tree is a little green.
+    low = np.percentile(blocks(c)[:, :, ::3], 6, axis=2)
+    dark = np.array([-5, 0, -7]) - (low - low[..., 1:2])
+    sure = np.clip((80 - low.mean(-1)) / 25, 0, 1) + 1e-4
+    dark = spread(dark, sure)
+    drawn = Image.new("L", (size, size))
+    pen = ImageDraw.Draw(drawn)
+    for r in roads:
+        q = np.asarray(r[1:], float).reshape(-1, 2) / 2
+        if r[0] > 4:
+            pen.line([((x + half) / step, (half - y) / step) for x, y in q], fill=1, width=max(1, round(3 / step)))
+    # Cars, lines and trees over the road are left out by taking the middle value.
+    on = blocks(np.asarray(drawn)[..., None])[..., 0] > 0
+    here = np.where(on[..., None], blocks(c), np.nan)
+    many = on.sum(-1) * step * step
+    with np.errstate(all="ignore"), warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        middle = np.nan_to_num(np.nanmedian(here, 2))
+    light = middle.mean(-1)
+    tar = np.array([3, 0, -4]) - (middle - middle[..., 1:2])
+    known = np.clip(many / 120, 0, 1) * (light > 45) + 1e-4
+    tar = spread(tar, known)
+    trust = np.clip(smooth(known) * 3, 0, 1)[..., None]
+    fix = np.stack([dark, 0.3 * dark * (1 - trust) + tar * trust]).clip(-45, 45)
+    print("  uneven by", np.abs(fix).mean((1, 2)).round(1).tolist(), flush=True)
+    at = np.meshgrid(*[(np.arange(size) + 0.5) / side - 0.5] * 2, indexing="ij")
+    l = c.mean(-1)
+    up, fade = np.clip((l - 45) / 65, 0, 1), np.clip((225 - l) / 100, 0, 1)
+    for k in (0, 2):
+        a, b = (ndimage.map_coordinates(f[..., k].astype(np.float32), at, order=1, mode="nearest") for f in fix)
+        c[..., k] += fade * (a * (1 - up) + b * up)
+    return np.clip(c, 0, 255).astype(np.uint8)
 
 
 def balanced(rgb):
@@ -134,11 +180,11 @@ def save(im, path, most):
     return quality
 
 
-def write(folder, names, center, reach):
+def write(folder, names, center, reach, roads):
     widths = [round(reach * k) for k in (0.2, 0.46, 1.05)]
     for label, half in zip(("near", "mid", "far"), widths):
         rgb, z, count = joined(names.split("+"), center, half, 3584)
-        im = Image.fromarray(balanced(lit(rgb)))
+        im = Image.fromarray(balanced(lit(even(rgb, half, roads))))
         quality = save(im, f"{folder}/{label}.webp", {"near": 2.25e6, "mid": 2.4e6, "far": 1.95e6}[label])
         im.resize((1536, 1536), Image.Resampling.LANCZOS).save(f"{folder}/{label}-small.webp", quality=66, method=5)
         print(label, f"{2 * half / 3584:.2f} m a pixel, {count} tiles at {z},", os.path.getsize(f"{folder}/{label}.webp") // 1024, f"KB at quality {quality}", flush=True)
@@ -149,5 +195,5 @@ if __name__ == "__main__":
     import json, sys
     file = f"{sys.argv[1]}/place.json"
     place = json.load(open(file))
-    place["photos"] = write(sys.argv[1], sys.argv[2], place["center"], place["reach"])
+    place["photos"] = write(sys.argv[1], sys.argv[2], place["center"], place["reach"], json.load(open(f"{sys.argv[1]}/scene.json"))["roads"])
     json.dump(place, open(file, "w"), indent=2, ensure_ascii=False)
