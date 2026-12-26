@@ -1,0 +1,43 @@
+{
+  "id": "w35954768",
+  "name": "Guildford Castle",
+  "by": "maldoteth",
+  "facts": {
+    "height": {
+      "value": 19,
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1012340",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/35954768",
+    "https://historicengland.org.uk/listing/the-list/list-entry/1012340"
+  ],
+  "notes": "The keep on its mound. The color of the stone is an estimate.",
+  "sections": [
+    {
+      "outline": [
+        [
+          51.234205,
+          -0.572517
+        ],
+        [
+          51.234228,
+          -0.572287
+        ],
+        [
+          51.23434,
+          -0.572316
+        ],
+        [
+          51.234317,
+          -0.572546
+        ]
+      ],
+      "top": 19,
+      "wall": "#9c8c70",
+      "roofColor": "#8a8478",
+      "windows": "none"
+    }
+  ]
+}
