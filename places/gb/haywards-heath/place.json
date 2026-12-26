@@ -1,0 +1,130 @@
+{
+  "id": "gb/haywards-heath",
+  "name": "Haywards Heath",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Haywards Heath",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Haywards Heath",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Haywards Heath",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Haywards Heath",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Haywards Heath",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Haywards Heath",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Haywards Heath",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "헤이워즈히스",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Haywards Heath",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Haywards Heath",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Haywards Heath",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Haywards Heath",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Haywards Heath",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Haywards Heath",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Haywards Heath",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Haywards Heath",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Haywards Heath",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Haywards Heath",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.99996,
+    -0.10497
+  ],
+  "reach": 3000,
+  "population": 23000,
+  "populationSource": "https://www.openstreetmap.org/relation/2867187",
+  "qualifies": "Haywards Heath has about 23,000 people.",
+  "osm": "relation/2867187",
+  "wikidata": "Q920646",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 17066,
+    "drawn": 17066,
+    "recorded": 71,
+    "floors": 1297,
+    "guessed": 15698,
+    "sections": 84,
+    "bridges": 0,
+    "trees": 51528,
+    "mappedTrees": 1087
+  },
+  "relief": 86,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w479320587","name":"St Wilfrid","names":{"ja":"セント・ウィルフリッド教会","hi":"सेंट विल्फ्रिड चर्च, हेवर्ड्स हीथ"}},
+    {"id":"w613545893","name":"St Richards Church","names":{"hi":"सेंट रिचर्ड गिरजाघर, हेवर्ड्स हीथ"}},
+    {"id":"w479252305","name":"The Dolphin","names":{}},
+    {"id":"w450667710","name":"Haywards Heath Town Hall","names":{}}
+  ]
+}
