@@ -1,0 +1,129 @@
+{
+  "id": "gb/farnborough",
+  "name": "Farnborough",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "法恩伯勒",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Farnborough",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Farnborough",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Farnborough",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Farnborough",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Farnborough",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Farnborough",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Farnborough",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Farnborough",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Farnborough",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Фарнборо",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "פארנבורו",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Farnborough",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "فارنبوروغ",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Farnborough",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Farnborough",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Farnborough",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Farnborough",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.29187,
+    -0.75398
+  ],
+  "reach": 3500,
+  "population": 65034,
+  "populationSource": "https://www.wikidata.org/wiki/Q547071",
+  "qualifies": "Farnborough has about 65,034 people.",
+  "osm": "node/26424302",
+  "wikidata": "Q547071",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 12806,
+    "drawn": 12806,
+    "recorded": 6,
+    "floors": 3362,
+    "guessed": 9438,
+    "sections": 1687,
+    "bridges": 179,
+    "trees": 52234,
+    "mappedTrees": 703
+  },
+  "relief": 51,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w512065892","name":"St. Michael's Abbey Church","names":{}},
+    {"id":"w68714531","name":"Farnborough Hill School"},
+    {"id":"w1317392904","name":"Farnborough International Studios Sound Stage 1"}
+  ]
+}
