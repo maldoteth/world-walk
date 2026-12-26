@@ -10,7 +10,7 @@ const here = join(dirname(fileURLToPath(import.meta.url)), ".."), up = join(here
 const [name, extract] = process.argv.slice(2), town = json(join(here, "scripts/towns.json")).find((t) => t.name === name), plan = json(join(here, "scripts/plan.json"))[name];
 if (!town || !plan || !extract) throw new Error("Name a town from scripts/plan.json and a map file: node scripts/build-town.mjs Winchester map.osm.pbf");
 
-const id = `gb/${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`, own = join(here, "places", id), folder = join(up, "places", id);
+const id = `gb/${name.toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9]+/g, "-")}`, own = join(here, "places", id), folder = join(up, "places", id);
 // Work done by hand, such as landmarks and the opening view, is kept when a town is built again.
 if (existsSync(own) && !existsSync(folder)) cpSync(own, folder, { recursive: true });
 const run = (...args) => execFileSync("node", ["packages/opencities/bin/opencities.mjs", ...args], { cwd: up, stdio: "inherit" });

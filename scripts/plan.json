@@ -70,5 +70,17 @@
   "Steyning": {"reach": 2500, "sights": ["St Andrew", "Bramber Castle", "St Mary's House", "Old Market House", "Steyning Museum", "Steyning Grammar School", "St Nicholas", "St Botolph", "Steyning"]},
   "Heathfield": {"reach": 3000, "sights": ["All Saints", "Gibraltar Tower", "St Richard", "Heathfield Community", "The Star", "Heathfield Chapel", "Union Church", "Heathfield"]},
   "Polegate": {"reach": 3000, "sights": ["Polegate Windmill", "Windmill", "St John", "St Mary", "Polegate Station", "Willingdon", "Hampden Park", "Polegate"]},
-  "Banstead": {"reach": 3000, "sights": ["All Saints", "Banstead Community Hall", "St Paul", "Banstead Library", "Banstead Station", "The Woolpack", "St Peter", "Banstead"]}
+  "Banstead": {"reach": 3000, "sights": ["All Saints", "Banstead Community Hall", "St Paul", "Banstead Library", "Banstead Station", "The Woolpack", "St Peter", "Banstead"]},
+  "Hook": {"reach": 3500, "sights": ["Odiham Castle", "Tylney Hall", "All Saints", "St John", "The Raven", "White Hart", "The George", "Robert May", "Hook Station", "Hook"], "small": true},
+  "Fordingbridge": {"reach": 3000, "sights": ["St Mary", "Town Hall", "Burgate Manor", "Fordingbridge Museum", "The George", "Avonway", "Burgate", "St Boniface", "Fordingbridge"]},
+  "Bordon": {"reach": 3000, "sights": ["Phoenix Theatre", "St Mark", "Sacred Heart", "Headley Mill", "The Shed", "All Saints", "Oakmoor", "Whitehill", "Bordon"], "small": true},
+  "Liphook": {"reach": 3000, "sights": ["Royal Anchor", "St Mary", "Hollycombe", "Bohunt", "Immaculate Conception", "Links", "Liphook Station", "Ludshott", "Liphook"], "small": true},
+  "Bishop's Waltham": {"reach": 3000, "sights": ["Bishop's Waltham Palace", "St Peter", "Bishop's Waltham Museum", "The Crown", "Northbrook", "Swanmore", "St Barnabas", "Waltham"]},
+  "Tadley": {"reach": 3000, "sights": ["St Peter", "St Paul", "St Mary", "Priory", "Burnham Copse", "Bishopswood", "Ambrose Allen", "Pamber", "Tadley"]},
+  "Yateley": {"reach": 3000, "sights": ["St Peter", "Yateley Hall", "Yateley Manor", "Dog and Partridge", "Monteagle", "White Lion", "Yateley School", "St Swithun", "Yateley"]},
+  "Brockenhurst": {"reach": 3000, "sights": ["St Nicholas", "Rhinefield House", "Balmer Lawn", "Careys Manor", "St Saviour", "Brockenhurst College", "Morant", "Brockenhurst"], "small": true},
+  "Hayling Island": {"reach": 3500, "sights": ["St Mary", "St Peter", "Norfolk Crescent", "Royal Hotel", "Funland", "St Andrew", "St Patrick", "Sinah", "Hayling"], "small": true},
+  "Peacehaven": {"reach": 3000, "sights": ["St Laurence", "Ascension", "Meridian", "Telscombe", "Immaculate Conception", "St Peter", "Dell", "Peacehaven"]},
+  "Selsey": {"reach": 3000, "sights": ["St Peter", "Selsey Windmill", "Windmill", "Lifeboat", "Our Lady", "Medmerry", "Selsey Academy", "Pavilion", "Selsey"]},
+  "Pulborough": {"reach": 3000, "sights": ["St Mary", "Old Place", "Toat Monument", "St Botolph", "Stopham", "Chequers", "The Swan", "Pulborough Station", "Pulborough"]}
 }
