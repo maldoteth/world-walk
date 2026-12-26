@@ -1,0 +1,133 @@
+{
+  "id": "gb/bodiam",
+  "name": "Bodiam",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Bodiam",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Bodiam",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Bodiam",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Bodiam",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Bodiam",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Bodiam",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Bodiam",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Bodiam",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Bodiam",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Bodiam",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Bodiam",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Bodiam",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Bodiam",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Bodiam",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Bodiam",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Bodiam",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Bodiam",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Bodiam",
+      "region": "England"
+    },
+    "th": {
+      "name": "Bodiam",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.005,
+    0.543
+  ],
+  "reach": 3000,
+  "population": 395,
+  "populationSource": "https://www.wikidata.org/wiki/Q2011975",
+  "qualifies": "Approved in World Walk's own list of small towns. OpenCities has not been asked yet",
+  "osm": "relation/2848715",
+  "wikidata": "Q2011975",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 899,
+    "drawn": 899,
+    "recorded": 1,
+    "floors": 3,
+    "guessed": 895,
+    "sections": 23,
+    "bridges": 0,
+    "trees": 53731,
+    "mappedTrees": 918
+  },
+  "relief": 71,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"r1246123","name":"Bodiam Castle","names":{"zh":"波定堡","es":"Castillo de Bodiam","fr":"Château de Bodiam","ja":"ボディアム城","de":"Bodiam Castle","pt":"Bodiam Castle","it":"Castello di Bodiam","ko":"보디엄성","pl":"Zamek Bodiam","ru":"Замок Бодиам","he":"טירת בודיאם","fi":"Bodiamin linna","ar":"قلعة بوديام","tr":"Bodiam Kalesi","vi":"Lâu đài Bodiam","th":"ปราสาทโบเดียม"}},
+    {"id":"w529934249","name":"St Giles","names":{}},
+    {"id":"w83149937","name":"Castle Inn"}
+  ]
+}

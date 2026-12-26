@@ -1,0 +1,20 @@
+{
+"w68555864":{"name":"Bodiam Station","height":4,"use":"train_station"},
+"w83149935":{"name":"Bodiam Castle","use":"retail"},
+"w83149937":{"name":"Castle Inn","use":"pub"},
+"w83149940":{"name":"Bodiam Castle Tea Room","use":"retail"},
+"w225707969":{"name":"Pumping Station","use":"industrial"},
+"w359439760":{"name":"St Nicholas, Sandhurst","use":"church","wikidata":"Q17547366"},
+"w529934249":{"name":"St Giles","use":"church","wikidata":"Q17556182"},
+"w576430313":{"name":"The Swan","use":"house"},
+"w576430314":{"name":"Sandhurst Tea Rooms","use":"house"},
+"w606756732":{"name":"Mission Church","use":"church","wikidata":"Q105092566"},
+"w606979354":{"name":"clock tower"},
+"w607130124":{"name":"The Curlew","use":"restaurant","wikidata":"Q26515796"},
+"w751287040":{"name":"Public WC"},
+"w792098981":{"name":"St James the Great","use":"church","wikidata":"Q17535082"},
+"w972924730":{"name":"Waiting Room","use":"train_station"},
+"w985796017":{"name":"White Dog Inn","use":"pub"},
+"w1491813916":{"name":"Oastbrook Estate Vineyard","website":"https://oastbrook.com/"},
+"r1246123":{"name":"Bodiam Castle","height":4,"year":"1385","use":"castle","website":"https://www.nationaltrust.org.uk/bodiam-castle/","wikidata":"Q639208"}
+}
