@@ -1,0 +1,131 @@
+{
+  "id": "gb/crowborough",
+  "name": "Crowborough",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Crowborough",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Crowborough",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Crowborough",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Crowborough",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Crowborough",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Crowborough",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Crowborough",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Crowborough",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Crowborough",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Crowborough",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Crowborough",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Crowborough",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Crowborough",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Crowborough",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Crowborough",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Crowborough",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Crowborough",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Crowborough",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.05901,
+    0.16359
+  ],
+  "reach": 3000,
+  "population": 21690,
+  "populationSource": "https://www.wikidata.org/wiki/Q179259",
+  "qualifies": "Crowborough has about 21,690 people.",
+  "osm": "relation/2835357",
+  "wikidata": "Q179259",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 8789,
+    "drawn": 8789,
+    "recorded": 16,
+    "floors": 141,
+    "guessed": 8632,
+    "sections": 231,
+    "bridges": 0,
+    "trees": 51743,
+    "mappedTrees": 891
+  },
+  "relief": 154,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w856946983","name":"All Saints Crowborough","names":{}},
+    {"id":"w250088262","name":"Crowborough Community Centre"},
+    {"id":"w987374838","name":"Beacon Academy Sports Hall"},
+    {"id":"w138533463","name":"The Crowborough Cross","names":{}},
+    {"id":"w138990121","name":"St John's Church","names":{}}
+  ]
+}
