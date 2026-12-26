@@ -1,0 +1,131 @@
+{
+  "id": "gb/seaford",
+  "name": "Seaford",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Seaford",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Seaford",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Seaford",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Seaford",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Seaford",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Seaford",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Seaford",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Seaford",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Seaford",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Seaford",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Seaford",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Seaford",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Seaford",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Seaford",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Seaford",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Seaford",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Seaford",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Seaford",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.77229,
+    0.10231
+  ],
+  "reach": 3000,
+  "population": 23864,
+  "populationSource": "https://www.wikidata.org/wiki/Q1640242",
+  "qualifies": "Seaford has about 23,864 people.",
+  "osm": "relation/2806695",
+  "wikidata": "Q1640242",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 4844,
+    "drawn": 4844,
+    "recorded": 53,
+    "floors": 653,
+    "guessed": 4138,
+    "sections": 273,
+    "bridges": 1,
+    "trees": 25637,
+    "mappedTrees": 1559
+  },
+  "relief": 94,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w713422510","name":"Seaford Museum (Martello Tower 74)","names":{}},
+    {"id":"w713925559","name":"St Leonard's Church","names":{}},
+    {"id":"w1553040337","name":"Corsica Hall"},
+    {"id":"w1498286899","name":"Seaford Head Swimming Pool"},
+    {"id":"w339380268","name":"The View"}
+  ]
+}
