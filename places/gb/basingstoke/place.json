@@ -1,0 +1,160 @@
+{
+  "id": "gb/basingstoke",
+  "name": "Basingstoke",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Basingstoke",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Basingstoke",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Basingstoke",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Basingstoke",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Basingstoke",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Basingstoke",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Basingstoke",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Basingstoke",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Basingstoke",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Basingstoke",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Бейсингсток",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Basingstoke",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Basingstoke",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "باسينجستوك",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Basingstoke",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Basingstoke",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Basingstoke",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Basingstoke",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.26283,
+    -1.08619
+  ],
+  "reach": 4000,
+  "population": 107355,
+  "populationSource": "https://www.openstreetmap.org/way/21349688",
+  "qualifies": "Basingstoke has about 107,355 people.",
+  "osm": "way/21349688",
+  "wikidata": "Q810196",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 20514,
+    "drawn": 20514,
+    "recorded": 4,
+    "floors": 287,
+    "guessed": 20223,
+    "sections": 122,
+    "bridges": 121,
+    "trees": 52130,
+    "mappedTrees": 922
+  },
+  "relief": 99,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w182543708",
+      "name": "The Anvil",
+      "names": {}
+    },
+    {
+      "id": "w28082741",
+      "name": "Milestones Museum",
+      "names": {}
+    },
+    {
+      "id": "r6187565",
+      "name": "Fanum House"
+    },
+    {
+      "id": "w539694224",
+      "name": "Willis Museum",
+      "names": {
+        "ja": "ウィリス博物館"
+      }
+    },
+    {
+      "id": "w237671512",
+      "name": "St Michael's Church"
+    }
+  ],
+  "view": {
+    "at": [
+      51.26698,
+      -1.08967
+    ],
+    "facing": 30,
+    "distance": 600,
+    "rise": 0.4
+  }
+}

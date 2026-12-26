@@ -1,0 +1,159 @@
+{
+  "id": "gb/eastbourne",
+  "name": "Eastbourne",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "伊斯特本",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Eastbourne",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Eastbourne",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "イーストボーン",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Eastbourne",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Eastbourne",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Eastbourne",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "이스트본",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Eastbourne",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Eastbourne",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Истборн",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "איסטבורן",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Eastbourne",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "ايستبورن",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Eastbourne",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Eastbourne",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Eastbourne",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Eastbourne",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.76643,
+    0.27813
+  ],
+  "reach": 4000,
+  "population": 101000,
+  "populationSource": "https://www.openstreetmap.org/relation/131194",
+  "qualifies": "Eastbourne has about 101,000 people.",
+  "osm": "relation/131194",
+  "wikidata": "Q208262",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 16735,
+    "drawn": 16735,
+    "recorded": 571,
+    "floors": 1137,
+    "guessed": 15027,
+    "sections": 1583,
+    "bridges": 3,
+    "trees": 55543,
+    "mappedTrees": 3527
+  },
+  "relief": 168,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w530970540",
+      "name": "Eastbourne Bandstand",
+      "names": {}
+    },
+    {
+      "id": "w822219093",
+      "name": "Towner Art Gallery",
+      "names": {
+        "ru": "Галерея Таунер"
+      }
+    },
+    {
+      "id": "w822219098",
+      "name": "The Grand Hotel"
+    },
+    {
+      "id": "w822219096",
+      "name": "Wish Tower"
+    },
+    {
+      "id": "w1049367506",
+      "name": "Beachy Head Lighthouse"
+    }
+  ],
+  "view": {
+    "at": [
+      50.76448,
+      0.28944
+    ],
+    "facing": 300,
+    "distance": 500,
+    "rise": 0.3
+  }
+}
