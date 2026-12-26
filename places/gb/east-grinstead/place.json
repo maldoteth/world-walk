@@ -1,0 +1,131 @@
+{
+  "id": "gb/east-grinstead",
+  "name": "East Grinstead",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "East Grinstead",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "East Grinstead",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "East Grinstead",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "East Grinstead",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "East Grinstead",
+      "region": "England"
+    },
+    "pt": {
+      "name": "East Grinstead",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "East Grinstead",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "이스트그린스테드",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "East Grinstead",
+      "region": "England"
+    },
+    "pl": {
+      "name": "East Grinstead",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "East Grinstead",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "East Grinstead",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "East Grinstead",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "East Grinstead",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "East Grinstead",
+      "region": "England"
+    },
+    "tr": {
+      "name": "East Grinstead",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "East Grinstead",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "East Grinstead",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.12858,
+    -0.01429
+  ],
+  "reach": 3000,
+  "population": 26383,
+  "populationSource": "https://www.openstreetmap.org/relation/2865609",
+  "qualifies": "East Grinstead has about 26,383 people.",
+  "osm": "relation/2865609",
+  "wikidata": "Q1277887",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 13557,
+    "drawn": 13557,
+    "recorded": 11,
+    "floors": 305,
+    "guessed": 13241,
+    "sections": 139,
+    "bridges": 29,
+    "trees": 48600,
+    "mappedTrees": 365
+  },
+  "relief": 72,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"r1612834","name":"Sackville College","names":{"de":"Sackville College"}},
+    {"id":"w116465452","name":"Parish Church of St. Swithun's","names":{"hi":"सेंट स्विथन चर्च"}},
+    {"id":"w223114776","name":"East Grinstead Museum","names":{}},
+    {"id":"w266378188","name":"Chequer Mead"},
+    {"id":"w885524849","name":"Clarendon House","names":{}}
+  ]
+}
