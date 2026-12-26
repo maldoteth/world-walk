@@ -5,5 +5,5 @@
   "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "Room" }, { "name": "LOBBY", "class_name": "Lobby" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room", "Lobby"] }],
   "triggers": { "crons": ["23 */3 * * *"] },
-  "vars": { "SITES": "walk-the-world.pages.dev,*.walk-the-world.pages.dev,localhost" }
+  "vars": { "SITES": "walk-anywhere.pages.dev,*.walk-anywhere.pages.dev,localhost" }
 }
