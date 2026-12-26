@@ -1,0 +1,131 @@
+{
+  "id": "gb/shoreham-by-sea",
+  "name": "Shoreham-by-Sea",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Shoreham-by-Sea",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Shoreham-by-Sea",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Shoreham-by-Sea",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Shoreham-by-Sea",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Shoreham-by-Sea",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Shoreham-by-Sea",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Shoreham-by-Sea",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Shoreham-by-Sea",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Shoreham-by-Sea",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Shoreham-by-Sea",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Shoreham-by-Sea",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Shoreham-by-Sea",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Shoreham-by-Sea",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Shoreham-by-Sea",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Shoreham-by-Sea",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Shoreham-by-Sea",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Shoreham-by-Sea",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Shoreham-by-Sea",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.83223,
+    -0.27466
+  ],
+  "reach": 3000,
+  "population": 20547,
+  "populationSource": "https://www.wikidata.org/wiki/Q770599",
+  "qualifies": "Shoreham-by-Sea has about 20,547 people.",
+  "osm": "node/29801811",
+  "wikidata": "Q770599",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 13021,
+    "drawn": 13021,
+    "recorded": 461,
+    "floors": 566,
+    "guessed": 11994,
+    "sections": 1019,
+    "bridges": 27,
+    "trees": 28597,
+    "mappedTrees": 1924
+  },
+  "relief": 99,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w231140759","name":"St. Mary de Haura","names":{"hi":"सेंट मेरी डी हौरा चर्च, शोरहैम-बाय-सी"}},
+    {"id":"w1029018095","name":"Marlipins Museum","names":{}},
+    {"id":"w168362405","name":"Lancing College Chapel","names":{"zh":"蘭西學院小聖堂"}},
+    {"id":"w1221575196","name":"Shoreham Airport Control Tower / Terminal Building"},
+    {"id":"w286882235","name":"Ropetackle Arts Centre"}
+  ]
+}
