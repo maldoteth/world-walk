@@ -1,0 +1,132 @@
+{
+  "id": "gb/littlehampton",
+  "name": "Littlehampton",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Littlehampton",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Littlehampton",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Littlehampton",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Littlehampton",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Littlehampton",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Littlehampton",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Littlehampton",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "리틀햄프턴",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Littlehampton",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Littlehampton",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Littlehampton",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Littlehampton",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Littlehampton",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Littlehampton",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Littlehampton",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Littlehampton",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Littlehampton",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Littlehampton",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.80957,
+    -0.54245
+  ],
+  "reach": 3000,
+  "elevation": 0,
+  "population": 32291,
+  "populationSource": "https://www.wikidata.org/wiki/Q990112",
+  "qualifies": "Littlehampton has about 32,291 people.",
+  "osm": "relation/2958850",
+  "wikidata": "Q990112",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 8440,
+    "drawn": 8440,
+    "recorded": 9,
+    "floors": 629,
+    "guessed": 7802,
+    "sections": 213,
+    "bridges": 7,
+    "trees": 14690,
+    "mappedTrees": 1100
+  },
+  "relief": 13,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w436157287","name":"The Windmill"},
+    {"id":"w558874942","name":"East Beach Cafe","names":{"fr":"East Beach Café"}},
+    {"id":"w93053336","name":"St Mary's Church","names":{}},
+    {"id":"w436157292","name":"Harbour Park Cafe"},
+    {"id":"w558008067","name":"Cooperative Childcare Body Shop"}
+  ]
+}
