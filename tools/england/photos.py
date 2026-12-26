@@ -6,6 +6,7 @@ import io, math, os, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 from PIL import Image
+from scipy import ndimage
 from survey import AGENT, CACHE, METERS
 
 SETS = {
@@ -63,6 +64,11 @@ def photo(name, center, half, size, middle=(0, 0)):
 def lit(rgb):
     """Lifts the deep shade under trees and beside walls, and holds back white roofs, as OpenCities does for its other aerial photos."""
     c = rgb.astype(np.float32)
+    # Sunlight can't reach a shadow, so the blue sky colors it. The map draws shadows of its own, so these are lit up again as far as they can be.
+    l = c.mean(-1)
+    shade = np.clip((105 - l) / 45, 0, 1) * np.clip((c[..., 2] - c[..., 0] + 6) / 22, 0, 1)
+    shade = ndimage.gaussian_filter(shade, 1.2)[..., None]
+    c *= 1 + shade * np.array([1.3, 0.74, 0.34], np.float32)
     l = c.mean(-1, keepdims=True)
     to = np.interp(l, [0, 30, 90, 170, 255], [30, 58, 116, 194, 236])
     own = np.clip((l - 12) / 50, 0.35, 1)
