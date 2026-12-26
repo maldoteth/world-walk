@@ -1,0 +1,131 @@
+{
+  "id": "gb/godalming",
+  "name": "Godalming",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Godalming",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Godalming",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Godalming",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Godalming",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Godalming",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Godalming",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Godalming",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Godalming",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Godalming",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Godalming",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Godalming",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Godalming",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Godalming",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Godalming",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Godalming",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Godalming",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Godalming",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Godalming",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.18558,
+    -0.61266
+  ],
+  "reach": 3000,
+  "population": 23324,
+  "populationSource": "https://www.wikidata.org/wiki/Q909146",
+  "qualifies": "Godalming has about 23,324 people.",
+  "osm": "relation/3010314",
+  "wikidata": "Q909146",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 10473,
+    "drawn": 10473,
+    "recorded": 1,
+    "floors": 160,
+    "guessed": 10312,
+    "sections": 51,
+    "bridges": 26,
+    "trees": 52305,
+    "mappedTrees": 669
+  },
+  "relief": 93,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w402531510","name":"The Pepperpot","names":{}},
+    {"id":"w1017592058","name":"Charterhouse Garage"},
+    {"id":"w344369671","name":"The Parish Church of St Peter and St Paul","names":{"zh":"聖彼得-聖保羅教堂","hi":"सेंट पीटर और सेंट पॉल चर्च, गोडाल्मिंग"}},
+    {"id":"w403694864","name":"Godalming Museum","names":{}},
+    {"id":"w403694936","name":"The Kings Arms and Royal Hotel","names":{}}
+  ]
+}
