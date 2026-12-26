@@ -1,0 +1,132 @@
+{
+  "id": "gb/staines-upon-thames",
+  "name": "Staines-upon-Thames",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Staines-upon-Thames",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Staines-upon-Thames",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Staines-upon-Thames",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Staines-upon-Thames",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Staines-upon-Thames",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Staines-upon-Thames",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Staines-upon-Thames",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Staines-upon-Thames",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Staines-upon-Thames",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Staines-upon-Thames",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Staines-upon-Thames",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Staines-upon-Thames",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Staines-upon-Thames",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "ستينز",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Staines-upon-Thames",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Staines-upon-Thames",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Staines-upon-Thames",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Staines-upon-Thames",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.434,
+    -0.51104
+  ],
+  "reach": 3000,
+  "elevation": 15.3,
+  "population": 18484,
+  "populationSource": "https://www.wikidata.org/wiki/Q285323",
+  "qualifies": "Staines-upon-Thames has about 18,484 people.",
+  "osm": "node/21434600",
+  "wikidata": "Q285323",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 9731,
+    "drawn": 9731,
+    "recorded": 3,
+    "floors": 434,
+    "guessed": 9294,
+    "sections": 79,
+    "bridges": 76,
+    "trees": 44304,
+    "mappedTrees": 1349
+  },
+  "relief": 18,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w566993522","name":"St Mary","names":{"hi":"सेंट मेरीज़, स्टेन्स"}},
+    {"id":"w852429414","name":"St Peter","names":{}},
+    {"id":"w332201609","name":"Elmsleigh Shopping Centre"},
+    {"id":"w1414645898","name":"The Swan"},
+    {"id":"w891486354","name":"Staines Pumping Station","names":{"fr":"Staines Reservoirs"}}
+  ]
+}
