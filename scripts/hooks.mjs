@@ -34,12 +34,18 @@ export const HOOKS = {
     ["    let bays = single ?", "    if (facade === HOUSE) { houseWalls(outline, upTo, { eaves, base, foot, shop: look === 6, ground, about, paint: wallPaint, put }); continue; }\n    let bays = single ?"],
   ],
   "engine/shaders.ts": [
-    ["/** Late afternoon light, shared by every city. */", 'import { houseRoof, houseTools, houseWall } from "world-walk/house.ts";\nimport { treeAside, treeFacing, treeGreen, treeLeaves } from "world-walk/trees.ts";\nimport { groundNear, groundTools } from "world-walk/ground.ts";\n\n/** Late afternoon light, shared by every city. */'],
+    ["/** Late afternoon light, shared by every city. */", 'import { houseRoof, houseTools, houseWall } from "world-walk/house.ts";\nimport { treeAside, treeFacing, treeGreen, treeLeaves } from "world-walk/trees.ts";\nimport { groundNear, groundTools } from "world-walk/ground.ts";\nimport { paint, paving, tarmac } from "world-walk/street.ts";\n\n/** Late afternoon light, shared by every city. */'],
     ["  // How much of a pixel this wide falls between a and b in each repeat.", "  ${houseTools}\n  // How much of a pixel this wide falls between a and b in each repeat."],
     ["    bool roof = vWall.y < 0.0;\n    // The back of a parapet", "    bool roof = vWall.y < 0.0, house = facade > 6.5;\n    // The back of a parapet"],
     ["      // Weathering, which fades before it could shimmer.", "      ${houseRoof}\n      // Weathering, which fades before it could shimmer."],
     ["    } else if (inner) paint *= 0.9;\n", "    } else if (inner) paint *= 0.9;\n    ${houseWall}\n"],
     ["    if (facade > 5.5) lit = mix(", "    if (facade > 5.5 && !house) lit = mix("],
+    ["      c = vec3(0.245, 0.250, 0.262) * (1.0 + 0.22 * grain);\n", "      ${tarmac}\n"],
+    ["      // Dashes between lanes, which stop before a crossing.\n", "      ${paint}\n      // Dashes between lanes, which stop before a crossing.\n"],
+    ["      vec2 slab = vec2(off - half_, along) / 1.8;\n", "      vec2 slab = vec2(off - half_, along) / 1.8;\n      ${paving}\n"],
+    // Zebra stripes at every corner are not a thing in Britain.
+    ["      if (half_ >= 3.0) {\n        line = max(line, within(free, 1.0, 4.0)", "      #ifndef BRITISH\n      if (half_ >= 3.0) {\n        line = max(line, within(free, 1.0, 4.0)"],
+    ["        line = max(line, within(free, 5.2, 5.6) * step(off, half_ - 0.4));\n      }\n", "        line = max(line, within(free, 5.2, 5.6) * step(off, half_ - 0.4));\n      }\n      #endif\n"],
     ["  #ifdef ROCK\n  uniform vec3 uRock;\n  #endif\n", "  #ifdef ROCK\n  uniform vec3 uRock;\n  #endif\n  #ifndef CLIFFS\n  ${groundTools}\n  #endif\n"],
     ["    real *= 1.0 + 0.07 * grain * (1.0 - smoothstep(150.0, 420.0, vDist));\n    #else\n    float wild = 1.0;", "    real *= 1.0 + 0.07 * grain * (1.0 - smoothstep(150.0, 420.0, vDist));\n    ${groundNear}\n    #else\n    float wild = 1.0;"],
     ["  attribute float aLeaf;\n", "  attribute float aLeaf; attribute vec3 aCard; varying vec3 vCard; uniform vec4 uAround;\n"],
@@ -68,6 +74,9 @@ export const HOOKS = {
   ],
   // Someone in the street sees the cars around them, not the hundreds behind the houses.
   "engine/build.ts": [
+    // Tarmac, paving and road paint as they are in Britain. See src/street.ts.
+    ["skin: { defines: extra.defines, uniforms: { ...extra.uniforms, ...sun } },", "skin: localSkin({ defines: extra.defines, uniforms: { ...extra.uniforms, ...sun } }, extras.base),"],
+    ['import { type Car', 'import { localSkin } from "world-walk/street.ts";\nimport { type Car'],
     ["    moveCars(cars, dt, rules, lanes);\n", "    moveCars(cars, dt, rules, lanes);\n    let seen = 0;\n"],
     ["      traffic.setMatrixAt(i, seat.matrix);\n", "      if (!real || Math.hypot(x - sky.position.x, z - sky.position.z) < 600) { traffic.setMatrixAt(seen, seat.matrix); traffic.setColorAt(seen++, paints[i % paints.length]); }\n"],
     ["    traffic.instanceMatrix.needsUpdate = true;\n  };", "    traffic.count = seen;\n    traffic.instanceMatrix.needsUpdate = true;\n    if (traffic.instanceColor) traffic.instanceColor.needsUpdate = true;\n  };"],

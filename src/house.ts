@@ -60,6 +60,8 @@ export const houseWall = /* glsl */ `
     float close = 1.0 - smoothstep(0.02, 0.07, px), near = 1.0 - smoothstep(0.12, 0.45, px);
     float red = paint.r - paint.b, bright = dot(paint, vec3(0.3, 0.59, 0.11));
     bool brick = red > 0.14 && bright < 0.74, smoothWall = !brick && bright > 0.74;
+    // Flint is for cottages. Taller gray houses are rendered.
+    if (!brick && !smoothWall && (tall > 6.6 || hash(vec3(seed, 1.9, 4.0)) > 0.6)) { smoothWall = true; paint = mix(paint, vec3(0.83, 0.82, 0.78), 0.8); }
     vec3 own = paint;
     float wear = grain(vec2(run, y) * 0.55 + seed) * 0.6 + grain(vec2(run, y) * 2.1 + seed) * 0.4;
     if (brick) {
@@ -69,16 +71,26 @@ export const houseWall = /* glsl */ `
       paint *= 1.0 + close * (one - 0.5) * 0.42;
       paint = mix(paint, vec3(0.70, 0.66, 0.60), joint * close * 0.5);
     } else if (smoothWall) {
-      paint *= 0.95 + 0.07 * wear;
-      paint *= 1.0 - 0.10 * smoothstep(0.55, 0.95, grain(vec2(run * 1.7, y * 0.25) + seed)) * near;
-      if (y < 0.42) paint *= hash(vec3(seed, 4.4, 1.0)) > 0.5 ? 0.42 : 0.86;
+      // Render, in the soft colors that people paint it. It is never quite even, and rain leaves streaks.
+      float shade2 = hash(vec3(seed, 5.5, 2.0));
+      paint *= shade2 < 0.46 ? vec3(1.0) : shade2 < 0.64 ? vec3(1.0, 0.955, 0.87) : shade2 < 0.73 ? vec3(0.98, 0.90, 0.87) : shade2 < 0.82 ? vec3(0.86, 0.93, 0.98) : shade2 < 0.92 ? vec3(0.99, 0.94, 0.78) : vec3(0.87, 0.94, 0.87);
+      paint *= 0.90 + 0.12 * wear;
+      paint *= 1.0 + close * (0.09 * (grain(vec2(run, y) * 8.0 + seed) - 0.5) + 0.07 * (grain(vec2(run, y) * 34.0) - 0.5));
+      paint *= 1.0 - 0.17 * smoothstep(0.52, 0.95, grain(vec2(run * 2.3, y * 0.2) + seed)) * near * smoothstep(0.0, 1.5, y);
+      // Grooves like blocks of stone on some ground floors.
+      if (!blank && y < 2.9 && tall > 7.0 && hash(vec3(seed, 6.6, 3.0)) > 0.55) { float py = fwidth(y); paint *= 1.0 - 0.16 * near * (1.0 - smoothstep(0.05, 0.14, py)) * (1.0 - smoothstep(0.008, 0.016 + py, min(fract(y / 0.41), 1.0 - fract(y / 0.41)) * 0.41)); }
+      if (y < 0.42) paint *= hash(vec3(seed, 4.4, 1.0)) > 0.5 ? 0.45 : 0.86;
     } else {
       // Knapped flints in pale mortar, with a course of brick here and there.
-      vec2 q = vec2(run, y) / 0.11; q.x += 0.5 * mod(floor(q.y), 2.0);
-      float one = hash(vec3(floor(q), seed));
-      vec2 r = fract(q) - 0.5;
-      float stone = 1.0 - smoothstep(0.34, 0.48 + px * 4.0, length(r * vec2(0.86, 1.0)));
-      paint = mix(paint * (0.94 + 0.12 * wear), mix(vec3(0.76, 0.73, 0.66), mix(vec3(0.24, 0.25, 0.28), vec3(0.62, 0.60, 0.55), one), stone), close * 0.85);
+      vec2 q = vec2(run, y) / 0.10;
+      float first = 9.0, second = 9.0, one = 0.5;
+      if (close > 0.0) for (int i = -1; i < 2; i++) for (int j = -1; j < 2; j++) {
+        vec2 cell = floor(q) + vec2(i, j);
+        float away = length((cell + 0.15 + 0.7 * vec2(hash(vec3(cell, 1.0)), hash(vec3(cell, 2.0))) - q) * vec2(0.85, 1.0));
+        if (away < first) { second = first; first = away; one = hash(vec3(cell, seed)); } else second = min(second, away);
+      }
+      float stone = smoothstep(0.04, 0.22 + px * 3.0, second - first);
+      paint = mix(paint * (0.94 + 0.12 * wear), mix(vec3(0.72, 0.69, 0.62), mix(vec3(0.26, 0.27, 0.30), vec3(0.60, 0.58, 0.54), one * one), stone), close * 0.85);
       if (hash(vec3(seed, 6.1, 2.0)) > 0.4) { float course = gate(fract(y / 1.35) * 1.35, 0.0, 0.225, px); paint = mix(paint, vec3(0.58, 0.36, 0.28) * (0.9 + 0.25 * hash(vec3(floor(run / 0.225), floor(y / 0.075), 3.0)) * close), course * 0.9 * near); }
     }
     if (!blank && y < tall) {
@@ -127,6 +139,8 @@ export const houseWall = /* glsl */ `
         float frame = mix(0.32, max(1.0 - smoothstep(0.075 - px * 0.5, 0.075 + px * 0.5, inset), bars * (1.0 - smoothstep(0.03, 0.09, px))), near);
         // Lintels, sills and the shadow under them.
         float over = gate(abs(wx), -1.0, half2 + 0.11, px) * gate(high, head, head + 0.21, px) * near * (present ? 1.0 : 0.0), under = gate(abs(wx), -1.0, half2 + 0.07, px) * gate(high, sill - 0.09, sill, px) * near * (present ? 1.0 : 0.0), shade = gate(abs(wx), -1.0, half2 + 0.07, px) * gate(high, sill - 0.17, sill - 0.09, px) * near * (present ? 1.0 : 0.0);
+        // A raised band around windows in render, and its shadow.
+        if (smoothWall && present) { float band = gate(abs(wx), -1.0, half2 + 0.12, px) * gate(high, sill - 0.05, head + 0.12, px), drop = gate(abs(wx - 0.03), -1.0, half2 + 0.14, px) * gate(high, sill - 0.09, head + 0.10, px); paint *= 1.0 - 0.20 * drop * (1.0 - band) * near; paint = mix(paint, min(paint * 1.10 + 0.02, vec3(0.97)), band * near); }
         if (!smoothWall) paint = mix(paint, hash(vec3(seed, 3.1, 8.0)) > 0.55 ? vec3(0.82, 0.79, 0.72) : own * (0.78 + 0.25 * close * step(0.14, fract(run / 0.075))), over);
         paint = mix(paint, smoothWall ? paint * 1.05 : vec3(0.80, 0.77, 0.70), under);
         paint *= 1.0 - 0.28 * shade;
