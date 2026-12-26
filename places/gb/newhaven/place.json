@@ -1,0 +1,129 @@
+{
+  "id": "gb/newhaven",
+  "name": "Newhaven",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Newhaven",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Newhaven",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Newhaven",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Newhaven",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Newhaven",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Newhaven",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Newhaven",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Newhaven",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Newhaven",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Newhaven",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Newhaven",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Newhaven",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Newhaven",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Newhaven",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Newhaven",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Newhaven",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Newhaven",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Newhaven",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.79454,
+    0.04841
+  ],
+  "reach": 3000,
+  "population": 12691,
+  "populationSource": "https://www.wikidata.org/wiki/Q573788",
+  "qualifies": "Newhaven has about 12,691 people.",
+  "osm": "relation/2310313",
+  "wikidata": "Q573788",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 10859,
+    "drawn": 10859,
+    "recorded": 138,
+    "floors": 1596,
+    "guessed": 9125,
+    "sections": 2922,
+    "bridges": 18,
+    "trees": 31858,
+    "mappedTrees": 2547
+  },
+  "relief": 102,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w765689690","name":"St Michael's","names":{}},
+    {"id":"w96660452","name":"Paradise Park"},
+    {"id":"w775085717","name":"Newhaven Library","names":{}}
+  ]
+}
