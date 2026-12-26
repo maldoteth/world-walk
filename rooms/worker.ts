@@ -30,6 +30,16 @@ export default {
       if (!kept) await caches.default.put(key, Response.json(hits, { headers: { "cache-control": `public, max-age=${days * 86400}` } }));
       return Response.json(hits, { headers: cors });
     }
+    // One piece of the free satellite picture of the world. Its store doesn't let web pages read it directly.
+    const piece = /^\/ground\/([NS]\d\d)([EW]\d{3})\/(\d{1,10})-(\d{1,10})$/.exec(pathname);
+    if (piece) {
+      const [, lat, lon, from, to] = piece;
+      if (!(Number(to) - Number(from) < 9e6)) return new Response("Too much at once.", { status: 400, headers: cors });
+      const r = await fetch(`https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2021/${lat}/ESA_WorldCover_10m_2021_v200_${lat}${lon}_S2RGBNIR.tif`, { headers: { range: `bytes=${from}-${to}` }, cache: "no-store" });
+      // The open sea has no picture. It is a whole answer of its own here, so browsers may keep it.
+      const found = r.status === 206, none = r.status === 404 || r.status === 403;
+      return new Response(found ? r.body : null, { status: found ? 200 : none ? 404 : 502, headers: { ...cors, "content-type": "application/octet-stream", ...((found || none) && { "cache-control": "public, max-age=31536000, immutable" }) } });
+    }
     if (pathname === "/join") {
       const lat = Number(searchParams.get("lat")), lon = Number(searchParams.get("lon"));
       if (request.headers.get("upgrade") !== "websocket" || !(Math.abs(lat) <= 85.1) || !(Math.abs(lon) <= 180)) return new Response("Say where.", { status: 400 });

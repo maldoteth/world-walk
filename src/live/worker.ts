@@ -11,7 +11,7 @@ import { elementsOf, type Element, type Named } from "./tiles.ts";
 import "./styles.ts";
 
 export type Ask = { job: number; region: Region; style: string; tiles: string };
-export type Made = { job: number; error?: string; place?: Record<string, unknown>; files?: Record<string, string>; trees?: ArrayBuffer; named?: Named[]; took?: Record<string, number> };
+export type Made = { job: number; error?: string; place?: Record<string, unknown>; files?: Record<string, string>; /** The streets, to draw over the ground's own colors. */ roads?: number[][]; blocks?: number[][]; trees?: ArrayBuffer; named?: Named[]; took?: Record<string, number> };
 
 // The builder hands trees over as a Node buffer.
 (globalThis as unknown as { Buffer: unknown }).Buffer = { from: (b: ArrayBuffer) => b };
@@ -20,6 +20,7 @@ function stepsOf(up: Float32Array, low: number) { let before = 0; return Array.f
 const SOURCES = [
   { name: "OpenStreetMap contributors", license: "ODbL-1.0", url: "https://www.openstreetmap.org/copyright", used: "Buildings, streets, water and parks" },
   { name: "OpenMapTiles", license: "CC-BY 4.0", url: "https://openmaptiles.org/", used: "How the tiles are laid out" },
+  { name: "ESA WorldCover", license: "CC-BY 4.0", url: "https://esa-worldcover.org", used: "Colors of the ground. Contains modified Copernicus Sentinel data 2021, processed by the ESA WorldCover consortium" },
   { name: "Mapzen, USGS and others", license: "Open data", url: "https://github.com/tilezen/joerd/blob/master/docs/attribution.md", used: "Ground heights" },
 ];
 
@@ -57,6 +58,7 @@ async function make({ region, style, tiles }: Ask): Promise<Omit<Made, "job">> {
   const { scene, trees: planted, counts } = buildScene({ center, reach, kind: "city", map: { buildings: found.buildings, parts: found.parts, ground: found.ground, beyond: false }, hills: hills as never, home: undefined });
   // Houses, shops and gardens as they usually are in Britain. See british.ts.
   const trees = region.id.startsWith("live/gb/") ? british(scene as never, new Int16Array(planted as unknown as ArrayBuffer), found, center).buffer as ArrayBuffer : (planted as unknown as ArrayBuffer);
+  const blocks = [...(scene.buildings as number[][]).map((r) => r.slice(2)), ...(scene.parts as number[][]).map((r) => r.slice(10))];
   const edge = half * 2;
   // All of it is land, with the sea painted on top.
   Object.assign(scene, { land: [[-edge, -edge, edge, -edge, edge, edge, -edge, edge]], inland: !found.sea });
@@ -65,8 +67,8 @@ async function make({ region, style, tiles }: Ask): Promise<Omit<Made, "job">> {
   for (const s of list) files[`squares/${made}/${s.key}.json`] = JSON.stringify(rows.get(s.key));
   for (const [id, parts] of details) files[`squares/${made}/${id}.json`] = JSON.stringify(parts);
   files["street.json"] = JSON.stringify({ timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone, shops: found.shops });
-  const place = { id: region.id, name: region.name, region: null, country: "", kind: "city", center, reach, style, maintainers: [], photos: null, sources: SOURCES, counts, squares: { made, spots: list } };
-  return { place, files, trees, named: found.named, took: { fetch: t1 - t0, read: t2 - t1, build: t3 - t2, cut: performance.now() - t3 } };
+  const place = { id: region.id, name: region.name, region: null, country: "", kind: "city", center, reach, style, maintainers: [], photos: [0.01, 0.02, half], sources: SOURCES, counts, squares: { made, spots: list } };
+  return { place, files, roads: scene.roads as number[][], blocks, trees, named: found.named, took: { fetch: t1 - t0, read: t2 - t1, build: t3 - t2, cut: performance.now() - t3 } };
 }
 
 self.onmessage = async ({ data }: MessageEvent<Ask>) => {

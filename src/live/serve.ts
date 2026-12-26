@@ -3,6 +3,7 @@ import type { Region } from "opencities/engine";
 import { cellAt, cellOf, holds, isLive, regionOf, regionsAround, touch } from "./grid.ts";
 import { type Known, styleFor } from "./styles.ts";
 import type { Named } from "./tiles.ts";
+import type { Asked, Painted } from "./satellite.ts";
 import type { Ask, Made } from "./worker.ts";
 
 const TILES = "https://tiles.openfreemap.org/planet";
@@ -41,6 +42,27 @@ export function cell(id: string) {
   return made;
 }
 
+const painting = new Map<string, { picture: Promise<Blob | null>; done: (b: Blob | null) => void }>();
+let painter: Worker | null = null;
+/** The ground of a square as the satellite saw it, or null where there is no picture. */
+async function ground(id: string, size: number) {
+  const key = `${id} ${size}`, old = painting.get(key);
+  if (old) return old.picture;
+  const { place, roads, blocks } = await cell(id);
+  if (!painter) {
+    painter = new Worker(new URL("./satellite.ts", import.meta.url), { type: "module" });
+    painter.onmessage = ({ data }: MessageEvent<Painted>) => { painting.get(data.id)?.done(data.picture); if (!data.picture) painting.delete(data.id); };
+  }
+  let done!: (b: Blob | null) => void;
+  const picture = new Promise<Blob | null>((ok) => { done = ok; });
+  painting.set(key, { picture, done });
+  for (const k of painting.keys()) { if (painting.size <= KEEP) break; painting.delete(k); }
+  painter.postMessage({ id: key, center: place!.center as [number, number], half: (place!.photos as number[])[2], size, roads: roads!, blocks: blocks! } satisfies Asked);
+  return picture;
+}
+/** One gray dot. The engine wants three photos, and here one covers everything. */
+const DOT = Uint8Array.from(atob("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNoaGj4DwAFhAKAjM1mJgAAAABJRU5ErkJggg=="), (c) => c.charCodeAt(0));
+
 /** The squares around a map that show something it doesn't. */
 export function around(area: Region) {
   const steps = Math.ceil(area.reach / regionOf(cellAt(area.center)).reach / 2) + 1;
@@ -52,6 +74,12 @@ const json = (body: string) => new Response(body, { headers: { "content-type": "
 async function live(id: string, file: string) {
   if (file === "edits-light.json" || file === "edits.json") return json('{"buildings":{},"businesses":[]}');
   if (file === "facts.json") return json("{}");
+  const photo = /^(near|mid|far)(-small)?\.webp$/.exec(file);
+  if (photo) {
+    if (photo[1] !== "far") return new Response(DOT, { headers: { "content-type": "image/png" } });
+    const picture = await ground(id, photo[2] ? 1024 : 2048);
+    return picture ? new Response(picture) : new Response(null, { status: 404 });
+  }
   const made = await cell(id);
   if (file === "place.json") {
     const own = regionOf(cellOf(id)!);
