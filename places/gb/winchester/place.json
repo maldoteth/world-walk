@@ -1,0 +1,131 @@
+{
+  "id": "gb/winchester",
+  "name": "Winchester",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Winchester",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Winchester",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Winchester",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Winchester",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Winchester",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Winchester",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Winchester",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Winchester",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Winchester",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Winchester",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Винчестер",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Winchester",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Winchester",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "ونشستر",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Winchester",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Winchester",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Winchester",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Winchester",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.06128,
+    -1.31317
+  ],
+  "reach": 3500,
+  "population": 37501,
+  "populationSource": "https://www.openstreetmap.org/node/1610961669",
+  "qualifies": "Winchester has about 37,501 people.",
+  "osm": "node/1610961669",
+  "wikidata": "Q172157",
+  "style": "city",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 9106,
+    "drawn": 9106,
+    "recorded": 1,
+    "floors": 106,
+    "guessed": 8999,
+    "sections": 85,
+    "bridges": 62,
+    "trees": 51360,
+    "mappedTrees": 529
+  },
+  "relief": 110,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w41766672","name":"Winchester Cathedral","names":{"zh":"温彻斯特座堂","es":"Catedral de Winchester","fr":"Cathédrale de Winchester","ja":"ウィンチェスター大聖堂","de":"Kathedrale von Winchester","pt":"Catedral de Winchester","it":"Cattedrale di Winchester","ko":"윈체스터 대성당","hi":"विंचेस्टर कैथेड्रल","pl":"Katedra w Winchester","ru":"Уинчестерский собор","he":"קתדרלת וינצ'סטר","fi":"Winchesterin tuomiokirkko","tr":"Winchester Katedrali"}},
+    {"id":"w1282015509","name":"Winchester College Chapel","names":{}},
+    {"id":"w374179295","name":"City Mill","names":{}},
+    {"id":"w374179302","name":"Winchester Guildhall","names":{}},
+    {"id":"w87346348","name":"Winchester Science Centre and Planetarium","names":{"he":"מוזיאון המדע בווינצ'סטר"}}
+  ]
+}
