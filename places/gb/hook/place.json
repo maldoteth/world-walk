@@ -1,0 +1,131 @@
+{
+  "id": "gb/hook",
+  "name": "Hook",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Hook",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Hook",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Hook",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Hook",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Hook",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Hook",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Hook",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Hook",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Hook",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Hook",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Hook",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Hook",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Hook",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Hook",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Hook",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Hook",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Hook",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Hook",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.2795,
+    -0.9617
+  ],
+  "reach": 3500,
+  "population": 9069,
+  "populationSource": "https://www.wikidata.org/wiki/Q616126",
+  "qualifies": "Hook has about 9,069 people.",
+  "osm": "relation/3742995",
+  "wikidata": "Q616126",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 6176,
+    "drawn": 6176,
+    "recorded": 1,
+    "floors": 12,
+    "guessed": 6163,
+    "sections": 8,
+    "bridges": 37,
+    "trees": 51912,
+    "mappedTrees": 149
+  },
+  "relief": 55,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w86379874","name":"Tylney Hall Hotel","names":{}},
+    {"id":"w237135632","name":"Church of the All Saints","names":{"fr":"Église de Tous-les-Saints d'Odiham","hi":"ऑल सेंट्स चर्च","fi":"Kaikkien pyhien kirkko","vi":"Nhà thờ Chư Thánh, Odiham"}},
+    {"id":"w298623895","name":"St John the Evangelist","names":{}},
+    {"id":"w298623286","name":"White Hart Hotel","names":{}},
+    {"id":"w298286216","name":"Hook Station"}
+  ]
+}
