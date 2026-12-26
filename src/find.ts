@@ -1,7 +1,7 @@
 // Finds any place on Earth by its name.
 import { API } from "./rooms.ts";
 
-export type Hit = { name: string; where: string; at: [lat: number, lon: number] };
+export type Hit = { name: string; where: string; at: [lat: number, lon: number]; /** A whole town, so people begin in its main street instead of right at the spot. */ town?: boolean };
 export async function find(words: string, near: [number, number] | null, signal: AbortSignal): Promise<Hit[]> {
   // A pasted latitude and longitude goes right there.
   const spot = /^\s*(-?\d+(?:\.\d+)?)\s*[, ]\s*(-?\d+(?:\.\d+)?)\s*$/.exec(words);

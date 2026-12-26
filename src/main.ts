@@ -2,7 +2,7 @@ import { type CityView, isRide, mountCity, PAINTS, type Region, regions, type Sh
 import { AIR, apart, cleanName, HOVER, type Online, type Person, type Spot } from "../rooms/protocol.ts";
 import { type Hit, searching } from "./find.ts";
 import { cellAt, isLive, metersBetween, regionOf, regionsAround } from "./live/grid.ts";
-import { nameAt, serve } from "./live/serve.ts";
+import { beginIn, nameAt, serve } from "./live/serve.ts";
 import type { Known } from "./live/styles.ts";
 import { coatNumber, people, wayNumber } from "./people.ts";
 import { online, rooms } from "./rooms.ts";
@@ -16,7 +16,7 @@ const world = $("world"), steer = $("steer"), hud = $("hud");
 
 /** Somewhere to begin for people who don't know where to go. */
 const IDEAS: Hit[] = [
-  { name: "London", where: "", at: [51.5005, -0.1243] }, { name: "Winchester", where: "", at: [51.0605, -1.3131] }, { name: "Brighton", where: "", at: [50.8225, -0.1372] }, { name: "Guildford", where: "", at: [51.2362, -0.5735] }, { name: "Portsmouth", where: "", at: [50.7955, -1.1075] }, { name: "New York", where: "", at: [40.758, -73.9855] }, { name: "Paris", where: "", at: [48.8606, 2.2945] }, { name: "Tokyo", where: "", at: [35.6595, 139.7005] },
+  { name: "London", where: "", at: [51.5005, -0.1243] }, { name: "Winchester", where: "", at: [51.0605, -1.3131], town: true }, { name: "Brighton", where: "", at: [50.8225, -0.1372], town: true }, { name: "Guildford", where: "", at: [51.2362, -0.5735], town: true }, { name: "Portsmouth", where: "", at: [50.7955, -1.1075], town: true }, { name: "New York", where: "", at: [40.758, -73.9855] }, { name: "Paris", where: "", at: [48.8606, 2.2945] }, { name: "Tokyo", where: "", at: [35.6595, 139.7005] },
 ];
 const WAY_NAMES: Record<Way, string> = { walk: "On foot", coupe: "Car", carpet: "Magic carpet", duck: "Giant duck", tub: "Bathtub", saucer: "Flying saucer", jetpack: "Jetpack", balloons: "Balloons", bird: "Bird", broom: "Broom", cloud: "Cloud" };
 const TIMES: Time[] = ["afternoon", "sunset", "night", "sunrise", "noon"];
@@ -35,7 +35,7 @@ const regionAt = (at: [number, number]): Region => {
 const areasAt = (at: [number, number], with_: Region[]) => { const list = [...cities, ...regionsAround(at, 16)]; for (const r of with_) if (!list.some((a) => a.id === r.id)) list.push(r); return list; };
 
 // What is on the screen.
-let region: Region, shown: { node: HTMLElement; view: CityView; remove: () => void } | null = null, walker: Walker | null = null, roam: ReturnType<typeof regions> | null = null, middle: [number, number] = [0, 0], walking = false, moving = false;
+let region: Region, shown: { node: HTMLElement; view: CityView; remove: () => void } | null = null, walker: Walker | null = null, roam: ReturnType<typeof regions> | null = null, middle: [number, number] = [0, 0], walking = false, moving = false, /** The map shows its own opening view. */ home = false;
 let name = cleanName(saved.get("name") ?? ""), look = LOOKS.includes(saved.get("look") ?? "") ? saved.get("look")! : LOOKS[Math.floor(Math.random() * LOOKS.length)], way: Way = "walk", coat: PaintName = "red", time = 0, me = "";
 let target: Hit | null = null;
 const muted = new Set<string>();
@@ -48,6 +48,7 @@ const line = rooms({
 
 /** Puts a map on the screen, seen from above. */
 function open(r: Region, at?: [number, number]) {
+  home = !at;
   return new Promise<void>((done, fail) => {
     const node = document.createElement("div");
     world.prepend(node);
@@ -88,11 +89,15 @@ async function travel(to: Hit) {
   moving = true;
   toast(`Going to ${to.name}`, true);
   try {
-    const angle = Math.random() * 2 * Math.PI, step = (1.2 + Math.random() * 1.8) / 111_320, spot: [number, number] = [to.at[0] + Math.sin(angle) * step, to.at[1] + (Math.cos(angle) * step) / Math.cos((to.at[0] * Math.PI) / 180)];
+    const { at, facing } = to.town ? await beginIn(to.at, regionAt(to.at), BASE) : { at: to.at, facing: undefined };
+    const angle = Math.random() * 2 * Math.PI, step = (1.2 + Math.random() * 1.8) / 111_320, spot: [number, number] = [at[0] + Math.sin(angle) * step, at[1] + (Math.cos(angle) * step) / Math.cos((at[0] * Math.PI) / 180)];
     if (metersBetween(middle, spot) > 40_000) wander(spot);
     let ok = await roam!.go(spot);
     // The map can take a second try on a slow connection.
     if (!ok) { await new Promise((r) => setTimeout(r, 1500)); ok = await roam!.go(spot); }
+    // They look down the street one way or the other. Turned around, they are put there once more.
+    const yaw = (-(facing ?? 0) * Math.PI) / 180;
+    if (ok && facing !== undefined && Math.cos(walker!.facing() - yaw) < 0) { walker!.look((walker!.facing() - yaw) / 0.005, 0); await shown!.view.visit(spot); }
     toast(ok ? null : `${to.name} didn't open. Check your connection and try again.`);
     if (ok) { link(); void where(); }
   } catch { toast(`${to.name} didn't open. Try again in a moment.`); } finally { moving = false; steer.focus({ preventScroll: true }); }
@@ -235,9 +240,11 @@ async function begin() {
   name = cleanName(field.value);
   saved.set("name", name); saved.set("look", look);
   try {
-    const at = target?.at, there = at ? regionAt(at) : region;
-    if (there.id !== region.id) { go.textContent = `Building ${target!.name}`; await open(there, at); }
-    const w = await shown!.view.explore(FOLDER, look, at);
+    const there = target ? regionAt(target.at) : region, begins = target?.town ? await beginIn(target.at, there, BASE) : null, aim = begins?.at ?? target?.at;
+    if (there.id !== region.id) { go.textContent = `Building ${target!.name}`; await open(there, begins?.own ? undefined : aim); }
+    // Seen from its own opening view, a map puts people at its own starting spot by itself.
+    const at = begins?.own && home ? undefined : aim;
+    const w = await shown!.view.explore(FOLDER, look, at, begins?.facing);
     if (!w) throw new Error("Nobody could enter.");
     walker = w; walking = true;
     $("start").hidden = true; hud.hidden = steer.hidden = false;
@@ -270,13 +277,20 @@ async function main() {
   serve(BASE, cities, known);
   // The address says where to start: /gb/london, or /@51.5,-0.12 for a spot.
   const spot = /^\/@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/.exec(location.pathname), at = spot && ([Number(spot[1]), Number(spot[2])] as [number, number]), id = location.pathname.replace(/^\/|\/$/g, "");
-  const named = document.querySelector<HTMLMetaElement>('meta[name="walk-at"]')?.content.split(",").map(Number) as [number, number] | undefined;
+  const own = cities.find((c) => c.id === id), named = document.querySelector<HTMLMetaElement>('meta[name="walk-at"]')?.content.split(",").map(Number) as [number, number] | undefined;
   if (at && Math.abs(at[0]) < 84 && Math.abs(at[1]) <= 180) target = { name: "that spot", where: "", at };
-  else if (named) target = { name: document.querySelector<HTMLMetaElement>('meta[name="walk-name"]')!.content, where: "", at: named };
-  if (named) $<HTMLInputElement>("where").value = target!.name;
-  const first = target ? regionAt(target.at) : (cities.find((c) => c.id === id) ?? cities.find((c) => c.id === "gb/london") ?? regionOf(cellAt([51.5, -0.12])));
+  else if (named) {
+    const town = document.querySelector<HTMLMetaElement>('meta[name="walk-name"]')!.content;
+    $<HTMLInputElement>("where").value = town;
+    // A city's own page opens at the city's own view.
+    if (!own) target = { name: town, where: "", at: named, town: true };
+  }
+  const first = target ? regionAt(target.at) : (own ?? cities.find((c) => c.id === "gb/london") ?? regionOf(cellAt([51.5, -0.12])));
   const go = $<HTMLButtonElement>("go");
-  try { await open(first, target?.at); } catch (e) { console.error(e); target = null; await open(cities.find((c) => c.id === "gb/london")!); toast("That place didn't open, so here is London."); }
+  try {
+    const begins = target?.town ? await beginIn(target.at, first, BASE) : null;
+    await open(first, begins?.own ? undefined : begins?.at ?? target?.at);
+  } catch (e) { console.error(e); target = null; await open(cities.find((c) => c.id === "gb/london")!); toast("That place didn't open, so here is London."); }
   go.disabled = false; go.textContent = "Start walking";
 }
 main().catch((e) => { console.error(e); $("go").textContent = "This didn't load"; toast(/3D/.test(String(e)) ? "This browser can't show 3D. Try turning on hardware acceleration." : "Something didn't load. Refresh to try again.", true); });

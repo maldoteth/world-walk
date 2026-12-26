@@ -1,6 +1,7 @@
 // Answers the engine's requests for a live square as if it were a folder on the site, and tells every city what lies around it.
 import type { Region } from "opencities/engine";
-import { cellAt, cellOf, holds, isLive, regionOf, regionsAround, touch } from "./grid.ts";
+import { cellAt, cellOf, holds, isLive, metersBetween, regionOf, regionsAround, touch } from "./grid.ts";
+import { type Begin, mainStreet } from "./start.ts";
 import { type Known, styleFor } from "./styles.ts";
 import type { Named } from "./tiles.ts";
 import { STYLES } from "opencities/engine";
@@ -109,6 +110,19 @@ export function serve(base: string, all: Region[], looks: Known[]) {
     const place = await r.json();
     return json(JSON.stringify({ ...place, beside: [...(place.beside ?? []), ...around(mine).map(small)] }));
   };
+}
+
+/** Where to begin in a town: at the spot picked for it by hand, or else in its busiest street. `own` says it is the spot its map starts at by itself. */
+export async function beginIn(town: [number, number], area: Region, base: string): Promise<Begin & { own?: boolean }> {
+  try {
+    if (!isLive(area.id)) {
+      const { walk } = (await fetch(`${base}/${area.id}/place.json`).then((r) => r.json())) as { walk?: Begin };
+      // A large map holds more than one town.
+      return walk && metersBetween(walk.at, town) < 3000 ? { ...walk, own: true } : { at: town };
+    }
+    const { roads, blocks, trees, files } = await cell(area.id);
+    return mainStreet(town, { center: area.center, roads: roads!, blocks: blocks!, trees: new Int16Array(trees!), shops: JSON.parse(files!["street.json"]).shops }) ?? { at: town };
+  } catch { return { at: town }; }
 }
 
 /** The town or village someone is in or near. */

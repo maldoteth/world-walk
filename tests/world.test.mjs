@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { cellAt, centerOf, idOf, metersBetween, regionOf, regionsAround, touch } from "../src/live/grid.ts";
+import { mainStreet } from "../src/live/start.ts";
 
 test("every spot is inside its own square, and next to its neighbors", () => {
   for (const at of [[51.06, -1.31], [-33.86, 151.2], [40.76, -73.98], [0.01, -0.01], [64.1, -21.9], [-16.8, 179.99]]) {
@@ -26,4 +27,14 @@ test("Hampshire, Surrey and Sussex towns are where they should be", () => {
     assert.ok(!seen.has(name), name); seen.add(name);
   }
   assert.ok(centerOf(cellAt([51, -1]))[0]);
+});
+test("a town begins in its shopping street, looking along it", () => {
+  // Two streets from west to east, in half meters: one with nothing on it, and one with shops 200 m further north.
+  const center = [51, -1], up = (m) => 51 + m / 111_320, right = (m) => -1 + m / (111_320 * Math.cos((51 * Math.PI) / 180)), house = (x, y) => [x - 12, y - 12, x + 12, y - 12, x + 12, y + 12, x - 12, y + 12];
+  const roads = [[7, -300, 0, 300, 0], [7, -300, 400, 300, 400]], blocks = [], shops = [];
+  for (let x = -280; x <= 280; x += 26) { blocks.push(house(x, 432), house(x, 368)); shops.push({ at: [up(211), right(x / 2)] }); }
+  const { at, facing } = mainStreet(center, { center, roads, blocks, trees: new Int16Array(0), shops });
+  assert.ok(Math.abs(at[0] - up(200)) < 1e-5, String(at));
+  assert.ok(facing === 90 || facing === 270, String(facing));
+  assert.equal(mainStreet(center, { center, roads, blocks, trees: new Int16Array(0), shops: [] }), null);
 });

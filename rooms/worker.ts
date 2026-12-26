@@ -24,7 +24,7 @@ export default {
     if (pathname === "/find") {
       const words = (searchParams.get("q") ?? "").trim().slice(0, 100).toLowerCase(), cf = request.cf as { latitude?: string; longitude?: string } | undefined, near = [searchParams.get("lat") ?? cf?.latitude, searchParams.get("lon") ?? cf?.longitude].map((n) => Math.round(Number(n) || 0));
       if (words.length < 2) return Response.json([], { headers: cors });
-      const key = new Request(`https://find/${encodeURIComponent(words)}/${near.join("/")}`), kept = await caches.default.match(key);
+      const key = new Request(`https://find/4/${encodeURIComponent(words)}/${near.join("/")}`), kept = await caches.default.match(key);
       const { hits, days } = kept ? { hits: await kept.json(), days: 0 } : await look(words, near);
       if (!hits) return new Response("Search isn't answering.", { status: 502, headers: cors });
       if (!kept) await caches.default.put(key, Response.json(hits, { headers: { "cache-control": `public, max-age=${days * 86400}` } }));
@@ -52,7 +52,7 @@ export default {
   async scheduled(_: unknown, env: Env) { if (env.REBUILD) await env.LOBBY.get(env.LOBBY.idFromName("lobby")).fetch("https://lobby/look", { method: "POST" }); },
 };
 
-type Hit = { name: string; where: string; at: [lat: number, lon: number] };
+type Hit = { name: string; where: string; at: [lat: number, lon: number]; town?: boolean };
 const list = (...parts: (string | undefined)[]) => [...new Set(parts.filter(Boolean))].slice(0, 3).join(", ");
 /** Finds a place by its name: every street and landmark on the map, or towns and known landmarks when that service is down. */
 async function look(words: string, [lat, lon]: number[]): Promise<{ hits: Hit[] | null; days: number }> {
@@ -61,10 +61,15 @@ async function look(words: string, [lat, lon]: number[]): Promise<{ hits: Hit[] 
     .catch((e) => { console.warn(new URL(url).hostname, String(e)); return null; });
   const photon = await ask("https://photon.komoot.io/api/", { q: words, limit: "8", lang: "en", ...((lat || lon) && { lat: String(lat), lon: String(lon), location_bias_scale: "0.1" }) });
   const seen = new Set<string>(), once = (list: Hit[]) => list.filter((h) => h.name && Math.abs(h.at[0]) <= 84 && !seen.has(h.name + h.where) && seen.add(h.name + h.where));
-  if (photon) return { days: 7, hits: once((photon.features as any[]).map(({ geometry: { coordinates: [x, y] }, properties: p }) => {
-    const name: string = p.name ?? [p.housenumber, p.street].filter(Boolean).join(" ");
-    return { name, where: list(...[p.name ? p.street : undefined, p.district, p.city, p.county, p.state, p.country].filter((v) => v !== name)), at: [y, x] };
-  })) };
+  if (photon) {
+    const hits: Hit[] = once((photon.features as any[]).map(({ geometry: { coordinates: [x, y] }, properties: p }) => {
+      const name: string = p.name ?? [p.housenumber, p.street].filter(Boolean).join(" ");
+      return { name, where: list(...[p.name ? p.street : undefined, p.district, p.city, p.county, p.state, p.country].filter((v) => v !== name)), at: [y, x], ...(/^(place|boundary)$/.test(p.osm_key) && /^(city|district|locality)$/.test(p.type) && { town: true }) };
+    }));
+    // The town itself comes before its station and bus stops.
+    const town = hits.find((h) => h.town && h.name.toLowerCase().includes(words) && apart(h.at, hits[0].at) < 20_000);
+    return { days: 7, hits: town ? [town, ...hits.filter((h) => h !== town)] : hits };
+  }
   const [towns, known] = await Promise.all([
     ask("https://geocoding-api.open-meteo.com/v1/search", { name: words, count: "20", language: "en" }),
     ask("https://en.wikipedia.org/w/api.php", { action: "query", format: "json", generator: "search", gsrsearch: words, gsrlimit: "10", prop: "coordinates|description", colimit: "10" }),
@@ -72,8 +77,8 @@ async function look(words: string, [lat, lon]: number[]): Promise<{ hits: Hit[] 
   if (!towns && !known) return { hits: null, days: 0 };
   // Big places first, and nearer ones ahead of those far away.
   const weight = (p: any) => Math.log10((p.population ?? 0) + 10) - ((lat || lon) ? Math.min(3, apart([lat, lon], [p.latitude, p.longitude]) / 1e6) : 0);
-  const big: Hit[] = ((towns?.results ?? []) as any[]).filter((p) => /^PPL/.test(p.feature_code) && p.name.toLowerCase().startsWith(words)).sort((a, b) => weight(b) - weight(a)).map((p) => ({ name: p.name, where: list(p.admin2, p.admin1, p.country), at: [p.latitude, p.longitude] }));
-  const sights: Hit[] = (Object.values(known?.query?.pages ?? {}) as any[]).filter((p) => p.coordinates).sort((a, b) => a.index - b.index).map((p) => ({ name: p.title, where: p.description ?? "", at: [p.coordinates[0].lat, p.coordinates[0].lon] }));
+  const big: Hit[] = ((towns?.results ?? []) as any[]).filter((p) => /^PPL/.test(p.feature_code) && p.name.toLowerCase().startsWith(words)).sort((a, b) => weight(b) - weight(a)).map((p) => ({ name: p.name, where: list(p.admin2, p.admin1, p.country), at: [p.latitude, p.longitude], town: true }));
+  const sights: Hit[] = (Object.values(known?.query?.pages ?? {}) as any[]).filter((p) => p.coordinates).sort((a, b) => a.index - b.index).map((p) => ({ name: p.title, where: p.description ?? "", at: [p.coordinates[0].lat, p.coordinates[0].lon], ...(/^(\w+ )?(city|town|village|suburb)\b/i.test(p.description ?? "") && { town: true }) }));
   return { days: 0.1, hits: once([...big.slice(0, 4), ...sights]).slice(0, 8) };
 }
 
