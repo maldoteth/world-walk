@@ -1,0 +1,129 @@
+{
+  "id": "gb/leatherhead",
+  "name": "Leatherhead",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Leatherhead",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Leatherhead",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Leatherhead",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Leatherhead",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Leatherhead",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Leatherhead",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Leatherhead",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Leatherhead",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Leatherhead",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Leatherhead",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Leatherhead",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Leatherhead",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Leatherhead",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Leatherhead",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Leatherhead",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Leatherhead",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Leatherhead",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Leatherhead",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.2955,
+    -0.32929
+  ],
+  "reach": 3000,
+  "population": 11316,
+  "populationSource": "https://www.wikidata.org/wiki/Q1810766",
+  "qualifies": "Leatherhead has about 11,316 people.",
+  "osm": "relation/9274284",
+  "wikidata": "Q1810766",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 6118,
+    "drawn": 6118,
+    "recorded": 1,
+    "floors": 110,
+    "guessed": 6007,
+    "sections": 28,
+    "bridges": 49,
+    "trees": 51566,
+    "mappedTrees": 298
+  },
+  "relief": 126,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"r1580141","name":"The Swan Centre"},
+    {"id":"w117465312","name":"The Mansion","names":{}},
+    {"id":"w932195087","name":"The Running Horse","names":{}}
+  ]
+}
