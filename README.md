@@ -30,4 +30,4 @@ The rooms people meet in are a Cloudflare Worker in `rooms/`. Run it with `npx w
 - Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL. Tiles by [OpenFreeMap](https://openfreemap.org) © [OpenMapTiles](https://openmaptiles.org).
 - Heights from [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) by Mapzen, with their [sources](https://github.com/tilezen/joerd/blob/master/docs/attribution.md).
 - Characters and movement from [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox), MIT.
-- Search by [Photon](https://photon.komoot.io), with [Open-Meteo](https://open-meteo.com) as backup.
+- Search by [Photon](https://photon.komoot.io), with [Open-Meteo](https://open-meteo.com) and [Wikipedia](https://www.wikipedia.org) as backup.

@@ -22,12 +22,12 @@ export default {
       return new Response(r.body, { headers: { ...cors, "content-type": "application/json", "cache-control": "public, max-age=3" } });
     }
     if (pathname === "/find") {
-      const words = (searchParams.get("q") ?? "").trim().slice(0, 100).toLowerCase(), near = [searchParams.get("lat"), searchParams.get("lon")].map((n) => Math.round(Number(n) || 0));
+      const words = (searchParams.get("q") ?? "").trim().slice(0, 100).toLowerCase(), cf = request.cf as { latitude?: string; longitude?: string } | undefined, near = [searchParams.get("lat") ?? cf?.latitude, searchParams.get("lon") ?? cf?.longitude].map((n) => Math.round(Number(n) || 0));
       if (words.length < 2) return Response.json([], { headers: cors });
       const key = new Request(`https://find/${encodeURIComponent(words)}/${near.join("/")}`), kept = await caches.default.match(key);
-      const hits = kept ? await kept.json() : await look(words, near);
+      const { hits, days } = kept ? { hits: await kept.json(), days: 0 } : await look(words, near);
       if (!hits) return new Response("Search isn't answering.", { status: 502, headers: cors });
-      if (!kept) await caches.default.put(key, Response.json(hits, { headers: { "cache-control": "public, max-age=604800" } }));
+      if (!kept) await caches.default.put(key, Response.json(hits, { headers: { "cache-control": `public, max-age=${days * 86400}` } }));
       return Response.json(hits, { headers: cors });
     }
     if (pathname === "/join") {
@@ -44,21 +44,27 @@ export default {
 
 type Hit = { name: string; where: string; at: [lat: number, lon: number] };
 const list = (...parts: (string | undefined)[]) => [...new Set(parts.filter(Boolean))].slice(0, 3).join(", ");
-/** Finds a place by its name: streets and landmarks first, and towns alone when that service is down. */
-async function look(words: string, [lat, lon]: number[]): Promise<Hit[] | null> {
-  const ask = (url: string) => fetch(url, { headers: { "user-agent": "world-walk" }, signal: AbortSignal.timeout(6000) }).then((r) => (r.ok ? (r.json() as Promise<any>) : null)).catch(() => null);
-  const photon = await ask(`https://photon.komoot.io/api/?${new URLSearchParams({ q: words, limit: "8", lang: "en", ...((lat || lon) && { lat: String(lat), lon: String(lon), location_bias_scale: "0.1" }) } as Record<string, string>)}`);
-  if (photon) {
-    const seen = new Set<string>();
-    return (photon.features as any[]).flatMap(({ geometry: { coordinates: [x, y] }, properties: p }): Hit[] => {
-      const name: string = p.name ?? [p.housenumber, p.street].filter(Boolean).join(" "), where = list(...[p.name ? p.street : undefined, p.district, p.city, p.county, p.state, p.country].filter((v) => v !== name));
-      if (!name || Math.abs(y) > 84 || seen.has(name + where)) return [];
-      seen.add(name + where);
-      return [{ name, where, at: [y, x] }];
-    });
-  }
-  const towns = await ask(`https://geocoding-api.open-meteo.com/v1/search?${new URLSearchParams({ name: words, count: "8", language: "en" })}`);
-  return towns && ((towns.results ?? []) as any[]).map((p) => ({ name: p.name, where: list(p.admin2, p.admin1, p.country), at: [p.latitude, p.longitude] as [number, number] }));
+/** Finds a place by its name: every street and landmark on the map, or towns and known landmarks when that service is down. */
+async function look(words: string, [lat, lon]: number[]): Promise<{ hits: Hit[] | null; days: number }> {
+  const ask = (url: string, q: Record<string, string>) => fetch(`${url}?${new URLSearchParams(q)}`, { headers: { "user-agent": "world-walk" }, signal: AbortSignal.timeout(5000) })
+    .then((r) => { if (!r.ok) throw new Error(`${r.status}`); return r.json() as Promise<any>; })
+    .catch((e) => { console.warn(new URL(url).hostname, String(e)); return null; });
+  const photon = await ask("https://photon.komoot.io/api/", { q: words, limit: "8", lang: "en", ...((lat || lon) && { lat: String(lat), lon: String(lon), location_bias_scale: "0.1" }) });
+  const seen = new Set<string>(), once = (list: Hit[]) => list.filter((h) => h.name && Math.abs(h.at[0]) <= 84 && !seen.has(h.name + h.where) && seen.add(h.name + h.where));
+  if (photon) return { days: 7, hits: once((photon.features as any[]).map(({ geometry: { coordinates: [x, y] }, properties: p }) => {
+    const name: string = p.name ?? [p.housenumber, p.street].filter(Boolean).join(" ");
+    return { name, where: list(...[p.name ? p.street : undefined, p.district, p.city, p.county, p.state, p.country].filter((v) => v !== name)), at: [y, x] };
+  })) };
+  const [towns, known] = await Promise.all([
+    ask("https://geocoding-api.open-meteo.com/v1/search", { name: words, count: "20", language: "en" }),
+    ask("https://en.wikipedia.org/w/api.php", { action: "query", format: "json", generator: "search", gsrsearch: words, gsrlimit: "10", prop: "coordinates|description", colimit: "10" }),
+  ]);
+  if (!towns && !known) return { hits: null, days: 0 };
+  // Big places first, and nearer ones ahead of those far away.
+  const weight = (p: any) => Math.log10((p.population ?? 0) + 10) - ((lat || lon) ? Math.min(3, apart([lat, lon], [p.latitude, p.longitude]) / 1e6) : 0);
+  const big: Hit[] = ((towns?.results ?? []) as any[]).filter((p) => /^PPL/.test(p.feature_code) && p.name.toLowerCase().startsWith(words)).sort((a, b) => weight(b) - weight(a)).map((p) => ({ name: p.name, where: list(p.admin2, p.admin1, p.country), at: [p.latitude, p.longitude] }));
+  const sights: Hit[] = (Object.values(known?.query?.pages ?? {}) as any[]).filter((p) => p.coordinates).sort((a, b) => a.index - b.index).map((p) => ({ name: p.title, where: p.description ?? "", at: [p.coordinates[0].lat, p.coordinates[0].lon] }));
+  return { days: 0.1, hits: once([...big.slice(0, 4), ...sights]).slice(0, 8) };
 }
 
 type Seat = Person & { /** Messages left before they have to wait, and when they last spoke. */ words: number; spoke: number; at: number; /** Moves in this second. */ moves: number; second: number };
