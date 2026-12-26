@@ -14,7 +14,7 @@ const id = `gb/${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`, own = join(he
 // Work done by hand, such as landmarks and the opening view, is kept when a town is built again.
 if (existsSync(own) && !existsSync(folder)) cpSync(own, folder, { recursive: true });
 const run = (...args) => execFileSync("node", ["packages/opencities/bin/opencities.mjs", ...args], { cwd: up, stdio: "inherit" });
-run("new", `${name}, ${town.county}, United Kingdom`, "--name", name, "--at", town.at.join(", "), "--reach", String(plan.reach), "--extract", resolve(extract));
+run("new", `${plan.ask ?? `${name}, ${town.county}`}, United Kingdom`, "--name", name, "--at", town.at.join(", "), "--reach", String(plan.reach), "--extract", resolve(extract));
 
 const file = join(folder, "place.json"), place = json(file), facts = json(join(folder, "facts.json"));
 if (!place.landmarks) {
@@ -30,6 +30,8 @@ if (!place.landmarks) {
   place.landmarks = found.slice(0, 5);
 }
 place.maintainers = ["maldoteth"];
+// Brick, stone and slate, as in London.
+if (place.style === "city") place.style = "london";
 writeFileSync(file, `${JSON.stringify(place, null, 2)}\n`);
 run("languages", `places/${id}`);
 cpSync(folder, own, { recursive: true });
