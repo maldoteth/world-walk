@@ -1,0 +1,131 @@
+{
+  "id": "gb/alton",
+  "name": "Alton",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Alton",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Alton",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Alton",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Alton",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Alton",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Alton",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Alton",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Alton",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Alton",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Alton",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Alton",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Alton",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Alton",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Alton",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Alton",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Alton",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Alton",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Alton",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.14891,
+    -0.97577
+  ],
+  "reach": 3000,
+  "population": 19425,
+  "populationSource": "https://www.openstreetmap.org/relation/3344949",
+  "qualifies": "Alton has about 19,425 people.",
+  "osm": "relation/3344949",
+  "wikidata": "Q443840",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 4084,
+    "drawn": 4084,
+    "recorded": 1,
+    "floors": 671,
+    "guessed": 3412,
+    "sections": 724,
+    "bridges": 24,
+    "trees": 52918,
+    "mappedTrees": 493
+  },
+  "relief": 96,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w497515701","name":"St Lawrence Church","names":{"hi":"चर्च ऑफ़ सेंट लॉरेंस, ऑल्टन"}},
+    {"id":"w314318637","name":"Curtis Museum","names":{"es":"Museo Curtis"}},
+    {"id":"w380267319","name":"The Allen Gallery","names":{}},
+    {"id":"w314318635","name":"Alton Assembly Rooms","names":{}},
+    {"id":"w360735097","name":"All Saints Church","names":{"hi":"ऑल सेंट्स चर्च, ऑल्टन"}}
+  ]
+}
