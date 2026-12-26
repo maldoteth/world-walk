@@ -92,6 +92,7 @@ MODELS = {
     },
     "worthing": {
         "worthing_dome": ("Dome Cinema", "w92033493", (50.810223, -0.368179), (-7, -17.5, 10.4, 25.8, 8.2)),
+        "worthing_pavilion": ("Pavilion Theatre", "w92033484", (50.809242, -0.369612), (-46.5, -33, 30, 23, 12)),
         "worthing_pier": ("Worthing Pier", "w92033496", (50.807957, -0.369259), (-13.5, -131, 35, 112, 12)),
     },
     "epsom": {

@@ -143,6 +143,12 @@
       "license": "MIT",
       "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/worthing_dome.py",
       "used": "Shape of Dome Cinema"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/worthing_pavilion.py",
+      "used": "Shape of Pavilion Theatre"
     }
   ],
   "landmarks": [
@@ -172,12 +178,12 @@
   ],
   "view": {
     "at": [
-      50.80923,
-      -0.36977
+      50.8084,
+      -0.36935
     ],
-    "facing": 340,
-    "distance": 650,
-    "rise": 0.3
+    "facing": 338,
+    "distance": 330,
+    "rise": 0.32
   },
   "walk": {
     "at": [
