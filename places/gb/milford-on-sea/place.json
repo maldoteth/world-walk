@@ -137,6 +137,12 @@
       "used": "Photos of the ground and roof colors"
     },
     {
+      "name": "Copernicus Sentinel-2",
+      "license": "Copernicus Sentinel data terms",
+      "url": "https://dataspace.copernicus.eu",
+      "used": "Colors of the ground beyond the aerial photos. Contains modified Copernicus Sentinel data 2022 and 2023"
+    },
+    {
       "name": "maldoteth",
       "license": "MIT",
       "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/milford_hurst_castle.py",

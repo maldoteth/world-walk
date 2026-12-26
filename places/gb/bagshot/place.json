@@ -135,6 +135,12 @@
       "license": "ODbL-1.0",
       "url": "https://wiki.openstreetmap.org/wiki/Surrey_Air_Survey",
       "used": "Photos of the ground and roof colors"
+    },
+    {
+      "name": "Copernicus Sentinel-2",
+      "license": "Copernicus Sentinel data terms",
+      "url": "https://dataspace.copernicus.eu",
+      "used": "Colors of the ground beyond the aerial photos. Contains modified Copernicus Sentinel data 2022 and 2023"
     }
   ],
   "landmarks": [
