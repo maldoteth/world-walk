@@ -1,0 +1,133 @@
+{
+  "id": "gb/mayfield",
+  "name": "Mayfield",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Mayfield",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Mayfield",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Mayfield",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Mayfield",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Mayfield",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Mayfield",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Mayfield",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Mayfield",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Mayfield",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Mayfield",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Mayfield",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Mayfield",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Mayfield",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Mayfield",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Mayfield",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Mayfield",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Mayfield",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Mayfield",
+      "region": "England"
+    },
+    "th": {
+      "name": "Mayfield",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.01935,
+    0.26198
+  ],
+  "reach": 3000,
+  "population": null,
+  "populationSource": null,
+  "qualifies": "Approved in World Walk's own list of small towns. OpenCities has not been asked yet",
+  "osm": "node/29284309",
+  "wikidata": null,
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 1477,
+    "drawn": 1477,
+    "recorded": 1,
+    "floors": 0,
+    "guessed": 1476,
+    "sections": 6,
+    "bridges": 0,
+    "trees": 44249,
+    "mappedTrees": 54
+  },
+  "relief": 107,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w98747702","name":"St Dunstan's Church","names":{"hi":"सेंट डनस्टन, मेफ़ील्ड चर्च","id":"Gereja St. Dunstan, Mayfield"}},
+    {"id":"w188982090","name":"The Middle House","names":{}},
+    {"id":"w166626148","name":"Mayfield Grange"}
+  ]
+}
