@@ -1,0 +1,134 @@
+{
+  "id": "gb/wadhurst",
+  "name": "Wadhurst",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Wadhurst",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Wadhurst",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Wadhurst",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Wadhurst",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Wadhurst",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Wadhurst",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Wadhurst",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Wadhurst",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Wadhurst",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Wadhurst",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Wadhurst",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Wadhurst",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Wadhurst",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Wadhurst",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Wadhurst",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Wadhurst",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Wadhurst",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Wadhurst",
+      "region": "England"
+    },
+    "th": {
+      "name": "Wadhurst",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.0605,
+    0.3384
+  ],
+  "reach": 3000,
+  "population": 4915,
+  "populationSource": "https://www.wikidata.org/wiki/Q2560226",
+  "qualifies": "Wadhurst is a college town.",
+  "osm": "relation/2832718",
+  "wikidata": "Q2560226",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 594,
+    "drawn": 594,
+    "recorded": 1,
+    "floors": 14,
+    "guessed": 579,
+    "sections": 11,
+    "bridges": 0,
+    "trees": 44239,
+    "mappedTrees": 0
+  },
+  "relief": 103,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w699234863","name":"Wadhurst Castle"},
+    {"id":"w1015672276","name":"The Greyhound","names":{}},
+    {"id":"w970757601","name":"White Hart"},
+    {"id":"w165937135","name":"Wadhurst CofE Primary School and Nursery","names":{}}
+  ]
+}
