@@ -1,0 +1,133 @@
+{
+  "id": "gb/bosham",
+  "name": "Bosham",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Bosham",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Bosham",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Bosham",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Bosham",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Bosham",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Bosham",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Bosham",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Bosham",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Bosham",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Bosham",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Bosham",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Bosham",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Bosham",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Bosham",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Bosham",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Bosham",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Bosham",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Bosham",
+      "region": "England"
+    },
+    "th": {
+      "name": "Bosham",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.83,
+    -0.858
+  ],
+  "reach": 3000,
+  "population": 2969,
+  "populationSource": "https://www.wikidata.org/wiki/Q2143046",
+  "qualifies": "Approved in World Walk's own list of small towns. OpenCities has not been asked yet",
+  "osm": "relation/2994237",
+  "wikidata": "Q2143046",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 3989,
+    "drawn": 3989,
+    "recorded": 2,
+    "floors": 5,
+    "guessed": 3982,
+    "sections": 5,
+    "bridges": 17,
+    "trees": 52812,
+    "mappedTrees": 2875
+  },
+  "relief": 31,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w93729160","name":"Holy Trinity","names":{"it":"Chiesa della Santissima Trinità","tr":"Holy Trinity Kilisesi, Bosham"}},
+    {"id":"w1175298897","name":"Bosham Sailing Club, Cobnor Annex"},
+    {"id":"w1175953102","name":"Bosham Reach"}
+  ]
+}
