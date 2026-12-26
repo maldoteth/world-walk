@@ -9,7 +9,7 @@
   "scripts": {
     "cities": "node scripts/cities.mjs",
     "dev": "vite",
-    "build": "node scripts/cities.mjs && vite build && node scripts/pages.mjs",
+    "build": "node scripts/build.mjs",
     "test": "node --test tests/*.test.mjs",
     "check": "tsc --noEmit"
   },

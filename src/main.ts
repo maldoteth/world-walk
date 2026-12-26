@@ -18,7 +18,9 @@ const world = $("world"), steer = $("steer"), hud = $("hud");
 const IDEAS: Hit[] = [
   { name: "London", where: "", at: [51.5005, -0.1243] }, { name: "Winchester", where: "", at: [51.0605, -1.3131], town: true }, { name: "Brighton", where: "", at: [50.8225, -0.1372], town: true }, { name: "Guildford", where: "", at: [51.2362, -0.5735], town: true }, { name: "Portsmouth", where: "", at: [50.7955, -1.1075], town: true }, { name: "New York", where: "", at: [40.758, -73.9855] }, { name: "Paris", where: "", at: [48.8606, 2.2945] }, { name: "Tokyo", where: "", at: [35.6595, 139.7005] },
 ];
-const WAY_NAMES: Record<Way, string> = { walk: "On foot", coupe: "Car", carpet: "Magic carpet", duck: "Giant duck", tub: "Bathtub", saucer: "Flying saucer", jetpack: "Jetpack", balloons: "Balloons", bird: "Bird", broom: "Broom", cloud: "Cloud" };
+const WAY_NAMES: Record<string, string> = { walk: "On foot", coupe: "Car", carpet: "Magic carpet", duck: "Giant duck", tub: "Bathtub", cloud: "Cloud" };
+/** OpenCities adds and drops ways to get around, so one that we haven't named yet goes by its own name. */
+const wayName = (w: Way) => WAY_NAMES[w] ?? w[0].toUpperCase() + w.slice(1);
 const TIMES: Time[] = ["afternoon", "sunset", "night", "sunrise", "noon"];
 
 let toastTimer: ReturnType<typeof setTimeout> | undefined;
@@ -176,8 +178,8 @@ function tray() {
   const coats = document.createElement("div");
   coats.className = "coats";
   coats.append(...(Object.keys(PAINTS) as PaintName[]).map((c) => { const b = button("", () => void use("coupe", c), { className: "coat", title: c, ariaLabel: `${c} car`, ariaPressed: String(c === coat) }); b.style.background = PAINTS[c]; return b; }));
-  $("tray").replaceChildren(...WAYS.map((w) => button(WAY_NAMES[w], () => void use(w), { ariaPressed: String(w === way) })), ...(way === "coupe" ? [coats] : []));
-  $("ways").textContent = WAY_NAMES[way];
+  $("tray").replaceChildren(...WAYS.map((w) => button(wayName(w), () => void use(w), { ariaPressed: String(w === way) })), ...(way === "coupe" ? [coats] : []));
+  $("ways").textContent = wayName(way);
 }
 async function use(next: Way, paint = coat) {
   const before = [way, coat] as const;

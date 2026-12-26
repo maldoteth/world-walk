@@ -11,8 +11,11 @@ import { verge } from "./verge.mjs";
 
 const here = join(dirname(fileURLToPath(import.meta.url)), ".."), up = join(here, ".upstream"), FROM = "https://github.com/william-wei-zhu/opencities.git";
 const run = (cwd, name, ...args) => execFileSync(name, args, { cwd, stdio: "inherit" }), json = (f) => JSON.parse(readFileSync(f, "utf8"));
-if (existsSync(join(up, ".git"))) { run(up, "git", "fetch", "--depth", "1", "origin", "main"); run(up, "git", "reset", "--hard", "FETCH_HEAD"); run(up, "git", "clean", "-fdq", "places"); }
-else { rmSync(up, { recursive: true, force: true }); run(here, "git", "clone", "--depth", "1", FROM, ".upstream"); }
+if (!existsSync(join(up, ".git"))) { rmSync(up, { recursive: true, force: true }); run(here, "git", "clone", "--depth", "1", FROM, ".upstream"); }
+// OPENCITIES picks one version of it, for when the newest one doesn't fit yet.
+run(up, "git", "fetch", "--depth", "1", "origin", process.env.OPENCITIES || "main");
+run(up, "git", "reset", "--hard", "FETCH_HEAD");
+run(up, "git", "clean", "-fdq", "places");
 for (const file of Object.keys(HOOKS)) hook(file, readFileSync(join(up, "packages/opencities/src", file), "utf8"));
 
 const own = join(here, "places"), dirs = (p) => (existsSync(p) ? readdirSync(p, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name) : []), added = [];

@@ -2,6 +2,7 @@ import { createReadStream, existsSync, statSync } from "node:fs";
 import { dirname, extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig, type Plugin } from "vite";
+import { emptied, needsNode } from "./scripts/browser.mjs";
 import { HOOKS, hook } from "./scripts/hooks.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url)), upstream = join(here, ".upstream"), engine = join(upstream, "packages/opencities/src"), files = join(upstream, "site/public");
@@ -17,7 +18,10 @@ function opencities(): Plugin {
       if (id === "opencities/engine") return join(engine, "engine/index.ts");
       if (id.startsWith("world-walk/")) return join(here, "src", id.slice(11));
       if (id.startsWith("opencities/")) return join(engine, id.slice(11));
-      if (from?.startsWith(join(engine, "builder")) && /^\.\/(extract|net|ground)\.mjs$/.test(id)) return join(here, "scripts/stub.mjs");
+      if (from?.startsWith(join(engine, "builder")) && needsNode(id)) return `\0empty:${needsNode(id)}`;
+    },
+    load(id) {
+      if (id.startsWith("\0empty:")) return emptied(id.slice(7), join(engine, "builder", `${id.slice(7)}.mjs`));
     },
     transform(code, id) {
       const file = id.split("?")[0];
