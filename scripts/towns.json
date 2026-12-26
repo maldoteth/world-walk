@@ -105,5 +105,17 @@
   {"name":"Hassocks","county":"Sussex","at":[50.92428,-0.14533]},
   {"name":"Forest Row","county":"Sussex","at":[51.09826,0.0334]},
   {"name":"Overton","county":"Hampshire","at":[51.24442,-1.26449]},
-  {"name":"Hartley Wintney","county":"Hampshire","at":[51.30615,-0.89971]}
+  {"name":"Hartley Wintney","county":"Hampshire","at":[51.30615,-0.89971]},
+  {"name":"Milford on Sea","county":"Hampshire","at":[50.72599,-1.58917]},
+  {"name":"East Wittering","county":"Sussex","at":[50.76697,-0.87322]},
+  {"name":"Wadhurst","county":"Sussex","at":[51.0605,0.3384]},
+  {"name":"Lingfield","county":"Surrey","at":[51.17558,-0.01017]},
+  {"name":"Bagshot","county":"Surrey","at":[51.36116,-0.69226]},
+  {"name":"Liss","county":"Hampshire","at":[51.04254,-0.89192]},
+  {"name":"Beaulieu","county":"Hampshire","at":[50.81841,-1.45192]},
+  {"name":"Southwater","county":"Sussex","at":[51.02421,-0.35232]},
+  {"name":"Mayfield","county":"Sussex","at":[51.01935,0.26198]},
+  {"name":"Robertsbridge","county":"Sussex","at":[50.98564,0.47445]},
+  {"name":"Hamble-le-Rice","county":"Hampshire","at":[50.85916,-1.31447]},
+  {"name":"Chiddingfold","county":"Surrey","at":[51.11054,-0.6282]}
 ]

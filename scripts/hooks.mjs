@@ -9,6 +9,8 @@ export const rankOf = (id: string, deep: number, now = false) => (deep < 0 ? dee
 export const HOOKS = {
   // Other people are drawn into the same scene, so the app needs to reach it.
   "engine/view.ts": [["photos: place.photos, spots: taken,", "photos: place.photos, spots: taken, ...{ fresh: (place as { fresh?: number }).fresh },"],
+    // Traffic lights only where the map has them, see scripts/furnish.mjs.
+    ["const [{ explorer }] = await Promise.all(", "Object.assign(city, { lit: (place as { lit?: number[] }).lit });\n        const [{ explorer }] = await Promise.all("],
     ["place, facts, edits, sights: parkSights,", "place, facts, edits, sights: parkSights,\n    stage: { scene: city.scene, camera, renderer, light: city.light, low: zeroOf(data.hills, place), ground: groundAt, skin: city.skin },"],
     // Shaders are made in the background, and slower computers draw fewer dots.
     ['import type { SmallMap } from "./explore/map.ts";', 'import type { SmallMap } from "./explore/map.ts";\nimport { onSharper, ratioNow, smooth } from "world-walk/smooth.ts";'],
@@ -20,7 +22,13 @@ export const HOOKS = {
     // The walls of a whole city are measured a few at a time before someone steps in, instead of all in one go.
     ["(every ??= here.flatMap((rows) => solidIn(rows, true)));", "(every ??= here.flatMap(walled));\n  const measured = new WeakMap<Rows, Solid[]>(), walled = (rows: Rows) => { let w = measured.get(rows); if (!w) measured.set(rows, (w = solidIn(rows, true))); return w; };\n  const measure = async () => { let since = performance.now(); for (const rows of here) { walled(rows); if (performance.now() - since > 12) { await breath(); since = performance.now(); } } };"],
     ["streaming ? undefined : complete()]);\n        if (cancelled()) return null;", "streaming ? undefined : complete().then(measure)]);\n        if (cancelled()) return null;"]],
+  "engine/explore/posts.ts": [
+    ["stand: (list: Post[]) => void, country = false) {", "stand: (list: Post[]) => void, country = false, lit?: number[]) {"],
+    ["signalsNear(roads, x, z, REACH, left)) if (", "signalsNear(roads, x, z, REACH, left)) if (litAt(lit, s.x, s.z) && "],
+    ['import type { Post } from "./things.ts";', 'import type { Post } from "./things.ts";\nimport { litAt } from "world-walk/props.ts";'],
+  ],
   "engine/explore/index.ts": [
+    ["things.stand, city.country)", "things.stand, city.country, (city as { lit?: number[] }).lit)"],
     // The same for everything else that is made when someone steps in: one piece in each picture.
     ["roofsNear(street ? [] : city.pieces()), tunnels, pits), streetsNow = city.streets(), net = roadsOf(streetsNow), things = thingsOf(city.ground, net);", "roofsNear(street ? [] : city.pieces()), tunnels, pits), rest = () => new Promise<void>((r) => setTimeout(r, 0));\n  await rest();\n  const streetsNow = city.streets(), net = roadsOf(streetsNow), things = thingsOf(city.ground, net);\n  await rest();"],
     ["  pitch = start.rise ?? pitch;", "  await rest();\n  if (closed()) { avatar.dispose(); return null; }\n  let steps = 0;\n  pitch = start.rise ?? pitch;"],

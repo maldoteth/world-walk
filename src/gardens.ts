@@ -1,14 +1,15 @@
-// Draws what stands in front of the houses around a walker: low walls, hedges, fences and parked cars. scripts/gardens.mjs works out where they go.
+// Draws what stands in front of the houses around a walker: low walls, hedges, fences and parked cars, and the post boxes, bus stops and crossings of its streets. scripts/gardens.mjs and scripts/furnish.mjs work out where they go.
 import * as THREE from "three";
 import type { CityView } from "opencities/engine";
 import { carFragment, carVertex, streetFragment, streetVertex } from "opencities/engine/shaders.ts";
+import { PROPS, propFragment, propVertex } from "./props.ts";
 import { farCar, nearCar, PAINTS, sizeOf } from "./cars.ts";
 import { BASE, type Stage, stageOf } from "./stage.ts";
 
 /** Meters: how far they are drawn, how far someone walks before that is done again, how long one straight piece is, and from where cars are simpler. */
 const REACH = 170, AGAIN = 28, STEP = 3, CELL = 64, CLOSE = 70;
 /** Six numbers for each thing: its kind, both ends in eighths of a meter, and a number from 0 to 999 for its color. A car has a compass direction instead of a second end. For grass and paving, the ends are at the house, and the last number holds how far they reach to the street at both, in steps of 0.3 m, and what it is made of. */
-const SIZE = 6, CAR = 5, LAWN = 6, PAVED = 7;
+const SIZE = 6, CAR = 5, LAWN = 6, PAVED = 7, ZEBRA = 8, STUDS = 9;
 /** Height and half the thickness of each kind: wall, hedge, tall hedge, pickets, boards. */
 const HIGH = [0.72, 1.15, 1.75, 0.95, 1.8], HALF = [0.11, 0.34, 0.45, 0.012, 0.02];
 
@@ -46,7 +47,7 @@ const fragment = /* glsl */ `
     } else if (kind < 2.5) {
       // Leaves in clumps. The top and the ends are uneven, and the inside is dark.
       vec2 q = top > 0.5 ? vPos.xz : vec2(along, up * 1.15);
-      float clump = grain(q * 2.6 + tone * 30.0), small = grain(q * 9.0), leaf = 0.55 * grain(q * 31.0) + 0.45 * grain(q.yx * 47.0 + 3.0);
+      float clump = grain(q * 2.6 + tone * 30.0), small = grain(q * 9.0), leaf = 0.45 * grain(q * 31.0) + 0.55 * mix(0.5, grain(q.yx * 62.0 + 3.0), 1.0 - smoothstep(0.008, 0.03, px));
       if (top < 0.5 && up > vHigh - 0.10 * clump - 0.05 * leaf) discard;
       vec3 deep = tone < 0.45 ? vec3(0.115, 0.165, 0.075) : tone < 0.72 ? vec3(0.14, 0.20, 0.085) : tone < 0.9 ? vec3(0.175, 0.205, 0.095) : vec3(0.20, 0.135, 0.10), light = deep * 2.0 + vec3(0.035, 0.04, 0.012);
       c = mix(deep * 0.75, light, clamp(0.26 * clump + 0.30 * small + 0.95 * (mix(0.5, leaf, close) - 0.22), 0.0, 1.0));
@@ -91,7 +92,25 @@ const floorFragment = streetFragment.includes(START) && streetFragment.includes(
       c *= 1.0 - 0.34 * fine * (1.0 - smoothstep(0.003, 0.007 + px, min(e.x, e.y)));
     } else if (half_ < 2.5) c = vec3(0.355, 0.352, 0.350) * (0.92 + 0.2 * tone) * (1.0 + 0.30 * stain + 0.22 * fine * (hash(floor(w * 70.0)) - 0.5));
     else if (half_ < 3.5) c = mix(vec3(0.60, 0.53, 0.42), vec3(0.56, 0.55, 0.52), step(0.6, tone)) * (1.0 + 0.24 * stain + fine * (0.42 * (hash(floor(w * 55.0)) - 0.5) + 0.25 * (soft(w * 24.0) - 0.5)));
-    else {
+    else if (half_ > 4.5) {
+      // Painted on the road. Here the first number is across it, the second along it, and the last is half its width.
+      float across_ = at.x, along_ = abs(at.y), side = tone * 8.0 - abs(across_), paint = 0.0; bool zebra = half_ < 5.5;
+      if (zebra) {
+        bool white = fract((across_ + tone * 8.0) / 1.2) > 0.5;
+        if (along_ < 1.6 && side > 0.05) paint = 1.0;
+        else if (along_ > 1.95 && along_ < 2.15 && fract(across_ / 0.9) < 0.6 && side > 0.2) { paint = 1.0; white = true; }
+        // Zigzags along the curbs and the middle: nobody may stop or overtake there.
+        else if (along_ > 2.9) { float bend = 0.17 * (abs(fract(along_ / 4.0) - 0.5) * 4.0 - 1.0); paint = max(within(side - 0.42 - bend, -0.05, 0.05), within(across_ - bend, -0.05, 0.05)); white = true; }
+        c = white ? vec3(0.80, 0.80, 0.77) : vec3(0.15, 0.152, 0.158);
+      } else {
+        float stud = step(fract(across_ / 0.5), 0.24) * step(0.2, side);
+        paint = max(stud * within(along_, 1.5, 1.62), max(within(along_, 3.1, 3.4) * step(0.15, side), 0.0));
+        if (along_ > 3.6) { float bend = 0.17 * (abs(fract(along_ / 4.0) - 0.5) * 4.0 - 1.0); paint = max(within(side - 0.42 - bend, -0.05, 0.05), within(across_ - bend, -0.05, 0.05)); }
+        c = vec3(0.80, 0.80, 0.77);
+      }
+      if (paint * (0.62 + 0.5 * soft(w * 3.0)) < 0.42) discard;
+      c *= 0.84 + 0.2 * soft(w * 3.0) + 0.1 * grain;
+    } else {
       vec2 q = at / 0.6; q.y += 0.5 * mod(floor(q.x), 2.0) * step(0.5, tone); vec2 e = min(fract(q), 1.0 - fract(q)) * 0.6;
       c = mix(vec3(0.58, 0.55, 0.50), vec3(0.52, 0.52, 0.50), tone) * (1.0 + 0.24 * stain + 0.14 * close * (hash(floor(q) + 5.0) - 0.5));
       c *= 1.0 - 0.30 * close * (1.0 - smoothstep(0.004, 0.011 + px, min(e.x, e.y)));
@@ -101,16 +120,16 @@ ${streetFragment.slice(streetFragment.indexOf(END))}` : null;
 export function yards() {
   let stage: Stage | null = null, data: Int16Array | null = null, cells = new Map<string, number[]>(), center: readonly [number, number] = [0, 0], cx = Infinity, cz = Infinity, asked = 0;
   type Drawn = THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>;
-  let mesh: Drawn | null = null, floor: Drawn | null = null, cars: THREE.InstancedMesh<THREE.BufferGeometry, THREE.ShaderMaterial>[] = [];
+  let mesh: Drawn | null = null, floor: Drawn | null = null, marks: Drawn | null = null, props = new Map<number, THREE.InstancedMesh<THREE.BufferGeometry, THREE.ShaderMaterial>>(), cars: THREE.InstancedMesh<THREE.BufferGeometry, THREE.ShaderMaterial>[] = [];
   const clear = () => {
-    for (const m of [mesh, floor, ...cars]) if (m) { m.removeFromParent(); m.geometry.dispose(); m.material.dispose(); }
-    for (const c of cars) c.dispose();
-    mesh = floor = null; cars = []; stage = null; data = null; cells = new Map(); cx = cz = Infinity;
+    for (const m of [mesh, floor, marks, ...cars, ...props.values()]) if (m) { m.removeFromParent(); m.geometry.dispose(); m.material.dispose(); }
+    for (const c of [...cars, ...props.values()]) c.dispose();
+    mesh = floor = marks = null; cars = []; props = new Map(); stage = null; data = null; cells = new Map(); cx = cz = Infinity;
   };
 
   const build = (at: Stage, all: Int16Array) => {
     const position: number[] = [], normal: number[] = [], where: number[] = [], high: number[] = [], index: number[] = [], parked: { x: number; z: number; turn: number; tone: number; far: number }[] = [];
-    const lie = { position: [] as number[], road: [] as number[], index: [] as number[] }, flats: number[] = [];
+    const lie = { position: [] as number[], road: [] as number[], index: [] as number[] }, flats: number[] = [], painted: number[] = [], standing: { x: number; z: number; turn: number; kind: number; far: number }[] = [];
     const quad = (a: number[], b: number[], c: number[], d: number[], n: number[], u0: number, u1: number, v: [number, number, number, number], kind: number, tone: number, h: number) => {
       const k = position.length / 3;
       position.push(...a, ...b, ...c, ...d);
@@ -123,6 +142,8 @@ export function yards() {
       const kind = all[k], x = all[k + 1] / 8, z = -all[k + 2] / 8, tone = all[k + 5] / 1000, far = Math.hypot(x - cx, z - cz);
       if (far > REACH) continue;
       if (kind === CAR) { parked.push({ x, z, turn: ((all[k + 3] / 4) * Math.PI) / 180, tone, far }); continue; }
+      if (kind === ZEBRA || kind === STUDS) { painted.push(k); continue; }
+      if (kind > STUDS) { standing.push({ x, z, turn: ((all[k + 3] / 4) * Math.PI) / 180, kind, far }); continue; }
       if (kind === LAWN || kind === PAVED) { flats.push(k); continue; }
       const dx = all[k + 3] / 8 - x, dz = -all[k + 4] / 8 - z, long = Math.hypot(dx, dz);
       if (long < 0.2) continue;
@@ -154,9 +175,30 @@ export function yards() {
       }
     }
     if (floor) { floor.geometry.dispose(); floor.geometry = new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(lie.position, 3)).setAttribute("aRoad", new THREE.Float32BufferAttribute(lie.road, 4)).setIndex(lie.index); }
+    if (marks) {
+      const on = { position: [] as number[], road: [] as number[], index: [] as number[] };
+      for (const k of painted) {
+        const x = all[k + 1] / 8, z = -all[k + 2] / 8, turn = ((all[k + 3] / 4) * Math.PI) / 180, half = (all[k + 4] & 255) / 8, long = all[k + 4] > 255 ? 8 : 3.5, sin = Math.sin(turn), cos = -Math.cos(turn), first = on.position.length / 3, wide = Math.max(4, Math.ceil(half * 1.4)), rows = Math.ceil(long * 2);
+        for (let i = 0; i <= wide; i++) for (let j = 0; j <= rows; j++) {
+          const u = (i / wide) * 2 * half - half, v = (j / rows) * 2 * long - long, px = x + sin * v - cos * u, pz = z + cos * v + sin * u;
+          on.position.push(px, at.ground(px, pz) + 0.035, pz); on.road.push(u, v, all[k] === ZEBRA ? 5 : 6, half / 8);
+          if (i < wide && j < rows) { const q = first + i * (rows + 1) + j; on.index.push(q, q + 1, q + rows + 2, q, q + rows + 2, q + rows + 1); }
+        }
+      }
+      marks.geometry.dispose(); marks.geometry = new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(on.position, 3)).setAttribute("aRoad", new THREE.Float32BufferAttribute(on.road, 4)).setIndex(on.index);
+    }
     mesh!.geometry.dispose();
     mesh!.geometry = new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(position, 3)).setAttribute("normal", new THREE.Float32BufferAttribute(normal, 3)).setAttribute("aAt", new THREE.Float32BufferAttribute(where, 4)).setAttribute("aHigh", new THREE.Float32BufferAttribute(high, 1)).setIndex(index);
     parked.sort((a, b) => a.far - b.far);
+    const post = new THREE.Object3D();
+    for (const m of props.values()) m.count = 0;
+    for (const { x, z, turn, kind } of standing.sort((a, b) => a.far - b.far)) {
+      const m = props.get(kind);
+      if (!m || m.count >= m.instanceMatrix.count) continue;
+      post.position.set(x, at.ground(x, z), z); post.rotation.y = Math.PI - turn; post.updateMatrix();
+      m.setMatrixAt(m.count++, post.matrix);
+    }
+    for (const m of props.values()) { m.visible = m.count > 0; m.instanceMatrix.needsUpdate = true; }
     const seat = new THREE.Object3D(), ahead = new THREE.Vector3(), count = [0, 0];
     seat.rotation.order = "YXZ";
     for (const c of parked) {
@@ -189,8 +231,10 @@ export function yards() {
       mesh = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.ShaderMaterial({ vertexShader: vertex, fragmentShader: fragment, side: THREE.DoubleSide, uniforms: { uSun: light.uSun, uBeam: light.uBeam, uShade: light.uShade, uHorizon: light.uHorizon, uReach: { value: REACH } } }));
       if (floorFragment) {
         floor = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.ShaderMaterial({ defines: at.skin.defines, vertexShader: streetVertex, fragmentShader: floorFragment, uniforms: { ...at.skin.uniforms, uWalk: { value: 0 } }, side: THREE.DoubleSide, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -8 }));
-        // Over the photo of the ground, and under the street.
-        floor.renderOrder = 5.05;
+        marks = new THREE.Mesh(new THREE.BufferGeometry(), floor.material.clone());
+        marks.material.uniforms = floor.material.uniforms;
+        // Over the photo of the ground and under the street, and paint over it.
+        floor.renderOrder = 5.05; marks.renderOrder = 5.3;
       }
       const car = (geometry: THREE.BufferGeometry, defines: Record<string, number>, most: number) => { const m = new THREE.InstancedMesh(geometry, new THREE.ShaderMaterial({ transparent: true, defines, vertexShader: carVertex, fragmentShader: carFragment, uniforms: { ...light, uFar } }), most); m.count = 0; m.setColorAt(0, new THREE.Color("#fff"));
         // After the street, because the shadow under a car hides what comes later.
@@ -198,7 +242,10 @@ export function yards() {
         return m;
       };
       cars = [car(nearCar(), { CLOSE: 1 }, 40), car(farCar(), {}, 160)];
-      for (const m of [mesh, floor, ...cars]) if (m) { m.frustumCulled = false; at.scene.add(m); }
+      const have = new Set<number>(), paint = new THREE.ShaderMaterial({ transparent: true, vertexShader: propVertex, fragmentShader: propFragment, uniforms: { uSun: light.uSun, uBeam: light.uBeam, uShade: light.uShade, uSky: light.uSky, uReach: { value: REACH } } });
+      for (let k = 0; k < all.length; k += SIZE) if (all[k] > STUDS) have.add(all[k]);
+      for (const kind of have) { const p = PROPS[kind]; if (!p) continue; const m = new THREE.InstancedMesh(p[0](), paint, p[1]); m.count = 0; m.renderOrder = 6; props.set(kind, m); }
+      for (const m of [mesh, floor, marks, ...cars, ...props.values()]) if (m) { m.frustumCulled = false; at.scene.add(m); }
       center = view.place.center; stage = at; data = all;
     },
     /** Keeps what is drawn around this spot. */

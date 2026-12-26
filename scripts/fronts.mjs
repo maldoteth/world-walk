@@ -1,7 +1,9 @@
 // Finds the side of every house that faces its street, so front doors and shop windows are there and not at the back. The map often draws a whole old street as one outline, so this also cuts it into the separate houses that stand there: each has its own color, windows and door, and a shop only where the map has one.
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { chance } from "./colors.mjs";
+import { furnish, litOf } from "./furnish.mjs";
 import { gardens, walks } from "./gardens.mjs";
 
 const FLAT = 0, GABLE = 3, SLOPE = 4, HOUSE = 5, SHOP = 6;
@@ -209,10 +211,12 @@ export function fronts(folder, green) {
     };
     list.forEach(put);
   }
-  const spots = shops.filter((s) => s.at).map((s) => [(s.at[1] - lon) * east * 2, (s.at[0] - lat) * 222640]);
+  const spot = (a, o) => [(o - lon) * east * 2, (a - lat) * 222640], spots = shops.filter((s) => s.at).map((s) => spot(...s.at));
   for (const [road, kind] of walks(scene.roads, yards, spots, roads.at, full)) road[0] = Math.floor(road[0]) + kind;
   writeFileSync(join(folder, "scene.json"), JSON.stringify({ ...scene, parts }));
-  const things = gardens(yards, roads.at, full, green);
+  const file = join(dirname(fileURLToPath(import.meta.url)), "../furniture/gb", `${folder.split(/[\\/]/).filter(Boolean).pop()}.json`);
+  const things = Int16Array.from([...gardens(yards, roads.at, full, green), ...furnish(file, spot, roads.at, full)]);
+  if (existsSync(file)) writeFileSync(join(folder, "place.json"), JSON.stringify({ ...place, lit: litOf(file, spot) }, null, 2));
   writeFileSync(join(folder, "gardens.bin"), Buffer.from(things.buffer));
   return [faced, homes, things.length / 6];
 }

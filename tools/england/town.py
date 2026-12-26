@@ -202,6 +202,7 @@ KNOWN = {
     "w853698680": ("#b3a184",),  # The older wing beside Petworth House, sandstone
     "w104164561": ("#b3a184",),  # Its stables
     "w244319005": ("#e5d9c3", 5),  # The Mermaid Inn, Rye: plaster between timbers
+    "r12888151": ("#e9e5da", 5),  # Marsh Court, Stockbridge: Lutyens built it of white chalk
     "w1206863912": ("#ab9a7c", 3),  # The last tower of the abbey's guest house
 }
 

@@ -94,5 +94,17 @@
   "Hassocks": {"reach": 3000, "sights": ["Jack Windmill", "Jill", "Jack", "Danny", "Hurstpierpoint College", "Holy Trinity", "St John", "Oldland Mill", "St Margaret", "Hassocks"], "small": true},
   "Forest Row": {"reach": 3000, "sights": ["Brambletye", "Holy Trinity", "Ashdown Park", "Emerson College", "Michael Hall", "Kidbrooke", "Village Hall", "Royal Ashdown", "Forest Row"], "small": true},
   "Overton": {"reach": 3000, "sights": ["Laverstoke Mill", "Bombay Sapphire", "St Mary", "St Nicholas", "Laverstoke House", "Overton Mill", "White Hart", "Red Lion", "Overton"], "small": true},
-  "Hartley Wintney": {"reach": 3000, "sights": ["Elvetham", "Bramshill House", "West Green House", "St Mary", "St John", "Victoria Hall", "Dogmersfield", "Hartley Wintney"], "small": true}
+  "Hartley Wintney": {"reach": 3000, "sights": ["Elvetham", "Bramshill House", "West Green House", "St Mary", "St John", "Victoria Hall", "Dogmersfield", "Hartley Wintney"], "small": true},
+  "Milford on Sea": {"reach": 3000, "sights": ["All Saints", "Hurst Castle", "Lighthouse", "Westover", "Sturt Pond", "Hordle"], "small": true},
+  "East Wittering": {"reach": 3000, "sights": ["Assumption", "St Peter", "St Anne", "Windmill", "Cakeham", "Bracklesham"], "small": true},
+  "Wadhurst": {"reach": 3000, "sights": ["St Peter and St Paul", "Wadhurst Castle", "Greyhound", "White Hart", "Commemoration Hall", "Wadhurst"], "small": true},
+  "Lingfield": {"reach": 3000, "sights": ["St Peter and St Paul", "Lingfield Park", "Star Inn", "Cage", "Guest House", "Ford Manor", "Greathed", "Lingfield"], "small": true},
+  "Bagshot": {"reach": 3000, "sights": ["Bagshot Park", "St Anne", "Pennyhill", "Three Mariners", "Cricketers", "Lightwater", "Bagshot"], "small": true},
+  "Liss": {"reach": 3000, "sights": ["St Mary", "St Peter", "Triangle", "Liss"], "small": true},
+  "Beaulieu": {"reach": 3000, "sights": ["Palace House", "Motor Museum", "Beaulieu Abbey", "Domus", "Montagu Arms", "Buckler", "St Bartholomew", "Beaulieu"], "small": true},
+  "Southwater": {"reach": 3000, "sights": ["Holy Innocents", "Beeson", "Lintot", "Christ's Hospital", "Southwater"], "small": true},
+  "Mayfield": {"reach": 3000, "sights": ["Old Palace", "St Dunstan", "Middle House", "Convent", "Mayfield"], "small": true},
+  "Robertsbridge": {"reach": 3000, "sights": ["St Mary", "Robertsbridge Abbey", "Seven Stars", "George", "Salehurst", "Hodson", "Robertsbridge"], "small": true},
+  "Hamble-le-Rice": {"reach": 3000, "sights": ["St Andrew", "Royal Victoria", "Netley Chapel", "Bugle", "Royal Southern", "Hamble"], "small": true},
+  "Chiddingfold": {"reach": 3000, "sights": ["St Mary", "Crown Inn", "Swan", "Ramster", "Chiddingfold"], "small": true}
 }
