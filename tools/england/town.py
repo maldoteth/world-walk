@@ -343,6 +343,13 @@ TILES = [(0.40, ["#8f5c49", "#99654f", "#84574a", "#a06d56"]), (0.36, ["#666a70"
 LEVEL = ["#a8a49c", "#96938d", "#b7b3aa", "#8a8782"]
 
 
+def shallow(rise, ring):
+    """Whether a large roof is too flat for tiles or slates, like those of shopping centers and sheds."""
+    box = shapely.Polygon(ring).minimum_rotated_rectangle
+    c = np.asarray(box.exterior.coords)
+    return box.area > 350 and rise < 0.18 * np.hypot(*(c[1:3] - c[:2]).T).min()
+
+
 def cover_of(rand, level, front):
     """A usual roof color for a whole terrace. Near the sea, most of the old streets have slates."""
     if level:
@@ -485,7 +492,7 @@ def main():
         level = float(under(up, half, corners[:, 0], corners[:, 1]).mean()) + zero
         for top, rise, kind, turn, r, piece in rows:
             own_color = cover
-            if area == "scan" and kind == FLAT and len(rows) > 1:
+            if area == "scan" and (kind == FLAT and len(rows) > 1 or shallow(rise, r)):
                 own_color = LEVEL[int(rand[3] * 4)]
             if len(rows) > 1 and piece.area > 30 and (q := color(piece)) is not None:
                 own_color = "#%02x%02x%02x" % tuple(int(v) for v in q)

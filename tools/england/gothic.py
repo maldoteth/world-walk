@@ -174,22 +174,22 @@ class Stone:
             self.quad(kind, put((x0, z - h), 0), put((x1, z - h), 0), put((x1, z - h), -out * 0.4), put((x0, z - h), -out * 0.4))
 
     def window(self, w, hole, put, deep):
-        """Splayed sides, glass, tracery and a hood over the arch."""
+        """Splayed sides, glass, tracery and a hood over the arch. With `through`, it is an open passage that many meters deep."""
         kind, door = w.get("stone", "ashlar"), w.get("door")
         inner = hole.buffer(-min(0.18, w["wide"] * 0.08), join_style=2)
         inner = max(polygons(inner), key=lambda p: p.area)
         out_ring = np.asarray(shapely.geometry.polygon.orient(hole).exterior.coords)
         # Sides, straight in from the wall and then the narrower opening.
         for p, q in zip(out_ring[:-1], out_ring[1:]):
-            self.quad(kind, put(q, deep), put(p, deep), put(p), put(q))
-        for part in polygons(hole.difference(inner)):
+            self.quad(kind, *(put(e, w.get("through", deep)) for e in (q, p)), put(p), put(q))
+        for part in polygons(hole.difference(inner)) if "through" not in w else ():
             for t in triangles(part):
                 t = t if shapely.LinearRing(t).is_ccw else t[::-1]
                 self.tri(kind, *[put(p, deep * 0.5) for p in t])
-        for t in triangles(hole):
+        for t in triangles(hole) if "through" not in w else ():
             t = t if shapely.LinearRing(t).is_ccw else t[::-1]
             self.tri("wood" if door else w.get("glass", "glass"), *[put(p, deep) for p in t])
-        bars = tracery(w, inner)
+        bars = None if "through" in w else tracery(w, inner)
         if bars is not None:
             for part in polygons(bars):
                 for t in triangles(part):

@@ -45,6 +45,10 @@ MODELS = {
     "hastings": {
         "hastings_pier": ("Hastings Pier", "w416518866", (50.852146, 0.572371), (-27, -148, 45, 116, 11)),
     },
+    "lewes": {
+        "lewes_castle": ("Lewes Castle", "w256167880", (50.872835, 0.007516), None),
+        "lewes_barbican": ("Barbican Gate", "w256167879", (50.872849, 0.008319), (-5, -4, 9.6, 13.6, 0)),
+    },
     "guildford": {
         "guildford_cathedral": ("Guildford Cathedral", "w25219142", (51.241086, -0.589952), (-64, -24, 57, 24, -2.85)),
     },
