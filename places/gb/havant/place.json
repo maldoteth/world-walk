@@ -1,0 +1,185 @@
+{
+  "id": "gb/havant",
+  "name": "Havant",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Havant",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Havant",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Havant",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Havant",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Havant",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Havant",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Havant",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Havant",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Havant",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Havant",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Havant",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Havant",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Havant",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Havant",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Havant",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Havant",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Havant",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Havant",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.85194,
+    -0.98212
+  ],
+  "reach": 3500,
+  "population": 116488,
+  "populationSource": "https://www.openstreetmap.org/relation/127165",
+  "qualifies": "Havant has about 116,488 people.",
+  "osm": "relation/127165",
+  "wikidata": "Q4946344",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    700,
+    1610,
+    3675
+  ],
+  "counts": {
+    "mapped": 14452,
+    "drawn": 20082,
+    "sections": 45714,
+    "bridges": 120,
+    "trees": 90000,
+    "mappedTrees": 3495,
+    "measured": 19601,
+    "notMeasured": 481,
+    "scanned": 5630,
+    "chimneys": 17805,
+    "guessed": 481
+  },
+  "relief": 56,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Hampshire County Council, aerial photography 2013",
+      "license": "OGL-UK-3.0",
+      "url": "https://wiki.openstreetmap.org/wiki/Hampshire",
+      "used": "Photos of the ground and roof colors"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/langstone_mill.py",
+      "used": "Shape of Langstone Mill"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w92959603",
+      "name": "Langstone Mill",
+      "names": {}
+    },
+    {
+      "id": "w92959772",
+      "name": "St Faith's Church",
+      "names": {}
+    },
+    {
+      "id": "w925945419",
+      "name": "Warblington Castle",
+      "names": {}
+    },
+    {
+      "id": "w101446560",
+      "name": "The Spring Arts & Heritage Centre",
+      "names": {}
+    },
+    {
+      "id": "w360991428",
+      "name": "The Old Flour Mill, Emsworth",
+      "names": {}
+    }
+  ],
+  "view": {
+    "at": [
+      50.8396,
+      -0.9789
+    ],
+    "facing": 350,
+    "distance": 230,
+    "rise": 0.28
+  },
+  "walk": {
+    "at": [
+      50.83947,
+      -0.97935
+    ],
+    "facing": 82
+  }
+}

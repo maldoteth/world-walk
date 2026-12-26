@@ -12,7 +12,7 @@ from PIL import Image
 from scipy import ndimage
 from scipy.spatial import cKDTree
 from shapely.geometry import Polygon
-import photos, survey
+import photos, steeples, survey
 from roofs import FLAT, GABLE, HIP, SLOPE, Finder, cut, longest, rows_of
 
 STEP = 16  # Meters between the ground's heights.
@@ -464,6 +464,39 @@ def crowns(parts, spots, named=()):
     return out, len(gone), len(low)
 
 
+def leaning(parts, blocked, named=()):
+    """A tree that leans over one end of a house looks like a tower there. Unlike a tower, it is as tall just outside the walls, so that end gets the height of the rest of the house."""
+    half, size = G["half"], blocked.shape[0]
+    rise = np.nan_to_num(G["scan"]["first"]) - np.nan_to_num(G["scan"]["ground"])
+    own = {}
+    for row in parts:
+        own.setdefault(row[8], []).append(row)
+    lower = {}
+    for k, rows in own.items():
+        walls = [row for row in rows if not row[1]]
+        for row in walls:
+            top, low = row[0], sorted(q[0] for q in walls if q[0] < 0.65 * row[0])
+            if top < 16 or not low or row[9] in named:
+                continue
+            piece = Polygon(np.reshape(row[10:], (-1, 2)) / 2)
+            if not 9 < piece.area < 90:
+                continue
+            around = np.concatenate([[e.interpolate(d).coords[0] for d in np.arange(0, e.length, 1)] for e in (piece.buffer(1.6).exterior, piece.buffer(2.6).exterior)])
+            c, r = (around[:, 0] + half).astype(int).clip(0, size - 1), (half - around[:, 1]).astype(int).clip(0, size - 1)
+            out = ~blocked[r, c]
+            if out.sum() > 8 and (rise[r, c][out] > 0.3 * top).mean() > 0.5 and out.mean() > 0.4:
+                lower.setdefault(k, []).append((piece.buffer(2), 0.65 * top, max(5.2, low[len(low) // 2])))
+    done = []
+    for row in parts:
+        spot = lower.get(row[8]) and Polygon(np.reshape(row[10:], (-1, 2)) / 2).centroid
+        to = [t for near, most, t in lower.get(row[8], ()) if row[0] > most and near.contains(spot)]
+        if not to:
+            done.append(row)
+        elif not row[1]:
+            done.append([min(to), 0, 0, 0, 0, *row[5:]])
+    return done, len(lower)
+
+
 def trees(blocked):
     """The top of every tree the scan saw, with its real height. A crown is about a third as wide as the tree is tall, so lower bumps on it aren't trees of their own."""
     half, h = G["half"], np.nan_to_num(G["scan"]["plants"]).astype(np.float32)
@@ -595,7 +628,11 @@ def main():
     draw = ImageDraw.Draw(pen)
     for poly, _ in jobs.values():
         draw.polygon([(x + half, half - y) for x, y in poly.exterior.coords], fill=1)
-    spots = trees(np.asarray(pen) > 0)
+    blocked = np.asarray(pen) > 0
+    scene["parts"], ends = leaning(parts, blocked, {q["id"] for q in place["landmarks"]})
+    parts, towers = steeples.add(scene["parts"], G["scan"], half, json.load(open(f"{folder}/facts.json")))
+    print(ends, "houses with a tree over one end,", len(towers), "church towers and spires", flush=True)
+    spots = trees(blocked)
     spots = spots[np.abs(spots[:, :2]).max(1) < place["reach"]]
     if len(spots) > 90000:
         spots = spots[np.argsort(np.hypot(spots[:, 0], spots[:, 1]) - spots[:, 2] * 60)[:90000]]

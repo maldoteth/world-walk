@@ -1,0 +1,188 @@
+{
+  "id": "gb/godalming",
+  "name": "Godalming",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Godalming",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Godalming",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Godalming",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Godalming",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Godalming",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Godalming",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Godalming",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Godalming",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Godalming",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Godalming",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Godalming",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Godalming",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Godalming",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Godalming",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Godalming",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Godalming",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Godalming",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Godalming",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.18558,
+    -0.61266
+  ],
+  "reach": 3000,
+  "population": 23324,
+  "populationSource": "https://www.wikidata.org/wiki/Q909146",
+  "qualifies": "Godalming has about 23,324 people.",
+  "osm": "relation/3010314",
+  "wikidata": "Q909146",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 10473,
+    "drawn": 12079,
+    "sections": 32664,
+    "bridges": 26,
+    "trees": 90000,
+    "mappedTrees": 669,
+    "measured": 11874,
+    "notMeasured": 204,
+    "scanned": 1606,
+    "chimneys": 13032,
+    "guessed": 204
+  },
+  "relief": 93,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Surrey County Council, Surrey Air Survey",
+      "license": "ODbL-1.0",
+      "url": "https://wiki.openstreetmap.org/wiki/Surrey_Air_Survey",
+      "used": "Photos of the ground and roof colors"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/godalming_pepperpot.py",
+      "used": "Shape of The Pepperpot"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w402531510",
+      "name": "The Pepperpot",
+      "names": {}
+    },
+    {
+      "id": "w151308945",
+      "name": "Charterhouse Memorial Chapel",
+      "names": {}
+    },
+    {
+      "id": "w344369671",
+      "name": "Church of St Peter and St Paul",
+      "names": {
+        "zh": "聖彼得-聖保羅教堂",
+        "hi": "सेंट पीटर और सेंट पॉल चर्च, गोडाल्मिंग"
+      }
+    },
+    {
+      "id": "w403694864",
+      "name": "Godalming Museum",
+      "names": {}
+    },
+    {
+      "id": "w401296575",
+      "name": "Church of St John the Baptist, Busbridge",
+      "names": {}
+    }
+  ],
+  "view": {
+    "at": [
+      51.1859,
+      -0.6156
+    ],
+    "facing": 320,
+    "distance": 300,
+    "rise": 0.4
+  },
+  "walk": {
+    "at": [
+      51.18545,
+      -0.6151
+    ],
+    "facing": 272
+  }
+}

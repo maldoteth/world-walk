@@ -57,6 +57,9 @@ MODELS = {
     "bexhill-on-sea": {
         "bexhill_pavilion": ("De La Warr Pavilion", "w247116304", (50.837750, 0.471700), (-67.5, -42, 50, -6.5, 0)),
     },
+    "godalming": {
+        "godalming_pepperpot": ("The Pepperpot", "w402531510", (51.185461, -0.615559), (-6.5, -4.3, 6.5, 4.3, 4)),
+    },
     "lewes": {
         "lewes_castle": ("Lewes Castle", "w256167880", (50.872835, 0.007516), None),
         "lewes_barbican": ("Barbican Gate", "w256167879", (50.872849, 0.008319), (-5, -4, 9.6, 13.6, 0)),

@@ -1,0 +1,179 @@
+{
+  "id": "gb/leatherhead",
+  "name": "Leatherhead",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Leatherhead",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Leatherhead",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Leatherhead",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Leatherhead",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Leatherhead",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Leatherhead",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Leatherhead",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Leatherhead",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Leatherhead",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Leatherhead",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Leatherhead",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Leatherhead",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Leatherhead",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Leatherhead",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Leatherhead",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Leatherhead",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Leatherhead",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Leatherhead",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.2955,
+    -0.32929
+  ],
+  "reach": 3000,
+  "population": 11316,
+  "populationSource": "https://www.wikidata.org/wiki/Q1810766",
+  "qualifies": "Leatherhead has about 11,316 people.",
+  "osm": "relation/9274284",
+  "wikidata": "Q1810766",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 6118,
+    "drawn": 13030,
+    "sections": 41895,
+    "bridges": 49,
+    "trees": 90000,
+    "mappedTrees": 298,
+    "measured": 12876,
+    "notMeasured": 153,
+    "scanned": 6912,
+    "chimneys": 19751,
+    "guessed": 153
+  },
+  "relief": 126,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Surrey County Council, Surrey Air Survey",
+      "license": "ODbL-1.0",
+      "url": "https://wiki.openstreetmap.org/wiki/Surrey_Air_Survey",
+      "used": "Photos of the ground and roof colors"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w360912561",
+      "name": "St Mary & St Nicholas Church",
+      "names": {}
+    },
+    {
+      "id": "w1340550657",
+      "name": "Leatherhead Theatre",
+      "names": {}
+    },
+    {
+      "id": "w117465312",
+      "name": "The Mansion",
+      "names": {}
+    },
+    {
+      "id": "w932195087",
+      "name": "The Running Horse",
+      "names": {}
+    },
+    {
+      "id": "w545502131",
+      "name": "Thorncroft Manor",
+      "names": {}
+    }
+  ],
+  "view": {
+    "at": [
+      51.294,
+      -0.3284
+    ],
+    "facing": 330,
+    "distance": 340,
+    "rise": 0.4
+  },
+  "walk": {
+    "at": [
+      51.2945,
+      -0.329
+    ],
+    "facing": 100
+  }
+}

@@ -9,7 +9,7 @@ from gothic import Stone
 TURN = 4
 S = Stone()
 COLORS = {"paint": "#e6e0d0", "ashlar": "#cfc6b2", "slate": "#6f4a3c", "lead": "#8d9290", "wood": "#4a3b30", "glass": "#4a565d", "gold": "#c9a24a", "paint-dark": "#2d3338"}
-FLOOR, EAVES, ROOF, DRUM, TIP = 3.7, 7.2, 9.2, 11.4, 13.0
+FLOOR, EAVES, ROOF, DRUM, TIP = 4.1, 8.0, 9.6, 12.4, 14.1
 ring = [(-5.9, -1.7), (-4.0, -3.7), (4.0, -3.7), (5.9, -1.7), (5.9, 1.7), (4.0, 3.7), (-4.0, 3.7), (-5.9, 1.7)]
 walls = list(zip(ring, ring[1:] + ring[:1]))
 grow = lambda k: [(u * (1 + k / 5.9), v * (1 + k / 3.7)) for u, v in ring]

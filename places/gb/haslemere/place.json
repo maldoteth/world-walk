@@ -1,0 +1,185 @@
+{
+  "id": "gb/haslemere",
+  "name": "Haslemere",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Haslemere",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Haslemere",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Haslemere",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Haslemere",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Haslemere",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Haslemere",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Haslemere",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Haslemere",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Haslemere",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Haslemere",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Хайзелмьер",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Haslemere",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Haslemere",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Haslemere",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Haslemere",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Haslemere",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Haslemere",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Haslemere",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.08759,
+    -0.70978
+  ],
+  "reach": 3000,
+  "population": 17282,
+  "populationSource": "https://www.wikidata.org/wiki/Q2449644",
+  "qualifies": "Haslemere has about 17,282 people.",
+  "osm": "relation/3011806",
+  "wikidata": "Q2449644",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 4365,
+    "drawn": 6552,
+    "sections": 22605,
+    "bridges": 23,
+    "trees": 90000,
+    "mappedTrees": 193,
+    "measured": 6489,
+    "notMeasured": 63,
+    "scanned": 2187,
+    "chimneys": 9625,
+    "guessed": 63
+  },
+  "relief": 172,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Surrey County Council, Surrey Air Survey",
+      "license": "ODbL-1.0",
+      "url": "https://wiki.openstreetmap.org/wiki/Surrey_Air_Survey",
+      "used": "Photos of the ground and roof colors"
+    },
+    {
+      "name": "Hampshire County Council, aerial photography 2013",
+      "license": "OGL-UK-3.0",
+      "url": "https://wiki.openstreetmap.org/wiki/Hampshire",
+      "used": "Photos of the ground and roof colors"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w133635007",
+      "name": "Haslemere Town Hall",
+      "names": {}
+    },
+    {
+      "id": "w690553290",
+      "name": "St Bartholomew's Church",
+      "names": {}
+    },
+    {
+      "id": "w134642448",
+      "name": "St Christopher's Church",
+      "names": {}
+    },
+    {
+      "id": "w302901904",
+      "name": "Aldworth House",
+      "names": {}
+    },
+    {
+      "id": "w464989997",
+      "name": "Haslemere Hall",
+      "names": {}
+    }
+  ],
+  "view": {
+    "at": [
+      51.0878,
+      -0.7093
+    ],
+    "facing": 15,
+    "distance": 300,
+    "rise": 0.4
+  },
+  "walk": {
+    "at": [
+      51.08808,
+      -0.70925
+    ],
+    "facing": 196
+  }
+}

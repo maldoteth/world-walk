@@ -1,0 +1,182 @@
+{
+  "id": "gb/dorking",
+  "name": "Dorking",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Dorking",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Dorking",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Dorking",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Dorking",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Dorking",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Dorking",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Dorking",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "도킹",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Dorking",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Dorking",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Dorking",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Dorking",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Dorking",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "دوركينغ",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Dorking",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Dorking",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Dorking",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Dorking",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.23253,
+    -0.33066
+  ],
+  "reach": 3000,
+  "population": 17098,
+  "populationSource": "https://www.openstreetmap.org/relation/9274288",
+  "qualifies": "Dorking has about 17,098 people.",
+  "osm": "relation/9274288",
+  "wikidata": "Q540333",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 8409,
+    "drawn": 8597,
+    "sections": 29961,
+    "bridges": 0,
+    "trees": 90000,
+    "mappedTrees": 308,
+    "measured": 8383,
+    "notMeasured": 213,
+    "scanned": 188,
+    "chimneys": 10765,
+    "guessed": 213
+  },
+  "relief": 150,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Surrey County Council, Surrey Air Survey",
+      "license": "ODbL-1.0",
+      "url": "https://wiki.openstreetmap.org/wiki/Surrey_Air_Survey",
+      "used": "Photos of the ground and roof colors"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w39887901",
+      "name": "St Martin's Church",
+      "names": {
+        "hi": "सेंट मार्टिन गिरजाघर, डॉर्किंग"
+      }
+    },
+    {
+      "id": "w27680292",
+      "name": "Dorking Halls",
+      "names": {}
+    },
+    {
+      "id": "r1858411",
+      "name": "Denbies Wine Estate",
+      "names": {}
+    },
+    {
+      "id": "w40295154",
+      "name": "St Barnabas Church, Ranmore",
+      "names": {}
+    },
+    {
+      "id": "w58421810",
+      "name": "Burford Bridge Hotel",
+      "names": {}
+    }
+  ],
+  "view": {
+    "at": [
+      51.2326,
+      -0.3318
+    ],
+    "facing": 320,
+    "distance": 340,
+    "rise": 0.4
+  },
+  "walk": {
+    "at": [
+      51.2323,
+      -0.33181
+    ],
+    "facing": 336,
+    "rise": -0.25
+  }
+}
