@@ -1,0 +1,193 @@
+{
+  "id": "gb/esher",
+  "name": "Esher",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Esher",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Esher",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Esher",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Esher",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Esher",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Esher",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Esher",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "에셔",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Esher",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Esher",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Esher",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Esher",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Esher",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Esher",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Esher",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Esher",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Esher",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Esher",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.3694,
+    -0.36542
+  ],
+  "reach": 3000,
+  "population": 6743,
+  "populationSource": "https://www.openstreetmap.org/relation/9274285",
+  "qualifies": "Esher has about 6,743 people.",
+  "osm": "relation/9274285",
+  "wikidata": "Q637482",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 8910,
+    "drawn": 15430,
+    "sections": 44198,
+    "bridges": 19,
+    "trees": 90000,
+    "mappedTrees": 2107,
+    "measured": 15342,
+    "notMeasured": 88,
+    "scanned": 6520,
+    "chimneys": 20059,
+    "guessed": 88
+  },
+  "relief": 47,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Surrey County Council, Surrey Air Survey",
+      "license": "ODbL-1.0",
+      "url": "https://wiki.openstreetmap.org/wiki/Surrey_Air_Survey",
+      "used": "Photos of the ground and roof colors"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/esher_wayneflete.py",
+      "used": "Shape of Wayneflete Tower"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/esher_claremont.py",
+      "used": "Shape of Claremont"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w48798170",
+      "name": "Claremont",
+      "names": {}
+    },
+    {
+      "id": "w1097922579",
+      "name": "Wayneflete Tower",
+      "names": {}
+    },
+    {
+      "id": "w787861220",
+      "name": "St George's Church",
+      "names": {
+        "hi": "सेंट जॉर्ज गिरजाघर, एशर"
+      }
+    },
+    {
+      "id": "w370731945",
+      "name": "Christ Church",
+      "names": {}
+    },
+    {
+      "id": "w461920053",
+      "name": "The Homewood",
+      "names": {}
+    }
+  ],
+  "view": {
+    "at": [
+      51.3695,
+      -0.3655
+    ],
+    "facing": 215,
+    "distance": 360,
+    "rise": 0.4
+  },
+  "walk": {
+    "at": [
+      51.36956,
+      -0.36552
+    ],
+    "facing": 218
+  }
+}

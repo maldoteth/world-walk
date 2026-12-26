@@ -335,7 +335,13 @@ def tracery(w, inner):
     lights, bar = w.get("lights", 1), w.get("bar", 0.13)
     if lights < 2 and not w.get("transoms"):
         return None
-    x0, _, x1, top = inner.bounds
+    x0, low, x1, top = inner.bounds
+    if w.get("sash"):
+        # Plain square panes, with a thicker bar where the two halves of a sash window meet.
+        ups = [LineString([(x0 + (x1 - x0) * k / lights, low), (x0 + (x1 - x0) * k / lights, top)]).buffer(bar * 0.4, cap_style=2) for k in range(1, lights)]
+        rows = w["sash"]
+        across = [LineString([(x0, low + (top - low) * k / rows), (x1, low + (top - low) * k / rows)]).buffer(bar * (0.8 if k * 2 == rows else 0.4), cap_style=2) for k in range(1, rows)]
+        return unary_union([*ups, *across, inner.difference(inner.buffer(-bar, join_style=2))]).intersection(inner)
     z0, step = w["sill"], (x1 - x0) / lights
     lines, spring = [], z0 + w["spring"] - step * 0.35
     major = w.get("major", 0)

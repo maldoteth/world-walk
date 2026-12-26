@@ -1,0 +1,179 @@
+{
+  "id": "gb/caterham",
+  "name": "Caterham",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Caterham",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Caterham",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Caterham",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Caterham",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Caterham",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Caterham",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Caterham",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Caterham",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Caterham",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Caterham",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Caterham",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Caterham",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Caterham",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Caterham",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Caterham",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Caterham",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Caterham",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Caterham",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.28221,
+    -0.07725
+  ],
+  "reach": 3000,
+  "population": 21030,
+  "populationSource": "https://www.openstreetmap.org/node/94176427",
+  "qualifies": "Caterham has about 21,030 people.",
+  "osm": "node/94176427",
+  "wikidata": "Q1996975",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 1368,
+    "drawn": 9118,
+    "sections": 30257,
+    "bridges": 30,
+    "trees": 90000,
+    "mappedTrees": 631,
+    "measured": 9064,
+    "notMeasured": 54,
+    "scanned": 7750,
+    "chimneys": 15194,
+    "guessed": 54
+  },
+  "relief": 133,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Surrey County Council, Surrey Air Survey",
+      "license": "ODbL-1.0",
+      "url": "https://wiki.openstreetmap.org/wiki/Surrey_Air_Survey",
+      "used": "Photos of the ground and roof colors"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w260631269",
+      "name": "St Lawrence's Church",
+      "names": {}
+    },
+    {
+      "id": "w260631268",
+      "name": "St Mary's Church",
+      "names": {}
+    },
+    {
+      "id": "w888911272",
+      "name": "Soper Hall",
+      "names": {}
+    },
+    {
+      "id": "w181643022",
+      "name": "St John the Evangelist Church",
+      "names": {}
+    },
+    {
+      "id": "w888931638",
+      "name": "Caterham School",
+      "names": {}
+    }
+  ],
+  "view": {
+    "at": [
+      51.2826,
+      -0.0783
+    ],
+    "facing": 150,
+    "distance": 380,
+    "rise": 0.4
+  },
+  "walk": {
+    "at": [
+      51.28283,
+      -0.07768
+    ],
+    "facing": 330
+  }
+}

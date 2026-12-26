@@ -1,0 +1,183 @@
+{
+  "id": "gb/oxted",
+  "name": "Oxted",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Oxted",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Oxted",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Oxted",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Oxted",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Oxted",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Oxted",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Oxted",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Oxted",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Oxted",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Oxted",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Oxted",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Oxted",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Oxted",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Oxted",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Oxted",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Oxted",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Oxted",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Oxted",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.25665,
+    -0.00421
+  ],
+  "reach": 3000,
+  "population": 11853,
+  "populationSource": "https://www.wikidata.org/wiki/Q2189348",
+  "qualifies": "Oxted has about 11,853 people.",
+  "osm": "relation/2618412",
+  "wikidata": "Q2189348",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 4773,
+    "drawn": 5549,
+    "sections": 20360,
+    "bridges": 32,
+    "trees": 90000,
+    "mappedTrees": 561,
+    "measured": 5486,
+    "notMeasured": 63,
+    "scanned": 776,
+    "chimneys": 7823,
+    "guessed": 63
+  },
+  "relief": 189,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Surrey County Council, Surrey Air Survey",
+      "license": "ODbL-1.0",
+      "url": "https://wiki.openstreetmap.org/wiki/Surrey_Air_Survey",
+      "used": "Photos of the ground and roof colors"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w106539708",
+      "name": "St Mary's Church",
+      "names": {}
+    },
+    {
+      "id": "w278727889",
+      "name": "Everyman Cinema",
+      "names": {
+        "es": "Everyman Oxted",
+        "fr": "Everyman Oxted",
+        "de": "Everyman Oxted"
+      }
+    },
+    {
+      "id": "w329939282",
+      "name": "All Saints' Church",
+      "names": {}
+    },
+    {
+      "id": "w364392079",
+      "name": "The Old Bell",
+      "names": {}
+    },
+    {
+      "id": "w130333841",
+      "name": "St Peter's Church, Limpsfield",
+      "names": {}
+    }
+  ],
+  "view": {
+    "at": [
+      51.2577,
+      -0.0035
+    ],
+    "facing": 330,
+    "distance": 380,
+    "rise": 0.4
+  },
+  "walk": {
+    "at": [
+      51.25796,
+      -0.00349
+    ],
+    "facing": 116
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "id": "gb/crowborough",
+  "name": "Crowborough",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Crowborough",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Crowborough",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Crowborough",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Crowborough",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Crowborough",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Crowborough",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Crowborough",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Crowborough",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Crowborough",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Crowborough",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Crowborough",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Crowborough",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Crowborough",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Crowborough",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Crowborough",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Crowborough",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Crowborough",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Crowborough",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.05901,
+    0.16359
+  ],
+  "reach": 3000,
+  "population": 21690,
+  "populationSource": "https://www.wikidata.org/wiki/Q179259",
+  "qualifies": "Crowborough has about 21,690 people.",
+  "osm": "relation/2835357",
+  "wikidata": "Q179259",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 8789,
+    "drawn": 9920,
+    "sections": 26211,
+    "bridges": 0,
+    "trees": 90000,
+    "mappedTrees": 891,
+    "measured": 9500,
+    "notMeasured": 413,
+    "scanned": 1131,
+    "chimneys": 9106,
+    "guessed": 413
+  },
+  "relief": 154,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Copernicus Sentinel-2",
+      "license": "Copernicus Sentinel data terms",
+      "url": "https://dataspace.copernicus.eu",
+      "used": "Colors of the ground. Contains modified Copernicus Sentinel data 2022 and 2023"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w856946983",
+      "name": "All Saints Church",
+      "names": {}
+    },
+    {
+      "id": "w138533463",
+      "name": "The Crowborough Cross",
+      "names": {}
+    },
+    {
+      "id": "w138990121",
+      "name": "St John's Church",
+      "names": {}
+    },
+    {
+      "id": "w190332742",
+      "name": "St Michael and All Angels Church",
+      "names": {}
+    },
+    {
+      "id": "w620982456",
+      "name": "Luxford House",
+      "names": {}
+    }
+  ],
+  "view": {
+    "at": [
+      51.06,
+      0.1622
+    ],
+    "facing": 340,
+    "distance": 340,
+    "rise": 0.4
+  },
+  "walk": {
+    "at": [
+      51.05987,
+      0.16197
+    ],
+    "facing": 346
+  }
+}

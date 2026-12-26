@@ -1,0 +1,185 @@
+{
+  "id": "gb/midhurst",
+  "name": "Midhurst",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Midhurst",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Midhurst",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Midhurst",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Midhurst",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Midhurst",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Midhurst",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Midhurst",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Midhurst",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Midhurst",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Midhurst",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Midhurst",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Midhurst",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Midhurst",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Midhurst",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Midhurst",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Midhurst",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Midhurst",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Midhurst",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.98418,
+    -0.74042
+  ],
+  "reach": 2500,
+  "population": 5363,
+  "populationSource": "https://www.wikidata.org/wiki/Q1700135",
+  "qualifies": "Midhurst has about 5,363 people.",
+  "osm": "relation/2999442",
+  "wikidata": "Q1700135",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    500,
+    1150,
+    2625
+  ],
+  "counts": {
+    "mapped": 2263,
+    "drawn": 2620,
+    "sections": 11992,
+    "bridges": 3,
+    "trees": 81551,
+    "mappedTrees": 178,
+    "measured": 2580,
+    "notMeasured": 40,
+    "scanned": 357,
+    "chimneys": 3688,
+    "guessed": 40
+  },
+  "relief": 79,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Copernicus Sentinel-2",
+      "license": "Copernicus Sentinel data terms",
+      "url": "https://dataspace.copernicus.eu",
+      "used": "Colors of the ground. Contains modified Copernicus Sentinel data 2022 and 2023"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/midhurst_cowdray.py",
+      "used": "Shape of Cowdray Ruins"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "r3081966",
+      "name": "Cowdray Ruins",
+      "names": {}
+    },
+    {
+      "id": "w222184008",
+      "name": "St Mary Magdalene and St Denys Church",
+      "names": {}
+    },
+    {
+      "id": "w222184027",
+      "name": "The Spread Eagle",
+      "names": {}
+    },
+    {
+      "id": "w222184025",
+      "name": "The Old Town Hall",
+      "names": {}
+    },
+    {
+      "id": "w228993968",
+      "name": "Easebourne Priory",
+      "names": {}
+    }
+  ],
+  "view": {
+    "at": [
+      50.9864,
+      -0.7385
+    ],
+    "facing": 35,
+    "distance": 400,
+    "rise": 0.4
+  },
+  "walk": {
+    "at": [
+      50.98638,
+      -0.73915
+    ],
+    "facing": 203
+  }
+}

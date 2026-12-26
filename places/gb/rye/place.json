@@ -1,0 +1,199 @@
+{
+  "id": "gb/rye",
+  "name": "Rye",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Rye",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Rye",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Rye",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Rye",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Rye",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Rye",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Rye",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Rye",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Rye",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Rye",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Рай",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Rye",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Rye",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Rye",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Rye",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Rye",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Rye",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Rye",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.95118,
+    0.73278
+  ],
+  "reach": 3000,
+  "population": 4483,
+  "populationSource": "https://www.wikidata.org/wiki/Q1020800",
+  "qualifies": "Approved in World Walk's own list of small towns. OpenCities has not been asked yet",
+  "osm": "relation/2829061",
+  "wikidata": "Q1020800",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 3757,
+    "drawn": 4027,
+    "sections": 13545,
+    "bridges": 1,
+    "trees": 50993,
+    "mappedTrees": 812,
+    "measured": 3667,
+    "notMeasured": 359,
+    "scanned": 270,
+    "chimneys": 4114,
+    "guessed": 359
+  },
+  "relief": 50,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Copernicus Sentinel-2",
+      "license": "Copernicus Sentinel data terms",
+      "url": "https://dataspace.copernicus.eu",
+      "used": "Colors of the ground. Contains modified Copernicus Sentinel data 2022 and 2023"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/rye_landgate.py",
+      "used": "Shape of The Landgate"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/rye_ypres.py",
+      "used": "Shape of Ypres Tower"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w648448116",
+      "name": "Ypres Tower",
+      "names": {}
+    },
+    {
+      "id": "w244314587",
+      "name": "St Mary's Church",
+      "names": {}
+    },
+    {
+      "id": "w245628572",
+      "name": "The Landgate",
+      "names": {
+        "de": "The Landgate"
+      }
+    },
+    {
+      "id": "w244317183",
+      "name": "Lamb House",
+      "names": {
+        "es": "Lamb House",
+        "fr": "Lamb House",
+        "ja": "ラム・ハウス",
+        "ko": "램 하우스",
+        "he": "לם האוז"
+      }
+    },
+    {
+      "id": "r14609464",
+      "name": "St Thomas' Church, Winchelsea",
+      "names": {}
+    }
+  ],
+  "view": {
+    "at": [
+      50.9502,
+      0.7336
+    ],
+    "facing": 20,
+    "distance": 340,
+    "rise": 0.4
+  },
+  "walk": {
+    "at": [
+      50.949933,
+      0.73185
+    ],
+    "facing": 76
+  }
+}

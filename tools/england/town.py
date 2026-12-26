@@ -199,6 +199,8 @@ KNOWN = {
     "r1612834": ("#b3a184",),  # Sackville College, sandstone
     "w130594434": ("#e9e3d2",),  # Old College, Sandhurst: painted stucco
     "w375731974": ("#b3a284", 5),  # The abbot's house of Battle Abbey, sandstone
+    "w853698680": ("#b3a184",),  # The older wing beside Petworth House, sandstone
+    "w104164561": ("#b3a184",),  # Its stables
     "w1206863912": ("#ab9a7c", 3),  # The last tower of the abbey's guest house
 }
 
@@ -377,6 +379,9 @@ WALLS = [
 
 # Typical roofs where there is no photo: clay tiles, slates and brown concrete tiles, and felt, gravel or metal on flat ones.
 TILES = [(0.40, ["#8f5c49", "#99654f", "#84574a", "#a06d56"]), (0.36, ["#666a70", "#70737a", "#5e6268"]), (0.24, ["#7d6a5c", "#86725f", "#716358"])]
+# Old towns of the Weald, where clay tiles were made nearby and most roofs still have them.
+CLAY = {"rye", "midhurst", "petworth", "battle"}
+CLAYS = [(0.80, TILES[0][1]), (0.10, TILES[1][1]), (0.10, TILES[2][1])]
 LEVEL = ["#a8a49c", "#96938d", "#b7b3aa", "#8a8782"]
 
 
@@ -387,12 +392,12 @@ def shallow(rise, ring):
     return box.area > 350 and rise < 0.18 * np.hypot(*(c[1:3] - c[:2]).T).min()
 
 
-def cover_of(rand, level, front):
+def cover_of(rand, level, front, clay=False):
     """A usual roof color for a whole terrace. Near the sea, most of the old streets have slates."""
     if level:
         return LEVEL[int(rand[3] * 4)]
-    r = rand[3] * 0.8 + 0.2 if front else rand[3]
-    for share, shades in TILES:
+    r = rand[3] * 0.8 + 0.2 if front and not clay else rand[3]
+    for share, shades in CLAYS if clay else TILES:
         if r < share:
             return shades[int(rand[2] * len(shades))]
         r -= share
@@ -589,7 +594,7 @@ def main():
         tint = (known[0] if known else tint[0], *tint[1:])
         front = sea(center.x, center.y) < (450 if poly.area < 900 else 250)
         paint = tint[0] or wall(rand, poly.area, max(r[0] for r in rows) - base, old, front)
-        cover = "#%02x%02x%02x" % tuple(min(255, max(0, int(v))) for v in roof[id]) if roof[id] is not None else cover_of(rand, sum(r[5].area for r in rows if r[2] == FLAT) > poly.area * 0.6, front) if area == "scan" else ""
+        cover = "#%02x%02x%02x" % tuple(min(255, max(0, int(v))) for v in roof[id]) if roof[id] is not None else cover_of(rand, sum(r[5].area for r in rows if r[2] == FLAT) > poly.area * 0.6, front, os.path.basename(os.path.normpath(folder)) in CLAY) if area == "scan" else ""
         everything = [r[4] for r in rows]
         boxes = []
         # OpenCities' own windows suit big blocks. Houses get brick, sashes and front doors, and shopfronts where the map has a shop.

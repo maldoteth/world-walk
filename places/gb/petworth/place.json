@@ -1,0 +1,196 @@
+{
+  "id": "gb/petworth",
+  "name": "Petworth",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Petworth",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Petworth",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Petworth",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Petworth",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Petworth",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Petworth",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Petworth",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Petworth",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Petworth",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Petworth",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Petworth",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Petworth",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Petworth",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Petworth",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Petworth",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Petworth",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Petworth",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Petworth",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.98629,
+    -0.61013
+  ],
+  "reach": 2500,
+  "population": 3049,
+  "populationSource": "https://www.wikidata.org/wiki/Q2526099",
+  "qualifies": "Approved in World Walk's own list of small towns. OpenCities has not been asked yet",
+  "osm": "relation/2996901",
+  "wikidata": "Q2526099",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    500,
+    1150,
+    2625
+  ],
+  "counts": {
+    "mapped": 1078,
+    "drawn": 1393,
+    "sections": 6325,
+    "bridges": 0,
+    "trees": 49423,
+    "mappedTrees": 117,
+    "measured": 1386,
+    "notMeasured": 5,
+    "scanned": 315,
+    "chimneys": 1709,
+    "guessed": 5
+  },
+  "relief": 110,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Copernicus Sentinel-2",
+      "license": "Copernicus Sentinel data terms",
+      "url": "https://dataspace.copernicus.eu",
+      "used": "Colors of the ground. Contains modified Copernicus Sentinel data 2022 and 2023"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/petworth_house.py",
+      "used": "Shape of Petworth House"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w853698681",
+      "name": "Petworth House",
+      "names": {
+        "zh": "佩特沃斯大宅",
+        "es": "Petworth House",
+        "fr": "Petworth House",
+        "ja": "ペトワース・ハウス",
+        "de": "Petworth House",
+        "pt": "Petworth House",
+        "it": "Petworth House",
+        "pl": "Petworth House",
+        "ru": "Петуорт-хаус",
+        "he": "בית פטוורת'"
+      }
+    },
+    {
+      "id": "w93064055",
+      "name": "St Mary the Virgin Church",
+      "names": {}
+    },
+    {
+      "id": "w104137823",
+      "name": "Leconfield Hall",
+      "names": {}
+    },
+    {
+      "id": "w104135315",
+      "name": "Petworth Cottage Museum",
+      "names": {}
+    },
+    {
+      "id": "w93193925",
+      "name": "All Hallows Church, Tillington",
+      "names": {}
+    }
+  ],
+  "view": {
+    "at": [
+      50.9874,
+      -0.6112
+    ],
+    "facing": 345,
+    "distance": 360,
+    "rise": 0.4
+  },
+  "walk": {
+    "at": [
+      50.98605,
+      -0.61047
+    ],
+    "facing": 18
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "id": "gb/arundel",
+  "name": "Arundel",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Arundel",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Arundel",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Arundel",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Arundel",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Arundel",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Arundel",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Arundel",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "아룬델",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Arundel",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Arundel",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Arundel",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Arundel",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Arundel",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "أروندل",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Arundel",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Arundel",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Arundel",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Arundel",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.85405,
+    -0.55344
+  ],
+  "reach": 3000,
+  "population": 3270,
+  "populationSource": "https://www.openstreetmap.org/node/294132646",
+  "qualifies": "Approved in World Walk's own list of small towns. OpenCities has not been asked yet",
+  "osm": "node/294132646",
+  "wikidata": null,
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 2446,
+    "drawn": 2742,
+    "sections": 8772,
+    "bridges": 18,
+    "trees": 90000,
+    "mappedTrees": 19,
+    "measured": 2423,
+    "notMeasured": 319,
+    "scanned": 296,
+    "chimneys": 3045,
+    "guessed": 319
+  },
+  "relief": 118,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Copernicus Sentinel-2",
+      "license": "Copernicus Sentinel data terms",
+      "url": "https://dataspace.copernicus.eu",
+      "used": "Colors of the ground. Contains modified Copernicus Sentinel data 2022 and 2023"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/arundel_castle.py",
+      "used": "Shape of Arundel Castle"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/arundel_cathedral.py",
+      "used": "Shape of Arundel Cathedral"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "r1118816",
+      "name": "Arundel Castle",
+      "names": {
+        "zh": "阿倫德爾城堡",
+        "es": "Castillo de Arundel",
+        "fr": "Château d'Arundel",
+        "ja": "アランデル城",
+        "de": "Arundel Castle",
+        "pt": "Castelo de Arundel",
+        "it": "Castello di Arundel",
+        "pl": "Zamek Arundel",
+        "ru": "Замок Арундел",
+        "he": "טירת ארונדל",
+        "fi": "Arundelin linna",
+        "tr": "Arundel Kalesi",
+        "vi": "Lâu đài Arundel"
+      }
+    },
+    {
+      "id": "w60361448",
+      "name": "Arundel Cathedral",
+      "names": {
+        "zh": "阿倫德爾主教座堂",
+        "es": "Catedral de Arundel",
+        "fr": "Cathédrale d'Arundel",
+        "ja": "アランデル聖堂",
+        "de": "Kathedrale von Arundel",
+        "it": "Cattedrale di Santa Maria e San Filippo Howard",
+        "pl": "Katedra w Arundel",
+        "ru": "Арунделский собор",
+        "id": "Katedral Arundel",
+        "tr": "Arundel Katedrali"
+      }
+    },
+    {
+      "id": "w516238510",
+      "name": "St Nicholas Church",
+      "names": {}
+    },
+    {
+      "id": "w515431248",
+      "name": "Arundel Town Hall",
+      "names": {}
+    },
+    {
+      "id": "w516260080",
+      "name": "The Black Rabbit",
+      "names": {}
+    }
+  ],
+  "view": {
+    "at": [
+      50.8551,
+      -0.5545
+    ],
+    "facing": 345,
+    "distance": 430,
+    "rise": 0.4
+  },
+  "walk": {
+    "at": [
+      50.85435,
+      -0.55362
+    ],
+    "facing": 312
+  }
+}

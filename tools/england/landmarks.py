@@ -60,6 +60,27 @@ MODELS = {
     "battle": {
         "battle_abbey": ("Battle Abbey", "w271728318", (50.915040, 0.485970), (-23, -8.5, 26.5, 7.5, 15)),
     },
+    "arundel": {
+        "arundel_castle": ("Arundel Castle", "r1118816", (50.856195, -0.553733), None),
+        "arundel_cathedral": ("Arundel Cathedral", "w60361448", (50.855183, -0.558923), None),
+    },
+    "esher": {
+        "esher_claremont": ("Claremont", "w48798170", (51.3577089, -0.3722958), None),
+        "esher_wayneflete": ("Wayneflete Tower", "w1097922579", (51.373736, -0.376770), None),
+    },
+    "new-milton": {
+        "new_milton_tower": ("New Milton Water Tower", "w567094737", (50.755769, -1.655025), (-9, -9, 9, 9, 0)),
+    },
+    "midhurst": {
+        "midhurst_cowdray": ("Cowdray Ruins", "r3081966", (50.98770, -0.73165), (-36, -50, 43, 29, 0), "w229871183,w229871185,w229871186,w229871187,w229871188,w229871193,r3081965,r3081967"),
+    },
+    "petworth": {
+        "petworth_house": ("Petworth House", "w853698681", (50.98815, -0.6110), None),
+    },
+    "rye": {
+        "rye_landgate": ("The Landgate", "w245628572", (50.952857, 0.735284), None),
+        "rye_ypres": ("Ypres Tower", "w648448116", (50.949793, 0.735607), None),
+    },
     "egham": {
         "egham_founders": ("Founder's Building", "r3485140", (51.424786, -0.566705), (-79, -57, 79, 57, -46.6)),
     },
@@ -79,7 +100,10 @@ MODELS = {
 }
 
 
-def clear(folder, spot, block, own):
+RUINS = {"midhurst_cowdray"}
+
+
+def clear(folder, spot, block, own, ruin=False):
     """Takes out parts of other buildings that stand on the model's own ground."""
     place, scene = json.load(open(f"{folder}/place.json")), json.load(open(f"{folder}/scene.json"))
     lat, lon = place["center"]
@@ -91,7 +115,12 @@ def clear(folder, spot, block, own):
     scene["parts"] = [p for p in scene["parts"] if p[9] == own or stays(p[10:])]
     scene["buildings"] = [b for b in scene["buildings"] if b[0] == own or stays(b[2:])]
     json.dump(scene, open(f"{folder}/scene.json", "w"), separators=(",", ":"), ensure_ascii=False)
-    print("  took out", before - len(scene["parts"]) - len(scene["buildings"]), "blocks inside it")
+    # Broken walls look like trees in the scan.
+    trees = np.fromfile(f"{folder}/trees.bin", "<i2").reshape(-1, 3)
+    inside = shapely.contains_xy(area, trees[:, 0] / 2, trees[:, 1] / 2)
+    if ruin:
+        trees[~inside].tofile(f"{folder}/trees.bin")
+    print("  took out", before - len(scene["parts"]) - len(scene["buildings"]), "blocks", f"and {inside.sum()} trees" if ruin else "", "inside it")
 
 
 if __name__ == "__main__":
@@ -112,4 +141,4 @@ if __name__ == "__main__":
                             "--source", f"https://github.com/maldoteth/world-walk/blob/main/tools/england/{script}.py", "--license", "MIT", f"--at={spot[0]},{spot[1]}",
                             *(["--replaces", others[0]] if others else [])], cwd=f"{ROOT}/.upstream", check=True)
         if block:
-            clear(folder, spot, block, id)
+            clear(folder, spot, block, id, script in RUINS)

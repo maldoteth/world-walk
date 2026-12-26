@@ -1,0 +1,185 @@
+{
+  "id": "gb/new-milton",
+  "name": "New Milton",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "New Milton",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "New Milton",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "New Milton",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "New Milton",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "New Milton",
+      "region": "England"
+    },
+    "pt": {
+      "name": "New Milton",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "New Milton",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "New Milton",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "New Milton",
+      "region": "England"
+    },
+    "pl": {
+      "name": "New Milton",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "New Milton",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "New Milton",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "New Milton",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "New Milton",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "New Milton",
+      "region": "England"
+    },
+    "tr": {
+      "name": "New Milton",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "New Milton",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "New Milton",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.7531,
+    -1.65507
+  ],
+  "reach": 3000,
+  "population": 19969,
+  "populationSource": "https://www.openstreetmap.org/relation/3948933",
+  "qualifies": "New Milton has about 19,969 people.",
+  "osm": "relation/3948933",
+  "wikidata": "Q1235919",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 5818,
+    "drawn": 12814,
+    "sections": 33432,
+    "bridges": 0,
+    "trees": 89644,
+    "mappedTrees": 240,
+    "measured": 12485,
+    "notMeasured": 329,
+    "scanned": 6996,
+    "chimneys": 12830,
+    "guessed": 329
+  },
+  "relief": 58,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Hampshire County Council, aerial photography 2013",
+      "license": "OGL-UK-3.0",
+      "url": "https://wiki.openstreetmap.org/wiki/Hampshire",
+      "used": "Photos of the ground and roof colors"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/new_milton_tower.py",
+      "used": "Shape of New Milton Water Tower"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w567094737",
+      "name": "New Milton Water Tower",
+      "names": {}
+    },
+    {
+      "id": "w570983784",
+      "name": "St Mary Magdalene Church",
+      "names": {}
+    },
+    {
+      "id": "w201382618",
+      "name": "Chewton Glen",
+      "names": {}
+    },
+    {
+      "id": "w566295018",
+      "name": "New Milton Town Hall",
+      "names": {}
+    },
+    {
+      "id": "w810460850",
+      "name": "St Andrew's Church",
+      "names": {}
+    }
+  ],
+  "view": {
+    "at": [
+      50.755769,
+      -1.655025
+    ],
+    "facing": 20,
+    "distance": 320,
+    "rise": 0.35
+  },
+  "walk": {
+    "at": [
+      50.75492,
+      -1.65617
+    ],
+    "facing": 155
+  }
+}

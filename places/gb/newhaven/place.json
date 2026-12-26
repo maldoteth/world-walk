@@ -1,0 +1,179 @@
+{
+  "id": "gb/newhaven",
+  "name": "Newhaven",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Newhaven",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Newhaven",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Newhaven",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Newhaven",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Newhaven",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Newhaven",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Newhaven",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Newhaven",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Newhaven",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Newhaven",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Newhaven",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Newhaven",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Newhaven",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Newhaven",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Newhaven",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Newhaven",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Newhaven",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Newhaven",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.79454,
+    0.04841
+  ],
+  "reach": 3000,
+  "population": 12691,
+  "populationSource": "https://www.wikidata.org/wiki/Q573788",
+  "qualifies": "Newhaven has about 12,691 people.",
+  "osm": "relation/2310313",
+  "wikidata": "Q573788",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 10859,
+    "drawn": 11671,
+    "sections": 23738,
+    "bridges": 18,
+    "trees": 45640,
+    "mappedTrees": 2547,
+    "measured": 10484,
+    "notMeasured": 1138,
+    "scanned": 810,
+    "chimneys": 6819,
+    "guessed": 1138
+  },
+  "relief": 102,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Copernicus Sentinel-2",
+      "license": "Copernicus Sentinel data terms",
+      "url": "https://dataspace.copernicus.eu",
+      "used": "Colors of the ground. Contains modified Copernicus Sentinel data 2022 and 2023"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w1365406528",
+      "name": "Newhaven Fort",
+      "names": {}
+    },
+    {
+      "id": "w765689690",
+      "name": "St Michael's Church",
+      "names": {}
+    },
+    {
+      "id": "w96660452",
+      "name": "Paradise Park",
+      "names": {}
+    },
+    {
+      "id": "w293306745",
+      "name": "The Bridge",
+      "names": {}
+    },
+    {
+      "id": "w860321151",
+      "name": "St Leonard's Church, Denton",
+      "names": {}
+    }
+  ],
+  "view": {
+    "at": [
+      50.7937,
+      0.0495
+    ],
+    "facing": 200,
+    "distance": 420,
+    "rise": 0.4
+  },
+  "walk": {
+    "at": [
+      50.79427,
+      0.0489
+    ],
+    "facing": 42
+  }
+}

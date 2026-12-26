@@ -1,0 +1,181 @@
+{
+  "id": "gb/chertsey",
+  "name": "Chertsey",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Chertsey",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Chertsey",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Chertsey",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Chertsey",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Chertsey",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Chertsey",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Chertsey",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Chertsey",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Chertsey",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Chertsey",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Chertsey",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Chertsey",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Chertsey",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "تشيرتسي",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Chertsey",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Chertsey",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Chertsey",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Chertsey",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.3923,
+    -0.50383
+  ],
+  "reach": 3000,
+  "population": 15967,
+  "populationSource": "https://www.wikidata.org/wiki/Q1070428",
+  "qualifies": "Chertsey has about 15,967 people.",
+  "osm": "relation/9274290",
+  "wikidata": "Q1070428",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 10281,
+    "drawn": 13594,
+    "sections": 36089,
+    "bridges": 127,
+    "trees": 90000,
+    "mappedTrees": 6847,
+    "measured": 13178,
+    "notMeasured": 415,
+    "scanned": 3313,
+    "chimneys": 15347,
+    "guessed": 415
+  },
+  "relief": 40,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Surrey County Council, Surrey Air Survey",
+      "license": "ODbL-1.0",
+      "url": "https://wiki.openstreetmap.org/wiki/Surrey_Air_Survey",
+      "used": "Photos of the ground and roof colors"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w58422458",
+      "name": "St Peter's Church",
+      "names": {}
+    },
+    {
+      "id": "w353703014",
+      "name": "Chertsey Museum",
+      "names": {}
+    },
+    {
+      "id": "w157490472",
+      "name": "Botleys Mansion",
+      "names": {
+        "fr": "Botleys Mansion"
+      }
+    },
+    {
+      "id": "w619399099",
+      "name": "Stealth, Thorpe Park",
+      "names": {}
+    },
+    {
+      "id": "w149787178",
+      "name": "St James' Church, Weybridge",
+      "names": {}
+    }
+  ],
+  "view": {
+    "at": [
+      51.3912,
+      -0.505
+    ],
+    "facing": 25,
+    "distance": 380,
+    "rise": 0.4
+  },
+  "walk": {
+    "at": [
+      51.390653,
+      -0.504866
+    ],
+    "facing": 26
+  }
+}
