@@ -15,7 +15,16 @@ export const HOOKS = {
     ["const ratio = Math.min(devicePixelRatio, 2);", "const ratio = ratioNow();"],
     ["  /** The ground's height around a spot, averaged", "  onSharper(renderer, () => resize());\n  /** The ground's height around a spot, averaged"],
     // Everyone who arrives at the same spot would stand inside each other, so each lands a step or two away from it.
-    ["start = at ?? own?.at,", "start = [at ?? own?.at].map((s) => { if (!s) return s; const a = Math.random() * 2 * Math.PI, m = (1.2 + Math.random() * 1.8) / 111320; return [s[0] + Math.sin(a) * m, s[1] + (Math.cos(a) * m) / Math.cos((s[0] * Math.PI) / 180)] as [number, number]; })[0],"]],
+    ["start = at ?? own?.at,", "start = [at ?? own?.at].map((s) => { if (!s) return s; const a = Math.random() * 2 * Math.PI, m = (1.2 + Math.random() * 1.8) / 111320; return [s[0] + Math.sin(a) * m, s[1] + (Math.cos(a) * m) / Math.cos((s[0] * Math.PI) / 180)] as [number, number]; })[0],"],
+    // The walls of a whole city are measured a few at a time before someone steps in, instead of all in one go.
+    ["(every ??= here.flatMap((rows) => solidIn(rows, true)));", "(every ??= here.flatMap(walled));\n  const measured = new WeakMap<Rows, Solid[]>(), walled = (rows: Rows) => { let w = measured.get(rows); if (!w) measured.set(rows, (w = solidIn(rows, true))); return w; };\n  const measure = async () => { let since = performance.now(); for (const rows of here) { walled(rows); if (performance.now() - since > 12) { await breath(); since = performance.now(); } } };"],
+    ["streaming ? undefined : complete()]);\n        if (cancelled()) return null;", "streaming ? undefined : complete().then(measure)]);\n        if (cancelled()) return null;"]],
+  "engine/explore/index.ts": [
+    // The same for everything else that is made when someone steps in: one piece in each picture.
+    ["roofsNear(street ? [] : city.pieces()), tunnels, pits), streetsNow = city.streets(), net = roadsOf(streetsNow), things = thingsOf(city.ground, net);", "roofsNear(street ? [] : city.pieces()), tunnels, pits), rest = () => new Promise<void>((r) => setTimeout(r, 0));\n  await rest();\n  const streetsNow = city.streets(), net = roadsOf(streetsNow), things = thingsOf(city.ground, net);\n  await rest();"],
+    ["  pitch = start.rise ?? pitch;", "  await rest();\n  if (closed()) { avatar.dispose(); return null; }\n  let steps = 0;\n  pitch = start.rise ?? pitch;"],
+    ["      posts.follow(at.x, at.z, dt);\n      shops?.follow(", "      if (++steps > 1) posts.follow(at.x, at.z, dt);\n      if (steps > 2) shops?.follow("],
+  ],
   // Hair is cut out of flat pieces, which needs the see-through parts of its picture.
   "engine/explore/avatar.ts": [["new THREE.MeshLambertMaterial({ map: old.map })", "new THREE.MeshLambertMaterial({ map: old.map, alphaTest: old.alphaTest, side: old.side })"]],
   "engine/area-window.ts": [

@@ -253,7 +253,9 @@ async function begin() {
     const spot = spotNow()!;
     wander([spot[0], spot[1]]);
     line.enter(name, look, spot);
-    void small(); void where(); link();
+    void where(); link();
+    // The small map can wait until the street stands.
+    setTimeout(() => void small(), 900);
     steer.focus({ preventScroll: true });
     setInterval(() => { const s = spotNow(); if (s) line.move(s); }, 130);
     setInterval(() => { void where(); link(); const s = spotNow(); if (s && !moving && metersBetween(middle, [s[0], s[1]]) > 55_000 && roam && !roam.status().pending) wander([s[0], s[1]]); }, 5000);
