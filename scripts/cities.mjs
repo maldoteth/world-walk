@@ -6,6 +6,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { HOOKS, hook } from "./hooks.mjs";
 import { colors } from "./colors.mjs";
+import { greens } from "./greens.mjs";
 import { unseen } from "./unseen.mjs";
 import { verge } from "./verge.mjs";
 
@@ -27,6 +28,7 @@ for (const country of dirs(own)) for (const name of dirs(join(own, country))) {
   verge(to);
   colors(to);
   unseen(to);
+  await greens(to);
   added.push(`${country}/${name}`);
 }
 run(up, "npm", "ci", "--no-audit", "--no-fund", "--loglevel=error");

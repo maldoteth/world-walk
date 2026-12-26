@@ -11,7 +11,7 @@ export function inPieces(last: number, piece: (bounds: { x0: number; z0: number;
 
 /** Grass blades, gravel and worn tarmac close to a walker, in the colors that the photo has there. A photo from above has about two dots a meter, which is a smear at eye height. */
 export const groundTools = /* glsl */ `
-  uniform float uGray;
+  uniform float uGray; uniform float uFresh;
   float speck(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
   // The photo's color over the few meters around a spot, without the cars, people and shadows that stood there.
   vec3 around(vec2 at, vec3 here) {
@@ -29,6 +29,12 @@ export const groundTools = /* glsl */ `
   float cloud(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(speck(i), speck(i + vec2(1.0, 0.0)), f.x), mix(speck(i + vec2(0.0, 1.0)), speck(i + vec2(1.0, 1.0)), f.x), f.y); }
 `;
 export const groundNear = /* glsl */ `
+    {
+      // Lawns, gardens and the floor of a wood get back the green that a dry summer or an old camera took from the photo. Bright fields need less of it.
+      vec3 dull = vec3((real.r + real.g + real.b) / 3.0), own = real - dull;
+      float leaf = uFresh * smoothstep(0.05, 0.18, 3.0 * own.g / max(dull.r, 0.08)) * smoothstep(-0.024, 0.016, real.g - real.r) * (1.0 - 0.5 * smoothstep(0.38, 0.6, dull.r));
+      real = (dull + own * (1.0 + 0.45 * leaf)) * (1.0 + leaf * vec3(-0.05, 0.06, -0.02)) * (1.0 + 0.4 * leaf * clamp((0.37 - dull.r) / 0.37, 0.0, 1.0));
+    }
     {
       // Paving is a little yellow in the photos, never green: it turns the gray of tarmac, and grass a little cooler.
       float most = max(max(real.r, real.b), 0.001), shine = dot(real, vec3(0.3, 0.59, 0.11));

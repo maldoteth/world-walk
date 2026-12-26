@@ -8,7 +8,8 @@ export const rankOf = (id: string, deep: number, now = false) => (deep < 0 ? dee
 
 export const HOOKS = {
   // Other people are drawn into the same scene, so the app needs to reach it.
-  "engine/view.ts": [["place, facts, edits, sights: parkSights,", "place, facts, edits, sights: parkSights,\n    stage: { scene: city.scene, camera, renderer, light: city.light, low: zeroOf(data.hills, place), ground: groundAt },"],
+  "engine/view.ts": [["const extras = { base: folder, photos: place.photos,", "const extras = { base: folder, photos: place.photos, ...{ fresh: (place as { fresh?: number }).fresh },"],
+    ["place, facts, edits, sights: parkSights,", "place, facts, edits, sights: parkSights,\n    stage: { scene: city.scene, camera, renderer, light: city.light, low: zeroOf(data.hills, place), ground: groundAt },"],
     // Shaders are made in the background, and slower computers draw fewer dots.
     ['import type { SmallMap } from "./explore/map.ts";', 'import type { SmallMap } from "./explore/map.ts";\nimport { onSharper, ratioNow, smooth } from "world-walk/smooth.ts";'],
     ["  renderer.outputColorSpace = THREE.LinearSRGBColorSpace;", "  renderer.outputColorSpace = THREE.LinearSRGBColorSpace;\n  smooth(renderer);"],
@@ -33,6 +34,7 @@ export const HOOKS = {
     ["const incumbent = inside(byId.get(active.id)!, point);", "const incumbent = rankOf(active.id, inside(byId.get(active.id)!, point), true);"],
   ],
   "engine/beside.ts": [
+    ["photos: theirPlace.photos,", "photos: theirPlace.photos, ...{ fresh: (theirPlace as { fresh?: number }).fresh },"],
     ['import { type Area, inside, within } from "./area-window.ts";', 'import { type Area, inside, rankOf, within } from "./area-window.ts";'],
     ["const deep = inside(a, at);", "const deep = rankOf(a.id, inside(a, at), true);"],
   ],
@@ -83,7 +85,9 @@ export const HOOKS = {
   "engine/detail.ts": [
     ['import { aside } from "./aside.ts";', 'import { aside } from "./aside.ts";\nimport { farTrees, grove, leafSpray, mixed, thin, type Wood } from "world-walk/trees.ts";'],
     // Britain's roads are gray, and its aerial photos show them the color of sand.
-    ["uPhoto: ready, uTown:", "uPhoto: ready, uGray: { value: base.includes(\"/gb/\") ? 1 : 0 }, uTown:"],
+    ["uPhoto: ready, uTown:", "uPhoto: ready, uGray: { value: base.includes(\"/gb/\") ? 1 : 0 }, uFresh: { value: fresh }, uTown:"],
+    // How much green the photo has lost. See scripts/greens.mjs.
+    ["first, scenery, town = 1 }: Extras & { town?: number }", "first, scenery, fresh = 0, town = 1 }: Extras & { town?: number; fresh?: number }"],
     [", cells = new Set<Cell>();", ", cells = new Set<Cell>(), around = { value: new THREE.Vector4() };\n  let wood: ReturnType<typeof grove> | undefined;"],
     ["const shapes = [treeGeometry(true, conifers), treeGeometry(false, conifers)];", "const shapes = conifers ? [treeGeometry(true, conifers), treeGeometry(false, conifers)] : farTrees(), leaves = leafSpray();\n      owned.push(leaves);"],
     ["uGrown: trees } }) };", "uGrown: trees, uLeaves: { value: leaves }, uAround: around }, side: conifers ? THREE.FrontSide : THREE.DoubleSide }) };\n      if (!conifers) owned.push((wood = grove(scene, brush.material, around, small)));"],
