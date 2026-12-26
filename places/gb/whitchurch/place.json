@@ -1,0 +1,134 @@
+{
+  "id": "gb/whitchurch",
+  "name": "Whitchurch",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Whitchurch",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Whitchurch",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Whitchurch",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Whitchurch",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Whitchurch",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Whitchurch",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Whitchurch",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Whitchurch",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Whitchurch",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Whitchurch",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Whitchurch",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Whitchurch",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Whitchurch",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Whitchurch",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Whitchurch",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Whitchurch",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Whitchurch",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Whitchurch",
+      "region": "England"
+    },
+    "th": {
+      "name": "Whitchurch",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.22989,
+    -1.33844
+  ],
+  "reach": 3000,
+  "population": 5521,
+  "populationSource": "https://www.openstreetmap.org/relation/3818893",
+  "qualifies": "Whitchurch has about 5,521 people.",
+  "osm": "relation/3818893",
+  "wikidata": "Q632258",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 1721,
+    "drawn": 1721,
+    "recorded": 0,
+    "floors": 10,
+    "guessed": 1711,
+    "sections": 8,
+    "bridges": 21,
+    "trees": 51735,
+    "mappedTrees": 154
+  },
+  "relief": 65,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w502102951","name":"Whitchurch Silk Mill","names":{}},
+    {"id":"w825472926","name":"All Hallows","names":{}},
+    {"id":"w302168609","name":"St Mary's","names":{"ar":"كنيسة سانت ماري"}},
+    {"id":"w559396524","name":"St Andrew","names":{}}
+  ]
+}
