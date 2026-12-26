@@ -107,6 +107,9 @@ function dot() {
   return finish(out);
 }
 
+/** The shapes from OpenCities' tree-shapes.mjs that are broad: the usual one, round, spreading, oval and red. */
+export const broad = (shape: number) => shape === 0 || shape === 1 || shape === 6 || shape === 7 || shape === 10;
+
 /** Broad trees for the whole map, 800 meters of it at a time. */
 export const farTrees = () => [plain(new THREE.IcosahedronGeometry(1, 0)), dot()];
 
@@ -232,7 +235,7 @@ export function leafSpray() {
 export const treeFacing = /* glsl */ `
     if (aCard.z < -1.5) {
       vec3 right = vec3(viewMatrix[0][0], viewMatrix[1][0], viewMatrix[2][0]), above = vec3(viewMatrix[0][1], viewMatrix[1][1], viewMatrix[2][1]), toward = vec3(viewMatrix[0][2], viewMatrix[1][2], viewMatrix[2][2]);
-      vec2 out2 = aCard.xy * aTree.z * uGrown * (0.85 + 0.4 * fract(aTree.w * 17.3)) * vec2(0.37, 0.385);
+      vec2 out2 = aCard.xy * (aTree.z - 100.0 * shapeOf()) * uGrown * (0.85 + 0.4 * fract(aTree.w * 17.3)) * vec2(0.37, 0.385);
       vPos = stand(vec3(0.0, 0.61, 0.0), turn) + right * out2.x + above * out2.y;
       vNormal2 = right * aCard.x + above * aCard.y + toward * 0.75;
     }

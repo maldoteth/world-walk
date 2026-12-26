@@ -22,6 +22,7 @@ MODELS = {
         "romsey_abbey": ("Romsey Abbey", "w63585820", (50.989645, -1.501264), (-47, -22, 31, 23, 1.5)),
     },
     "southampton": {
+        "southampton_netley_abbey": ("Netley Abbey", "w26920905", (50.878942, -1.357394), (-46, -74, 31, 15, 9.3)),
         "southampton_bargate": ("The Bargate", "w27050359", (50.902700, -1.404151), (-9, -10, 13, 6, 0)),
     },
     "portsmouth": {
@@ -134,8 +135,8 @@ MODELS = {
     "farnham": {
         "farnham_castle": ("Farnham Castle", "w189966655", (51.218373, -0.802032), [(-31, 56, 22, 106, 24), (-26, 0, 19, 58, 24), (19, 10, 42, 44, 24)]),
     },
-    "hamble-le-rice": {
-        "hamble_netley_abbey": ("Netley Abbey", "w26920905", (50.878942, -1.357394), (-46, -74, 31, 15, 9.3)),
+    "beaulieu": {
+        "beaulieu_palace": ("Palace House", "w116514593", (50.820278, -1.451536), (-25, -39, 27, 24, 19)),
     },
     "hassocks": {
         "hassocks_jill": ("Jill Windmill", "w954232943", (50.905303, -0.147927), (-11, -11, 11, 11, 0)),
@@ -150,7 +151,7 @@ MODELS = {
 }
 
 
-RUINS = {"farnham_castle", "hassocks_jill", "hamble_netley_abbey", "bishops_waltham_palace", "midhurst_cowdray", "steyning_bramber", "heathfield_gibraltar"}
+RUINS = {"beaulieu_palace", "farnham_castle", "hassocks_jill", "southampton_netley_abbey", "bishops_waltham_palace", "midhurst_cowdray", "steyning_bramber", "heathfield_gibraltar"}
 
 
 def clear(folder, spot, block, own, ruin=False):
