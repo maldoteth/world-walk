@@ -1,0 +1,179 @@
+{
+  "id": "gb/banstead",
+  "name": "Banstead",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Banstead",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Banstead",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Banstead",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Banstead",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Banstead",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Banstead",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Banstead",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Banstead",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Banstead",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Banstead",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Banstead",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Banstead",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Banstead",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Banstead",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Banstead",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Banstead",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Banstead",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Banstead",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.32391,
+    -0.1987
+  ],
+  "reach": 3000,
+  "population": 16666,
+  "populationSource": "https://www.wikidata.org/wiki/Q2280322",
+  "qualifies": "Banstead has about 16,666 people.",
+  "osm": "relation/9274291",
+  "wikidata": "Q2280322",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 17887,
+    "drawn": 21920,
+    "sections": 52936,
+    "bridges": 0,
+    "trees": 90000,
+    "mappedTrees": 539,
+    "measured": 21599,
+    "notMeasured": 321,
+    "scanned": 4033,
+    "chimneys": 21061,
+    "guessed": 321
+  },
+  "relief": 118,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Surrey County Council, Surrey Air Survey",
+      "license": "ODbL-1.0",
+      "url": "https://wiki.openstreetmap.org/wiki/Surrey_Air_Survey",
+      "used": "Photos of the ground and roof colors"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w468157500",
+      "name": "All Saints Church",
+      "names": {}
+    },
+    {
+      "id": "w668733672",
+      "name": "Tattenham Corner Station",
+      "names": {}
+    },
+    {
+      "id": "w369174402",
+      "name": "St Peter's Church, Woodmansterne",
+      "names": {}
+    },
+    {
+      "id": "w772165248",
+      "name": "St Paul's Church, Nork",
+      "names": {}
+    },
+    {
+      "id": "w274158274",
+      "name": "St Paul's Church, Howell Hill",
+      "names": {}
+    }
+  ],
+  "walk": {
+    "at": [
+      51.322889,
+      -0.200476
+    ],
+    "facing": 62
+  },
+  "view": {
+    "at": [
+      51.323016,
+      -0.200095
+    ],
+    "facing": 62,
+    "distance": 360,
+    "rise": 0.4
+  }
+}

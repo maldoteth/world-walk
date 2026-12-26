@@ -11,6 +11,10 @@ import survey
 LEAD, SHINGLE, STONE = "#83888c", "#6f665d", "#aaa08e"  # Usual colors, because no source has them church by church.
 HOLY = {"church", "place_of_worship", "chapel", "cathedral", "temple", "mosque", "synagogue", "monastery", "abbey", "convent", "priory", "religious", "shrine", "crematorium"}
 ring_of = lambda row: np.reshape(row[10:], (-1, 2)) / 2
+# Towers that the map draws too narrow or leaves out, measured in the scan one by one: the middle in meters east and north of the town's center, the direction, half its width, and the heights of its walls, its parapet, the tip of its low roof and its corner pinnacles.
+TOWERS = {
+    "w297282956": dict(at=(161.0, -190.7), turn=-6, half=3.4, walls=18.1, parapet=19.1, tip=20.7, corners=20.8, cap="#8a5a48"),  # St Mary, Hailsham
+}
 
 
 def turned(ring):
@@ -49,6 +53,33 @@ def fit(X, Y, h, low, top, spot, a, c):
     return best
 
 
+def named(parts):
+    """The towers in TOWERS in place of what the map drew there."""
+    out, done = [], []
+    for row in parts:
+        t = TOWERS.get(row[9])
+        if not t:
+            out.append(row)
+            continue
+        a, h = math.radians(t["turn"]), t["half"]
+        u, v = np.array([math.cos(a), math.sin(a)]), np.array([-math.sin(a), math.cos(a)])
+        box = lambda x0, y0, x1, y1: np.array([np.array(t["at"]) + u * x + v * y for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))])
+        if row[9] not in done:
+            done.append(row[9])
+            part = lambda top, base, ring, roof=0, rise=0, cover=LEAD: out.append([round(top * 2, 1), round(base * 2, 1), roof, round(rise * 2, 1), 0, 3, row[6], cover, row[8], row[9], *(round(float(c) * 2, 1) for c in ring.ravel())])
+            part(t["walls"], 0, box(-h, -h, h, h))
+            part(t["tip"], t["walls"], box(0.75 - h, 0.75 - h, h - 0.75, h - 0.75), 1, t["tip"] - t["walls"] - 0.1, t["cap"])
+            for x0, y0, x1, y1 in ((-h, -h, h, 0.4 - h), (-h, h - 0.4, h, h), (-h, 0.4 - h, 0.4 - h, h - 0.4), (h - 0.4, 0.4 - h, h, h - 0.4)):
+                part(t["parapet"], t["walls"], box(x0, y0, x1, y1))
+            for x, y in ((-h, -h), (h, -h), (h, h), (-h, h)):
+                part(t["corners"], t["parapet"] - 0.6, box(x - 0.35, y - 0.35, x + 0.35, y + 0.35), 1, 1.0)
+        # What the map drew stays, unless most of it is under the tower.
+        old, new = Polygon(ring_of(row)), Polygon(box(-h, -h, h, h))
+        if old.intersection(new).area < 0.5 * old.area:
+            out.append(row)
+    return out
+
+
 def capped(parts, uses):
     """Church towers that the roofs already show, with a low roof that slopes to all sides. One long slope is right for a house, but never for a tower."""
     out, n = [], 0
@@ -74,7 +105,7 @@ def add(parts, scan, half, uses, skip=()):
     keys = list(group)
     done = {row[8] for row in parts if row[5] == 3 and row[1] and row[2] in (1, 2)}  # Those that have one already.
     if not keys:
-        return parts, []
+        return named(parts), []
     shape = [shapely.union_all([Polygon(ring_of(r)).buffer(0.05) for r in group[k]]) for k in keys]
     walls_up = [row for row in parts if not row[1]]
     every = [Polygon(ring_of(row)) for row in walls_up]
@@ -143,7 +174,7 @@ def add(parts, scan, half, uses, skip=()):
             row = [level(roof), 0, *(row[2:5] if rise else (0, 0, 0)), *row[5:]]
             row[3] = rise
         out.append(row)
-    return out + more, found
+    return named(out + more), found
 
 
 if __name__ == "__main__":

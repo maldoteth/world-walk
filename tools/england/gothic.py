@@ -163,6 +163,23 @@ class Stone:
         for z, tall, out in strings:
             self.bar(LineString([(0, z), (long, z)]).difference(unary_union(holes).buffer(0.12)) if holes else LineString([(0, z), (long, z)]), tall, out, put, kind)
 
+    def cutout(self, kind, a, b, shape, thick):
+        """An upright board from a to b with any outline and any holes, seen from both sides. `shape` holds (along, up) in meters."""
+        a, b = np.array(a, float), np.array(b, float)
+        d = (b - a) / np.hypot(*(b - a))
+        n = np.array([d[1], -d[0]]) * thick / 2
+        put = lambda p, side: (*(a + d * p[0] + n * side), p[1])
+        for part in polygons(shape):
+            part = shapely.geometry.polygon.orient(part)
+            for t in triangles(part):
+                t = t if shapely.LinearRing(t).is_ccw else t[::-1]
+                self.tri(kind, *[put(p, 1) for p in t])
+                self.tri(kind, *[put(p, -1) for p in t[::-1]])
+            for ring in (part.exterior, *part.interiors):
+                c = np.asarray(ring.coords)
+                for p, q in zip(c[:-1], c[1:]):
+                    self.quad(kind, put(p, -1), put(q, -1), put(q, 1), put(p, 1))
+
     def bar(self, lines, tall, out, put, kind):
         for l in getattr(lines, "geoms", [lines]):
             if l.is_empty or l.length < 0.2:
@@ -313,6 +330,11 @@ def arch(wide, kind):
         return [(h, 0), (-h, 0)]
     if kind == "round":
         return [(h * math.cos(math.pi * k / 14), h * math.sin(math.pi * k / 14)) for k in range(15)]
+    if kind == "ogee":
+        # Out like a bow at the foot, then in and up to a thin point.
+        rise = wide * 0.92
+        right = [(h * ((1 - t) ** 3 + 3 * t * (1 - t) ** 2 + 0.3 * t * t * (1 - t)), rise * (1.5 * t * (1 - t) ** 2 + 1.8 * t * t * (1 - t) + t**3)) for t in (k / 10 for k in range(11))]
+        return right + [(-p, q) for p, q in right[-2::-1]]
     # Two arcs whose middles lie on the spring line. The further out they are, the steeper the point.
     r = {"point": 1.0, "low": 0.62, "tall": 1.35}[kind] * wide
     x = h - r

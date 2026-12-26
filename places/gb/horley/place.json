@@ -1,0 +1,185 @@
+{
+  "id": "gb/horley",
+  "name": "Horley",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Horley",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Horley",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Horley",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Horley",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Horley",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Horley",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Horley",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Horley",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Horley",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Horley",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Horley",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Horley",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Horley",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Horley",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Horley",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Horley",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Horley",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Horley",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.1717,
+    -0.16407
+  ],
+  "reach": 3000,
+  "population": 27426,
+  "populationSource": "https://www.wikidata.org/wiki/Q2280939",
+  "qualifies": "Horley has about 27,426 people.",
+  "osm": "relation/2877689",
+  "wikidata": "Q2280939",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 8654,
+    "drawn": 11908,
+    "sections": 30999,
+    "bridges": 69,
+    "trees": 90000,
+    "mappedTrees": 885,
+    "measured": 11297,
+    "notMeasured": 609,
+    "scanned": 3254,
+    "chimneys": 10265,
+    "guessed": 609
+  },
+  "relief": 34,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Surrey County Council, Surrey Air Survey",
+      "license": "ODbL-1.0",
+      "url": "https://wiki.openstreetmap.org/wiki/Surrey_Air_Survey",
+      "used": "Photos of the ground and roof colors"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/horley_beehive.py",
+      "used": "Shape of The Beehive, Gatwick"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w23687373",
+      "name": "The Beehive, Gatwick",
+      "names": {}
+    },
+    {
+      "id": "r1774182",
+      "name": "Gatwick South Terminal",
+      "names": {}
+    },
+    {
+      "id": "r2300449",
+      "name": "Gatwick North Terminal",
+      "names": {}
+    },
+    {
+      "id": "w68211839",
+      "name": "St Bartholomew's Church",
+      "names": {}
+    },
+    {
+      "id": "w59361963",
+      "name": "Gatwick Control Tower",
+      "names": {}
+    }
+  ],
+  "walk": {
+    "at": [
+      51.172012,
+      -0.163114
+    ],
+    "facing": 227
+  },
+  "view": {
+    "at": [
+      51.171829,
+      -0.163429
+    ],
+    "facing": 227,
+    "distance": 360,
+    "rise": 0.4
+  }
+}

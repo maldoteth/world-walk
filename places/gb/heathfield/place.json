@@ -1,0 +1,185 @@
+{
+  "id": "gb/heathfield",
+  "name": "Heathfield",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Heathfield",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Heathfield",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Heathfield",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Heathfield",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Heathfield",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Heathfield",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Heathfield",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Heathfield",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Heathfield",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Heathfield",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Heathfield",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Heathfield",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Heathfield",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Heathfield",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Heathfield",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Heathfield",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Heathfield",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Heathfield",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.97175,
+    0.2517
+  ],
+  "reach": 3000,
+  "population": 7667,
+  "populationSource": "https://www.wikidata.org/wiki/Q2258479",
+  "qualifies": "Heathfield has about 7,667 people.",
+  "osm": "node/1877225838",
+  "wikidata": "Q2258479",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 4411,
+    "drawn": 5456,
+    "sections": 14495,
+    "bridges": 0,
+    "trees": 90000,
+    "mappedTrees": 69,
+    "measured": 5371,
+    "notMeasured": 84,
+    "scanned": 1045,
+    "chimneys": 4791,
+    "guessed": 84
+  },
+  "relief": 112,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/heathfield_gibraltar.py",
+      "used": "Shape of The Gibraltar Tower"
+    },
+    {
+      "name": "Copernicus Sentinel-2",
+      "license": "Copernicus Sentinel data terms",
+      "url": "https://dataspace.copernicus.eu",
+      "used": "Colors of the ground. Contains modified Copernicus Sentinel data 2022 and 2023"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w494013889",
+      "name": "Gibraltar Tower",
+      "names": {}
+    },
+    {
+      "id": "w440036797",
+      "name": "All Saints Church, Old Heathfield",
+      "names": {}
+    },
+    {
+      "id": "w466485915",
+      "name": "The Star Inn",
+      "names": {}
+    },
+    {
+      "id": "w711071692",
+      "name": "St Richard's Church",
+      "names": {}
+    },
+    {
+      "id": "w203136725",
+      "name": "Union Church",
+      "names": {}
+    }
+  ],
+  "walk": {
+    "at": [
+      50.971057,
+      0.249753
+    ],
+    "facing": 243
+  },
+  "view": {
+    "at": [
+      50.970936,
+      0.249371
+    ],
+    "facing": 243,
+    "distance": 360,
+    "rise": 0.4
+  }
+}

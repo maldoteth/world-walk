@@ -1,0 +1,215 @@
+{
+  "id": "gb/cobham",
+  "name": "Cobham",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Cobham",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Cobham",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Cobham",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Cobham",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Cobham",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Cobham",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Cobham",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Cobham",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Cobham",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Cobham",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Cobham",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Cobham",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Cobham",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Cobham",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Cobham",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Cobham",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Cobham",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Cobham",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.32999,
+    -0.41207
+  ],
+  "reach": 3000,
+  "population": 9739,
+  "populationSource": "https://www.openstreetmap.org/relation/9274289",
+  "qualifies": "Cobham has about 9,739 people.",
+  "osm": "relation/9274289",
+  "wikidata": "Q1006990",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 2906,
+    "drawn": 6878,
+    "sections": 26332,
+    "bridges": 88,
+    "trees": 90000,
+    "mappedTrees": 1576,
+    "measured": 6798,
+    "notMeasured": 79,
+    "scanned": 3972,
+    "chimneys": 12571,
+    "guessed": 79
+  },
+  "relief": 50,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Surrey County Council, Surrey Air Survey",
+      "license": "ODbL-1.0",
+      "url": "https://wiki.openstreetmap.org/wiki/Surrey_Air_Survey",
+      "used": "Photos of the ground and roof colors"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/cobham_gothic_temple.py",
+      "used": "Shape of Gothic Temple, Painshill"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/cobham_gothic_tower.py",
+      "used": "Shape of The Gothic Tower, Painshill"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/cobham_bacchus.py",
+      "used": "Shape of The Temple of Bacchus, Painshill"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/cobham_turkish_tent.py",
+      "used": "Shape of The Turkish Tent, Painshill"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/cobham_semaphore.py",
+      "used": "Shape of The Semaphore Tower, Chatley Heath"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/cobham_mill.py",
+      "used": "Shape of Cobham Mill"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w596181287",
+      "name": "Gothic Temple, Painshill",
+      "names": {}
+    },
+    {
+      "id": "w360875545",
+      "name": "Cobham Mill",
+      "names": {}
+    },
+    {
+      "id": "w58431066",
+      "name": "Gothic Tower, Painshill",
+      "names": {}
+    },
+    {
+      "id": "w203032955",
+      "name": "Semaphore Tower",
+      "names": {}
+    },
+    {
+      "id": "w469680164",
+      "name": "St Andrew's Church",
+      "names": {}
+    }
+  ],
+  "walk": {
+    "at": [
+      51.329429,
+      -0.4111
+    ],
+    "facing": 33
+  },
+  "view": {
+    "at": [
+      51.329654,
+      -0.410862
+    ],
+    "facing": 33,
+    "distance": 360,
+    "rise": 0.4
+  }
+}

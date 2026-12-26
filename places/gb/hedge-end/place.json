@@ -1,0 +1,179 @@
+{
+  "id": "gb/hedge-end",
+  "name": "Hedge End",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Hedge End",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Hedge End",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Hedge End",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Hedge End",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Hedge End",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Hedge End",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Hedge End",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Hedge End",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Hedge End",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Hedge End",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Hedge End",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Hedge End",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Hedge End",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Hedge End",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Hedge End",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Hedge End",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Hedge End",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Hedge End",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.91543,
+    -1.30716
+  ],
+  "reach": 3000,
+  "population": 22527,
+  "populationSource": "https://www.wikidata.org/wiki/Q2972103",
+  "qualifies": "Hedge End has about 22,527 people.",
+  "osm": "relation/3334985",
+  "wikidata": "Q2972103",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 24838,
+    "drawn": 28760,
+    "sections": 55423,
+    "bridges": 66,
+    "trees": 90000,
+    "mappedTrees": 1544,
+    "measured": 27263,
+    "notMeasured": 1489,
+    "scanned": 3922,
+    "chimneys": 19554,
+    "guessed": 1489
+  },
+  "relief": 72,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Hampshire County Council, aerial photography 2013",
+      "license": "OGL-UK-3.0",
+      "url": "https://wiki.openstreetmap.org/wiki/Hampshire",
+      "used": "Photos of the ground and roof colors"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w208141751",
+      "name": "Utilita Bowl",
+      "names": {}
+    },
+    {
+      "id": "w426649228",
+      "name": "Botley Market Hall",
+      "names": {}
+    },
+    {
+      "id": "w606506939",
+      "name": "St John's Church",
+      "names": {}
+    },
+    {
+      "id": "w237941419",
+      "name": "All Saints' Church, Botley",
+      "names": {}
+    },
+    {
+      "id": "w120391033",
+      "name": "Botleigh Grange Hotel",
+      "names": {}
+    }
+  ],
+  "walk": {
+    "at": [
+      50.91356,
+      -1.303854
+    ],
+    "facing": 248
+  },
+  "view": {
+    "at": [
+      50.913457,
+      -1.304249
+    ],
+    "facing": 248,
+    "distance": 360,
+    "rise": 0.4
+  }
+}

@@ -76,6 +76,8 @@ export const HOOKS = {
   // Trees with leaves around the person, and far simpler ones across town, because our towns have every real tree. See src/trees.ts.
   "engine/detail.ts": [
     ['import { aside } from "./aside.ts";', 'import { aside } from "./aside.ts";\nimport { farTrees, grove, leafSpray, mixed, thin, type Wood } from "world-walk/trees.ts";'],
+    // Britain's roads are gray, and its aerial photos show them the color of sand.
+    ["uPhoto: ready, uTown:", "uPhoto: ready, uGray: { value: base.includes(\"/gb/\") ? 1 : 0 }, uTown:"],
     [", cells = new Set<Cell>();", ", cells = new Set<Cell>(), around = { value: new THREE.Vector4() };\n  let wood: ReturnType<typeof grove> | undefined;"],
     ["const shapes = [treeGeometry(true, conifers), treeGeometry(false, conifers)];", "const shapes = conifers ? [treeGeometry(true, conifers), treeGeometry(false, conifers)] : farTrees(), leaves = leafSpray();\n      owned.push(leaves);"],
     ["uGrown: trees } }) };", "uGrown: trees, uLeaves: { value: leaves }, uAround: around }, side: conifers ? THREE.FrontSide : THREE.DoubleSide }) };\n      if (!conifers) owned.push((wood = grove(scene, brush.material, around, small)));"],

@@ -1,0 +1,185 @@
+{
+  "id": "gb/polegate",
+  "name": "Polegate",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Polegate",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Polegate",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Polegate",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Polegate",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Polegate",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Polegate",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Polegate",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Polegate",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Polegate",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Polegate",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Polegate",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Polegate",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Polegate",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Polegate",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Polegate",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Polegate",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Polegate",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Polegate",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.82315,
+    0.24548
+  ],
+  "reach": 3000,
+  "population": 9341,
+  "populationSource": "https://www.wikidata.org/wiki/Q1963910",
+  "qualifies": "Polegate has about 9,341 people.",
+  "osm": "relation/2851719",
+  "wikidata": "Q1963910",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 6569,
+    "drawn": 12009,
+    "sections": 30861,
+    "bridges": 26,
+    "trees": 90000,
+    "mappedTrees": 795,
+    "measured": 11688,
+    "notMeasured": 321,
+    "scanned": 5440,
+    "chimneys": 12215,
+    "guessed": 321
+  },
+  "relief": 158,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/polegate_windmill.py",
+      "used": "Shape of Polegate Windmill"
+    },
+    {
+      "name": "Copernicus Sentinel-2",
+      "license": "Copernicus Sentinel data terms",
+      "url": "https://dataspace.copernicus.eu",
+      "used": "Colors of the ground. Contains modified Copernicus Sentinel data 2022 and 2023"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w1415375054",
+      "name": "Polegate Windmill",
+      "names": {}
+    },
+    {
+      "id": "w359787305",
+      "name": "St John's Church",
+      "names": {}
+    },
+    {
+      "id": "w759062438",
+      "name": "Folkington Manor",
+      "names": {}
+    },
+    {
+      "id": "w503068835",
+      "name": "St Mary the Virgin, Willingdon",
+      "names": {}
+    },
+    {
+      "id": "w782525134",
+      "name": "Wootton Manor",
+      "names": {}
+    }
+  ],
+  "walk": {
+    "at": [
+      50.82254,
+      0.244324
+    ],
+    "facing": 181
+  },
+  "view": {
+    "at": [
+      50.822271,
+      0.244319
+    ],
+    "facing": 181,
+    "distance": 360,
+    "rise": 0.4
+  }
+}

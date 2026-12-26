@@ -71,6 +71,33 @@ MODELS = {
     "new-milton": {
         "new_milton_tower": ("New Milton Water Tower", "w567094737", (50.755769, -1.655025), (-9, -9, 9, 9, 0)),
     },
+    "hailsham": {
+        "hailsham_michelham": ("Michelham Priory", "w215389150", (50.8626, 0.2138), (-30, -31, 24, -11, 0)),
+        "hailsham_gatehouse": ("Michelham Priory Gatehouse", "w215389747", (50.862929, 0.212818), None),
+    },
+    "horley": {
+        "horley_beehive": ("The Beehive, Gatwick", "w23687373", (51.144978, -0.163214), None),
+    },
+    "totton": {
+        "totton_eling_mill": ("Eling Tide Mill", "w73305220", (50.910975, -1.482104), None),
+    },
+    "cobham": {
+        "cobham_gothic_temple": ("Gothic Temple, Painshill", "w596181287", (51.328808, -0.42734), None),
+        "cobham_gothic_tower": ("The Gothic Tower, Painshill", "w58431066", (51.326770, -0.444079), None),
+        "cobham_bacchus": ("The Temple of Bacchus, Painshill", "w596181296", (51.327715, -0.438587), None),
+        "cobham_turkish_tent": ("The Turkish Tent, Painshill", "w596181298", (51.328776, -0.435969), None),
+        "cobham_semaphore": ("The Semaphore Tower, Chatley Heath", "w203032955", (51.315241, -0.438193), None),
+        "cobham_mill": ("Cobham Mill", "w360875545", (51.327199, -0.406940), None),
+    },
+    "steyning": {
+        "steyning_bramber": ("Bramber Castle", "w450672296", (50.883181, -0.315689), (-5.5, -2.2, 5.3, 2.2, -71.6)),
+    },
+    "polegate": {
+        "polegate_windmill": ("Polegate Windmill", "w1415375054", (50.814595, 0.243633), None),
+    },
+    "heathfield": {
+        "heathfield_gibraltar": ("The Gibraltar Tower", "w494013889", (50.970055, 0.260210), (-7.5, -7.5, 7.5, 7.5, 0)),
+    },
     "midhurst": {
         "midhurst_cowdray": ("Cowdray Ruins", "r3081966", (50.98770, -0.73165), (-36, -50, 43, 29, 0), "w229871183,w229871185,w229871186,w229871187,w229871188,w229871193,r3081965,r3081967"),
     },
@@ -100,7 +127,7 @@ MODELS = {
 }
 
 
-RUINS = {"midhurst_cowdray"}
+RUINS = {"midhurst_cowdray", "steyning_bramber", "heathfield_gibraltar"}
 
 
 def clear(folder, spot, block, own, ruin=False):
@@ -115,7 +142,7 @@ def clear(folder, spot, block, own, ruin=False):
     scene["parts"] = [p for p in scene["parts"] if p[9] == own or stays(p[10:])]
     scene["buildings"] = [b for b in scene["buildings"] if b[0] == own or stays(b[2:])]
     json.dump(scene, open(f"{folder}/scene.json", "w"), separators=(",", ":"), ensure_ascii=False)
-    # Broken walls look like trees in the scan.
+    # Broken walls look like trees in the scan, and so does a tower among trees.
     trees = np.fromfile(f"{folder}/trees.bin", "<i2").reshape(-1, 3)
     inside = shapely.contains_xy(area, trees[:, 0] / 2, trees[:, 1] / 2)
     if ruin:

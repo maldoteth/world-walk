@@ -1,0 +1,193 @@
+{
+  "id": "gb/hailsham",
+  "name": "Hailsham",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Hailsham",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Hailsham",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Hailsham",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Hailsham",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Hailsham",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Hailsham",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Hailsham",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Hailsham",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Hailsham",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Hailsham",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Hailsham",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Hailsham",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Hailsham",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Hailsham",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Hailsham",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Hailsham",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Hailsham",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Hailsham",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.8648,
+    0.25788
+  ],
+  "reach": 3500,
+  "population": 23000,
+  "populationSource": "https://www.wikidata.org/wiki/Q1017052",
+  "qualifies": "Hailsham has about 23,000 people.",
+  "osm": "relation/2854435",
+  "wikidata": "Q1017052",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    700,
+    1610,
+    3675
+  ],
+  "counts": {
+    "mapped": 3755,
+    "drawn": 9422,
+    "sections": 25115,
+    "bridges": 0,
+    "trees": 90000,
+    "mappedTrees": 275,
+    "measured": 8542,
+    "notMeasured": 879,
+    "scanned": 5667,
+    "chimneys": 9325,
+    "guessed": 879
+  },
+  "relief": 50,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/hailsham_michelham.py",
+      "used": "Shape of Michelham Priory"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/hailsham_gatehouse.py",
+      "used": "Shape of Michelham Priory Gatehouse"
+    },
+    {
+      "name": "Copernicus Sentinel-2",
+      "license": "Copernicus Sentinel data terms",
+      "url": "https://dataspace.copernicus.eu",
+      "used": "Colors of the ground. Contains modified Copernicus Sentinel data 2022 and 2023"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w215389150",
+      "name": "Michelham Priory",
+      "names": {
+        "de": "Michelham Priory"
+      }
+    },
+    {
+      "id": "w501166763",
+      "name": "Hailsham Pavilion",
+      "names": {}
+    },
+    {
+      "id": "w186608067",
+      "name": "The George Hotel",
+      "names": {}
+    },
+    {
+      "id": "w791344520",
+      "name": "St Peter and St Paul, Hellingly",
+      "names": {}
+    },
+    {
+      "id": "w1194471966",
+      "name": "Horsebridge Mill",
+      "names": {}
+    }
+  ],
+  "walk": {
+    "at": [
+      50.863569,
+      0.259126
+    ],
+    "facing": 330
+  },
+  "view": {
+    "at": [
+      50.863802,
+      0.258911
+    ],
+    "facing": 330,
+    "distance": 360,
+    "rise": 0.4
+  }
+}

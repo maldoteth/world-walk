@@ -1,0 +1,179 @@
+{
+  "id": "gb/uckfield",
+  "name": "Uckfield",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Uckfield",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Uckfield",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Uckfield",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Uckfield",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Uckfield",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Uckfield",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Uckfield",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Uckfield",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Uckfield",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Uckfield",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Uckfield",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Uckfield",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Uckfield",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Uckfield",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Uckfield",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Uckfield",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Uckfield",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Uckfield",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.97094,
+    0.09634
+  ],
+  "reach": 3000,
+  "population": 15041,
+  "populationSource": "https://www.wikidata.org/wiki/Q1018490",
+  "qualifies": "Uckfield has about 15,041 people.",
+  "osm": "relation/2835677",
+  "wikidata": "Q1018490",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 8578,
+    "drawn": 9541,
+    "sections": 21770,
+    "bridges": 6,
+    "trees": 90000,
+    "mappedTrees": 204,
+    "measured": 9093,
+    "notMeasured": 445,
+    "scanned": 963,
+    "chimneys": 6634,
+    "guessed": 445
+  },
+  "relief": 56,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Copernicus Sentinel-2",
+      "license": "Copernicus Sentinel data terms",
+      "url": "https://dataspace.copernicus.eu",
+      "used": "Colors of the ground. Contains modified Copernicus Sentinel data 2022 and 2023"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w420045085",
+      "name": "Holy Cross Church",
+      "names": {}
+    },
+    {
+      "id": "w420010944",
+      "name": "The Picture House",
+      "names": {}
+    },
+    {
+      "id": "r21170095",
+      "name": "Buxted Park",
+      "names": {}
+    },
+    {
+      "id": "w490315141",
+      "name": "St Margaret the Queen, Buxted",
+      "names": {}
+    },
+    {
+      "id": "w373025972",
+      "name": "Horsted Place",
+      "names": {}
+    }
+  ],
+  "walk": {
+    "at": [
+      50.971258,
+      0.096449
+    ],
+    "facing": 194
+  },
+  "view": {
+    "at": [
+      50.970996,
+      0.096346
+    ],
+    "facing": 194,
+    "distance": 360,
+    "rise": 0.4
+  }
+}

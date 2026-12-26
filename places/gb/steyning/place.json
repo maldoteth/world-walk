@@ -1,0 +1,194 @@
+{
+  "id": "gb/steyning",
+  "name": "Steyning",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Steyning",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Steyning",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Steyning",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Steyning",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Steyning",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Steyning",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Steyning",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "스테이닝",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Steyning",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Steyning",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Steyning",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Steyning",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Steyning",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Steyning",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Steyning",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Steyning",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Steyning",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Steyning",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.89023,
+    -0.33023
+  ],
+  "reach": 2500,
+  "population": 5836,
+  "populationSource": "https://www.wikidata.org/wiki/Q610998",
+  "qualifies": "Steyning has about 5,836 people.",
+  "osm": "relation/2939596",
+  "wikidata": "Q610998",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    500,
+    1150,
+    2625
+  ],
+  "counts": {
+    "mapped": 3746,
+    "drawn": 4509,
+    "sections": 15061,
+    "bridges": 9,
+    "trees": 46239,
+    "mappedTrees": 800,
+    "measured": 4385,
+    "notMeasured": 124,
+    "scanned": 763,
+    "chimneys": 4267,
+    "guessed": 124
+  },
+  "relief": 179,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/steyning_bramber.py",
+      "used": "Shape of Bramber Castle"
+    },
+    {
+      "name": "Copernicus Sentinel-2",
+      "license": "Copernicus Sentinel data terms",
+      "url": "https://dataspace.copernicus.eu",
+      "used": "Colors of the ground. Contains modified Copernicus Sentinel data 2022 and 2023"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w450672296",
+      "name": "Bramber Castle",
+      "names": {
+        "zh": "布蘭伯城堡",
+        "fr": "Château de Bramber",
+        "de": "Bramber Castle",
+        "it": "Castello di Bramber",
+        "ru": "Замок Брамбер",
+        "tr": "Bramber Kalesi"
+      }
+    },
+    {
+      "id": "w713537397",
+      "name": "Steyning Clock Tower",
+      "names": {}
+    },
+    {
+      "id": "w230516451",
+      "name": "St Andrew and St Cuthman",
+      "names": {}
+    },
+    {
+      "id": "w44109437",
+      "name": "Wiston House",
+      "names": {}
+    },
+    {
+      "id": "w581578230",
+      "name": "St Botolph's Church",
+      "names": {
+        "hi": "सेंट बॉटॉल्फ़्स चर्च, बॉटॉल्फ़्स"
+      }
+    }
+  ],
+  "walk": {
+    "at": [
+      50.888717,
+      -0.329595
+    ],
+    "facing": 148
+  },
+  "view": {
+    "at": [
+      50.888488,
+      -0.329371
+    ],
+    "facing": 148,
+    "distance": 360,
+    "rise": 0.4
+  }
+}

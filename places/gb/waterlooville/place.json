@@ -1,0 +1,179 @@
+{
+  "id": "gb/waterlooville",
+  "name": "Waterlooville",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Waterlooville",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Waterlooville",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Waterlooville",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Waterlooville",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Waterlooville",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Waterlooville",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Waterlooville",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Waterlooville",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Waterlooville",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Waterlooville",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Waterlooville",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Waterlooville",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Waterlooville",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Waterlooville",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Waterlooville",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Waterlooville",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Waterlooville",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Waterlooville",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.87978,
+    -1.03147
+  ],
+  "reach": 3000,
+  "population": 1250,
+  "populationSource": "https://www.wikidata.org/wiki/Q937631",
+  "qualifies": "Waterlooville is a college town.",
+  "osm": "relation/9273995",
+  "wikidata": "Q937631",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 11865,
+    "drawn": 21345,
+    "sections": 49381,
+    "bridges": 67,
+    "trees": 90000,
+    "mappedTrees": 2347,
+    "measured": 20544,
+    "notMeasured": 801,
+    "scanned": 9480,
+    "chimneys": 19514,
+    "guessed": 801
+  },
+  "relief": 71,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Hampshire County Council, aerial photography 2013",
+      "license": "OGL-UK-3.0",
+      "url": "https://wiki.openstreetmap.org/wiki/Hampshire",
+      "used": "Photos of the ground and roof colors"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w23804494",
+      "name": "St George's Church",
+      "names": {}
+    },
+    {
+      "id": "w142606867",
+      "name": "Church of the Sacred Heart",
+      "names": {}
+    },
+    {
+      "id": "w166650445",
+      "name": "St John's Church, Purbrook",
+      "names": {}
+    },
+    {
+      "id": "w1051240461",
+      "name": "The George Inn, Portsdown Hill",
+      "names": {}
+    },
+    {
+      "id": "w60550383",
+      "name": "All Saints' Church, Catherington",
+      "names": {}
+    }
+  ],
+  "walk": {
+    "at": [
+      50.880078,
+      -1.031119
+    ],
+    "facing": 218
+  },
+  "view": {
+    "at": [
+      50.879864,
+      -1.03138
+    ],
+    "facing": 218,
+    "distance": 360,
+    "rise": 0.4
+  }
+}

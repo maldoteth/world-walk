@@ -10,7 +10,7 @@ const here = join(dirname(fileURLToPath(import.meta.url)), ".."), up = join(here
 const [name, extract] = process.argv.slice(2), town = json(join(here, "scripts/towns.json")).find((t) => t.name === name), plan = json(join(here, "scripts/plan.json"))[name];
 if (!town || !plan || !extract) throw new Error("Name a town from scripts/plan.json and a map file: node scripts/build-town.mjs Winchester map.osm.pbf");
 
-const id = `gb/${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`, own = join(here, "places", id), folder = join(up, "places", id);
+const id = `gb/${name.toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9]+/g, "-")}`, own = join(here, "places", id), folder = join(up, "places", id);
 // Work done by hand, such as landmarks and the opening view, is kept when a town is built again.
 if (existsSync(own) && !existsSync(folder)) cpSync(own, folder, { recursive: true });
 const run = (...args) => execFileSync("node", ["packages/opencities/bin/opencities.mjs", ...args], { cwd: up, stdio: "inherit" });
@@ -20,7 +20,7 @@ let ask = null;
 for (const words of [plan.ask, `${name}, ${town.county}`, name, `${name}, England`, `City of ${name}`, `${name} City Centre`, `${name} city`].filter(Boolean)) {
   const hit = await lookUp(`${words}, United Kingdom`).catch((e) => ({ kind: e.message }));
   console.log(`"${words}": ${hit ? `${hit.kind}, ${hit.name}, ${hit.population ?? "no"} people, ${hit.osm}` : "nothing"}`);
-  if (hit?.kind === "city" && hit.name.includes(name) && hit.population) { ask = `${words}, United Kingdom`; break; }
+  if (hit?.kind === "city" && hit.name.includes(name) && (hit.population || plan.small)) { ask = `${words}, United Kingdom`; break; }
 }
 if (!ask) throw new Error(`${name} was not found as a town`);
 // OpenCities takes towns of 5,000 people or more. We also map smaller ones here, and say so in the place itself.

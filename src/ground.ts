@@ -11,6 +11,7 @@ export function inPieces(last: number, piece: (bounds: { x0: number; z0: number;
 
 /** Grass blades, gravel and worn tarmac close to a walker, in the colors that the photo has there. A photo from above has about two dots a meter, which is a smear at eye height. */
 export const groundTools = /* glsl */ `
+  uniform float uGray;
   float speck(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
   // The photo's color over the few meters around a spot, without the cars, people and shadows that stood there.
   vec3 around(vec2 at, vec3 here) {
@@ -28,6 +29,13 @@ export const groundTools = /* glsl */ `
   float cloud(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(speck(i), speck(i + vec2(1.0, 0.0)), f.x), mix(speck(i + vec2(0.0, 1.0)), speck(i + vec2(1.0, 1.0)), f.x), f.y); }
 `;
 export const groundNear = /* glsl */ `
+    {
+      // Paving is a little yellow in the photos, never green: it turns the gray of tarmac, and grass a little cooler.
+      float most = max(max(real.r, real.b), 0.001), shine = dot(real, vec3(0.3, 0.59, 0.11));
+      // The floor of a wood is darker than any road.
+      float paved = (1.0 - smoothstep(1.0, 1.05, real.g / most)) * smoothstep(0.66, 0.79, real.b / max(real.g, 0.001)) * smoothstep(0.30, 0.46, shine);
+      real = mix(real * mix(vec3(1.0), vec3(0.97, 1.0, 1.06), uGray), shine * vec3(0.84, 0.845, 0.85), 0.8 * paved * uGray);
+    }
     {
       float px = length(fwidth(vPos.xz)), close = (1.0 - smoothstep(30.0, 150.0, vDist)) * uPhoto, fine = close * (1.0 - smoothstep(0.02, 0.09, px));
       if (close > 0.0) {

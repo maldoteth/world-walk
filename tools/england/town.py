@@ -201,6 +201,7 @@ KNOWN = {
     "w375731974": ("#b3a284", 5),  # The abbot's house of Battle Abbey, sandstone
     "w853698680": ("#b3a184",),  # The older wing beside Petworth House, sandstone
     "w104164561": ("#b3a184",),  # Its stables
+    "w244319005": ("#e5d9c3", 5),  # The Mermaid Inn, Rye: plaster between timbers
     "w1206863912": ("#ab9a7c", 3),  # The last tower of the abbey's guest house
 }
 
@@ -601,7 +602,7 @@ def main():
         broad = max(w.area for w in wings(poly if poly.is_valid else poly.buffer(0)))
         level_roof = sum(r[5].area for r in rows if r[2] == FLAT) > poly.area * 0.6
         # In an old town center, a wide outline under pitched roofs is a row of houses that the map draws as one.
-        row = old and not level_roof and broad < 2600 and tall < 14
+        row = old and not level_roof and broad < 2600 and tall < (18 if math.hypot(center.x, center.y) < 300 else 14)
         wide = broad > 900 and not row or tall > 19
         look = 4 if wide else 6 if len(sold.query(poly.buffer(2), predicate="intersects")) else 5
         look = known[1] if len(known) > 1 else 3 if tint[2] == 3 else look  # Churches and the like have no rows of house windows.

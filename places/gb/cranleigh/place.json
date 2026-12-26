@@ -1,0 +1,179 @@
+{
+  "id": "gb/cranleigh",
+  "name": "Cranleigh",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Cranleigh",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Cranleigh",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Cranleigh",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Cranleigh",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Cranleigh",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Cranleigh",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Cranleigh",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Cranleigh",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Cranleigh",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Cranleigh",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Cranleigh",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Cranleigh",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Cranleigh",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Cranleigh",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Cranleigh",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Cranleigh",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Cranleigh",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Cranleigh",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.14075,
+    -0.48657
+  ],
+  "reach": 3000,
+  "population": 11241,
+  "populationSource": "https://www.openstreetmap.org/relation/3010207",
+  "qualifies": "Cranleigh has about 11,241 people.",
+  "osm": "relation/3010207",
+  "wikidata": "Q2681944",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 5170,
+    "drawn": 5651,
+    "sections": 18617,
+    "bridges": 0,
+    "trees": 90000,
+    "mappedTrees": 236,
+    "measured": 5474,
+    "notMeasured": 177,
+    "scanned": 481,
+    "chimneys": 6360,
+    "guessed": 177
+  },
+  "relief": 114,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Surrey County Council, Surrey Air Survey",
+      "license": "ODbL-1.0",
+      "url": "https://wiki.openstreetmap.org/wiki/Surrey_Air_Survey",
+      "used": "Photos of the ground and roof colors"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w111411903",
+      "name": "St Nicolas Church",
+      "names": {}
+    },
+    {
+      "id": "r4199719",
+      "name": "Cranleigh School",
+      "names": {}
+    },
+    {
+      "id": "w300378133",
+      "name": "Cranleigh School Chapel",
+      "names": {}
+    },
+    {
+      "id": "w152338883",
+      "name": "Cranleigh Village Hall",
+      "names": {}
+    },
+    {
+      "id": "w786229466",
+      "name": "Winterfold House",
+      "names": {}
+    }
+  ],
+  "walk": {
+    "at": [
+      51.141261,
+      -0.489855
+    ],
+    "facing": 113
+  },
+  "view": {
+    "at": [
+      51.141155,
+      -0.48946
+    ],
+    "facing": 113,
+    "distance": 360,
+    "rise": 0.4
+  }
+}
