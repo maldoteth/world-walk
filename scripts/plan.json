@@ -22,5 +22,17 @@
   "Gosport": {"reach": 3500, "sights": ["Submarine Museum", "Explosion", "Holy Trinity", "Fort Brockhurst", "Royal Hospital Haslar", "Discovery Centre"]},
   "Andover": {"reach": 3500, "sights": ["St Mary", "Guildhall", "Museum of the Iron Age", "The Lights", "Andover Museum", "Chantry"]},
   "Bognor Regis": {"reach": 3500, "sights": ["Butlin", "Regis Centre", "Picturedrome", "Hotham Park House", "Royal Norfolk", "St John"]},
-  "Lewes": {"reach": 3000, "sights": ["Lewes Castle", "Anne of Cleves", "Harvey", "Southover Grange", "Town Hall", "Depot", "Crown Court", "St Michael"]}
+  "Lewes": {"reach": 3000, "sights": ["Lewes Castle", "Anne of Cleves", "Harvey", "Southover Grange", "Town Hall", "Depot", "Crown Court", "St Michael"]},
+  "Romsey": {"reach": 3000, "sights": ["Romsey Abbey", "King John's House", "Broadlands", "Romsey Signal Box", "Town Hall", "Romsey Rapids", "Abbey United Reformed"]},
+  "Petersfield": {"reach": 3000, "sights": ["St Peter", "Petersfield Museum", "Festival Hall", "Physic Garden", "Churcher's College", "Town Hall", "Bedales"]},
+  "Lymington": {"reach": 3000, "sights": ["St Thomas", "St Barbe", "Royal Lymington Yacht Club", "Lymington Town", "Town Hall", "Lymington Pier", "Walhampton"]},
+  "Havant": {"reach": 3500, "sights": ["St Faith", "The Spring", "Meridian", "Old Bedhampton", "Leigh Park", "Town Hall", "Public Service Plaza", "Warblington Castle"]},
+  "Eastleigh": {"reach": 3500, "sights": ["The Point", "Swan", "Bishopstoke", "Church of the Resurrection", "Railway Works", "Places Leisure", "Eastleigh Museum", "Town Hall"]},
+  "Dorking": {"reach": 3000, "sights": ["St Martin", "Dorking Halls", "Dorking Museum", "Denbies", "Pippbrook", "White Horse", "Meadowbank"]},
+  "Godalming": {"reach": 3000, "sights": ["The Pepperpot", "Pepperpot", "Charterhouse", "St Peter and St Paul", "Godalming Museum", "Borough Hall", "Phillips Memorial", "Kings Arms"]},
+  "Haslemere": {"reach": 3000, "sights": ["Haslemere Educational Museum", "Haslemere Museum", "Town Hall", "St Bartholomew", "Haslemere Hall", "St Christopher", "White Horse", "The Georgian"]},
+  "Leatherhead": {"reach": 3000, "sights": ["Leatherhead Theatre", "St Mary and St Nicholas", "Leatherhead Museum", "Swan Centre", "The Mansion", "St John's School", "Running Horse"]},
+  "East Grinstead": {"reach": 3000, "sights": ["Sackville College", "St Swithun", "East Grinstead Museum", "Chequer Mead", "Queen Victoria Hospital", "Clarendon House", "London Temple", "Dorset Arms"]},
+  "Littlehampton": {"reach": 3000, "sights": ["Littlehampton Museum", "Windmill", "Look and Sea", "East Beach Caf", "Littlehampton Fort", "St Mary", "Harbour Park", "Body Shop", "Manor House"]},
+  "Bexhill-on-Sea": {"reach": 3500, "sights": ["De La Warr Pavilion", "Bexhill Museum", "St Peter", "Town Hall", "Colonnade", "Manor Barn", "Egerton Park", "Bexhill West"]}
 }
