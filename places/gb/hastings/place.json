@@ -1,0 +1,131 @@
+{
+  "id": "gb/hastings",
+  "name": "Hastings",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Hastings",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Hastings",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Hastings",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Hastings",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Hastings",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Hastings",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Hastings",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Hastings",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Hastings",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Hastings",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Гастингс",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Hastings",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Hastings",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "هيستينغز",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Hastings",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Hastings",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Hastings",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Hastings",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.85511,
+    0.58219
+  ],
+  "reach": 4000,
+  "population": 92855,
+  "populationSource": "https://www.openstreetmap.org/relation/131199",
+  "qualifies": "Hastings has about 92,855 people.",
+  "osm": "relation/131199",
+  "wikidata": "Q29245",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 32125,
+    "drawn": 26000,
+    "recorded": 9,
+    "floors": 1270,
+    "guessed": 24721,
+    "sections": 337,
+    "bridges": 9,
+    "trees": 56108,
+    "mappedTrees": 5790
+  },
+  "relief": 148,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w187271820","name":"Hastings Contemporary","names":{"es":"Galería de Arte Jerwood","de":"Hastings Contemporary"}},
+    {"id":"w676246795","name":"White Rock Theatre","names":{}},
+    {"id":"w1352899760","name":"St Clement's"},
+    {"id":"w83151764","name":"Hastings Fishermen's Museum","names":{}},
+    {"id":"w183832482","name":"Marine Court","names":{}}
+  ]
+}
