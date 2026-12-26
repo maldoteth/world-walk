@@ -1,0 +1,129 @@
+{
+  "id": "gb/aldershot",
+  "name": "Aldershot",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Aldershot",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Aldershot",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Aldershot",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Aldershot",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Aldershot",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Aldershot",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Aldershot",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Aldershot",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Aldershot",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Aldershot",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Aldershot",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Aldershot",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Aldershot",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "ألدرشوت",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Aldershot",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Aldershot",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Aldershot",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Aldershot",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.24943,
+    -0.76303
+  ],
+  "reach": 3500,
+  "population": 57211,
+  "populationSource": "https://www.wikidata.org/wiki/Q646980",
+  "qualifies": "Aldershot has about 57,211 people.",
+  "osm": "node/1688815997",
+  "wikidata": "Q646980",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 35011,
+    "drawn": 26000,
+    "recorded": 42,
+    "floors": 16612,
+    "guessed": 9346,
+    "sections": 14558,
+    "bridges": 101,
+    "trees": 52475,
+    "mappedTrees": 1541
+  },
+  "relief": 102,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w156011614","name":"Princes Hall","names":{}},
+    {"id":"w438217527","name":"Royal Garrison Church of All Saints","names":{"hi":"रॉयल गैरिसन चर्च"}},
+    {"id":"w439368658","name":"Observatory","names":{"fr":"Observatoire Aldershot","ja":"アルダーショット天文台","it":"Osservatorio Aldershot","ar":"مرصد ألدرشوت"}}
+  ]
+}
