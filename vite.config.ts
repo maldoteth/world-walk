@@ -15,6 +15,7 @@ function opencities(): Plugin {
     enforce: "pre",
     resolveId(id, from) {
       if (id === "opencities/engine") return join(engine, "engine/index.ts");
+      if (id.startsWith("world-walk/")) return join(here, "src", id.slice(11));
       if (id.startsWith("opencities/")) return join(engine, id.slice(11));
       if (from?.startsWith(join(engine, "builder")) && /^\.\/(extract|net|ground)\.mjs$/.test(id)) return join(here, "scripts/stub.mjs");
     },

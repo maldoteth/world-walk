@@ -9,6 +9,11 @@ export const rankOf = (id: string, deep: number, now = false) => (deep < 0 ? dee
 export const HOOKS = {
   // Other people are drawn into the same scene, so the app needs to reach it.
   "engine/view.ts": [["place, facts, edits, sights: parkSights,", "place, facts, edits, sights: parkSights,\n    stage: { scene: city.scene, camera, renderer, light: city.light, low: zeroOf(data.hills, place), ground: groundAt },"],
+    // Shaders are made in the background, and slower computers draw fewer dots.
+    ['import type { SmallMap } from "./explore/map.ts";', 'import type { SmallMap } from "./explore/map.ts";\nimport { onSharper, ratioNow, smooth } from "world-walk/smooth.ts";'],
+    ["  renderer.outputColorSpace = THREE.LinearSRGBColorSpace;", "  renderer.outputColorSpace = THREE.LinearSRGBColorSpace;\n  smooth(renderer);"],
+    ["const ratio = Math.min(devicePixelRatio, 2);", "const ratio = ratioNow();"],
+    ["  /** The ground's height around a spot, averaged", "  onSharper(renderer, () => resize());\n  /** The ground's height around a spot, averaged"],
     // Everyone who arrives at the same spot would stand inside each other, so each lands a step or two away from it.
     ["start = at ?? own?.at,", "start = [at ?? own?.at].map((s) => { if (!s) return s; const a = Math.random() * 2 * Math.PI, m = (1.2 + Math.random() * 1.8) / 111320; return [s[0] + Math.sin(a) * m, s[1] + (Math.cos(a) * m) / Math.cos((s[0] * Math.PI) / 180)] as [number, number]; })[0],"]],
   // Hair is cut out of flat pieces, which needs the see-through parts of its picture.

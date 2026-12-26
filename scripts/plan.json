@@ -1,7 +1,7 @@
 {
   "Winchester": {"reach": 3500, "sights": ["Winchester Cathedral", "The Great Hall", "Winchester College", "Wolvesey Castle", "City Mill", "Guildhall", "Hospital of St Cross", "Winchester Science Centre"]},
-  "Southampton": {"reach": 5000, "sights": ["Bargate", "SeaCity Museum", "Tudor House", "St Mary's Stadium", "St Michael", "Civic Centre", "Ocean Terminal", "Mayflower Theatre", "Guildhall"]},
-  "Portsmouth": {"reach": 5000, "sights": ["Spinnaker Tower", "Mary Rose", "Southsea Castle", "Portsmouth Cathedral", "Guildhall", "The D-Day Story", "Fratton Park", "Kings Theatre"]},
+  "Southampton": {"reach": 5000, "sights": ["Bargate", "SeaCity Museum", "Tudor House", "St Mary's Stadium", "St Michael", "Civic Centre", "Ocean Terminal", "Mayflower Theatre", "Guildhall"], "ask": "City of Southampton"},
+  "Portsmouth": {"reach": 5000, "sights": ["Spinnaker Tower", "Mary Rose", "Southsea Castle", "Portsmouth Cathedral", "Guildhall", "The D-Day Story", "Fratton Park", "Kings Theatre"], "ask": "City of Portsmouth"},
   "Basingstoke": {"reach": 4000, "sights": ["The Anvil", "Milestones", "Festival Place", "Willis Museum", "St Michael", "Haymarket", "Basing View"]},
   "Guildford": {"reach": 3500, "sights": ["Guildford Cathedral", "Guildford Castle", "Guildhall", "Abbot's Hospital", "Yvonne Arnaud", "G Live", "Holy Trinity", "Guildford Museum"]},
   "Woking": {"reach": 3500, "sights": ["Shah Jahan Mosque", "The Lightbox", "New Victoria Theatre", "Victoria Place", "Christ Church", "HG Wells", "Hilton"]},
