@@ -1,0 +1,133 @@
+{
+  "id": "gb/milford-on-sea",
+  "name": "Milford on Sea",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Milford-on-Sea",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Milford-on-Sea",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Milford-on-Sea",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Milford-on-Sea",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Milford-on-Sea",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Milford-on-Sea",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Milford-on-Sea",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Milford-on-Sea",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Milford-on-Sea",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Milford-on-Sea",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Milford-on-Sea",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Milford-on-Sea",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Milford-on-Sea",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Milford-on-Sea",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Milford-on-Sea",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Milford-on-Sea",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Milford-on-Sea",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Milford-on-Sea",
+      "region": "England"
+    },
+    "th": {
+      "name": "Milford-on-Sea",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.72599,
+    -1.58917
+  ],
+  "reach": 3000,
+  "population": 4732,
+  "populationSource": "https://www.wikidata.org/wiki/Q24279397",
+  "qualifies": "Approved in World Walk's own list of small towns. OpenCities has not been asked yet",
+  "osm": "relation/3949124",
+  "wikidata": "Q24279397",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 3459,
+    "drawn": 3459,
+    "recorded": 3,
+    "floors": 158,
+    "guessed": 3298,
+    "sections": 102,
+    "bridges": 1,
+    "trees": 50840,
+    "mappedTrees": 132
+  },
+  "relief": 34,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w635626717","name":"All Saints Church","names":{}},
+    {"id":"r3851561","name":"Hurst Castle","names":{"zh":"赫尔斯特城堡","fr":"Hurst Castle","ja":"ハースト城","de":"Hurst Castle","it":"Hurst Castle","pl":"Zamek Hurst","fi":"Hurstin linna"}},
+    {"id":"w128637893","name":"Hurst Point Lighthouse","names":{"es":"Faro de Punta de Hurst","fr":"Phare de Hurst Point","de":"Hurst Point Lighthouse","it":"Faro di Hurst Point","pl":"Latarnia morska Hurst Point","ru":"Маяк Харст-Пойнт"}}
+  ]
+}
