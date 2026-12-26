@@ -521,6 +521,7 @@ def main():
         if q["name"] not in names:
             place["sources"].append(q)
     place["sources"] = [q for q in place["sources"] if not q["name"].startswith("Terrain Tiles")]
+    place.pop("elevation", None)  # The ground now says how high it is by itself.
     json.dump(scene, open(f"{folder}/scene.json", "w"), separators=(",", ":"), ensure_ascii=False)
     json.dump(place, open(f"{folder}/place.json", "w"), indent=2, ensure_ascii=False)
     print(c, "usually off by", round(float(np.median(errors)), 2), "m", round(time.time() - t), "s")

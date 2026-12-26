@@ -83,7 +83,6 @@
     -1.09061
   ],
   "reach": 5000,
-  "elevation": 0,
   "population": 198974,
   "populationSource": "https://www.openstreetmap.org/relation/127167",
   "qualifies": "Portsmouth has about 198,974 people.",
@@ -93,17 +92,23 @@
   "maintainers": [
     "maldoteth"
   ],
-  "photos": null,
+  "photos": [
+    1000,
+    2300,
+    5250
+  ],
   "counts": {
     "mapped": 41602,
-    "drawn": 26000,
-    "recorded": 6,
-    "floors": 281,
-    "guessed": 25713,
-    "sections": 355,
+    "drawn": 40316,
+    "sections": 96866,
     "bridges": 75,
-    "trees": 43024,
-    "mappedTrees": 3949
+    "trees": 90000,
+    "mappedTrees": 3949,
+    "measured": 40114,
+    "notMeasured": 197,
+    "scanned": 14315,
+    "chimneys": 48734,
+    "guessed": 197
   },
   "relief": 13,
   "built": "2026-12-26",
@@ -116,10 +121,28 @@
       "used": "Buildings, streets, water, parks"
     },
     {
-      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
-      "license": "Various open licenses",
-      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
-      "used": "Ground heights"
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Hampshire County Council, aerial photography 2013",
+      "license": "OGL-UK-3.0",
+      "url": "https://wiki.openstreetmap.org/wiki/Hampshire",
+      "used": "Photos of the ground and roof colors"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/portsmouth_spinnaker.py",
+      "used": "Shape of Spinnaker Tower"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/portsmouth_victory.py",
+      "used": "Shape of HMS Victory"
     }
   ],
   "landmarks": [
