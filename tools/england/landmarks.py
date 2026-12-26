@@ -131,13 +131,16 @@ MODELS = {
     "bishop-s-waltham": {
         "bishops_waltham_palace": ("Bishop's Waltham Palace", "w158030966", (50.9532, -1.2159), [(-4, -47, 10, -4, -14.5), (-4, -4, 74, 46, -14.5)]),
     },
+    "farnham": {
+        "farnham_castle": ("Farnham Castle", "w189966655", (51.218373, -0.802032), [(-31, 56, 22, 106, 24), (-26, 0, 19, 58, 24), (19, 10, 42, 44, 24)]),
+    },
     "guildford": {
         "guildford_cathedral": ("Guildford Cathedral", "w25219142", (51.241086, -0.589952), (-64, -24, 57, 24, -2.85)),
     },
 }
 
 
-RUINS = {"bishops_waltham_palace", "midhurst_cowdray", "steyning_bramber", "heathfield_gibraltar"}
+RUINS = {"farnham_castle", "bishops_waltham_palace", "midhurst_cowdray", "steyning_bramber", "heathfield_gibraltar"}
 
 
 def clear(folder, spot, block, own, ruin=False):

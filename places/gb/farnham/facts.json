@@ -45,7 +45,7 @@
 "w179148377":{"name":"Farnham","use":"train_station"},
 "w183731889":{"name":"Bourne bore hole"},
 "w189966654":{"name":"'900 Years of Living History' Permanent Exhibition","height":4,"use":"museum","wikidata":"Q2087181"},
-"w189966655":{"name":"Farnham Castle","height":14.2,"use":"castle","website":"https://www.farnhamcastle.com","wikidata":"Q5436016"},
+"w189966655":{"name":"Farnham Castle","use":"castle","website":"https://www.farnhamcastle.com","wikidata":"Q5436016"},
 "w190115953":{"name":"Tesco Express","use":"retail"},
 "w190116717":{"name":"Lidl","use":"retail","website":"https://www.lidl.co.uk/s/en-GB/store-finder/farnham/surrey/dogflud-way/"},
 "w190116808":{"name":"Waitrose","height":7.4,"use":"retail","website":"https://www.waitrose.com/find-a-store/farnham"},

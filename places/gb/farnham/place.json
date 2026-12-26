@@ -137,6 +137,12 @@
       "license": "OGL-UK-3.0",
       "url": "https://wiki.openstreetmap.org/wiki/Hampshire",
       "used": "Photos of the ground and roof colors"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/farnham_castle.py",
+      "used": "Shape of Farnham Castle"
     }
   ],
   "landmarks": [
@@ -178,9 +184,9 @@
       51.21858,
       -0.80205
     ],
-    "facing": 175,
-    "distance": 380,
-    "rise": 0.35
+    "facing": 138,
+    "distance": 330,
+    "rise": 0.38
   },
   "walk": {
     "at": [
