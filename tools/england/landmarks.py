@@ -210,6 +210,9 @@ MODELS = {
 
 RUINS = {"hastings_castle", "hastings_net_huts", "farnborough_abbey", "odiham_castle", "pevensey_castle", "herstmonceux_castle", "lee_hovercraft", "highclere_castle", "bodiam_castle", "milford_hurst_castle", "milford_hurst_light", "hamble_netley_chapel", "beaulieu_palace", "farnham_castle", "hassocks_jill", "southampton_netley_abbey", "bishops_waltham_palace", "midhurst_cowdray", "steyning_bramber", "heathfield_gibraltar"}
 
+# Other buildings stand inside the outline of these, and a click on one must open its own page.
+HOLLOW = {"hastings_net_huts"}
+
 
 def clear(folder, spot, block, own, ruin=False):
     """Takes out parts of other buildings that stand on the model's own ground."""
@@ -247,6 +250,6 @@ if __name__ == "__main__":
             subprocess.run([sys.executable, f"{HERE}/{script}.py", f"{scratch}/model.glb"], check=True)
             subprocess.run(["node", "packages/opencities/bin/opencities.mjs", "landmark", folder, f"{scratch}/model.glb", "--building", id, "--name", name, "--by", "maldoteth",
                             "--source", f"https://github.com/maldoteth/world-walk/blob/main/tools/england/{script}.py", "--license", "MIT", f"--at={spot[0]},{spot[1]}",
-                            *(["--replaces", others[0]] if others else [])], cwd=f"{ROOT}/.upstream", check=True)
+                            *(["--replaces", others[0]] if others else []), *(["--hollow"] if script in HOLLOW else [])], cwd=f"{ROOT}/.upstream", check=True)
         for one in block if isinstance(block, list) else [block] if block else []:
             clear(folder, spot, one, id, script in RUINS)

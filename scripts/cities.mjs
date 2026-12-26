@@ -9,6 +9,7 @@ import { colors } from "./colors.mjs";
 import { fronts } from "./fronts.mjs";
 import { lawns } from "./gardens.mjs";
 import { greens } from "./greens.mjs";
+import { homes } from "./homes.mjs";
 import { sheds } from "./sheds.mjs";
 import { terraces } from "./terraces.mjs";
 import { unseen } from "./unseen.mjs";
@@ -32,6 +33,7 @@ for (const country of dirs(own)) for (const name of dirs(join(own, country))) {
     cpSync(join(own, country, name), to, { recursive: true });
     verge(to);
     colors(to);
+    homes(to);
     sheds(to);
     terraces(to);
     unseen(to);
