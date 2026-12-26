@@ -1,0 +1,129 @@
+{
+  "id": "gb/oxted",
+  "name": "Oxted",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Oxted",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Oxted",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Oxted",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Oxted",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Oxted",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Oxted",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Oxted",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Oxted",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Oxted",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Oxted",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Oxted",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Oxted",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Oxted",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Oxted",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Oxted",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Oxted",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Oxted",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Oxted",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.25665,
+    -0.00421
+  ],
+  "reach": 3000,
+  "population": 11853,
+  "populationSource": "https://www.wikidata.org/wiki/Q2189348",
+  "qualifies": "Oxted has about 11,853 people.",
+  "osm": "relation/2618412",
+  "wikidata": "Q2189348",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 4773,
+    "drawn": 4773,
+    "recorded": 0,
+    "floors": 53,
+    "guessed": 4720,
+    "sections": 14,
+    "bridges": 32,
+    "trees": 50618,
+    "mappedTrees": 561
+  },
+  "relief": 189,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w278727889","name":"Everyman Cinema Oxted","names":{"es":"Everyman Oxted","fr":"Everyman Oxted","de":"Everyman Oxted"}},
+    {"id":"w329939282","name":"All Saints'","names":{}},
+    {"id":"w329949989","name":"Oxted Library","names":{}}
+  ]
+}
