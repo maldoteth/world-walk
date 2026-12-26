@@ -4,6 +4,6 @@
   "compatibility_date": "2026-06-01",
   "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "Room" }, { "name": "LOBBY", "class_name": "Lobby" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room", "Lobby"] }],
-  "triggers": { "crons": ["23 */3 * * *"] },
+  "triggers": { "crons": ["23 5,17 * * *"] },
   "vars": { "SITES": "walk-anywhere.pages.dev,*.walk-anywhere.pages.dev,localhost" }
 }

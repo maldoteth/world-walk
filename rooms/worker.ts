@@ -38,7 +38,7 @@ export default {
     }
     return new Response("Nothing here.", { status: 404, headers: cors });
   },
-  /** New cities arrive on OpenCities every day, so the site is built again when their list has changed. */
+  /** New cities arrive on OpenCities every day, so twice a day the site is built again if anything has changed. */
   async scheduled(_: unknown, env: Env) { if (env.REBUILD) await env.LOBBY.get(env.LOBBY.idFromName("lobby")).fetch("https://lobby/look", { method: "POST" }); },
 };
 
