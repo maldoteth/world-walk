@@ -1,0 +1,129 @@
+{
+  "id": "gb/horley",
+  "name": "Horley",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Horley",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Horley",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Horley",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Horley",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Horley",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Horley",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Horley",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Horley",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Horley",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Horley",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Horley",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Horley",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Horley",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Horley",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Horley",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Horley",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Horley",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Horley",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.1717,
+    -0.16407
+  ],
+  "reach": 3000,
+  "population": 27426,
+  "populationSource": "https://www.wikidata.org/wiki/Q2280939",
+  "qualifies": "Horley has about 27,426 people.",
+  "osm": "relation/2877689",
+  "wikidata": "Q2280939",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 8654,
+    "drawn": 8654,
+    "recorded": 2,
+    "floors": 409,
+    "guessed": 8243,
+    "sections": 45,
+    "bridges": 69,
+    "trees": 51110,
+    "mappedTrees": 885
+  },
+  "relief": 34,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w58797083","name":"St Bartholomew's Church","names":{}},
+    {"id":"w68327785","name":"St Francis","names":{}},
+    {"id":"w386778459","name":"Horley Lodge"}
+  ]
+}
