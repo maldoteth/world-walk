@@ -1,0 +1,12 @@
+{"source":"OpenStreetMap contributors","license":"ODbL","read":"2026-12-26","timeZone":"Europe/London","raised":{},"buried":[],"shops":[
+{"id":"n5503759841","name":"Johnsons of Sandhurst","kind":"convenience","at":[51.02572,0.56682],"checked":"2018-03-25"},
+{"id":"n6421274238","name":"Waterside Cafe","kind":"cafe","at":[51.02807,0.50769]},
+{"id":"w514446700","name":"Park Farm Camping","kind":"yes","at":[50.99275,0.51769],"address":"Junction Road","website":"https://parkfarmcamping.co.uk/","hours":"Mo-Su 10:00-22:00"},
+{"id":"w576430313","name":"The Swan","kind":"pub","at":[51.02742,0.56169],"address":"Queen Street"},
+{"id":"w576430314","name":"Sandhurst Tea Rooms","kind":"cafe","at":[51.02724,0.56243]},
+{"id":"w607130124","name":"The Curlew","kind":"restaurant","at":[51.00969,0.51591]},
+{"id":"w83149935","name":"Bodiam Castle","kind":"cafe","at":[51.0001,0.54054]},
+{"id":"w83149937","name":"Castle Inn","kind":"pub","at":[51.00053,0.53986],"checked":"2024-11-01"},
+{"id":"w83149940","name":"Bodiam Castle Tea Room","kind":"cafe","at":[51.0034,0.54296]},
+{"id":"w985796017","name":"White Dog Inn","kind":"pub","at":[50.99305,0.55751]}
+]}

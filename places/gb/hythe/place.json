@@ -1,0 +1,189 @@
+{
+  "id": "gb/hythe",
+  "name": "Hythe",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Hythe",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Hythe",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Hythe",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Hythe",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Hythe",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Hythe",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Hythe",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Hythe",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Hythe",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Hythe",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Hythe",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Hythe",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Hythe",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Hythe",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Hythe",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Hythe",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Hythe",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Hythe",
+      "region": "England"
+    },
+    "th": {
+      "name": "Hythe",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.86984,
+    -1.39827
+  ],
+  "reach": 3000,
+  "population": 20526,
+  "populationSource": "https://www.wikidata.org/wiki/Q5962455",
+  "qualifies": "Hythe has about 20,526 people.",
+  "osm": "node/16676467",
+  "wikidata": "Q5962455",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 13953,
+    "drawn": 15441,
+    "sections": 32770,
+    "bridges": 0,
+    "trees": 79021,
+    "mappedTrees": 777,
+    "measured": 15318,
+    "notMeasured": 121,
+    "scanned": 1488,
+    "chimneys": 11368,
+    "guessed": 121
+  },
+  "relief": 42,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Hampshire County Council, aerial photography 2013",
+      "license": "OGL-UK-3.0",
+      "url": "https://wiki.openstreetmap.org/wiki/Hampshire",
+      "used": "Photos of the ground and roof colors"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/hythe_pier.py",
+      "used": "Shape of Hythe Pier"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w44774086",
+      "name": "Hythe Pier",
+      "names": {}
+    },
+    {
+      "id": "w186055705",
+      "name": "St John's Church",
+      "names": {}
+    },
+    {
+      "id": "w577787223",
+      "name": "Netley Castle",
+      "names": {}
+    },
+    {
+      "id": "w343531295",
+      "name": "All Saints, Dibden",
+      "names": {}
+    },
+    {
+      "id": "w31119141",
+      "name": "Queen Elizabeth II Cruise Terminal",
+      "names": {}
+    }
+  ],
+  "walk": {
+    "at": [
+      50.869585,
+      -1.399075
+    ],
+    "facing": 336
+  },
+  "view": {
+    "at": [
+      50.873063,
+      -1.39334
+    ],
+    "facing": 262,
+    "distance": 420,
+    "rise": 0.3
+  }
+}

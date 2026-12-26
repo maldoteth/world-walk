@@ -33,6 +33,8 @@ SPIRES = {
     "w92167523": dict(at=(-611.3, -117.5), half=3.0, walls=18, tip=33, cover=SHINGLE),  # Christ Church, Winchester
     "w98747702": dict(at=(-112.1, 153.1), half=4.0, walls=18, tip=32, cover=SHINGLE),  # St Dunstan, Mayfield
     "w99034881": dict(at=(-3063.4, 2971.1), half=3.9, walls=20, tip=38, cover=SHINGLE),  # St Denys, Rotherfield
+    "w272910534": dict(at=(-64.3, -157.6), half=4.2, walls=15.8, tip=28.6, cover=SHINGLE),  # St Andrew, Alfriston
+    "w93729160": dict(at=(-112.5, -123.9), half=3.5, walls=16, tip=29, cover=SHINGLE),  # Holy Trinity, Bosham
 }
 # Churches of red brick, as open photos show.
 RED = {"w173944252", "w360737460", "w147537172", "w246638124"}  # Bagshot, Windlesham, Lightwater and Christ's Hospital
@@ -175,7 +177,7 @@ def spired(parts):
         t = todo.get(row[9]) if row[5] == 3 else None
         if t:
             out.extend(at_once.pop(row[9], ()))
-            old = Polygon(ring_of(row))
+            old = Polygon(ring_of(row)).buffer(0)
             if old.intersection(t["under"]).area > 0.5 * old.area:
                 continue
             if "wall" in t:

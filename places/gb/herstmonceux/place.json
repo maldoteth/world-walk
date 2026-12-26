@@ -1,0 +1,199 @@
+{
+  "id": "gb/herstmonceux",
+  "name": "Herstmonceux",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Herstmonceux",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Herstmonceux",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Herstmonceux",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Herstmonceux",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Herstmonceux",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Herstmonceux",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Herstmonceux",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Herstmonceux",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Herstmonceux",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Herstmonceux",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Herstmonceux",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Herstmonceux",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Herstmonceux",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Herstmonceux",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Herstmonceux",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Herstmonceux",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Herstmonceux",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Herstmonceux",
+      "region": "England"
+    },
+    "th": {
+      "name": "Herstmonceux",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.88,
+    0.33
+  ],
+  "reach": 3000,
+  "population": 2711,
+  "populationSource": "https://www.wikidata.org/wiki/Q1016813",
+  "qualifies": "Herstmonceux is a college town.",
+  "osm": "relation/2854133",
+  "wikidata": "Q1016813",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 917,
+    "drawn": 1807,
+    "sections": 4534,
+    "bridges": 0,
+    "trees": 67943,
+    "mappedTrees": 60,
+    "measured": 1733,
+    "notMeasured": 74,
+    "scanned": 890,
+    "chimneys": 2002,
+    "guessed": 74
+  },
+  "relief": 64,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/herstmonceux_castle.py",
+      "used": "Shape of Herstmonceux Castle"
+    },
+    {
+      "name": "Copernicus Sentinel-2",
+      "license": "Copernicus Sentinel data terms",
+      "url": "https://dataspace.copernicus.eu",
+      "used": "Colors of the ground. Contains modified Copernicus Sentinel data 2022 and 2023"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "r8236206",
+      "name": "Herstmonceux Castle",
+      "names": {
+        "zh": "赫斯特蒙索城堡",
+        "es": "Castillo de Herstmonceux",
+        "fr": "Château de Herstmonceux",
+        "ja": "ハーストモンソー城",
+        "de": "Herstmonceux Castle",
+        "pt": "Castelo de Herstmonceux",
+        "it": "Castello di Herstmonceux",
+        "ru": "Замок Хёрстмонсо",
+        "tr": "Herstmonceux Kalesi"
+      }
+    },
+    {
+      "id": "w1523544462",
+      "name": "Windmill Hill Mill",
+      "names": {}
+    },
+    {
+      "id": "w106402052",
+      "name": "All Saints' Church",
+      "names": {}
+    },
+    {
+      "id": "w257617284",
+      "name": "The Sundial",
+      "names": {}
+    },
+    {
+      "id": "w257617309",
+      "name": "The Brewers Arms",
+      "names": {}
+    }
+  ],
+  "walk": {
+    "at": [
+      50.889459,
+      0.324533
+    ],
+    "facing": 274
+  },
+  "view": {
+    "at": [
+      50.868745,
+      0.339409
+    ],
+    "facing": 340,
+    "distance": 250,
+    "rise": 0.33
+  }
+}

@@ -13,6 +13,36 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 # Script: name, map id, spot, and the block it stands on: (west, south, east, north, turn) in meters from that spot, or a list of them, if parts of neighbors must go. Then any other map ids that it stands in for.
 MODELS = {
+    "virginia-water": {
+        "egham_founders": ("Royal Holloway, Founder's Building", "r3485140", (51.424786, -0.566705), (-79, -57, 79, 57, -46.6)),
+        "virginia_water_sanatorium": ("Holloway Sanatorium", "r19739085", (51.404511, -0.560037), None),
+    },
+    "hythe": {
+        # Hung from its middle. The station on the shore stays the map's own.
+        "hythe_pier": ("Hythe Pier", "w44774086", (50.872771, -1.396252), (-276, -10, 314, 30, 47.66)),
+    },
+    "odiham": {
+        "odiham_castle": ("Odiham Castle", "w236177284", (51.26127, -0.9615986), (-10, 7, 10, 28, 0)),
+    },
+    "pevensey": {
+        # Hung from the low ground north of its walls. The boxes are the inner castle and the Roman wall to the north-east.
+        "pevensey_castle": ("Pevensey Castle", "r67358", (50.820288, 0.3330), [(40, -174, 130, -80, 0), (124, -90, 139, -20, 0), (88, -14, 128, 6, -22)], "w1312320489,w1312320490,w1312320491,w1314440380,w1188274569,w1188274595"),
+    },
+    "emsworth": {
+        "langstone_mill": ("Langstone Mill", "w92959603", (50.839526, -0.978783), (-13, -11, 10.2, 5, 15)),
+    },
+    "bodiam": {
+        "bodiam_castle": ("Bodiam Castle", "r1246123", (51.0022635, 0.543544), (-28, -32, 28, 50, -2.8)),
+    },
+    "herstmonceux": {
+        "herstmonceux_castle": ("Herstmonceux Castle", "r8236206", (50.869543, 0.338729), (-33, -76, 33, 50, -7)),
+    },
+    "lee-on-the-solent": {
+        "lee_hovercraft": ("The Princess Anne hovercraft", "w305519835", (50.8080463, -1.2099397), (-29, -14, 29, 14, 306)),
+    },
+    "highclere": {
+        "highclere_castle": ("Highclere Castle", "w111866467", (51.326613, -1.360657), (-21, -20, 27.5, 18, -2.5)),
+    },
     "winchester": {
         "winchester_cathedral": ("Winchester Cathedral", "w41766672", (51.060710, -1.313134), None),
         "winchester_great_hall": ("The Great Hall", "w101101053", (51.062642, -1.319743), None),
@@ -52,6 +82,10 @@ MODELS = {
     },
     "eastbourne": {
         "eastbourne_pier": ("Eastbourne Pier", "w177172792", (50.765981, 0.295174), (-26, -59, 17, 113, 53.13)),
+        "eastbourne_bandstand": ("Eastbourne Bandstand", "w530970540", (50.764422, 0.289561), (-33, -17, 33, 28, 54), "w1372819042"),
+        "eastbourne_wish_tower": ("Wish Tower", "w822219096", (50.761156, 0.28624), None),
+        # In the sea: hung from the map's water.
+        "eastbourne_beachy_light": ("Beachy Head Lighthouse", "w1049367506", (50.733739, 0.241483), None),
     },
     "worthing": {
         "worthing_pier": ("Worthing Pier", "w92033496", (50.807957, -0.369259), (-13.5, -131, 35, 112, 12)),
@@ -161,7 +195,7 @@ MODELS = {
 }
 
 
-RUINS = {"milford_hurst_castle", "milford_hurst_light", "hamble_netley_chapel", "beaulieu_palace", "farnham_castle", "hassocks_jill", "southampton_netley_abbey", "bishops_waltham_palace", "midhurst_cowdray", "steyning_bramber", "heathfield_gibraltar"}
+RUINS = {"odiham_castle", "pevensey_castle", "herstmonceux_castle", "lee_hovercraft", "highclere_castle", "bodiam_castle", "milford_hurst_castle", "milford_hurst_light", "hamble_netley_chapel", "beaulieu_palace", "farnham_castle", "hassocks_jill", "southampton_netley_abbey", "bishops_waltham_palace", "midhurst_cowdray", "steyning_bramber", "heathfield_gibraltar"}
 
 
 def clear(folder, spot, block, own, ruin=False):

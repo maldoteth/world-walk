@@ -26,18 +26,19 @@ if (!process.env.MAPS) for (const file of Object.keys(HOOKS)) hook(file, readFil
 
 const own = join(here, "places"), dirs = (p) => (existsSync(p) ? readdirSync(p, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name) : []), added = [];
 for (const country of dirs(own)) for (const name of dirs(join(own, country))) {
-  const to = join(up, "places", country, name);
-  // Once a place is part of OpenCities, their copy is the one people improve.
-  if (existsSync(to)) continue;
-  cpSync(join(own, country, name), to, { recursive: true });
-  verge(to);
-  colors(to);
-  sheds(to);
-  terraces(to);
-  unseen(to);
+  const to = join(up, "places", country, name), theirs = existsSync(to);
+  // Once a place is part of OpenCities, their copy is the one people improve. It came with these fixes, so it only gets what our own streets add.
+  if (!theirs) {
+    cpSync(join(own, country, name), to, { recursive: true });
+    verge(to);
+    colors(to);
+    sheds(to);
+    terraces(to);
+    unseen(to);
+  }
   fronts(to, await lawns(to, JSON.parse(readFileSync(join(to, "place.json"), "utf8"))));
   await greens(to);
-  added.push(`${country}/${name}`);
+  if (!theirs) added.push(`${country}/${name}`);
 }
 run(up, "npm", "ci", "--no-audit", "--no-fund", "--loglevel=error");
 run(up, process.execPath, "site/scripts/prepare.mjs");

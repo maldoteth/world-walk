@@ -1,0 +1,183 @@
+{
+  "id": "gb/winchelsea",
+  "name": "Winchelsea",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Winchelsea",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Winchelsea",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Winchelsea",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Winchelsea",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Winchelsea",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Winchelsea",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Winchelsea",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Winchelsea",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Winchelsea",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Winchelsea",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Winchelsea",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Winchelsea",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Winchelsea",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Winchelsea",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Winchelsea",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Winchelsea",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Winchelsea",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Winchelsea",
+      "region": "England"
+    },
+    "th": {
+      "name": "Winchelsea",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.92438,
+    0.70862
+  ],
+  "reach": 3000,
+  "population": 600,
+  "populationSource": "https://www.wikidata.org/wiki/Q1026871",
+  "qualifies": "Approved in World Walk's own list of small towns. OpenCities has not been asked yet",
+  "osm": "node/21262936",
+  "wikidata": "Q1026871",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 2488,
+    "drawn": 2718,
+    "sections": 7260,
+    "bridges": 0,
+    "trees": 43397,
+    "mappedTrees": 358,
+    "measured": 2594,
+    "notMeasured": 124,
+    "scanned": 230,
+    "chimneys": 2984,
+    "guessed": 124
+  },
+  "relief": 57,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Copernicus Sentinel-2",
+      "license": "Copernicus Sentinel data terms",
+      "url": "https://dataspace.copernicus.eu",
+      "used": "Colors of the ground. Contains modified Copernicus Sentinel data 2022 and 2023"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "r14609464",
+      "name": "Church of St Thomas the Martyr",
+      "names": {}
+    },
+    {
+      "id": "w121943359",
+      "name": "Strand Gate",
+      "names": {}
+    },
+    {
+      "id": "w538789010",
+      "name": "Winchelsea Court Hall Museum",
+      "names": {}
+    },
+    {
+      "id": "w977991743",
+      "name": "New Gate",
+      "names": {}
+    },
+    {
+      "id": "w496902955",
+      "name": "Mary Stanford Lifeboat House",
+      "names": {}
+    }
+  ],
+  "walk": {
+    "at": [
+      50.924694,
+      0.709304
+    ],
+    "facing": 277
+  },
+  "view": {
+    "at": [
+      50.923833,
+      0.710583
+    ],
+    "facing": 285,
+    "distance": 230,
+    "rise": 0.36
+  }
+}

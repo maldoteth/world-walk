@@ -1,0 +1,193 @@
+{
+  "id": "gb/pevensey",
+  "name": "Pevensey",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Pevensey",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Pevensey",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Pevensey",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Pevensey",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Pevensey",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Pevensey",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Pevensey",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Pevensey",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Pevensey",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Pevensey",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Pevensey",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Pevensey",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Pevensey",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Pevensey",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Pevensey",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Pevensey",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Pevensey",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Pevensey",
+      "region": "England"
+    },
+    "th": {
+      "name": "Pevensey",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.818,
+    0.338
+  ],
+  "reach": 3000,
+  "population": 3307,
+  "populationSource": "https://www.wikidata.org/wiki/Q734453",
+  "qualifies": "Approved in World Walk's own list of small towns. OpenCities has not been asked yet",
+  "osm": "relation/2851594",
+  "wikidata": "Q734453",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 3030,
+    "drawn": 7661,
+    "sections": 16664,
+    "bridges": 7,
+    "trees": 39240,
+    "mappedTrees": 1059,
+    "measured": 7541,
+    "notMeasured": 113,
+    "scanned": 4631,
+    "chimneys": 7355,
+    "guessed": 113
+  },
+  "relief": 27,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/pevensey_castle.py",
+      "used": "Shape of Pevensey Castle"
+    },
+    {
+      "name": "Copernicus Sentinel-2",
+      "license": "Copernicus Sentinel data terms",
+      "url": "https://dataspace.copernicus.eu",
+      "used": "Colors of the ground. Contains modified Copernicus Sentinel data 2022 and 2023"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "r67358",
+      "name": "Pevensey Castle",
+      "names": {}
+    },
+    {
+      "id": "w860329697",
+      "name": "St Nicolas' Church",
+      "names": {
+        "hi": "सेंट निकोलस चर्च, पेवेंसी"
+      }
+    },
+    {
+      "id": "w860392748",
+      "name": "St Mary's Church, Westham",
+      "names": {
+        "hi": "सेंट मेरी गिरजाघर, वेस्टहैम"
+      }
+    },
+    {
+      "id": "w1309482409",
+      "name": "Pevensey Courthouse Museum",
+      "names": {}
+    },
+    {
+      "id": "w964605458",
+      "name": "Martello Tower 61",
+      "names": {}
+    }
+  ],
+  "walk": {
+    "at": [
+      50.812504,
+      0.351822
+    ],
+    "facing": 231
+  },
+  "view": {
+    "at": [
+      50.818136,
+      0.332007
+    ],
+    "facing": 60,
+    "distance": 340,
+    "rise": 0.36
+  }
+}

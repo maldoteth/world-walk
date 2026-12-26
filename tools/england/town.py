@@ -205,6 +205,7 @@ KNOWN = {
     "w853698680": ("#b3a184",),  # The older wing beside Petworth House, sandstone
     "w104164561": ("#b3a184",),  # Its stables
     "w244319005": ("#e5d9c3", 5),  # The Mermaid Inn, Rye: plaster between timbers
+    "r3369797": ("#e4dfd0", 5),  # Southampton Civic Centre: Portland stone, with its clock tower
     "r12888151": ("#e9e5da", 5),  # Marsh Court, Stockbridge: Lutyens built it of white chalk
     # Christ's Hospital, the school south-west of Horsham, is all of one red brick: halls with tall windows around the quadrangle, and house blocks with sashes along the avenue.
     **{id: ("#9a5a45", 3) for id in ("w323451437", "w323451438", "w323758812", "w323898080", "w522577672")},

@@ -9,6 +9,7 @@ export const rankOf = (id: string, deep: number, now = false) => (deep < 0 ? dee
 export const HOOKS = {
   // Other people are drawn into the same scene, so the app needs to reach it.
   "engine/view.ts": [["photos: place.photos, spots: taken,", "photos: place.photos, spots: taken, ...{ fresh: (place as { fresh?: number }).fresh },"],
+    ["await explorer({ tunnels: data.hills?.tunnels,", "await explorer({ sheet: data, tunnels: data.hills?.tunnels,"],
     // Traffic lights only where the map has them, see scripts/furnish.mjs.
     ["const [{ explorer }] = await Promise.all(", "Object.assign(city, { lit: (place as { lit?: number[] }).lit });\n        const [{ explorer }] = await Promise.all("],
     ["place, facts, edits, sights: parkSights,", "place, facts, edits, sights: parkSights,\n    stage: { scene: city.scene, camera, renderer, light: city.light, low: zeroOf(data.hills, place), ground: groundAt, skin: city.skin },"],
@@ -28,6 +29,11 @@ export const HOOKS = {
     ['import type { Post } from "./things.ts";', 'import type { Post } from "./things.ts";\nimport { litAt } from "world-walk/props.ts";'],
   ],
   "engine/explore/index.ts": [
+    // A castle on a beach or the top of a hill is far from every road. People land right there.
+    ['import { streetNear } from "./street-near.ts";', 'import { streetNear } from "./street-near.ts";\nimport { beside } from "world-walk/spot.ts";'],
+    ["type Setting = { tunnels?: Tunnel[];", "type Setting = { sheet?: Parameters<typeof beside>[3]; tunnels?: Tunnel[];"],
+    ["export async function explorer({ tunnels = [],", "export async function explorer({ sheet, tunnels = [],"],
+    ["const side = exact ? null : streetNear(roads, decks, px, pz, driving ? { left, facing: yaw } : undefined);", "const found = exact ? null : streetNear(roads, decks, px, pz, driving ? { left, facing: yaw } : undefined), side = driving ? found : beside(found, px, pz, sheet);"],
     ["things.stand, city.country)", "things.stand, city.country, (city as { lit?: number[] }).lit)"],
     // The same for everything else that is made when someone steps in: one piece in each picture.
     ["roofsNear(street ? [] : city.pieces()), tunnels, pits), streetsNow = city.streets(), net = roadsOf(streetsNow), things = thingsOf(city.ground, net);", "roofsNear(street ? [] : city.pieces()), tunnels, pits), rest = () => new Promise<void>((r) => setTimeout(r, 0));\n  await rest();\n  const streetsNow = city.streets(), net = roadsOf(streetsNow), things = thingsOf(city.ground, net);\n  await rest();"],

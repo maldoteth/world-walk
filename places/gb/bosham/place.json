@@ -1,0 +1,186 @@
+{
+  "id": "gb/bosham",
+  "name": "Bosham",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Bosham",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Bosham",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Bosham",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Bosham",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Bosham",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Bosham",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Bosham",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Bosham",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Bosham",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Bosham",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Bosham",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Bosham",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Bosham",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Bosham",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Bosham",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Bosham",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Bosham",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Bosham",
+      "region": "England"
+    },
+    "th": {
+      "name": "Bosham",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.83,
+    -0.858
+  ],
+  "reach": 3000,
+  "population": 2969,
+  "populationSource": "https://www.wikidata.org/wiki/Q2143046",
+  "qualifies": "Approved in World Walk's own list of small towns. OpenCities has not been asked yet",
+  "osm": "relation/2994237",
+  "wikidata": "Q2143046",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 3989,
+    "drawn": 4480,
+    "sections": 11544,
+    "bridges": 17,
+    "trees": 57563,
+    "mappedTrees": 2875,
+    "measured": 4080,
+    "notMeasured": 400,
+    "scanned": 491,
+    "chimneys": 4511,
+    "guessed": 400
+  },
+  "relief": 31,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Copernicus Sentinel-2",
+      "license": "Copernicus Sentinel data terms",
+      "url": "https://dataspace.copernicus.eu",
+      "used": "Colors of the ground. Contains modified Copernicus Sentinel data 2022 and 2023"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w93729160",
+      "name": "Holy Trinity Church",
+      "names": {
+        "it": "Chiesa della Santissima Trinità",
+        "tr": "Holy Trinity Kilisesi, Bosham"
+      }
+    },
+    {
+      "id": "w860320672",
+      "name": "St Mary's Church, Chidham",
+      "names": {}
+    },
+    {
+      "id": "w878593330",
+      "name": "Sennicotts Chapel",
+      "names": {}
+    },
+    {
+      "id": "w389001333",
+      "name": "Crown and Anchor, Dell Quay",
+      "names": {}
+    },
+    {
+      "id": "w696020190",
+      "name": "Cobnor House",
+      "names": {}
+    }
+  ],
+  "walk": {
+    "at": [
+      50.841031,
+      -0.849357
+    ],
+    "facing": 163
+  },
+  "view": {
+    "at": [
+      50.828551,
+      -0.861561
+    ],
+    "facing": 75,
+    "distance": 300,
+    "rise": 0.33
+  }
+}

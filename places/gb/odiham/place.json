@@ -1,0 +1,194 @@
+{
+  "id": "gb/odiham",
+  "name": "Odiham",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Odiham",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Odiham",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Odiham",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Odiham",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Odiham",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Odiham",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Odiham",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Odiham",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Odiham",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Odiham",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Odiham",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Odiham",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Odiham",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Odiham",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Odiham",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Odiham",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Odiham",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Odiham",
+      "region": "England"
+    },
+    "th": {
+      "name": "Odiham",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.25351,
+    -0.93967
+  ],
+  "reach": 3000,
+  "population": 5596,
+  "populationSource": "https://www.wikidata.org/wiki/Q928816",
+  "qualifies": "Odiham has about 5,596 people.",
+  "osm": "relation/3743252",
+  "wikidata": "Q928816",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 2216,
+    "drawn": 3012,
+    "sections": 10369,
+    "bridges": 25,
+    "trees": 88909,
+    "mappedTrees": 88,
+    "measured": 2945,
+    "notMeasured": 67,
+    "scanned": 796,
+    "chimneys": 3706,
+    "guessed": 67
+  },
+  "relief": 58,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Hampshire County Council, aerial photography 2013",
+      "license": "OGL-UK-3.0",
+      "url": "https://wiki.openstreetmap.org/wiki/Hampshire",
+      "used": "Photos of the ground and roof colors"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/odiham_castle.py",
+      "used": "Shape of Odiham Castle"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w236177284",
+      "name": "Odiham Castle",
+      "names": {}
+    },
+    {
+      "id": "w237135632",
+      "name": "All Saints Church",
+      "names": {
+        "fr": "Église de Tous-les-Saints d'Odiham",
+        "hi": "ऑल सेंट्स चर्च",
+        "fi": "Kaikkien pyhien kirkko",
+        "vi": "Nhà thờ Chư Thánh, Odiham"
+      }
+    },
+    {
+      "id": "w674253654",
+      "name": "The Pest House",
+      "names": {}
+    },
+    {
+      "id": "w511100898",
+      "name": "St Mary's Church, Greywell",
+      "names": {}
+    },
+    {
+      "id": "w625106996",
+      "name": "The Priory",
+      "names": {}
+    }
+  ],
+  "walk": {
+    "at": [
+      51.254058,
+      -0.939897
+    ],
+    "facing": 261
+  },
+  "view": {
+    "at": [
+      51.251964,
+      -0.941198
+    ],
+    "facing": 25,
+    "distance": 230,
+    "rise": 0.36
+  }
+}

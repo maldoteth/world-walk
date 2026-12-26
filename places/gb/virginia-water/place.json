@@ -1,0 +1,195 @@
+{
+  "id": "gb/virginia-water",
+  "name": "Virginia Water",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Virginia Water",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Virginia Water",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Virginia Water",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Virginia Water",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Virginia Water",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Virginia Water",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Virginia Water",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Virginia Water",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Virginia Water",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Virginia Water",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Virginia Water",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Virginia Water",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Virginia Water",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Virginia Water",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Virginia Water",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Virginia Water",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Virginia Water",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Virginia Water",
+      "region": "England"
+    },
+    "th": {
+      "name": "Virginia Water",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.402,
+    -0.568
+  ],
+  "reach": 3000,
+  "population": 5940,
+  "populationSource": "https://www.openstreetmap.org/node/7440484",
+  "qualifies": "Virginia Water has about 5,940 people.",
+  "osm": "node/7440484",
+  "wikidata": "Q1911414",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 9315,
+    "drawn": 11193,
+    "sections": 28425,
+    "bridges": 81,
+    "trees": 90000,
+    "mappedTrees": 3098,
+    "measured": 10869,
+    "notMeasured": 300,
+    "scanned": 1878,
+    "chimneys": 10960,
+    "guessed": 300
+  },
+  "relief": 54,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Surrey County Council, Surrey Air Survey",
+      "license": "ODbL-1.0",
+      "url": "https://wiki.openstreetmap.org/wiki/Surrey_Air_Survey",
+      "used": "Photos of the ground and roof colors"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/egham_founders.py",
+      "used": "Shape of Royal Holloway, Founder's Building"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/virginia_water_sanatorium.py",
+      "used": "Shape of Holloway Sanatorium"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "r3485140",
+      "name": "Royal Holloway, Founder's Building",
+      "names": {}
+    },
+    {
+      "id": "r19739085",
+      "name": "Holloway Sanatorium",
+      "names": {}
+    },
+    {
+      "id": "w24166680",
+      "name": "The Savill Building",
+      "names": {}
+    },
+    {
+      "id": "r18002247",
+      "name": "Great Fosters",
+      "names": {}
+    },
+    {
+      "id": "w1022565144",
+      "name": "Fort Belvedere",
+      "names": {}
+    }
+  ],
+  "walk": {
+    "at": [
+      51.427928,
+      -0.572571
+    ],
+    "facing": 182
+  },
+  "view": {
+    "at": [
+      51.404167,
+      -0.561643
+    ],
+    "facing": 72,
+    "distance": 240,
+    "rise": 0.27
+  }
+}

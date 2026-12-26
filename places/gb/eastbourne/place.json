@@ -137,20 +137,39 @@
       "license": "MIT",
       "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/eastbourne_pier.py",
       "used": "Shape of Eastbourne Pier"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/eastbourne_bandstand.py",
+      "used": "Shape of Eastbourne Bandstand"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/eastbourne_wish_tower.py",
+      "used": "Shape of Wish Tower"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/eastbourne_beachy_light.py",
+      "used": "Shape of Beachy Head Lighthouse"
     }
   ],
   "landmarks": [
+    {
+      "id": "w177172792",
+      "name": "Eastbourne Pier"
+    },
     {
       "id": "w530970540",
       "name": "Eastbourne Bandstand",
       "names": {}
     },
     {
-      "id": "w822219093",
-      "name": "Towner Art Gallery",
-      "names": {
-        "ru": "Галерея Таунер"
-      }
+      "id": "w1049367506",
+      "name": "Beachy Head Lighthouse"
     },
     {
       "id": "w822219098",
@@ -159,10 +178,6 @@
     {
       "id": "w822219096",
       "name": "Wish Tower"
-    },
-    {
-      "id": "w1049367506",
-      "name": "Beachy Head Lighthouse"
     }
   ],
   "view": {

@@ -1,0 +1,206 @@
+{
+  "id": "gb/bodiam",
+  "name": "Bodiam",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Bodiam",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Bodiam",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Bodiam",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Bodiam",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Bodiam",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Bodiam",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Bodiam",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Bodiam",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Bodiam",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Bodiam",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Bodiam",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Bodiam",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Bodiam",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Bodiam",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Bodiam",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Bodiam",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Bodiam",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Bodiam",
+      "region": "England"
+    },
+    "th": {
+      "name": "Bodiam",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.005,
+    0.543
+  ],
+  "reach": 3000,
+  "population": 395,
+  "populationSource": "https://www.wikidata.org/wiki/Q2011975",
+  "qualifies": "Approved in World Walk's own list of small towns. OpenCities has not been asked yet",
+  "osm": "relation/2848715",
+  "wikidata": "Q2011975",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 899,
+    "drawn": 1228,
+    "sections": 3253,
+    "bridges": 0,
+    "trees": 90000,
+    "mappedTrees": 918,
+    "measured": 1172,
+    "notMeasured": 56,
+    "scanned": 329,
+    "chimneys": 1494,
+    "guessed": 56
+  },
+  "relief": 71,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/bodiam_castle.py",
+      "used": "Shape of Bodiam Castle"
+    },
+    {
+      "name": "Copernicus Sentinel-2",
+      "license": "Copernicus Sentinel data terms",
+      "url": "https://dataspace.copernicus.eu",
+      "used": "Colors of the ground. Contains modified Copernicus Sentinel data 2022 and 2023"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "r1246123",
+      "name": "Bodiam Castle",
+      "names": {
+        "zh": "波定堡",
+        "es": "Castillo de Bodiam",
+        "fr": "Château de Bodiam",
+        "ja": "ボディアム城",
+        "de": "Bodiam Castle",
+        "pt": "Bodiam Castle",
+        "it": "Castello di Bodiam",
+        "ko": "보디엄성",
+        "pl": "Zamek Bodiam",
+        "ru": "Замок Бодиам",
+        "he": "טירת בודיאם",
+        "fi": "Bodiamin linna",
+        "ar": "قلعة بوديام",
+        "tr": "Bodiam Kalesi",
+        "vi": "Lâu đài Bodiam",
+        "th": "ปราสาทโบเดียม"
+      }
+    },
+    {
+      "id": "w529934249",
+      "name": "St Giles' Church",
+      "names": {}
+    },
+    {
+      "id": "w68555864",
+      "name": "Bodiam Station",
+      "names": {}
+    },
+    {
+      "id": "w792098981",
+      "name": "St James the Great, Ewhurst Green",
+      "names": {}
+    },
+    {
+      "id": "w83149937",
+      "name": "The Castle Inn",
+      "names": {}
+    }
+  ],
+  "walk": {
+    "at": [
+      51.027315,
+      0.56253
+    ],
+    "facing": 297
+  },
+  "view": {
+    "at": [
+      51.001287,
+      0.542914
+    ],
+    "facing": 20,
+    "distance": 240,
+    "rise": 0.36
+  }
+}

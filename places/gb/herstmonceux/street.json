@@ -1,0 +1,17 @@
+{"source":"OpenStreetMap contributors","license":"ODbL","read":"2026-12-26","timeZone":"Europe/London","raised":{},"buried":[],"shops":[
+{"id":"n13055883956","name":"Farm shop","kind":"gift","at":[50.87006,0.33776]},
+{"id":"n13882225774","name":"Geo's Coffee House","kind":"cafe","at":[50.8896,0.32282],"cuisine":"coffee_shop","website":"https://www.geoscoffeehouse.com/"},
+{"id":"n262985760","name":"The Lamb Inn","kind":"pub","at":[50.85863,0.35436],"address":"Wartling Hill"},
+{"id":"n294160420","name":"White Horse","kind":"pub","at":[50.90648,0.34658]},
+{"id":"n4764549736","name":"Windmill Hill Garage","kind":"car_repair","at":[50.88427,0.34475],"address":"Joe's Lane"},
+{"id":"w115471802","name":"Castle Cafe","kind":"cafe","at":[50.87002,0.33781]},
+{"id":"w1415961593","name":"Warwick Radcliffe Pharmacy","kind":"pharmacy","at":[50.88774,0.3185],"address":"Hailsham Road","checked":"2025-07-19"},
+{"id":"w1523545941","name":"The Bull's Head","kind":"pub","at":[50.87712,0.36669]},
+{"id":"w257617284","name":"The Sundial Restaurant","kind":"restaurant","at":[50.88962,0.32548],"cuisine":"french","address":"Gardner Street"},
+{"id":"w257617309","name":"The Brewers Arms","kind":"pub","at":[50.88957,0.3242],"address":"Gardner Street"},
+{"id":"w257617711","name":"Davenports","kind":"deli","at":[50.88935,0.3253]},
+{"id":"w483714993","name":"Lime Cross Nursery","kind":"garden_centre","at":[50.88809,0.33156]},
+{"id":"w483720786","name":"Geo Collins Honda","kind":"car","at":[50.8856,0.31359]},
+{"id":"w499630546","name":"Curtis & Shaw","kind":"car_repair","at":[50.90521,0.29966]},
+{"id":"w550715231","name":"Eastern Promise","kind":"restaurant","at":[50.88971,0.32366]}
+]}

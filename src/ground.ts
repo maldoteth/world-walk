@@ -60,7 +60,7 @@ export const groundNear = /* glsl */ `
         float lean = cloud(p * 0.9) * 3.0, blades = cloud(vec2(p.x * cos(lean) - p.y * sin(lean), (p.x * sin(lean) + p.y * cos(lean)) * 0.28) * 46.0) - 0.5;
         vec3 grass = mix(real, vec3(0.33, 0.42, 0.17) * (0.45 + 1.3 * light), 0.35);
         grass *= 1.0 + close * (0.30 * patches + 0.55 * tufts) + fine * 0.75 * blades;
-        grass = mix(grass, grass * vec3(1.22, 1.10, 0.72), close * smoothstep(0.1, 0.4, patches + 0.3 * tufts));
+        grass = mix(grass, grass * vec3(1.10, 1.03, 0.88), close * smoothstep(0.1, 0.4, patches + 0.3 * tufts));
         // Hard ground: small stones, stains and a few cracks.
         float stones = speck(floor(vPos.xz * 42.0)) - 0.5, stains = cloud(p * 0.8) * 0.6 + cloud(p * 2.7) * 0.4 - 0.5, crack = 1.0 - smoothstep(0.0, 0.035, abs(cloud(p * 0.55 + 31.0) - 0.5));
         // A photo of paving is only blotches at eye height, so just its tone stays.
