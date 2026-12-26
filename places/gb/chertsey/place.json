@@ -1,0 +1,131 @@
+{
+  "id": "gb/chertsey",
+  "name": "Chertsey",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Chertsey",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Chertsey",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Chertsey",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Chertsey",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Chertsey",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Chertsey",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Chertsey",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Chertsey",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Chertsey",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Chertsey",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Chertsey",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Chertsey",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Chertsey",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "تشيرتسي",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Chertsey",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Chertsey",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Chertsey",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Chertsey",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.3923,
+    -0.50383
+  ],
+  "reach": 3000,
+  "population": 15967,
+  "populationSource": "https://www.wikidata.org/wiki/Q1070428",
+  "qualifies": "Chertsey has about 15,967 people.",
+  "osm": "relation/9274290",
+  "wikidata": "Q1070428",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 10281,
+    "drawn": 10281,
+    "recorded": 317,
+    "floors": 89,
+    "guessed": 9875,
+    "sections": 381,
+    "bridges": 127,
+    "trees": 55340,
+    "mappedTrees": 6847
+  },
+  "relief": 40,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w353703014","name":"Chertsey Museum","names":{}},
+    {"id":"w58422458","name":"St. Peter's Church","names":{}},
+    {"id":"w157490472","name":"Botley's Mansion","names":{"fr":"Botleys Mansion"}},
+    {"id":"r20434096","name":"The Crown"},
+    {"id":"w259759202","name":"Chertsey Hall"}
+  ]
+}
