@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import { colors } from "./colors.mjs";
 import { homes } from "./homes.mjs";
 import { sheds } from "./sheds.mjs";
+import { sources } from "./sources.mjs";
 import { terraces } from "./terraces.mjs";
 import { unseen } from "./unseen.mjs";
 import { verge } from "./verge.mjs";
@@ -15,4 +16,5 @@ const here = join(dirname(fileURLToPath(import.meta.url)), ".."), [id, copy] = p
 rmSync(to, { recursive: true, force: true });
 cpSync(join(here, "places", id), to, { recursive: true });
 for (const fix of [verge, colors, sheds, terraces, unseen, homes]) fix(to);
+sources(to);
 console.log(`${id} is in ${to}`);

@@ -14,13 +14,18 @@ from survey import AGENT, CACHE, METERS, spots
 SETS = {
     "hampshire": {
         "url": "https://a.hampshire.aerial.openstreetmap.org.uk/layer/gb_hampshire_aerial_rgb/{z}/{x}/{y}.png",
-        "source": {"name": "Hampshire County Council, aerial photography 2013", "license": "OGL-UK-3.0", "url": "https://wiki.openstreetmap.org/wiki/Hampshire", "used": "Photos of the ground and roof colors"},
+        "source": {"name": "Hampshire County Council, aerial photography 2013", "license": "OGL-UK-3.0", "url": "http://hampshire.geodata.soton.ac.uk/", "used": "Photos of the ground and roof colors"},
     },
     "surrey": {
         "url": "https://a.surrey.aerial.openstreetmap.org.uk/layer/gb_surrey_aerial/{z}/{x}/{y}.png",
         "source": {"name": "Surrey County Council, Surrey Air Survey", "license": "ODbL-1.0", "url": "https://wiki.openstreetmap.org/wiki/Surrey_Air_Survey", "used": "Photos of the ground and roof colors"},
     },
 }
+
+
+# For fields and woods beyond the county, where no set reaches. `write` says when it was needed.
+BEYOND = {"name": "Copernicus Sentinel-2", "license": "Copernicus Sentinel data terms", "url": "https://dataspace.copernicus.eu", "used": "Colors of the ground beyond the aerial photos. Contains modified Copernicus Sentinel data 2022 and 2023"}
+filled = []
 
 
 def tile(name, z, x, y):
@@ -174,6 +179,7 @@ def joined(names, center, half, size, wide=0, middle=(0, 0)):
     if gap.mean() > 0.01:
         # The satellite sees 10 meters at a time, which is enough for fields and woods beyond the county.
         from paint import satellite
+        filled.append(center)
         few = size // 8
         at = ((np.arange(few) + 0.5) / few * 2 - 1) * half
         sky = satellite(center, wide or half)(*np.meshgrid(at + middle[0], -at + middle[1]))[0] * 255
@@ -218,4 +224,7 @@ if __name__ == "__main__":
     file = f"{sys.argv[1]}/place.json"
     place = json.load(open(file))
     place["photos"] = write(sys.argv[1], sys.argv[2], place["center"], place["reach"], json.load(open(f"{sys.argv[1]}/scene.json"))["roads"], spots(place))
+    if filled and not any(s["name"] == BEYOND["name"] for s in place["sources"]):
+        last = max(k for k, s in enumerate(place["sources"]) if s["used"].startswith("Photos of the ground"))
+        place["sources"].insert(last + 1, BEYOND)
     json.dump(place, open(file, "w"), indent=2, ensure_ascii=False)
