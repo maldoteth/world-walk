@@ -1,0 +1,129 @@
+{
+  "id": "gb/waterlooville",
+  "name": "Waterlooville",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Waterlooville",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Waterlooville",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Waterlooville",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Waterlooville",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Waterlooville",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Waterlooville",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Waterlooville",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Waterlooville",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Waterlooville",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Waterlooville",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Waterlooville",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Waterlooville",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Waterlooville",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Waterlooville",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Waterlooville",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Waterlooville",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Waterlooville",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Waterlooville",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.87978,
+    -1.03147
+  ],
+  "reach": 3000,
+  "population": 1250,
+  "populationSource": "https://www.wikidata.org/wiki/Q937631",
+  "qualifies": "Waterlooville is a college town.",
+  "osm": "relation/9273995",
+  "wikidata": "Q937631",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 11865,
+    "drawn": 11865,
+    "recorded": 1,
+    "floors": 100,
+    "guessed": 11764,
+    "sections": 30,
+    "bridges": 67,
+    "trees": 54715,
+    "mappedTrees": 2347
+  },
+  "relief": 71,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w114830864","name":"Sacred Heart"},
+    {"id":"w166650445","name":"St John the Baptist","names":{}},
+    {"id":"w230217332","name":"Waterlooville Scout Hut"}
+  ]
+}
