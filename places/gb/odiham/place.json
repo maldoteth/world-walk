@@ -1,0 +1,132 @@
+{
+  "id": "gb/odiham",
+  "name": "Odiham",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Odiham",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Odiham",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Odiham",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Odiham",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Odiham",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Odiham",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Odiham",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Odiham",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Odiham",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Odiham",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Odiham",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Odiham",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Odiham",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Odiham",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Odiham",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Odiham",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Odiham",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Odiham",
+      "region": "England"
+    },
+    "th": {
+      "name": "Odiham",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.25351,
+    -0.93967
+  ],
+  "reach": 3000,
+  "population": 5596,
+  "populationSource": "https://www.wikidata.org/wiki/Q928816",
+  "qualifies": "Odiham has about 5,596 people.",
+  "osm": "relation/3743252",
+  "wikidata": "Q928816",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 2216,
+    "drawn": 2216,
+    "recorded": 6,
+    "floors": 7,
+    "guessed": 2203,
+    "sections": 5,
+    "bridges": 25,
+    "trees": 51312,
+    "mappedTrees": 88
+  },
+  "relief": 58,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w237135632","name":"Church of the All Saints","names":{"fr":"Église de Tous-les-Saints d'Odiham","hi":"ऑल सेंट्स चर्च","fi":"Kaikkien pyhien kirkko","vi":"Nhà thờ Chư Thánh, Odiham"}},
+    {"id":"w625109640","name":"Odiham Fire Station"}
+  ]
+}
