@@ -1,0 +1,32 @@
+name: Read street furniture
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: sudo apt-get update -q && sudo apt-get install -yq osmium-tool
+      - name: Keep only what stands in the street
+        run: |
+          for c in hampshire surrey east-sussex west-sussex; do
+            curl -fsSL --retry 5 --retry-delay 20 -o "$c.osm.pbf" "https://download.geofabrik.de/europe/united-kingdom/england/$c-latest.osm.pbf"
+            osmium tags-filter "$c.osm.pbf" $(node scripts/furniture.mjs filter) -R -o "$c.few.osm.pbf"
+            rm "$c.osm.pbf"
+          done
+          osmium merge *.few.osm.pbf -o few.osm.pbf
+          osmium export few.osm.pbf --geometry-types=point -f geojsonseq -x print_record_separator=false -o few.geojsonl
+      - run: node scripts/furniture.mjs few.geojsonl
+      - name: Save it on a branch of its own
+        run: |
+          git config user.name maldoteth
+          git config user.email 116843671+maldoteth@users.noreply.github.com
+          git checkout -b town/furniture
+          git add furniture
+          git commit -m "Add street furniture"
+          git push -f origin town/furniture
