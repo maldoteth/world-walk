@@ -1,0 +1,131 @@
+{
+  "id": "gb/ringwood",
+  "name": "Ringwood",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Ringwood",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Ringwood",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Ringwood",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Ringwood",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Ringwood",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Ringwood",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Ringwood",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Ringwood",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Ringwood",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Ringwood",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Ringwood",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Ringwood",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Ringwood",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Ringwood",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Ringwood",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Ringwood",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Ringwood",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Ringwood",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.84692,
+    -1.79142
+  ],
+  "reach": 3000,
+  "population": 14618,
+  "populationSource": "https://www.wikidata.org/wiki/Q1248943",
+  "qualifies": "Ringwood has about 14,618 people.",
+  "osm": "relation/3945777",
+  "wikidata": "Q1248943",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 5896,
+    "drawn": 5896,
+    "recorded": 1,
+    "floors": 97,
+    "guessed": 5798,
+    "sections": 243,
+    "bridges": 66,
+    "trees": 51699,
+    "mappedTrees": 307
+  },
+  "relief": 54,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"r16647537","name":"Church of St Peter and St Paul","names":{}},
+    {"id":"w102658782","name":"Ringwood Meeting House & History Centre","names":{}},
+    {"id":"w191470378","name":"Greyfriars Community Centre","names":{}},
+    {"id":"w1215091592","name":"The White Hart","names":{}},
+    {"id":"r16502497","name":"Ringwood Gateway"}
+  ]
+}
