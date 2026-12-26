@@ -1,0 +1,135 @@
+{
+  "id": "gb/billingshurst",
+  "name": "Billingshurst",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Billingshurst",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Billingshurst",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Billingshurst",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Billingshurst",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Billingshurst",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Billingshurst",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Billingshurst",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "빌링스허스트",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Billingshurst",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Billingshurst",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Billingshurst",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Billingshurst",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Billingshurst",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Billingshurst",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Billingshurst",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Billingshurst",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Billingshurst",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Billingshurst",
+      "region": "England"
+    },
+    "th": {
+      "name": "Billingshurst",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.02291,
+    -0.45158
+  ],
+  "reach": 3000,
+  "population": null,
+  "populationSource": null,
+  "qualifies": "Approved in World Walk's own list of small towns. OpenCities has not been asked yet",
+  "osm": "node/232422172",
+  "wikidata": null,
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 2787,
+    "drawn": 2787,
+    "recorded": 6,
+    "floors": 3,
+    "guessed": 2778,
+    "sections": 5,
+    "bridges": 0,
+    "trees": 47315,
+    "mappedTrees": 624
+  },
+  "relief": 56,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w574752038","name":"St Mary's Church","names":{}},
+    {"id":"w1122072696","name":"Billingshurst Unitarian Chapel"},
+    {"id":"w1122072685","name":"The Six Bells","names":{}},
+    {"id":"w325445716","name":"Weald Court"},
+    {"id":"w1122072693","name":"Billingshurst Women's Hall"}
+  ]
+}
