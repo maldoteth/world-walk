@@ -14,7 +14,16 @@ const id = `gb/${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`, own = join(he
 // Work done by hand, such as landmarks and the opening view, is kept when a town is built again.
 if (existsSync(own) && !existsSync(folder)) cpSync(own, folder, { recursive: true });
 const run = (...args) => execFileSync("node", ["packages/opencities/bin/opencities.mjs", ...args], { cwd: up, stdio: "inherit" });
-run("new", `${plan.ask ?? `${name}, ${town.county}`}, United Kingdom`, "--name", name, "--at", town.at.join(", "), "--reach", String(plan.reach), "--extract", resolve(extract));
+// A big town can share its name with a council, a port or a county, so ask until the answer is the town itself.
+const { lookUp } = await import(join(up, "packages/opencities/src/builder/places.mjs"));
+let ask = null;
+for (const words of [plan.ask, `${name}, ${town.county}`, name, `${name}, England`, `City of ${name}`, `${name} City Centre`, `${name} city`].filter(Boolean)) {
+  const hit = await lookUp(`${words}, United Kingdom`).catch((e) => ({ kind: e.message }));
+  console.log(`"${words}": ${hit ? `${hit.kind}, ${hit.name}, ${hit.population ?? "no"} people, ${hit.osm}` : "nothing"}`);
+  if (hit?.kind === "city" && hit.name.includes(name) && hit.population) { ask = `${words}, United Kingdom`; break; }
+}
+if (!ask) throw new Error(`${name} was not found as a town`);
+run("new", ask, "--name", name, "--at", town.at.join(", "), "--reach", String(plan.reach), "--extract", resolve(extract));
 
 const file = join(folder, "place.json"), place = json(file), facts = json(join(folder, "facts.json"));
 if (!place.landmarks) {
