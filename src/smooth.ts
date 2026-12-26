@@ -9,6 +9,8 @@ type Part = THREE.Object3D & { material?: THREE.Material | THREE.Material[]; geo
 const LONGEST = 12_000;
 /** Slower than this, in milliseconds between pictures, and they are drawn a little coarser, down to this many dots for each point of the screen. */
 const SLOW = 27, COARSEST = 0.7, SAMPLE = 45;
+/** This quick for a while, and they turn finer again. A computer that then can't keep up isn't asked a third time. */
+const QUICK = 18, CALM = 4, TRIES = 2;
 
 let sharp = 1;
 /** How many dots to draw for each point of the screen. */
@@ -21,7 +23,7 @@ const kindOf = (o: Part, m: THREE.Material) => `${m.uuid}${o.isInstancedMesh ? "
 
 export function smooth(renderer: THREE.WebGLRenderer) {
   const ready = new Set<string>(), waiting = new Map<string, number>(), held = new Map<Part, { mask: number; kinds: string[] }>(), draw = renderer.render.bind(renderer);
-  let last = 0, gaps: number[] = [];
+  let last = 0, gaps: number[] = [], calm = 0, tries = 0;
   const release = () => { for (const [o, { mask, kinds }] of held) if (!kinds.some((k) => waiting.has(k))) { o.layers.mask = mask; held.delete(o); } };
   const pace = () => {
     const now = performance.now(), gap = now - last;
@@ -35,6 +37,8 @@ export function smooth(renderer: THREE.WebGLRenderer) {
     gaps = [];
     const before = ratioNow();
     if (middle > SLOW && before > COARSEST) { sharp *= middle > SLOW * 1.7 ? 0.7 : 0.85; if (ratioNow() !== before) resizers.get(renderer)?.(); }
+    calm = middle < QUICK && sharp < 1 && tries < TRIES ? calm + 1 : 0;
+    if (calm === CALM) { calm = 0; tries++; sharp = Math.min(1, sharp / 0.85); resizers.get(renderer)?.(); }
   };
   renderer.render = (scene, camera) => {
     // Shadows and the painted ground are drawn once and kept, so nothing may be missing from them.
