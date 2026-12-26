@@ -143,6 +143,12 @@
       "license": "MIT",
       "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/southampton_netley_abbey.py",
       "used": "Shape of Netley Abbey"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/southampton_civic_centre.py",
+      "used": "Shape of Southampton Civic Centre"
     }
   ],
   "landmarks": [
@@ -187,12 +193,12 @@
   ],
   "view": {
     "at": [
-      50.9027,
-      -1.40415
+      50.9075,
+      -1.4064
     ],
-    "facing": 340,
-    "distance": 420,
-    "rise": 0.35
+    "facing": 18,
+    "distance": 240,
+    "rise": 0.32
   },
   "walk": {
     "at": [

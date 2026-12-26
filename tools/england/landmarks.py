@@ -55,6 +55,7 @@ MODELS = {
         "romsey_abbey": ("Romsey Abbey", "w63585820", (50.989645, -1.501264), (-47, -22, 31, 23, 1.5)),
     },
     "southampton": {
+        "southampton_civic_centre": ("Southampton Civic Centre", "r3369797", (50.908007, -1.406706), [(-73.5, -44, -44, 46, -1.25), (-46, -10.5, -31, 13, -1.25), (-39, -70, 69, 73, -1.25)]),
         "southampton_netley_abbey": ("Netley Abbey", "w26920905", (50.878942, -1.357394), (-46, -74, 31, 15, 9.3)),
         "southampton_bargate": ("The Bargate", "w27050359", (50.902700, -1.404151), (-9, -10, 13, 6, 0)),
     },
