@@ -1,0 +1,36 @@
+// The few lines of OpenCities that this app needs to be different. Everything else in it is used exactly as it comes.
+// Each one looks for a line in their code. If they change that line, the build stops and says which one, instead of shipping something half working.
+
+const RANK = `
+/** Hand-made cities always win over the parts of the world that are made on the spot. Among those, the one someone is deepest in wins. */
+export const rankOf = (id: string, deep: number, now = false) => (deep < 0 ? deep : id.startsWith("live/") ? 1 + deep * 12.5 : deep > (now ? 15 : 45) ? 1e6 + deep : deep / 1000);
+`;
+
+export const HOOKS = {
+  // Other people are drawn into the same scene, so the app needs to reach it.
+  "engine/view.ts": [["place, facts, edits, sights: parkSights,", "place, facts, edits, sights: parkSights,\n    stage: { scene: city.scene, camera, renderer, light: city.light, low: zeroOf(data.hills, place), ground: groundAt },"]],
+  // Hair is cut out of flat pieces, which needs the see-through parts of its picture.
+  "engine/explore/avatar.ts": [["new THREE.MeshLambertMaterial({ map: old.map })", "new THREE.MeshLambertMaterial({ map: old.map, alphaTest: old.alphaTest, side: old.side })"]],
+  "engine/area-window.ts": [
+    ["/** Distance from the nearest edge, negative outside the square. */", `${RANK}\n/** Distance from the nearest edge, negative outside the square. */`],
+    ["const here = inside(area, point);", "const here = rankOf(area.id, inside(area, point), area.id === active?.id);"],
+    ["const incumbent = inside(byId.get(active.id)!, point);", "const incumbent = rankOf(active.id, inside(byId.get(active.id)!, point), true);"],
+  ],
+  "engine/beside.ts": [
+    ['import { type Area, inside, within } from "./area-window.ts";', 'import { type Area, inside, rankOf, within } from "./area-window.ts";'],
+    ["const deep = inside(a, at);", "const deep = rankOf(a.id, inside(a, at), true);"],
+  ],
+  // Which side people drive on, for places that aren't in a country's folder.
+  "engine/traffic.ts": [["export const drivesLeft = (id: string) => LEFT.has(id.split(\"/\")[0]);", "export const drivesLeft = (id: string) => LEFT.has(id.startsWith(\"live/\") ? id.split(\"/\")[1] : id.split(\"/\")[0]);"]],
+};
+
+/** Applies them to one file. `file` is its path in the OpenCities package, such as engine/view.ts. */
+export function hook(file, code) {
+  for (const [from, to] of HOOKS[file] ?? []) {
+    const at = code.indexOf(from);
+    if (at < 0) throw new Error(`OpenCities changed ${file}. This line is gone, so scripts/hooks.mjs needs a look:\n${from}`);
+    if (code.indexOf(from, at + 1) >= 0) throw new Error(`${file} now has this line twice, so scripts/hooks.mjs needs a look:\n${from}`);
+    code = code.slice(0, at) + to + code.slice(at + from.length);
+  }
+  return code;
+}

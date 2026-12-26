@@ -1,0 +1,279 @@
+import { type CityView, isRide, mountCity, PAINTS, type Region, regions, type Shown, type Time, WAYS } from "opencities/engine";
+import { AIR, apart, cleanName, HOVER, type Online, type Person, type Spot } from "../rooms/protocol.ts";
+import { type Hit, searching } from "./find.ts";
+import { cellAt, isLive, metersBetween, regionOf, regionsAround } from "./live/grid.ts";
+import { nameAt, serve } from "./live/serve.ts";
+import type { Known } from "./live/styles.ts";
+import { coatNumber, people, wayNumber } from "./people.ts";
+import { online, rooms } from "./rooms.ts";
+import { BASE, CAR, FOLDER, LOOKS, type PaintName, type Walker, type Way } from "./stage.ts";
+
+type City = Known & { names?: Region["names" & keyof Region] };
+const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+const button = (text: string, act: () => void, more: Partial<HTMLButtonElement> = {}) => { const b = document.createElement("button"); b.type = "button"; b.textContent = text; Object.assign(b, more); b.addEventListener("click", act); return b; };
+const saved = { get: (k: string) => { try { return localStorage.getItem(`walk-${k}`); } catch { return null; } }, set: (k: string, v: string) => { try { localStorage.setItem(`walk-${k}`, v); } catch { /* Storage is blocked. */ } } };
+const world = $("world"), steer = $("steer"), hud = $("hud");
+
+/** Somewhere to begin for people who don't know where to go. */
+const IDEAS: Hit[] = [
+  { name: "London", where: "", at: [51.5005, -0.1243] }, { name: "Winchester", where: "", at: [51.0605, -1.3131] }, { name: "Brighton", where: "", at: [50.8225, -0.1372] }, { name: "Guildford", where: "", at: [51.2362, -0.5735] }, { name: "Portsmouth", where: "", at: [50.7955, -1.1075] }, { name: "New York", where: "", at: [40.758, -73.9855] }, { name: "Paris", where: "", at: [48.8606, 2.2945] }, { name: "Tokyo", where: "", at: [35.6595, 139.7005] },
+];
+const WAY_NAMES: Record<Way, string> = { walk: "On foot", coupe: "Car", carpet: "Magic carpet", duck: "Giant duck", tub: "Bathtub", saucer: "Flying saucer", jetpack: "Jetpack", balloons: "Balloons", bird: "Bird", broom: "Broom", cloud: "Cloud" };
+const TIMES: Time[] = ["afternoon", "sunset", "night", "sunrise", "noon"];
+
+let toastTimer: ReturnType<typeof setTimeout> | undefined;
+function toast(text: string | null, stay = false) { const t = $("toast"); clearTimeout(toastTimer); t.hidden = !text; if (text) { t.textContent = text; if (!stay) toastTimer = setTimeout(() => (t.hidden = true), 3500); } }
+
+// Which maps there are.
+let cities: Region[] = [], known: City[] = [];
+/** The hand-made city at a spot, or else that part of the world. */
+const regionAt = (at: [number, number]): Region => {
+  const inside = (r: Region) => r.reach - Math.max(Math.abs(at[0] - r.center[0]) * 111_320, Math.abs(at[1] - r.center[1]) * 111_320 * Math.cos((r.center[0] * Math.PI) / 180));
+  return cities.filter((c) => !c.link && inside(c) > 60).sort((a, b) => inside(b) - inside(a))[0] ?? regionOf(cellAt(at));
+};
+/** Everything someone could walk to from a spot, about 100 km around. */
+const areasAt = (at: [number, number], with_: Region[]) => { const list = [...cities, ...regionsAround(at, 16)]; for (const r of with_) if (!list.some((a) => a.id === r.id)) list.push(r); return list; };
+
+// What is on the screen.
+let region: Region, shown: { node: HTMLElement; view: CityView; remove: () => void } | null = null, walker: Walker | null = null, roam: ReturnType<typeof regions> | null = null, middle: [number, number] = [0, 0], walking = false, moving = false;
+let name = cleanName(saved.get("name") ?? ""), look = LOOKS.includes(saved.get("look") ?? "") ? saved.get("look")! : LOOKS[Math.floor(Math.random() * LOOKS.length)], way: Way = "walk", coat: PaintName = "red", time = 0, me = "";
+let target: Hit | null = null;
+const muted = new Set<string>();
+const crowd = people($("tags"), (p) => menu(p));
+const line = rooms({
+  all: (list, id) => { me = id; crowd.all(list.filter((p) => !muted.has(p.name))); }, came: (p) => { if (!muted.has(p.name)) crowd.add(p); }, went: crowd.remove, moved: crowd.move,
+  said: (id, who, text) => { if (muted.has(who)) return; if (id !== me) crowd.say(id, text); say(who, text, id === me); },
+  state: (s) => { $("crowd").classList.toggle("on", s === "on"); if (s === "full") toast("This area is full, so you are walking alone for now."); void count(); },
+});
+
+/** Puts a map on the screen, seen from above. */
+function open(r: Region, at?: [number, number]) {
+  return new Promise<void>((done, fail) => {
+    const node = document.createElement("div");
+    world.prepend(node);
+    const remove = mountCity(node, {
+      place: r.id, base: BASE, label: "3D map", ...(at && { camera: { at, facing: 30, rise: 0.42, distance: 420 } }),
+      onReady(view) { const old = shown; shown = { node, view, remove }; region = r; view.time(TIMES[time]); if (old) { old.remove(); old.node.remove(); } done(); },
+      onError(e) { remove(); node.remove(); fail(e); },
+    });
+  });
+}
+const spotNow = (): Spot | null => {
+  const p = shown?.view.pass();
+  if (!p || !walker) return null;
+  const r = (n: number, k: number) => Math.round(n * k) / k;
+  return [r(p.at[0], 1e7), r(p.at[1], 1e7), r(p.y, 100), r(p.turn, 100), r(isRide(p.way) ? Math.sign(p.ahead || 1) * walker.speed() : walker.speed(), 10), (p.air ? AIR : 0) | (p.air && p.pack && p.soaring ? HOVER : 0), wayNumber(p.way), coatNumber(p.coat), r(p.rising, 10)];
+};
+const watch = (w: Walker) => w.watch((d) => { $("hover").setAttribute("aria-pressed", String(d.hovering)); $("down").hidden = !d.high; });
+
+function wander(at: [number, number]) {
+  roam?.dispose();
+  middle = at;
+  roam = regions({
+    areas: areasAt(at, [region]), first: { id: region.id, node: shown!.node, view: shown!.view, walker: walker!, remove: shown!.remove }, holder: world, base: BASE, folder: FOLDER, avatar: look, car: CAR,
+    prepare: (view) => view.time(TIMES[time]),
+    onCross(to: Region, next: Shown) {
+      region = to; shown = next; walker = next.walker;
+      crowd.show(next.view); watch(next.walker); void small(); void where();
+      const got = next.view.pass();
+      if (got && (got.way !== way || got.coat !== coat)) void next.walker.use(way, coat, CAR).catch(() => {});
+    },
+  });
+}
+/** Goes anywhere: across the street or to the other side of the world. */
+async function travel(to: Hit) {
+  if (moving) return;
+  $("search").hidden = true;
+  if (!walking) { target = to; $<HTMLInputElement>("where").value = to.name; return; }
+  moving = true;
+  toast(`Going to ${to.name}`, true);
+  try {
+    if (metersBetween(middle, to.at) > 40_000) wander(to.at);
+    let ok = await roam!.go(to.at);
+    // The map can take a second try on a slow connection.
+    if (!ok) { await new Promise((r) => setTimeout(r, 1500)); ok = await roam!.go(to.at); }
+    toast(ok ? null : `${to.name} didn't open. Check your connection and try again.`);
+    if (ok) { link(); void where(); }
+  } catch { toast(`${to.name} didn't open. Try again in a moment.`); } finally { moving = false; steer.focus({ preventScroll: true }); }
+}
+
+// Names and people.
+async function where() {
+  const now = shown?.view.pass()?.at;
+  if (!now) return;
+  const town = isLive(region.id) ? await nameAt(now, region.id) : region.name;
+  if (town) { $("town").textContent = town; document.title = `${town} | World Walk`; } else if (!$("town").textContent) $("town").textContent = "Out in the open";
+}
+let around: { total: number; people: Online[] } | null = null;
+async function count() {
+  const got = await online();
+  if (got) around = got;
+  const n = Math.max(around?.total ?? 0, walking ? crowd.list().length + 1 : 0);
+  $("crowd").textContent = n === 1 && walking ? "Just you" : `${n} online`;
+  $("who").textContent = !walking && around?.total ? `${around.total} ${around.total === 1 ? "person is" : "people are"} walking right now.` : "";
+  if (!$("online").hidden) list();
+}
+const far = (m: number) => (m < 1000 ? `${Math.round(m / 10) * 10} m` : m < 100_000 ? `${(m / 1000).toFixed(1)} km` : `${Math.round(m / 1000).toLocaleString()} km`);
+function list() {
+  const box = $("online"), here = shown?.view.pass()?.at, near = new Map(crowd.list().map((p) => [p.id, p])), rows = [...near.values()].map((p) => ({ id: p.id, name: p.name, at: [p.spot[0], p.spot[1]] as [number, number] }));
+  for (const p of around?.people ?? []) if (p.id !== me && !near.has(p.id)) rows.push(p);
+  const items = rows.filter((p) => !muted.has(p.name)).map((p) => ({ ...p, far: here ? apart(here, p.at) : 0 })).sort((a, b) => a.far - b.far).map((p) => {
+    const row = document.createElement("div"), who = document.createElement("span"), small = document.createElement("small");
+    who.textContent = p.name; small.textContent = far(p.far); who.append(small);
+    row.append(who, button("Mute", () => mute(p.name, p.id)), button("Go to", () => { const now = crowd.list().find((q) => q.id === p.id); box.hidden = true; void travel({ name: p.name, where: "", at: now ? [now.spot[0], now.spot[1]] : p.at }); }));
+    return row;
+  });
+  const empty = document.createElement("p");
+  empty.textContent = "Nobody else is walking right now. Send a friend the link to this spot and they will appear next to you.";
+  box.replaceChildren(...(items.length ? items : [empty]), button("Copy an invite link", invite));
+}
+const mute = (who: string, id: string) => { muted.add(who); crowd.remove(id); toast(`You won't see or hear ${who}.`); list(); };
+function menu(p: Person) { $("online").hidden = false; $("crowd").setAttribute("aria-expanded", "true"); list(); void p; }
+function say(who: string, text: string, mine: boolean) {
+  const li = document.createElement("li"), b = document.createElement("b"), lines = $("lines");
+  b.textContent = `${mine ? "You" : who}: `; li.append(b, text); lines.append(li);
+  while (lines.children.length > 40) lines.firstChild!.remove();
+  setTimeout(() => li.classList.add("old"), 14_000);
+}
+
+// Links and the small map.
+const linkNow = () => { const at = shown?.view.pass()?.at; return at ? `/@${at[0].toFixed(5)},${at[1].toFixed(5)}` : location.pathname; };
+const link = () => { try { history.replaceState(null, "", linkNow()); } catch { /* Too many changes in a row. */ } };
+async function invite() {
+  link();
+  const url = location.origin + linkNow(), text = `Come and walk around ${$("town").textContent || "here"} with me`;
+  try { if (matchMedia("(pointer: coarse)").matches && navigator.share) await navigator.share({ title: "World Walk", text, url }); else { await navigator.clipboard.writeText(url); toast("Link copied. Whoever opens it lands next to you."); } } catch (e) { if ((e as Error).name !== "AbortError") toast(url); }
+}
+let drawn: Awaited<ReturnType<CityView["map"]>> = null, turn = 0;
+async function small() {
+  const mine = ++turn, old = $("map").querySelector("canvas")!, canvas = document.createElement("canvas");
+  drawn?.remove(); drawn = null;
+  old.replaceWith(canvas);
+  const made = await shown!.view.map(canvas, () => { big(false); link(); }, [], (at) => { big(false); void travel({ name: "that spot", where: "", at }); });
+  if (mine !== turn) return made?.remove();
+  drawn = made;
+  if ($("map").classList.contains("big")) drawn?.big(true);
+}
+function big(on: boolean) { $("map").classList.toggle("big", on); drawn?.big(on); if (!on) steer.focus({ preventScroll: true }); }
+
+// Getting around.
+function tray() {
+  const coats = document.createElement("div");
+  coats.className = "coats";
+  coats.append(...(Object.keys(PAINTS) as PaintName[]).map((c) => { const b = button("", () => void use("coupe", c), { className: "coat", title: c, ariaLabel: `${c} car`, ariaPressed: String(c === coat) }); b.style.background = PAINTS[c]; return b; }));
+  $("tray").replaceChildren(...WAYS.map((w) => button(WAY_NAMES[w], () => void use(w), { ariaPressed: String(w === way) })), ...(way === "coupe" ? [coats] : []));
+  $("ways").textContent = WAY_NAMES[way];
+}
+async function use(next: Way, paint = coat) {
+  const before = [way, coat] as const;
+  way = next; coat = paint; tray(); help();
+  if (next !== "coupe") closeTray();
+  try { await walker?.use(next, paint, CAR); } catch { [way, coat] = before; tray(); toast("That didn't load. Try again."); }
+  steer.focus({ preventScroll: true });
+}
+const closeTray = () => { $("tray").hidden = true; $("ways").setAttribute("aria-expanded", "false"); };
+let helpTimer: ReturnType<typeof setTimeout> | undefined;
+function help() {
+  const touch = matchMedia("(pointer: coarse)").matches;
+  $("help").textContent = touch ? "Move with the stick, drag to look around" : `${isRide(way) ? "W A S D to drive" : "W A S D to move"}, Shift to go faster, drag to look, Space to jump, H to hover`;
+  $("help").hidden = false;
+  clearTimeout(helpTimer);
+  helpTimer = setTimeout(() => ($("help").hidden = true), 9000);
+}
+
+const KEYS: Record<string, string> = { KeyW: "up", ArrowUp: "up", KeyS: "down", ArrowDown: "down", KeyA: "left", ArrowLeft: "left", KeyD: "right", ArrowRight: "right", ShiftLeft: "fast", ShiftRight: "fast" };
+function controls() {
+  const typing = (e: Event) => e.target instanceof HTMLInputElement, words = $<HTMLInputElement>("words");
+  addEventListener("keydown", (e) => {
+    if (!walking || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === "Escape") { if (!$("search").hidden) $("search").hidden = true; else if (!$("tray").hidden) closeTray(); else if (!$("online").hidden) $("online").hidden = true; else big(false); steer.focus({ preventScroll: true }); return; }
+    if (typing(e) || !$("search").hidden) return;
+    if (e.code === "Space" && e.target instanceof HTMLButtonElement) return;
+    const once = { Space: () => walker?.jump(), KeyH: () => walker?.hover(), KeyF: () => $("ways").click(), KeyM: () => big(!$("map").classList.contains("big")), Slash: () => $("find").click(), Enter: () => words.focus() }[e.code];
+    if (once && !(e.code === "Enter" && e.target instanceof HTMLButtonElement)) { e.preventDefault(); if (!e.repeat) once(); }
+    const key = KEYS[e.code];
+    if (key) { e.preventDefault(); walker?.held.add(key); if (key === "fast" && !e.repeat) walker?.dive(true); }
+  });
+  addEventListener("keyup", (e) => { const key = KEYS[e.code]; if (key) walker?.held.delete(key); if (key === "fast") walker?.dive(false); });
+  const still = () => { walker?.held.clear(); walker?.dive(false); };
+  addEventListener("blur", still); words.addEventListener("focus", still);
+  let from: { id: number; x: number; y: number } | null = null;
+  steer.addEventListener("pointerdown", (e) => { if (from) return; closeTray(); (document.activeElement as HTMLElement | null)?.blur(); from = { id: e.pointerId, x: e.clientX, y: e.clientY }; steer.setPointerCapture(e.pointerId); });
+  steer.addEventListener("pointermove", (e) => { if (from?.id !== e.pointerId) return; walker?.look(e.clientX - from.x, e.clientY - from.y); from.x = e.clientX; from.y = e.clientY; });
+  for (const end of ["pointerup", "pointercancel"] as const) steer.addEventListener(end, (e) => { if (from?.id === e.pointerId) from = null; });
+  const stick = $("stick"), knob = stick.firstElementChild as HTMLElement, R = 44;
+  const push = (e: PointerEvent) => { const r = stick.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2, k = Math.min(1, R / (Math.hypot(x, y) || 1)); knob.style.transform = `translate(${x * k}px, ${y * k}px)`; walker?.push((x * k) / R, (-y * k) / R); };
+  stick.addEventListener("pointerdown", (e) => { stick.setPointerCapture(e.pointerId); push(e); });
+  stick.addEventListener("pointermove", (e) => { if (stick.hasPointerCapture(e.pointerId)) push(e); });
+  for (const end of ["pointerup", "pointercancel"] as const) stick.addEventListener(end, () => { knob.style.transform = ""; walker?.push(0, 0); });
+
+  $("jump").addEventListener("click", () => walker?.jump());
+  $("hover").addEventListener("click", () => walker?.hover());
+  $("down").addEventListener("pointerdown", () => walker?.dive(true));
+  for (const end of ["pointerup", "pointercancel", "pointerleave"] as const) $("down").addEventListener(end, () => walker?.dive(false));
+  $("ways").addEventListener("click", () => { const t = $("tray"); t.hidden = !t.hidden; $("ways").setAttribute("aria-expanded", String(!t.hidden)); });
+  for (const id of ["jump", "hover", "ways", "down"]) $(id).addEventListener("mousedown", (e) => e.preventDefault());
+  $("map").querySelector("button")!.addEventListener("click", () => big(!$("map").classList.contains("big")));
+  $("find").addEventListener("click", () => { $("search").hidden = false; $<HTMLInputElement>("to").value = ""; $("to").focus(); });
+  $("search").addEventListener("pointerdown", (e) => { if (e.target === e.currentTarget) $("search").hidden = true; });
+  $("share").addEventListener("click", () => void invite());
+  $("sky").addEventListener("click", () => { time = (time + 1) % TIMES.length; shown?.view.time(TIMES[time]); toast({ afternoon: "Afternoon", sunset: "Sunset", night: "Night", sunrise: "Sunrise", noon: "Noon" }[TIMES[time]]); });
+  $("crowd").addEventListener("click", () => { const box = $("online"); box.hidden = !box.hidden; $("crowd").setAttribute("aria-expanded", String(!box.hidden)); if (!box.hidden) { list(); void count(); } });
+  words.addEventListener("keydown", (e) => { e.stopPropagation(); if (e.key === "Escape") steer.focus({ preventScroll: true }); });
+  words.form!.addEventListener("submit", (e) => { e.preventDefault(); if (words.value.trim()) line.say(words.value.trim()); words.value = ""; if (!matchMedia("(pointer: coarse)").matches) steer.focus({ preventScroll: true }); });
+  $("search").querySelector("form")!.addEventListener("submit", (e) => e.preventDefault());
+}
+
+/** From the start card into the world. */
+async function begin() {
+  const go = $<HTMLButtonElement>("go"), field = $<HTMLInputElement>("name");
+  go.disabled = true; go.textContent = "Stepping in";
+  name = cleanName(field.value);
+  saved.set("name", name); saved.set("look", look);
+  try {
+    const at = target?.at, there = at ? regionAt(at) : region;
+    if (there.id !== region.id) { go.textContent = `Building ${target!.name}`; await open(there, at); }
+    const w = await shown!.view.explore(FOLDER, look, at);
+    if (!w) throw new Error("Nobody could enter.");
+    walker = w; walking = true;
+    $("start").hidden = true; hud.hidden = steer.hidden = false;
+    shown!.view.time(TIMES[time]);
+    crowd.show(shown!.view); watch(w); tray(); help();
+    const spot = spotNow()!;
+    wander([spot[0], spot[1]]);
+    line.enter(name, look, spot);
+    void small(); void where(); link();
+    steer.focus({ preventScroll: true });
+    setInterval(() => { const s = spotNow(); if (s) line.move(s); }, 130);
+    setInterval(() => { void where(); link(); const s = spotNow(); if (s && !moving && metersBetween(middle, [s[0], s[1]]) > 55_000 && roam && !roam.status().pending) wander([s[0], s[1]]); }, 5000);
+    setInterval(() => void count(), 12_000);
+    void count();
+  } catch (e) { console.error(e); go.disabled = false; go.textContent = "Try again"; toast("This place didn't open. Try again, or pick another one."); }
+}
+
+async function main() {
+  $<HTMLInputElement>("name").value = saved.get("name") ?? "";
+  $("looks").append(...LOOKS.map((l, i) => { const b = button("", () => { look = l; for (const o of $("looks").children) o.setAttribute("aria-pressed", String(o === b)); }, { ariaLabel: `Character ${i + 1}`, ariaPressed: String(l === look) }), img = new Image(); img.src = `${FOLDER}/looks/${l}.webp`; img.alt = ""; b.append(img); return b; }));
+  const ideas = () => IDEAS.map((h) => button(h.name, () => void travel(h)));
+  $("ideas").append(...ideas()); $("more").append(...ideas());
+  searching($("where"), $("found"), () => region?.center ?? null, (h) => void travel(h));
+  searching($("to"), $("hits"), () => shown?.view.pass()?.at ?? null, (h) => void travel(h));
+  controls();
+  $("start").addEventListener("submit", (e) => { e.preventDefault(); void begin(); });
+  void count();
+
+  [cities, known] = await Promise.all([fetch(`${BASE}/regions.json`).then((r) => r.json()), fetch(`${BASE}/looks.json`).then((r) => r.json())]);
+  serve(BASE, cities, known);
+  // The address says where to start: /gb/london, or /@51.5,-0.12 for a spot.
+  const spot = /^\/@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/.exec(location.pathname), at = spot && ([Number(spot[1]), Number(spot[2])] as [number, number]), id = location.pathname.replace(/^\/|\/$/g, "");
+  const named = document.querySelector<HTMLMetaElement>('meta[name="walk-at"]')?.content.split(",").map(Number) as [number, number] | undefined;
+  if (at && Math.abs(at[0]) < 84 && Math.abs(at[1]) <= 180) target = { name: "that spot", where: "", at };
+  else if (named) target = { name: document.querySelector<HTMLMetaElement>('meta[name="walk-name"]')!.content, where: "", at: named };
+  if (named) $<HTMLInputElement>("where").value = target!.name;
+  const first = target ? regionAt(target.at) : (cities.find((c) => c.id === id) ?? cities.find((c) => c.id === "gb/london") ?? regionOf(cellAt([51.5, -0.12])));
+  const go = $<HTMLButtonElement>("go");
+  try { await open(first, target?.at); } catch (e) { console.error(e); target = null; await open(cities.find((c) => c.id === "gb/london")!); toast("That place didn't open, so here is London."); }
+  go.disabled = false; go.textContent = "Start walking";
+}
+main().catch((e) => { console.error(e); $("go").textContent = "This didn't load"; toast(/3D/.test(String(e)) ? "This browser can't show 3D. Try turning on hardware acceleration." : "Something didn't load. Refresh to try again.", true); });
+if (import.meta.env.DEV) Object.assign(window, { walk: { status: () => roam?.status(), at: () => shown?.view.pass()?.at, walker: () => walker, crowd } });

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>World Walk: walk anywhere in the world, together</title>
+<meta name="description" content="Pick a character, type any place on Earth, and walk around it in 3D with your friends and whoever else is there. Free, in your browser, with nothing to install.">
+<link rel="canonical" href="%VITE_SITE%/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="World Walk">
+<meta property="og:title" content="World Walk: walk anywhere in the world, together">
+<meta property="og:description" content="Pick a character, type any place on Earth, and walk around it in 3D with your friends.">
+<meta property="og:url" content="%VITE_SITE%/">
+<meta property="og:image" content="%VITE_SITE%/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d1b26">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/app.webmanifest">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"World Walk","url":"%VITE_SITE%/","applicationCategory":"GameApplication","operatingSystem":"Any","browserRequirements":"WebGL 2","offers":{"@type":"Offer","price":"0"},"description":"Walk anywhere in the world in 3D, together."}</script>
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<main id="app">
+  <div id="world"></div>
+  <div id="steer" tabindex="-1" role="application" aria-label="Move with W A S D or the arrow keys, drag to look around" hidden></div>
+  <div id="tags"></div>
+
+  <form id="start" class="card" autocomplete="off">
+    <h1>World Walk</h1>
+    <p class="lead">Walk anywhere on Earth, together.</p>
+    <label for="name">Your name</label>
+    <input id="name" maxlength="20" placeholder="Walker" enterkeyhint="done">
+    <fieldset><legend>Your character</legend><div id="looks"></div></fieldset>
+    <label for="where">Where to?</label>
+    <div class="find"><input id="where" type="search" placeholder="Any town, street or landmark" enterkeyhint="search"><ul id="found" class="found" hidden></ul></div>
+    <div id="ideas"></div>
+    <button id="go" class="main" disabled>Getting the map ready</button>
+    <p id="who" class="note" role="status"></p>
+    <p class="note">Built on <a href="https://opencities.dev" target="_blank" rel="noopener">OpenCities</a> with data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>. <a href="https://github.com/maldoteth/world-walk" target="_blank" rel="noopener">Source</a></p>
+  </form>
+
+  <div id="hud" hidden>
+    <header>
+      <div id="here" class="glass"><strong id="town"></strong><button id="crowd" type="button" aria-expanded="false"></button></div>
+      <button id="find" class="glass round" type="button" aria-label="Go somewhere else" title="Go somewhere else (/)"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></svg></button>
+      <button id="share" class="glass round" type="button" aria-label="Copy a link to this spot" title="Invite friends to this spot"><svg viewBox="0 0 24 24"><path d="M12 15V3.500M7.500 8 12 3.500 16.500 8M5 12v8h14v-8"/></svg></button>
+      <button id="sky" class="glass round" type="button" aria-label="Change the time of day" title="Change the time of day"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M18.400 5.600 17 7M7 17l-1.400 1.400"/></svg></button>
+    </header>
+    <p id="help" class="glass"></p>
+    <section id="online" class="glass" aria-label="People online" hidden></section>
+    <section id="map" aria-label="Map"><canvas></canvas><button type="button" aria-label="Larger map" title="Larger map (M)"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></button></section>
+    <section id="chat" aria-label="Chat"><ol id="lines" aria-live="polite"></ol><form><input id="words" maxlength="200" placeholder="Say something (Enter)" aria-label="Say something" enterkeyhint="send" autocomplete="off"></form></section>
+    <div id="stick" aria-hidden="true"><span></span></div>
+    <div id="moves">
+      <button id="down" class="glass" type="button" hidden>Down</button>
+      <button id="hover" class="glass" type="button">Hover<kbd>H</kbd></button>
+      <button id="jump" class="glass" type="button">Jump<kbd>Space</kbd></button>
+      <button id="ways" class="main" type="button" aria-expanded="false">On foot</button>
+    </div>
+    <section id="tray" class="glass" aria-label="Ways to get around" hidden></section>
+  </div>
+
+  <div id="search" class="veil" hidden><form class="card" autocomplete="off"><label for="to">Go anywhere</label><div class="find"><input id="to" type="search" placeholder="Any town, street or landmark" enterkeyhint="search"><ul id="hits" class="found" hidden></ul></div><div id="more"></div></form></div>
+  <p id="toast" role="status" hidden></p>
+</main>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+# World Walk
+
+Walk anywhere in the world in 3D, together. Pick a town, a street or a random spot, and walk, drive or fly around it with whoever else is there.
+
+**Built on [OpenCities](https://opencities.dev)** by William Zhu and contributors ([source](https://github.com/william-wei-zhu/opencities)). Their engine draws the world and their hand-made cities are all here. Every city they add shows up on its own.
+
+## What this adds
+
+- **Everywhere else.** Where OpenCities has no city yet, the streets, buildings, water, trees and hills around you are built from open map data as you walk.
+- **Other people.** See who's nearby, talk to them, and share a link to exactly where you're standing.
+- **People to play as.** Eight characters who walk, run and jump.
+
+## Run it
+
+```sh
+npm install
+npm run cities   # fetches the newest OpenCities and its cities
+npm run dev
+```
+
+The rooms people meet in are a Cloudflare Worker in `rooms/`. Run it with `npx wrangler dev -c rooms/wrangler.jsonc` and start the app with `VITE_ROOMS=localhost:8787`.
+
+- `src/live` turns map tiles into places the OpenCities engine can open.
+- `scripts/hooks.mjs` holds the few small changes made to the engine. They're applied while building, so OpenCities stays untouched and easy to update. The build stops if one no longer fits.
+- `places/` is for cities made here before they're part of OpenCities.
+
+## Credits
+
+- [OpenCities](https://github.com/william-wei-zhu/opencities), MIT. City data under the [ODbL](https://opendatacommons.org/licenses/odbl/).
+- Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL. Tiles by [OpenFreeMap](https://openfreemap.org) © [OpenMapTiles](https://openmaptiles.org).
+- Heights from [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) by Mapzen, with their [sources](https://github.com/tilezen/joerd/blob/master/docs/attribution.md).
+- Characters and movement from [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox), MIT.
+- Search by [Photon](https://photon.komoot.io), with [Open-Meteo](https://open-meteo.com) as backup.

@@ -1,0 +1,47 @@
+import { createReadStream, existsSync, statSync } from "node:fs";
+import { dirname, extname, join, normalize } from "node:path";
+import { fileURLToPath } from "node:url";
+import { defineConfig, type Plugin } from "vite";
+import { HOOKS, hook } from "./scripts/hooks.mjs";
+
+const here = dirname(fileURLToPath(import.meta.url)), upstream = join(here, ".upstream"), engine = join(upstream, "packages/opencities/src"), files = join(upstream, "site/public");
+const TYPES: Record<string, string> = { ".json": "application/json", ".webp": "image/webp", ".jpg": "image/jpeg" };
+
+/** OpenCities as it is on GitHub right now, with the few changed lines from scripts/hooks.mjs. */
+function opencities(): Plugin {
+  const seen = new Set<string>();
+  return {
+    name: "opencities",
+    enforce: "pre",
+    resolveId(id, from) {
+      if (id === "opencities/engine") return join(engine, "engine/index.ts");
+      if (id.startsWith("opencities/")) return join(engine, id.slice(11));
+      if (from?.startsWith(join(engine, "builder")) && /^\.\/(extract|net|ground)\.mjs$/.test(id)) return join(here, "scripts/stub.mjs");
+    },
+    transform(code, id) {
+      const file = id.split("?")[0];
+      if (!file.startsWith(engine)) return;
+      const name = file.slice(engine.length + 1);
+      if (!(name in HOOKS)) return;
+      seen.add(name);
+      return { code: hook(name, code), map: null };
+    },
+    // While working on it, the cities come straight from the OpenCities folder.
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const path = normalize(decodeURIComponent((req.url ?? "").split("?")[0])), file = join(files, path);
+        if (!/^\/(places|drive)\//.test(path) || !existsSync(file) || !statSync(file).isFile()) return next();
+        res.setHeader("content-type", TYPES[extname(file)] ?? "application/octet-stream");
+        createReadStream(file).pipe(res);
+      });
+    },
+  };
+}
+
+export default defineConfig({
+  plugins: [opencities()],
+  worker: { format: "es", plugins: () => [opencities()] },
+  resolve: { dedupe: ["three"], preserveSymlinks: true },
+  build: { target: "es2022", chunkSizeWarningLimit: 1500, rollupOptions: { output: { entryFileNames: "app/[name]-[hash].js", chunkFileNames: "app/[name]-[hash].js", assetFileNames: "app/[name]-[hash][extname]" } } },
+  server: { fs: { strict: false } },
+});
