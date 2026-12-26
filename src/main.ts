@@ -41,7 +41,7 @@ let target: Hit | null = null;
 const muted = new Set<string>();
 const crowd = people($("tags"), (p) => menu(p));
 const line = rooms({
-  all: (list, id) => { me = id; crowd.all(list.filter((p) => !muted.has(p.name))); }, came: (p) => { if (!muted.has(p.name)) crowd.add(p); }, went: crowd.remove, moved: crowd.move,
+  all: (list, id) => { me = id; crowd.all(list.filter((p) => !muted.has(p.name))); counted(); }, came: (p) => { if (!muted.has(p.name)) crowd.add(p); counted(); }, went: (id) => { crowd.remove(id); if (around) around = { total: around.total - 1, people: around.people.filter((p) => p.id !== id) }; counted(); }, moved: crowd.move,
   said: (id, who, text) => { if (muted.has(who)) return; if (id !== me) crowd.say(id, text); say(who, text, id === me); },
   state: (s) => { $("crowd").classList.toggle("on", s === "on"); if (s === "full") toast("This area is full, so you are walking alone for now."); void count(); },
 });
@@ -88,10 +88,11 @@ async function travel(to: Hit) {
   moving = true;
   toast(`Going to ${to.name}`, true);
   try {
-    if (metersBetween(middle, to.at) > 40_000) wander(to.at);
-    let ok = await roam!.go(to.at);
+    const angle = Math.random() * 2 * Math.PI, step = (1.2 + Math.random() * 1.8) / 111_320, spot: [number, number] = [to.at[0] + Math.sin(angle) * step, to.at[1] + (Math.cos(angle) * step) / Math.cos((to.at[0] * Math.PI) / 180)];
+    if (metersBetween(middle, spot) > 40_000) wander(spot);
+    let ok = await roam!.go(spot);
     // The map can take a second try on a slow connection.
-    if (!ok) { await new Promise((r) => setTimeout(r, 1500)); ok = await roam!.go(to.at); }
+    if (!ok) { await new Promise((r) => setTimeout(r, 1500)); ok = await roam!.go(spot); }
     toast(ok ? null : `${to.name} didn't open. Check your connection and try again.`);
     if (ok) { link(); void where(); }
   } catch { toast(`${to.name} didn't open. Try again in a moment.`); } finally { moving = false; steer.focus({ preventScroll: true }); }
@@ -108,6 +109,9 @@ let around: { total: number; people: Online[] } | null = null;
 async function count() {
   const got = await online();
   if (got) around = got;
+  counted();
+}
+function counted() {
   const n = Math.max(around?.total ?? 0, walking ? crowd.list().length + 1 : 0);
   $("crowd").textContent = n === 1 && walking ? "Just you" : `${n} online`;
   $("who").textContent = !walking && around?.total ? `${around.total} ${around.total === 1 ? "person is" : "people are"} walking right now.` : "";

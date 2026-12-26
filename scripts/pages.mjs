@@ -21,8 +21,9 @@ function page(path, { name, where, at, picture, more = "" }) {
     .replace(/(<meta property="og:image" content=")[^"]*/, `$1${picture ? `${site}${picture}` : `${site}/share.jpg`}`)
     .replace(/<script type="application\/ld\+json">.*?<\/script>/s, () => `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "Place", name, url, geo: { "@type": "GeoCoordinates", latitude: at[0], longitude: at[1] }, ...(where && { containedInPlace: { "@type": "Place", name: where } }) }).replace(/</g, "\\u003c")}</script>\n<meta name="walk-at" content="${at.join(",")}">\n<meta name="walk-name" content="${safe(name)}">`)
     .replace("</main>", () => `</main>\n<noscript><h1>Walk around ${safe(name)} in 3D</h1><p>${text}</p>${more}</noscript>`);
-  mkdirSync(join(dist, path), { recursive: true });
-  writeFileSync(join(dist, path, "index.html"), html);
+  // A plain file, because a folder's page would answer at an address ending in a slash.
+  mkdirSync(dirname(join(dist, path)), { recursive: true });
+  writeFileSync(join(dist, `${path}.html`), html);
   urls.push(path);
 }
 for (const p of places) {
