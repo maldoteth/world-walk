@@ -1,0 +1,129 @@
+{
+  "id": "gb/cranleigh",
+  "name": "Cranleigh",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Cranleigh",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Cranleigh",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Cranleigh",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Cranleigh",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Cranleigh",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Cranleigh",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Cranleigh",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Cranleigh",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Cranleigh",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Cranleigh",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Cranleigh",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Cranleigh",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Cranleigh",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Cranleigh",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Cranleigh",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Cranleigh",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Cranleigh",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Cranleigh",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.14075,
+    -0.48657
+  ],
+  "reach": 3000,
+  "population": 11241,
+  "populationSource": "https://www.openstreetmap.org/relation/3010207",
+  "qualifies": "Cranleigh has about 11,241 people.",
+  "osm": "relation/3010207",
+  "wikidata": "Q2681944",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 5170,
+    "drawn": 5170,
+    "recorded": 17,
+    "floors": 18,
+    "guessed": 5135,
+    "sections": 15,
+    "bridges": 0,
+    "trees": 51522,
+    "mappedTrees": 236
+  },
+  "relief": 114,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w313742312","name":"Cranleigh School Medical Centre"},
+    {"id":"w777314869","name":"Cranleigh Village Hospital"},
+    {"id":"w183453160","name":"Cranleigh Library","names":{}}
+  ]
+}
