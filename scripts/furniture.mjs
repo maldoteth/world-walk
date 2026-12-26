@@ -31,7 +31,8 @@ export function furnitureOf(t) {
   if (kind === "bus") return t.shelter === "yes" ? [kind, 1] : [kind];
   if (kind === "zebra") {
     if (t.crossing === "traffic_signals" || t["crossing:signals"] === "yes") return [kind, 1];
-    return t.crossing_ref === "zebra" || t.crossing === "zebra" || t["crossing:markings"] === "zebra" || t.crossing === "uncontrolled" && t["crossing:markings"] !== "no" ? [kind] : null;
+    // Many crossings here are only a lowered curb, and people tag those as uncontrolled.
+    return t.crossing_ref === "zebra" || t.crossing === "zebra" || t.crossing === "marked" || /zebra/.test(t["crossing:markings"] ?? "") ? [kind] : null;
   }
   if (kind === "bench") { const way = Number(t.direction); return t.direction !== undefined && Number.isFinite(way) ? [kind, ((Math.round(way) % 360) + 360) % 360] : [kind]; }
   if (kind === "bikes") return !t.bicycle_parking || t.bicycle_parking === "stands" ? [kind] : null;
@@ -40,7 +41,7 @@ export function furnitureOf(t) {
 }
 
 async function main([what]) {
-  if (what === "filter") { const keys = {}; for (const rule of Object.values(KINDS)) for (const [key, values] of Object.entries(rule)) (keys[key] ??= []).push(...values); console.log(Object.entries(keys).map(([key, values]) => `n/${key}=${values.join(",")}`).join(" ")); return; }
+  if (what === "filter") { const keys = {}; for (const rule of Object.values(KINDS)) for (const [key, values] of Object.entries(rule)) (keys[key] ??= []).push(...values); console.log(Object.entries(keys).map(([key, values]) => `${["amenity", "historic"].includes(key) ? "nw" : "n"}/${key}=${values.join(",")}`).join(" ")); return; }
   const root = join(dirname(fileURLToPath(import.meta.url)), ".."), towns = readdirSync(join(root, "places/gb")).filter((t) => existsSync(join(root, "places/gb", t, "place.json"))).map((id) => {
     const { center, reach } = JSON.parse(readFileSync(join(root, "places/gb", id, "place.json"), "utf8"));
     return { id, center, high: (reach + 60) / 111_320, wide: (reach + 60) / 111_320 / Math.cos((center[0] * Math.PI) / 180), found: {} };
@@ -51,7 +52,8 @@ async function main([what]) {
     if (!line.trim()) continue;
     const { geometry, properties } = JSON.parse(line), is = furnitureOf(properties);
     if (!is) continue;
-    const [lon, lat] = geometry.coordinates, [kind, more] = is, item = [Math.round(lat * 1e6) / 1e6, Math.round(lon * 1e6) / 1e6, ...(more === undefined ? [] : [more])];
+    // A shelter or a memorial can be drawn as an outline.
+    const ring = geometry.type === "Point" ? [geometry.coordinates] : geometry.coordinates.flat(geometry.type === "MultiPolygon" ? 2 : geometry.type === "Polygon" ? 1 : 0).slice(1), lon = ring.reduce((sum, p) => sum + p[0], 0) / ring.length, lat = ring.reduce((sum, p) => sum + p[1], 0) / ring.length, [kind, more] = is, item = [Math.round(lat * 1e6) / 1e6, Math.round(lon * 1e6) / 1e6, ...(more === undefined ? [] : [more])];
     for (const t of towns) if (Math.abs(lat - t.center[0]) < t.high && Math.abs(lon - t.center[1]) < t.wide) (t.found[kind] ??= []).push(item);
   }
   mkdirSync(join(root, "furniture/gb"), { recursive: true });

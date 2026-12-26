@@ -16,11 +16,11 @@ jobs:
         run: |
           for c in hampshire surrey east-sussex west-sussex; do
             curl -fsSL --retry 5 --retry-delay 20 -o "$c.osm.pbf" "https://download.geofabrik.de/europe/united-kingdom/england/$c-latest.osm.pbf"
-            osmium tags-filter "$c.osm.pbf" $(node scripts/furniture.mjs filter) -R -o "$c.few.osm.pbf"
+            osmium tags-filter "$c.osm.pbf" $(node scripts/furniture.mjs filter) -o "$c.few.osm.pbf"
             rm "$c.osm.pbf"
           done
           osmium merge *.few.osm.pbf -o few.osm.pbf
-          osmium export few.osm.pbf --geometry-types=point -f geojsonseq -x print_record_separator=false -o few.geojsonl
+          osmium export few.osm.pbf --geometry-types=point,polygon -f geojsonseq -x print_record_separator=false -o few.geojsonl
       - run: node scripts/furniture.mjs few.geojsonl
       - name: Save it on a branch of its own
         run: |
