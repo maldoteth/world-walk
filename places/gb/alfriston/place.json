@@ -1,0 +1,133 @@
+{
+  "id": "gb/alfriston",
+  "name": "Alfriston",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Alfriston",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Alfriston",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Alfriston",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Alfriston",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Alfriston",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Alfriston",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Alfriston",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Alfriston",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Alfriston",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Alfriston",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Alfriston",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Alfriston",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Alfriston",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Alfriston",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Alfriston",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Alfriston",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Alfriston",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Alfriston",
+      "region": "England"
+    },
+    "th": {
+      "name": "Alfriston",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.808,
+    0.159
+  ],
+  "reach": 3000,
+  "population": 762,
+  "populationSource": "https://www.wikidata.org/wiki/Q1024099",
+  "qualifies": "Approved in World Walk's own list of small towns. OpenCities has not been asked yet",
+  "osm": "relation/2826305",
+  "wikidata": "Q1024099",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 1803,
+    "drawn": 1803,
+    "recorded": 16,
+    "floors": 54,
+    "guessed": 1733,
+    "sections": 37,
+    "bridges": 0,
+    "trees": 53984,
+    "mappedTrees": 490
+  },
+  "relief": 178,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w272910534","name":"St Andrew's Church, Alfriston","names":{"hi":"सेंट एंड्रयू, एल्फ़्रिस्टन चर्च"}},
+    {"id":"w151853780","name":"Alfriston Clergy House","names":{}},
+    {"id":"w1064973117","name":"George Inn","names":{}}
+  ]
+}
