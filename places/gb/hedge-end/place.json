@@ -1,0 +1,131 @@
+{
+  "id": "gb/hedge-end",
+  "name": "Hedge End",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Hedge End",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Hedge End",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Hedge End",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Hedge End",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Hedge End",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Hedge End",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Hedge End",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Hedge End",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Hedge End",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Hedge End",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Hedge End",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Hedge End",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Hedge End",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Hedge End",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Hedge End",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Hedge End",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Hedge End",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Hedge End",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.91543,
+    -1.30716
+  ],
+  "reach": 3000,
+  "population": 22527,
+  "populationSource": "https://www.wikidata.org/wiki/Q2972103",
+  "qualifies": "Hedge End has about 22,527 people.",
+  "osm": "relation/3334985",
+  "wikidata": "Q2972103",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 24838,
+    "drawn": 24838,
+    "recorded": 2,
+    "floors": 200,
+    "guessed": 24636,
+    "sections": 72,
+    "bridges": 66,
+    "trees": 52869,
+    "mappedTrees": 1544
+  },
+  "relief": 72,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w208141751","name":"Hilton Southampton - Utilita Bowl"},
+    {"id":"w606506939","name":"St John's Church","names":{}},
+    {"id":"w231516045","name":"St Luke's Church","names":{}},
+    {"id":"w237941419","name":"All Saints","names":{}},
+    {"id":"w677384655","name":"Botley Mills"}
+  ]
+}
