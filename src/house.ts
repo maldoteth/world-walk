@@ -4,7 +4,7 @@ import type { Ground } from "opencities/engine/hills.ts";
 /** Facade number of a British house. OpenCities uses 0 to 6, and has room for one more. */
 export const HOUSE = 7;
 /** Added to the bay along a wall, to say what kind of wall it is. */
-const GABLE = 1000, SHOP = 2000, BLANK = 3000;
+const GABLE = 1000, SHOP = 2000, BLANK = 3000, QUIET = 4000;
 /** Meters between windows. */
 const BAY = 2.5;
 
@@ -12,13 +12,13 @@ type Spot = readonly [x: number, y: number, up: number];
 type Put = (spot: Spot, normal: number[], along: number, up: number, color: number[]) => void;
 
 /** The walls of one house. Each says how far it is from its own bit of pavement, so doors stand on the ground on a slope too. */
-export function houseWalls(outline: THREE.Vector2[], upTo: (p: THREE.Vector2) => number, { eaves, base, foot, shop, ground, about, paint, put }: { eaves: number; base: number; foot: number; shop: boolean; ground: Ground; about: number[]; paint: number[]; put: Put }) {
+export function houseWalls(outline: THREE.Vector2[], upTo: (p: THREE.Vector2) => number, { eaves, base, foot, shop, quiet, ground, about, paint, put }: { eaves: number; base: number; foot: number; shop: boolean; quiet: boolean; ground: Ground; about: number[]; paint: number[]; put: Put }) {
   outline.forEach((a, i) => {
     const b = outline[(i + 1) % outline.length], len = a.distanceTo(b);
     if (len < 0.01) return;
     const n = [(b.y - a.y) / len, 0, (b.x - a.x) / len], ha = upTo(a), hb = upTo(b);
     const g = ground((a.x + b.x) / 2, -(a.y + b.y) / 2) - foot;
-    const kind = len < 1.7 || base ? BLANK : shop && len > 3 ? SHOP : Math.max(ha, hb) > eaves + 0.3 ? GABLE : 0;
+    const kind = quiet ? QUIET : len < 1.7 || base ? BLANK : shop && len > 3 ? SHOP : Math.max(ha, hb) > eaves + 0.3 ? GABLE : 0;
     const from = kind + ((i * 40) % 960), to = from + Math.max(1, Math.round(len / BAY));
     about[3] = eaves - g;
     for (const [p, up, u] of [[a, base, from], [b, base, to], [b, hb, to], [a, base, from], [b, hb, to], [a, ha, from]] as const) put([p.x, p.y, up], n, u, Math.max(0.01, up - g + 10), paint);
@@ -60,8 +60,11 @@ export const houseWall = /* glsl */ `
     float close = 1.0 - smoothstep(0.02, 0.07, px), near = 1.0 - smoothstep(0.12, 0.45, px);
     float red = paint.r - paint.b, bright = dot(paint, vec3(0.3, 0.59, 0.11));
     bool brick = red > 0.14 && bright < 0.74, smoothWall = !brick && bright > 0.74;
+    // The map gives churches a pale stone. Here they are flint and rubble, with pointed windows.
+    bool church = sort > 3.5 && !brick && bright > 0.70 && bright < 0.82;
+    if (church) { smoothWall = false; paint = mix(paint, vec3(0.62, 0.59, 0.53), 0.75); }
     // Flint is for cottages. Taller gray houses are rendered.
-    if (!brick && !smoothWall && (tall > 6.6 || hash(vec3(seed, 1.9, 4.0)) > 0.6)) { smoothWall = true; paint = mix(paint, vec3(0.83, 0.82, 0.78), 0.8); }
+    if (!brick && !smoothWall && sort < 3.5 && (tall > 6.6 || hash(vec3(seed, 1.9, 4.0)) > 0.6)) { smoothWall = true; paint = mix(paint, vec3(0.83, 0.82, 0.78), 0.8); }
     vec3 own = paint;
     float wear = grain(vec2(run, y) * 0.55 + seed) * 0.6 + grain(vec2(run, y) * 2.1 + seed) * 0.4;
     if (brick) {
@@ -91,7 +94,7 @@ export const houseWall = /* glsl */ `
       }
       float stone = smoothstep(0.04, 0.22 + px * 3.0, second - first);
       paint = mix(paint * (0.94 + 0.12 * wear), mix(vec3(0.72, 0.69, 0.62), mix(vec3(0.26, 0.27, 0.30), vec3(0.60, 0.58, 0.54), one * one), stone), close * 0.85);
-      if (hash(vec3(seed, 6.1, 2.0)) > 0.4) { float course = gate(fract(y / 1.35) * 1.35, 0.0, 0.225, px); paint = mix(paint, vec3(0.58, 0.36, 0.28) * (0.9 + 0.25 * hash(vec3(floor(run / 0.225), floor(y / 0.075), 3.0)) * close), course * 0.9 * near); }
+      if (!church && hash(vec3(seed, 6.1, 2.0)) > 0.4) { float course = gate(fract(y / 1.35) * 1.35, 0.0, 0.225, px); paint = mix(paint, vec3(0.58, 0.36, 0.28) * (0.9 + 0.25 * hash(vec3(floor(run / 0.225), floor(y / 0.075), 3.0)) * close), course * 0.9 * near); }
     }
     if (!blank && y < tall) {
       float first = shop ? 3.25 : tall / max(1.0, floor((tall - 0.2) / 2.75 + 0.4)), floors = shop ? max(0.0, floor((tall - first) / 2.7 + 0.45)) : floor(tall / first + 0.5) - 1.0;
@@ -159,6 +162,22 @@ export const houseWall = /* glsl */ `
         paint = mix(paint, trim * 0.95, gate(y, tall - 0.20, tall, px) * near);
         paint = mix(paint, vec3(0.13, 0.13, 0.14), max(gate(y, tall - 0.10, tall + 1.0, px), gate(abs(u - 2.0 * floor(u * 0.5 + 0.5)) * 2.5, -1.0, 0.045, px) * step(0.5, u) * (shop && level < 0.5 ? 0.0 : 1.0)) * near);
       }
+    }
+    if (church && tall > 3.0 && y < tall) {
+      float wx = (fract(u) - 0.5) * 2.5, h = clamp(tall * 0.07, 0.24, 0.58), sill = tall * 0.30, spring = tall * 0.64, bay = floor(u);
+      // How far a spot is outside the opening: two arcs above the spring line, and straight sides below.
+      float away = max(y < spring ? abs(wx) - h : length(vec2(abs(wx) + h, y - spring)) - 2.0 * h, sill - y), there = step(0.12, hash(vec3(bay, seed, 21.0))) * near;
+      float hole = (1.0 - smoothstep(-px * 0.5, px * 0.5, away)) * there, stone = (1.0 - smoothstep(0.17 - px * 0.5, 0.17 + px * 0.5, away)) * there;
+      float bars = max(h > 0.4 ? gate(abs(wx), -1.0, 0.05, px) : 0.0, 1.0 - smoothstep(0.03, 0.06 + px, -away));
+      paint = mix(paint, vec3(0.78, 0.73, 0.63) * (0.94 + 0.12 * wear), stone);
+      pane = hole * (1.0 - bars * close);
+      // Small leaded panes, a few of them colored.
+      vec2 lead = vec2(run + y, run - y) / 0.17;
+      float tone = hash(vec3(floor(lead), seed));
+      glass = mix(vec3(0.10, 0.12, 0.14), mix(uHorizon, uMid, 0.6), 0.12 + 0.3 * pow(1.0 - max(dot(n, eye), 0.0), 3.0)) * (0.8 + 0.4 * tone);
+      if (tone > 0.86) glass = mix(glass, tone > 0.95 ? vec3(0.45, 0.10, 0.09) : tone > 0.91 ? vec3(0.11, 0.17, 0.42) : vec3(0.46, 0.36, 0.10), 0.5 * close);
+      glass *= 1.0 - 0.45 * close * (1.0 - smoothstep(0.05, 0.12, min(min(fract(lead.x), 1.0 - fract(lead.x)), min(fract(lead.y), 1.0 - fract(lead.y)))));
+      lamp = 0.4;
     }
     // Rain splashes the foot of a wall.
     paint *= 1.0 - 0.18 * (1.0 - smoothstep(0.0, 0.5, y)) * near;

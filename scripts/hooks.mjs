@@ -31,7 +31,10 @@ export const HOOKS = {
   "engine/parts.ts": [
     ['import { FACADE } from "./shaders.ts";', 'import { FACADE } from "./shaders.ts";\nimport { HOUSE, houseWalls } from "world-walk/house.ts";'],
     ["const LOOKS = [null, FACADE.glass, FACADE.ribbon, FACADE.plain, FACADE.punched];", "const LOOKS = [null, FACADE.glass, FACADE.ribbon, FACADE.plain, FACADE.punched, HOUSE, HOUSE];"],
-    ["    let bays = single ?", "    if (facade === HOUSE) { houseWalls(outline, upTo, { eaves, base, foot, shop: look === 6, ground, about, paint: wallPaint, put }); continue; }\n    let bays = single ?"],
+    // Churches, barns and garages have no rows of house windows, but the same bricks and flints.
+    ["  const tops = new Map<number, number>();", "  const ours = parts.some((p) => p[5] > 4), tops = new Map<number, number>();"],
+    ["const facade = LOOKS[look] ?? likely;", "const quiet = ours && look === 3, facade = quiet ? HOUSE : LOOKS[look] ?? likely;"],
+    ["    let bays = single ?", "    if (facade === HOUSE) { houseWalls(outline, upTo, { eaves, base, foot, shop: look === 6, quiet, ground, about, paint: wallPaint, put }); continue; }\n    let bays = single ?"],
   ],
   "engine/shaders.ts": [
     ["/** Late afternoon light, shared by every city. */", 'import { houseRoof, houseTools, houseWall } from "world-walk/house.ts";\nimport { treeAside, treeFacing, treeGreen, treeLeaves } from "world-walk/trees.ts";\nimport { groundNear, groundTools } from "world-walk/ground.ts";\nimport { paint, paving, tarmac } from "world-walk/street.ts";\n\n/** Late afternoon light, shared by every city. */'],
@@ -76,7 +79,10 @@ export const HOOKS = {
   "engine/build.ts": [
     // Tarmac, paving and road paint as they are in Britain. See src/street.ts.
     ["skin: { defines: extra.defines, uniforms: { ...extra.uniforms, ...sun } },", "skin: localSkin({ defines: extra.defines, uniforms: { ...extra.uniforms, ...sun } }, extras.base),"],
-    ['import { type Car', 'import { localSkin } from "world-walk/street.ts";\nimport { type Car'],
+    ['import { type Car', 'import { FROM_ABOVE, farCar } from "world-walk/cars.ts";\nimport { localSkin } from "world-walk/street.ts";\nimport { type Car'],
+    // Cars that look like cars from the air too. See src/cars.ts.
+    ["const body: THREE.BufferGeometry = new THREE.BoxGeometry(3.8, 3, 9).translate(0, 1.6, 0);", "const body: THREE.BufferGeometry = farCar();"],
+    ["seat.scale.setScalar(real ? 0.5 : 1);", "seat.scale.setScalar(real ? 0.5 : FROM_ABOVE);"],
     ["    moveCars(cars, dt, rules, lanes);\n", "    moveCars(cars, dt, rules, lanes);\n    let seen = 0;\n"],
     ["      traffic.setMatrixAt(i, seat.matrix);\n", "      if (!real || Math.hypot(x - sky.position.x, z - sky.position.z) < 600) { traffic.setMatrixAt(seen, seat.matrix); traffic.setColorAt(seen++, paints[i % paints.length]); }\n"],
     ["    traffic.instanceMatrix.needsUpdate = true;\n  };", "    traffic.count = seen;\n    traffic.instanceMatrix.needsUpdate = true;\n    if (traffic.instanceColor) traffic.instanceColor.needsUpdate = true;\n  };"],
