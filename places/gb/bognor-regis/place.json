@@ -1,0 +1,131 @@
+{
+  "id": "gb/bognor-regis",
+  "name": "Bognor Regis",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Bognor Regis",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Bognor Regis",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Bognor Regis",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Bognor Regis",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Bognor Regis",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Bognor Regis",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Bognor Regis",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "보그너레지스",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Bognor Regis",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Bognor Regis",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Bognor Regis",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Bognor Regis",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Bognor Regis",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Bognor Regis",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Bognor Regis",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Bognor Regis",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Bognor Regis",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Bognor Regis",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.7835,
+    -0.67308
+  ],
+  "reach": 3500,
+  "elevation": 0,
+  "population": 24064,
+  "populationSource": "https://www.openstreetmap.org/relation/2960701",
+  "qualifies": "Bognor Regis has about 24,064 people.",
+  "osm": "relation/2960701",
+  "wikidata": "Q890621",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 19405,
+    "drawn": 19405,
+    "recorded": 1,
+    "floors": 881,
+    "guessed": 18523,
+    "sections": 96,
+    "bridges": 1,
+    "trees": 12197,
+    "mappedTrees": 875
+  },
+  "relief": 12,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w505630746","name":"Regis Centre","names":{}},
+    {"id":"w215561794","name":"Picturedrome Cinema","names":{"es":"Picturedrome","fr":"Picturedrome","de":"Picturedrome"}},
+    {"id":"w430954028","name":"Hotham Park House","names":{"ja":"ホサム・パーク・ハウス"}},
+    {"id":"w137197985","name":"The Royal Norfolk Hotel","names":{}}
+  ]
+}
