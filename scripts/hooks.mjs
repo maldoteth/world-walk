@@ -86,7 +86,7 @@ export const HOOKS = {
   "engine/build.ts": [
     // Tarmac, paving and road paint as they are in Britain. See src/street.ts.
     ["skin: { defines: extra.defines, uniforms: { ...extra.uniforms, ...sun } },", "skin: localSkin({ defines: extra.defines, uniforms: { ...extra.uniforms, ...sun } }, extras.base),"],
-    ['import { type Car', 'import { ahead } from "world-walk/ahead.ts";\nimport { FROM_ABOVE, farCar } from "world-walk/cars.ts";\nimport { oneWall, sameLamps } from "world-walk/smooth.ts";\nimport { localSkin } from "world-walk/street.ts";\nimport { type Car'],
+    ['import { type Car', 'import { ahead } from "world-walk/ahead.ts";\nimport { BITE, oneShape } from "world-walk/bites.ts";\nimport { FROM_ABOVE, farCar } from "world-walk/cars.ts";\nimport { oneWall, sameLamps } from "world-walk/smooth.ts";\nimport { localSkin } from "world-walk/street.ts";\nimport { type Car'],
     // Cars that look like cars from the air too. See src/cars.ts.
     ["const body: THREE.BufferGeometry = new THREE.BoxGeometry(3.8, 3, 9).translate(0, 1.6, 0);", "const body: THREE.BufferGeometry = farCar();"],
     ["seat.scale.setScalar(real ? 0.5 : 1);", "seat.scale.setScalar(real ? 0.5 : FROM_ABOVE);"],
@@ -97,7 +97,10 @@ export const HOOKS = {
     ["uniforms: { ...lit, ...extra.uniforms, uShow: show }, side: THREE.DoubleSide, transparent: show.value < 1 });", "uniforms: { ...lit, ...extra.uniforms, uShow: show, uModel: { value: defines.MODEL ?? 0 } }, side: THREE.DoubleSide, transparent: show.value < 1 });"],
     ["  const scene = new THREE.Scene();\n", "  const scene = sameLamps(new THREE.Scene());\n"],
     // Smaller bites, so a town that arrives while someone walks doesn't stop them.
-    ["      to = Math.min(from + 1500, parts.length);\n", "      to = Math.min(from + 600, parts.length);\n"],
+    ["  const inTurn = (parts: Part[]) => {\n", "  const inTurn = (parts: Part[], most = 600) => {\n"],
+    ["      to = Math.min(from + 1500, parts.length);\n", "      to = Math.min(from + most, parts.length);\n"],
+    // Shaped a few houses at a time, then joined. See src/bites.ts.
+    ["    for (const some of inTurn(sections)) step(() => partGeometry(some, known, ground, look.glass), { PAINT: 1 });\n", "    for (const some of inTurn(sections)) {\n      const done: THREE.BufferGeometry[] = [];\n      for (const few of inTurn(some, BITE)) steps.push(() => done.push(partGeometry(few, known, ground, look.glass)));\n      step(() => (done.length ? oneShape(done.splice(0)) : partGeometry(some, known, ground, look.glass)), { PAINT: 1 });\n    }\n"],
     ["    moveCars(cars, dt, rules, lanes);\n    cars.forEach((c, i) => {\n", "    moveCars(cars, dt, rules, lanes);\n    let seen = 0;\n    turn++;\n    cars.forEach((c, i) => {\n      // Out of sight, so now and then is often enough.\n      if (real && apart[i] > 700 && (turn + i) % 16) return;\n"],
     ["  const drive = (dt: number) => {\n", "  const apart = new Float32Array(cars.length);\n  let turn = 0;\n  const drive = (dt: number) => {\n"],
     ["      traffic.setMatrixAt(i, seat.matrix);\n", "      apart[i] = Math.hypot(x - sky.position.x, z - sky.position.z);\n      if (!real || apart[i] < 600) { traffic.setMatrixAt(seen, seat.matrix); traffic.setColorAt(seen++, paints[i % paints.length]); }\n"],
