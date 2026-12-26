@@ -1,0 +1,18 @@
+{"source":"OpenStreetMap contributors","license":"ODbL","read":"2026-12-26","timeZone":"Europe/London","raised":{},"buried":[],"shops":[
+{"id":"n10133846612","name":"RG Young and Son Butchers","kind":"butcher","at":[51.10937,-0.62919]},
+{"id":"n10940622002","name":"S&E Hair","kind":"hairdresser","at":[51.11213,-0.6277]},
+{"id":"n1480539563","name":"Elliott's Coffee Shop","kind":"cafe","at":[51.11006,-0.62828],"cuisine":"coffee_shop","address":"The Green","hours":"Mo-Sa 09:00-16:00; Su 10:00-14:00"},
+{"id":"n1480542375","name":"Boots","kind":"chemist","at":[51.11002,-0.62842],"address":"The Green","website":"https://www.boots.com/stores/5699-chiddingfold-green-gu8-4tu","hours":"Mo-Fr 09:00-18:00; Sa 09:00-17:00"},
+{"id":"n2943877767","name":"The Villagers","kind":"pub","at":[51.11475,-0.63192],"address":"Woodside Road"},
+{"id":"n7772612655","name":"Roberts Stores","kind":"convenience","at":[51.11206,-0.62772],"address":"Petworth Road","hours":"Mo-Sa 06:00-19:00; Su 07:30-14:00"},
+{"id":"w1013304510","name":"Spar","kind":"convenience","at":[51.08852,-0.645]},
+{"id":"w1013304512","name":"Tchibo Coffee To Go","kind":"coffee","at":[51.08858,-0.64492]},
+{"id":"w1013304515","name":"Bedlam Golf","kind":"sports","at":[51.09054,-0.64467]},
+{"id":"w1188937656","name":"Broken Spur","kind":"car_repair","at":[51.08846,-0.64489]},
+{"id":"w190045917","name":"The Mulberry Inn","kind":"pub","at":[51.08786,-0.64542],"address":"Petworth Road"},
+{"id":"w190049113","name":"The Crown","kind":"pub","at":[51.10957,-0.62928],"address":"The Green"},
+{"id":"w190049117","name":"The Swan","kind":"pub","at":[51.10903,-0.62894],"address":"Petworth Road","website":"https://www.theswaninnchiddingfold.com/"},
+{"id":"w254469393","name":"Hambledon Village Shop","kind":"cafe","at":[51.13471,-0.62572],"cuisine":"coffee_shop;sandwich","address":"The Cricket Green"},
+{"id":"w254758695","name":"Phillips Of Wormley","kind":"car_repair","at":[51.12901,-0.63095],"address":"Petworth Road","website":"https://phillipsofwormley.com/"},
+{"id":"w254758774","name":"Winterton Arms","kind":"pub","at":[51.11994,-0.62282],"address":"Petworth Road"}
+]}

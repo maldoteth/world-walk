@@ -1,0 +1,133 @@
+{
+  "id": "gb/chiddingfold",
+  "name": "Chiddingfold",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Chiddingfold",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Chiddingfold",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Chiddingfold",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Chiddingfold",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Chiddingfold",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Chiddingfold",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Chiddingfold",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Chiddingfold",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Chiddingfold",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Chiddingfold",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Chiddingfold",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Chiddingfold",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Chiddingfold",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Chiddingfold",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Chiddingfold",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Chiddingfold",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Chiddingfold",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Chiddingfold",
+      "region": "England"
+    },
+    "th": {
+      "name": "Chiddingfold",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.11054,
+    -0.6282
+  ],
+  "reach": 3000,
+  "population": 2942,
+  "populationSource": "https://www.wikidata.org/wiki/Q1776354",
+  "qualifies": "Approved in World Walk's own list of small towns. OpenCities has not been asked yet",
+  "osm": "relation/3010397",
+  "wikidata": "Q1776354",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 808,
+    "drawn": 808,
+    "recorded": 0,
+    "floors": 0,
+    "guessed": 808,
+    "sections": 3,
+    "bridges": 0,
+    "trees": 53399,
+    "mappedTrees": 112
+  },
+  "relief": 79,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w360735584","name":"St Mary's Church (CofE) Chiddingfold","names":{"ar":"كنيسة سانت ماري"}},
+    {"id":"w190049117","name":"The Swan"},
+    {"id":"w481321393","name":"Ramster Hall","names":{"es":"Jardín Ramster"}}
+  ]
+}
