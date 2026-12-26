@@ -8,7 +8,7 @@ import shapely
 from shapely.geometry import LineString, Polygon, box
 from shapely.ops import unary_union
 
-COLORS = {"ashlar": "#bdb39d", "stone": "#b3a992", "lead": "#8e9291", "glass": "#2c3339", "wood": "#4a3626", "slate": "#5d6166", "flint": "#9a948a", "tile": "#94604a", "lamp": "#e9c98a", "paint": "#e9e4d8", "brick": "#9a6652"}
+COLORS = {"ashlar": "#bdb39d", "stone": "#b3a992", "lead": "#a29d92", "glass": "#2c3339", "wood": "#4a3626", "slate": "#5d6166", "flint": "#9a948a", "tile": "#94604a", "lamp": "#e9c98a", "paint": "#e9e4d8", "brick": "#9a6652"}
 
 
 def polygons(shape):

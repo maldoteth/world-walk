@@ -1,6 +1,8 @@
 """The open aerial photos of Hampshire and Surrey, laid under a town as OpenCities' near, mid and far photos.
 
-OpenStreetMap UK serves both sets. They are read once, two at a time, and kept.
+    python3 photos.py ../../places/gb/farnham surrey+hampshire
+
+OpenStreetMap UK serves both sets. They are read once, a few at a time, and kept. A second set fills in where the first one ends.
 """
 import io, math, os, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -76,12 +78,54 @@ def lit(rgb):
     return np.clip(to * (own * c / np.maximum(l, 1) + 1 - own) * warm, 0, 255).astype(np.uint8)
 
 
-def write(folder, name, center, reach):
+def blank(rgb):
+    """Where a photo has nothing: large areas of pure black or white, out at sea or beyond the county."""
+    none = (rgb.max(-1) < 4) | (rgb.min(-1) > 249)
+    return ndimage.binary_dilation(ndimage.binary_opening(none, iterations=6), iterations=9)
+
+
+def joined(names, center, half, size):
+    """A photo from the first set, with gaps filled from the next ones and then from the closest color, such as the sea's."""
+    rgb, z, count = photo(names[0], center, half, size)
+    gap = blank(rgb)
+    for name in names[1:]:
+        if gap.mean() < 0.002:
+            break
+        more, _, n = photo(name, center, half, size)
+        have, count = ~blank(more), count + n
+        both = have & ~gap
+        if both.sum() > 5000:
+            a, b = rgb[both].astype(np.float32), more[both].astype(np.float32)
+            more = np.clip((more - b.mean(0)) * (a.std(0) / b.std(0)) + a.mean(0), 0, 255)
+        soft = ndimage.gaussian_filter((gap & have).astype(np.float32), 4)[..., None]
+        soft[gap & have] = 1
+        soft[~have] = 0
+        rgb = (rgb * (1 - soft) + more * soft).astype(np.uint8)
+        gap &= ~have
+    if gap.any():
+        small = 8
+        g = gap[::small, ::small]
+        near = ndimage.distance_transform_edt(ndimage.binary_dilation(g, iterations=2), return_distances=False, return_indices=True)
+        fill = np.stack([ndimage.gaussian_filter(rgb[::small, ::small, k].astype(np.float32)[tuple(near)], 12) for k in range(3)], -1)
+        fill = np.asarray(Image.fromarray(fill.astype(np.uint8)).resize((size, size), Image.Resampling.BILINEAR))
+        rgb = np.where(gap[..., None], fill, rgb).astype(np.uint8)
+    return rgb, z, count
+
+
+def write(folder, names, center, reach):
     widths = [round(reach * k) for k in (0.2, 0.46, 1.05)]
     for label, half in zip(("near", "mid", "far"), widths):
-        rgb, z, count = photo(name, center, half, 3584)
+        rgb, z, count = joined(names.split("+"), center, half, 3584)
         im = Image.fromarray(lit(rgb))
         im.save(f"{folder}/{label}.webp", quality=72, method=5)
         im.resize((1536, 1536), Image.Resampling.LANCZOS).save(f"{folder}/{label}-small.webp", quality=66, method=5)
         print(label, f"{2 * half / 3584:.2f} m a pixel, {count} tiles at {z},", os.path.getsize(f"{folder}/{label}.webp") // 1024, "KB", flush=True)
     return widths
+
+
+if __name__ == "__main__":
+    import json, sys
+    file = f"{sys.argv[1]}/place.json"
+    place = json.load(open(file))
+    place["photos"] = write(sys.argv[1], sys.argv[2], place["center"], place["reach"])
+    json.dump(place, open(file, "w"), indent=2, ensure_ascii=False)

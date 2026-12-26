@@ -137,6 +137,18 @@
       "license": "MIT",
       "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/winchester_cathedral.py",
       "used": "Shape of Winchester Cathedral"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/winchester_great_hall.py",
+      "used": "Shape of The Great Hall"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/winchester_college_chapel.py",
+      "used": "Shape of Winchester College Chapel"
     }
   ],
   "landmarks": [

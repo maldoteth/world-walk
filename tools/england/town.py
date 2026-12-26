@@ -299,7 +299,7 @@ WALLS = [
 
 def wall(rand, area, tall, old):
     if area > 900:
-        return ["#b5b1a8", "#a8745c", "#c9c5bb", "#9a9f9f"][int(rand[0] * 4)]
+        return ["#b8b0a0", "#a8745c", "#cdc6b6", "#a79f90"][int(rand[0] * 4)]
     r = rand[0] - (0.12 if old else 0)
     for share, shades in WALLS:
         if r < share:
@@ -406,7 +406,7 @@ def main():
             own_color = cover
             if len(rows) > 1 and piece.area > 30 and (q := color(piece)) is not None:
                 own_color = "#%02x%02x%02x" % tuple(int(v) for v in q)
-            parts.append([max(3, round((top - level) * 2, 1)), 0, kind, round(rise * 2, 1), turn, look if poly.area > 24 else 3, paint, own_color, group, 0 if isinstance(id, int) else id, *flat(r)])
+            parts.append([max(3, round((top - level) * 2, 1)), 0, kind, round(rise * 2, 1), turn, look, paint, own_color, group, 0 if isinstance(id, int) else id, *flat(r)])
         for b, top, foot in boxes:
             parts.append([round((top - level) * 2, 1), max(1, round((foot - level) * 2, 1)), 0, 0, 0, 5, "#9a6450" if rand[2] < 0.8 else "#b3a184", "#6d5a50", group, 0 if isinstance(id, int) else id, *flat(b)])
             # Two clay pots on each stack, where people walk.
@@ -434,7 +434,7 @@ def main():
         c.pop(k, None)
     c.update(drawn=group + len(plain), measured=len(errors), notMeasured=len(plain), scanned=sum(1 for i in found if isinstance(i, int) and found[i]), sections=len(parts), chimneys=stacks, trees=len(spots), guessed=len(plain))
     names = {q["name"] for q in place["sources"]}
-    for q in (survey.SOURCE, photos.SETS[area]["source"]):
+    for q in (survey.SOURCE, *(photos.SETS[n]["source"] for n in area.split("+"))):
         if q["name"] not in names:
             place["sources"].append(q)
     place["sources"] = [q for q in place["sources"] if not q["name"].startswith("Terrain Tiles")]

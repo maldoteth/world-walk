@@ -3,7 +3,7 @@
 The National LIDAR Programme flew all of England from 2016 on, and shares it under the Open Government Licence. Its bulk download has files of 5 km,
 and its fair use policy asks automatic readers to stay under 10 requests a minute, so files are fetched one at a time with a pause.
 """
-import io, json, logging, os, time, urllib.error, urllib.request, zipfile
+import http.client, io, json, logging, os, time, urllib.error, urllib.request, zipfile
 import numpy as np
 from convertbng.cutil import convert_to_osgb36
 
@@ -55,6 +55,9 @@ def fetch(product, year, tile):
                 if e.code == 404:
                     break
                 time.sleep(40)
+            except (http.client.HTTPException, OSError) as e:
+                print("  ", product, tile, "was cut off", type(e).__name__, flush=True)
+                time.sleep(30)
         time.sleep(7)
     return path if os.path.exists(path) else None
 
@@ -68,8 +71,23 @@ def read(path):
         page = t.pages[0]
         a, tie, step = page.asarray(), page.tags["ModelTiepointTag"].value, page.tags["ModelPixelScaleTag"].value
     a = a.astype(np.float32)
-    a[a < -100] = np.nan
+    a[(a < -100) | (a > 5000)] = np.nan
     return a, tie[3] - tie[0] * step[0], tie[4] + tie[1] * step[1], step[0]
+
+
+def plants(g):
+    """The plant heights, with the files that the store lacks worked out from the other scans: trees let some of the light through and have rough tops, roofs do neither."""
+    from scipy import ndimage
+    p = g["plants"]
+    p[p > 80] = np.nan
+    if (gap := np.isnan(p)).mean() < 0.003:
+        return
+    first, ground = np.nan_to_num(g["first"]), np.nan_to_num(g["ground"])
+    tall = first - ground
+    through = ndimage.uniform_filter(np.nan_to_num(g["first"] - g["last"]).clip(0, 8), 5)
+    rough = ndimage.uniform_filter(np.abs(first - ndimage.median_filter(first, 3)).clip(0, 3), 5)
+    tree = (tall > 2) & (tall < 45) & ((through > 0.7) | (rough > 0.45)) & ~np.isnan(g["first"]) & ~np.isnan(g["ground"])
+    p[gap] = np.where(ndimage.binary_opening(tree), tall, 0)[gap]
 
 
 def grids(center, reach):
@@ -78,7 +96,9 @@ def grids(center, reach):
     n, (lat0, lon0) = half * 2, center
     kept = f"{CACHE}/grid-{lat0}-{lon0}-{half}.npz"
     if os.path.exists(kept):
-        return half, dict(np.load(kept))
+        g = dict(np.load(kept))
+        plants(g)
+        return half, g
     # The two grids differ by a slow curve, so a spot every 100 m and straight lines between are right to a few millimeters.
     knots = np.linspace(-half, half, int(2 * half / 100) + 2)
     x, y = np.meshgrid(knots, knots[::-1])
@@ -101,6 +121,7 @@ def grids(center, reach):
         out[kind] = to
         print(kind, f"{np.isnan(to).mean():.1%} empty", np.nanmin(to), np.nanmax(to), flush=True)
     np.savez(kept, **out)
+    plants(out)
     return half, out
 
 
