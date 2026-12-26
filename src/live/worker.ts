@@ -4,6 +4,7 @@ import { buildScene, halfOf } from "opencities/builder/scene.mjs";
 import { boxOf, insideOf, project } from "opencities/builder/geo.mjs";
 import { cut } from "opencities/engine/squares.ts";
 import { STYLES } from "opencities/engine/styles.ts";
+import { british } from "./british.ts";
 import { cellOf, DETAIL, ZOOM } from "./grid.ts";
 import { heightsFor } from "./heights.ts";
 import { elementsOf, type Element, type Named } from "./tiles.ts";
@@ -53,7 +54,9 @@ async function make({ region, style, tiles }: Ask): Promise<Omit<Made, "job">> {
     }
   }
   const low = Math.floor(up.reduce((a, b) => Math.min(a, b), Infinity)), hills = { half, across, low, steps: stepsOf(up, low) };
-  const { scene, trees, counts } = buildScene({ center, reach, kind: "city", map: { buildings: found.buildings, parts: found.parts, ground: found.ground, beyond: false }, hills: hills as never, home: undefined });
+  const { scene, trees: planted, counts } = buildScene({ center, reach, kind: "city", map: { buildings: found.buildings, parts: found.parts, ground: found.ground, beyond: false }, hills: hills as never, home: undefined });
+  // Houses, shops and gardens as they usually are in Britain. See british.ts.
+  const trees = region.id.startsWith("live/gb/") ? british(scene as never, new Int16Array(planted as unknown as ArrayBuffer), found, center).buffer as ArrayBuffer : (planted as unknown as ArrayBuffer);
   const edge = half * 2;
   // All of it is land, with the sea painted on top.
   Object.assign(scene, { land: [[-edge, -edge, edge, -edge, edge, edge, -edge, edge]], inland: !found.sea });
@@ -63,7 +66,7 @@ async function make({ region, style, tiles }: Ask): Promise<Omit<Made, "job">> {
   for (const [id, parts] of details) files[`squares/${made}/${id}.json`] = JSON.stringify(parts);
   files["street.json"] = JSON.stringify({ timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone, shops: found.shops });
   const place = { id: region.id, name: region.name, region: null, country: "", kind: "city", center, reach, style, maintainers: [], photos: null, sources: SOURCES, counts, squares: { made, spots: list } };
-  return { place, files, trees: trees as unknown as ArrayBuffer, named: found.named, took: { fetch: t1 - t0, read: t2 - t1, build: t3 - t2, cut: performance.now() - t3 } };
+  return { place, files, trees, named: found.named, took: { fetch: t1 - t0, read: t2 - t1, build: t3 - t2, cut: performance.now() - t3 } };
 }
 
 self.onmessage = async ({ data }: MessageEvent<Ask>) => {

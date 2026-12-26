@@ -11,7 +11,7 @@ type Member = { type: "way"; role: "outer" | "inner"; geometry: LatLon[] };
 export type Element = { type: "way" | "relation" | "node"; id: number; tags: Tags; geometry?: LatLon[]; nodes?: number[]; members?: Member[]; lat?: number; lon?: number };
 export type Shop = { id: string; name: string; kind: string; at: [number, number] };
 export type Named = { name: string; kind: string; at: [number, number] };
-export type Found = { buildings: Element[]; parts: Element[]; ground: Element[]; shops: Shop[]; named: Named[]; sea: boolean };
+export type Found = { buildings: Element[]; parts: Element[]; ground: Element[]; shops: Shop[]; named: Named[]; sea: boolean; /** Outlines of the areas where people live. */ homes: LatLon[][] };
 
 const place = ([x, y]: Point): LatLon => ({ lat: latOf(y, WORLD), lon: lonOf(x, WORLD) });
 /** One number for each spot on the grid all tiles share, so roads that meet there join up. */
@@ -94,7 +94,7 @@ function name(buildings: Element[], spots: Sight[]) {
 
 /** Reads the tiles of one square of the world. */
 export function elementsOf(tiles: { x: number; y: number; data: ArrayBuffer }[]): Found {
-  const found: Found = { buildings: [], parts: [], ground: [], shops: [], named: [], sea: false };
+  const found: Found = { buildings: [], parts: [], ground: [], shops: [], named: [], sea: false, homes: [] };
   /** Buildings on the edge of a tile are in both tiles, whole or in part. Each is kept once, and a whole one wins over its parts. */
   const houses = new Map<string, { ring: Point[]; element: Element }>(), cut: { ring: Point[]; element: Element }[] = [];
   /** Churches, castles and other sights, to tell the buildings they stand in what they are. */
@@ -146,6 +146,8 @@ export function elementsOf(tiles: { x: number; y: number; data: ArrayBuffer }[])
       if (!highway || (kind === "service" && p.service)) return;
       if (p.ramp && kind !== "minor" && kind !== "service") highway += "_link";
       const tags: Tags = { highway };
+      // Four meters, because the engine lays stone slabs on the five of a street for people on foot. It wants a number here.
+      if (kind === "service") Object.assign(tags, { across: 4 });
       if (p.brunnel === "bridge") tags.bridge = "yes";
       if (p.brunnel === "tunnel") tags.tunnel = "yes";
       if (p.layer) tags.layer = String(p.layer);
@@ -161,7 +163,11 @@ export function elementsOf(tiles: { x: number; y: number; data: ArrayBuffer }[])
       for (const line of points) for (const l of clipLine(line, own)) found.ground.push({ type: "way", id: ++made, tags: { waterway: "river", width: p.class === "river" ? "10" : "8" }, geometry: l.map(place) });
     });
     each("landcover", ({ properties: p }, points) => { const tags = p.subclass === "golf_course" ? GREEN.golf : GREEN[String(p.class)]; if (tags) areas(points, tags); });
-    each("landuse", ({ properties: p }, points) => { const tags = GREEN[String(p.class)]; if (tags) areas(points, tags); });
+    each("landuse", ({ properties: p }, points) => {
+      const tags = GREEN[String(p.class)];
+      if (tags) areas(points, tags);
+      if (p.class === "residential") for (const [outer] of polygons(points.map((r) => r.slice(0, -1)))) { const o = clipRing(outer, own); if (o.length > 2) found.homes.push(o.map(place)); }
+    });
     each("poi", ({ id, properties: p }, points) => {
       const name = text(p["name:latin"]) ?? text(p.name), [q] = points[0] ?? [];
       if (!name || !q || q[0] < own[0] || q[0] >= own[2] || q[1] < own[1] || q[1] >= own[3]) return;
