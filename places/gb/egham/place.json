@@ -1,0 +1,130 @@
+{
+  "id": "gb/egham",
+  "name": "Egham",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Egham",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Egham",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Egham",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Egham",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Egham",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Egham",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Egham",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Egham",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Egham",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Egham",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Эгем",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Egham",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Egham",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Egham",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Egham",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Egham",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Egham",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Egham",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.43127,
+    -0.5473
+  ],
+  "reach": 3000,
+  "population": 7310,
+  "populationSource": "https://www.wikidata.org/wiki/Q746681",
+  "qualifies": "Egham has about 7,310 people.",
+  "osm": "relation/9274287",
+  "wikidata": "Q746681",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 11283,
+    "drawn": 11283,
+    "recorded": 29,
+    "floors": 534,
+    "guessed": 10720,
+    "sections": 212,
+    "bridges": 82,
+    "trees": 50540,
+    "mappedTrees": 2068
+  },
+  "relief": 66,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"r3485140","name":"Founder's Building","names":{"it":"Founder's Building"}},
+    {"id":"w175421557","name":"Magna Carta Tea Room at Runnymede"},
+    {"id":"w133662538","name":"St Johns Egham","names":{"hi":"सेंट जॉन्स चर्च, ईघम"}},
+    {"id":"r12606725","name":"Runnymede Medical Practice","names":{}}
+  ]
+}
