@@ -88,13 +88,22 @@ export class Grid<T> {
 
 /** Areas, to ask whether a spot is in one of them. */
 export function areas(rings: P[][]) {
-  const all = rings.filter((r) => r.length > 2).map((r) => ({ r, x0: Math.min(...r.map((q) => q[0])), y0: Math.min(...r.map((q) => q[1])), x1: Math.max(...r.map((q) => q[0])), y1: Math.max(...r.map((q) => q[1])) }));
-  return (x: number, y: number) => all.some(({ r, x0, y0, x1, y1 }) => {
-    if (x < x0 || x > x1 || y < y0 || y > y1) return false;
-    let is = false;
-    for (let i = 0, j = r.length - 1; i < r.length; j = i++) if (r[i][1] > y !== r[j][1] > y && x < ((r[j][0] - r[i][0]) * (y - r[i][1])) / (r[j][1] - r[i][1]) + r[i][0]) is = !is;
-    return is;
-  });
+  // Each square of 200 meters knows which areas reach into it.
+  const wide = 400, cells = new Map<number, P[][]>(), key = (i: number, j: number) => i * 100_003 + j, at = (v: number) => Math.floor(v / wide);
+  for (const r of rings) {
+    if (r.length < 3) continue;
+    let [x0, y0, x1, y1] = [Infinity, Infinity, -Infinity, -Infinity];
+    for (const [x, y] of r) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
+    for (let i = at(x0); i <= at(x1); i++) for (let j = at(y0); j <= at(y1); j++) { const k = key(i, j), l = cells.get(k); if (l) l.push(r); else cells.set(k, [r]); }
+  }
+  return (x: number, y: number) => {
+    for (const r of cells.get(key(at(x), at(y))) ?? []) {
+      let is = false;
+      for (let i = 0, j = r.length - 1; i < r.length; j = i++) if (r[i][1] > y !== r[j][1] > y && x < ((r[j][0] - r[i][0]) * (y - r[i][1])) / (r[j][1] - r[i][1]) + r[i][0]) is = !is;
+      if (is) return true;
+    }
+    return false;
+  };
 }
 export const pairs = (l: number[]) => { const out: P[] = []; for (let i = 0; i + 1 < l.length; i += 2) out.push([l[i], l[i + 1]]); return out; };
 

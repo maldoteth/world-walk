@@ -50,7 +50,7 @@ async function make({ region, style, tiles, eye }: Ask): Promise<Omit<Made, "job
     heightsFor(center, half, across),
   ]);
   let thinned = false;
-  const t1 = performance.now(), found = elementsOf(got.filter((t): t is typeof t & { data: ArrayBuffer } => Boolean(t.data)), (all) => { const some = thin(all, eye ?? region.center); ({ thinned } = some); return some.kept; }), t2 = performance.now();
+  const t1 = performance.now(), found = elementsOf(got.filter((t): t is typeof t & { data: ArrayBuffer } => Boolean(t.data)), (all) => { const some = thin(all, eye ?? region.center); ({ thinned } = some); return some.kept; }, eye ?? region.center), t2 = performance.now();
   // The sea is flat, and the terrain tiles hold its bed.
   if (found.sea) {
     const p = project(center), line = (e: Element) => (e.geometry ?? e.members!.find((m) => m.role === "outer")!.geometry).map(p.to), isles = (e: Element) => (e.members ?? []).filter((m) => m.role === "inner").map((m) => insideOf(m.geometry.map(p.to)));
@@ -68,7 +68,7 @@ async function make({ region, style, tiles, eye }: Ask): Promise<Omit<Made, "job
   // Places of worship have bare walls in OpenCities. Elsewhere they get arched windows. See src/fronts.ts.
   const isles = /^live\/(gb|ie)\//.test(region.id), wild = new Int16Array(planted as unknown as ArrayBuffer);
   if (!isles) for (const p of scene.parts as (number | string)[][]) if (p[5] === 3) p[5] = 7;
-  const trees = (isles ? british(scene as never, wild, found, center) : elsewhere(scene as never, wild, found, center, style, eye)).buffer as ArrayBuffer;
+  const trees = (isles ? british(scene as never, wild, found, center) : elsewhere(scene as never, wild, found, center, style, eye, thinned)).buffer as ArrayBuffer;
   const blocks = [...(scene.buildings as number[][]).map((r) => r.slice(2)), ...(scene.parts as number[][]).map((r) => r.slice(10))];
   scene.roads = lanes(scene.roads as number[][], blocks) as never;
   const edge = half * 2;

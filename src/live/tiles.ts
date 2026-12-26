@@ -92,8 +92,10 @@ function name(buildings: Element[], spots: Sight[]) {
   for (let round = 0; corners.size && round < 6; round++) for (const { b, g } of boxes) if (b.tags.height && b.tags.building === "yes" && g.filter((q) => corners.has(key(q))).length > 1) { b.tags.building = "church"; g.forEach((q) => corners.add(key(q))); }
 }
 
-/** Reads the tiles of one square of the world. `choose` picks the buildings to keep, before the slower work on each. */
-export function elementsOf(tiles: { x: number; y: number; data: ArrayBuffer }[], choose = (all: Element[]) => all): Found {
+/** How many houses of the same height are read from a tile that is far away. */
+const FAR = 3500;
+/** Reads the tiles of one square of the world. `choose` picks the buildings to keep, before the slower work on each. `eye` is where someone is about to stand. */
+export function elementsOf(tiles: { x: number; y: number; data: ArrayBuffer }[], choose = (all: Element[]) => all, eye?: [lat: number, lon: number]): Found {
   const found: Found = { buildings: [], parts: [], ground: [], shops: [], named: [], sea: false, homes: [], shopping: [] };
   /** Buildings on the edge of a tile are in both tiles, whole or in part. Each is kept once, and a whole one wins over its parts. */
   const houses = new Map<string, { ring: Point[]; element: Element }>(), cut: { ring: Point[]; element: Element }[] = [];
@@ -106,6 +108,9 @@ export function elementsOf(tiles: { x: number; y: number; data: ArrayBuffer }[],
   };
   for (const { x, y, data } of tiles) {
     const { layers } = new VectorTile(new PbfReader(new Uint8Array(data))), left = x * SIDE, top = y * SIDE, own = [left, top, left + SIDE, top + SIDE];
+    // One tile can hold 20,000 houses, and few of those far away stay in the end. So of a far tile this looks at some, and at everything tall.
+    const north = place([left, top]), south = place([left + SIDE, top + SIDE]), off = (v: number, a: number, b: number) => Math.max(0, Math.min(a, b) - v, v - Math.max(a, b)) * 111_320;
+    const far = eye && Math.hypot(off(eye[0], north.lat, south.lat), off(eye[1], north.lon, south.lon) * Math.cos((eye[0] * Math.PI) / 180)) > 900;
     const each = (name: string, f: (feature: VectorTileFeature, points: Point[][]) => void) => {
       const layer = layers[name];
       for (let i = 0; layer && i < layer.length; i++) {
@@ -132,7 +137,9 @@ export function elementsOf(tiles: { x: number; y: number; data: ArrayBuffer }[],
       const paint = text(p.colour);
       if (paint) tags["building:colour"] = paint;
       // One feature can hold every building of the same height in the tile.
-      for (const [outer, ...holes] of polygons(points.map((r) => r.slice(0, -1)))) {
+      const all = polygons(points.map((r) => r.slice(0, -1))), share = far && !(high > 12) ? FAR / all.length : 1;
+      for (const [i, [outer, ...holes]] of all.entries()) {
+        if (share < 1 && (i * 0.618034) % 1 > share) continue;
         const whole = outer.every(([a, b]) => a > own[0] - edge && a < own[2] + edge && b > own[1] - edge && b < own[3] + edge);
         if (whole) { const key = `${outer.length} ${Math.min(...outer.map((q) => q[0]))} ${Math.min(...outer.map((q) => q[1]))} ${high} ${low}`; if (!houses.has(key)) houses.set(key, { ring: outer, element: areaOf(outer, holes, { ...tags }, 9e14 + ++made) }); continue; }
         const o = clipRing(outer, own);

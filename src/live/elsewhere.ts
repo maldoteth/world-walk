@@ -68,7 +68,7 @@ const LIVED: Record<string, number> = { city: 3500, town: 1300, suburb: 900, vil
 const CLOSELY = 700, MOST = 20_000;
 
 /** Houses for streets where nobody has mapped any. Many towns in Asia, Africa and Latin America have their streets on the open map and few houses. */
-function fillIn(scene: Scene, found: Found, to: (q: [number, number]) => P, style: string, eye: P) {
+function fillIn(scene: Scene, found: Found, to: (q: [number, number]) => P, style: string, eye: P, whole: boolean) {
   const mapped = scene.buildings.map((b) => { const ring = pairs(b.slice(2) as number[]); return { ring, size: Math.abs(area(ring)) / 4, mid: middle(ring) }; });
   const wet = areas(scene.water.map(pairs)), park = areas(scene.green.map(pairs)), houses = new Map<string, number>(), streets = new Map<string, number>(), cell = (v: number) => Math.floor(v / 300), off = ([x, y]: P) => Math.max(Math.abs(x - eye[0]), Math.abs(y - eye[1]));
   // How many houses and how many meters of street there are around each spot, in a square of 450 meters. A block of flats counts for several houses.
@@ -87,7 +87,8 @@ function fillIn(scene: Scene, found: Found, to: (q: [number, number]) => P, styl
   const away = (e: Element) => (e.geometry ?? []).reduce((least, q) => Math.min(least, Math.hypot(...to([q.lat, q.lon]).map((v, i) => v - eye[i]))), Infinity);
   const ground = found.ground.filter((e) => e.tags.highway).map((e) => [away(e), e] as const).sort((a, b) => a[0] - b[0]).map(([, e]) => e), plots = PLOTS[style] ?? VILLAS, packed = plots === ROWS || plots === CLOSE;
   let left = MOST;
-  for (const close of [true, false]) {
+  // Where a crowded city has only its largest houses left, farther out, a gap says nothing.
+  for (const close of whole ? [true, false] : [true]) {
     const edge = CLOSELY * 2, mine = (q: P) => (close ? off(q) < edge : off(q) > edge - 30), used = new Used(close ? 4 : 8);
     used.streets(close ? scene.roads.filter((r) => { const l = pairs(r.slice(1)); return [0, 1].every((i) => Math.min(...l.map((q) => q[i])) < eye[i] + edge && Math.max(...l.map((q) => q[i])) > eye[i] - edge); }) : scene.roads);
     for (const { ring, mid } of mapped) if (mine(mid)) used.over(ring, 2, (x, y) => used.add(x, y));
@@ -131,10 +132,10 @@ function planted(scene: Scene, trees: Int16Array, style: string, to: P): Int16Ar
   return list;
 }
 
-/** Changes the plain blocks of a square into houses with the roofs that are usual there. Tall and modern buildings stay as OpenCities draws them. Returns its trees with those of the gardens added. */
-export function elsewhere(scene: Scene, trees: Int16Array, found: Found, center: P, style: string, eye: P = center): Int16Array {
+/** Changes the plain blocks of a square into houses with the roofs that are usual there. Tall and modern buildings stay as OpenCities draws them. `thinned` says that some of its houses were left out. Returns its trees with those of the gardens added. */
+export function elsewhere(scene: Scene, trees: Int16Array, found: Found, center: P, style: string, eye: P = center, thinned = false): Int16Array {
   const [lat0, lon0] = center, kx = METERS * Math.cos((lat0 * Math.PI) / 180) * 2, to = ([lat, lon]: [number, number]): P => [(lon - lon0) * kx, (lat - lat0) * METERS * 2];
-  fillIn(scene, found, to, style, to(eye));
+  fillIn(scene, found, to, style, to(eye), !thinned);
   const usual = ROOFS[style], tiles = usual?.tiles ?? STYLES[style]?.tiles;
   if (!usual || !tiles) {
     // Flat roofs. Low houses have windows in a wall, never the glass fronts of offices.
