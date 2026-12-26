@@ -1,0 +1,132 @@
+{
+  "id": "gb/emsworth",
+  "name": "Emsworth",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Emsworth",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Emsworth",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Emsworth",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Emsworth",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Emsworth",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Emsworth",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Emsworth",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Emsworth",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Emsworth",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Emsworth",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Emsworth",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Emsworth",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Emsworth",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Emsworth",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Emsworth",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Emsworth",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Emsworth",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Emsworth",
+      "region": "England"
+    },
+    "th": {
+      "name": "Emsworth",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.84733,
+    -0.93714
+  ],
+  "reach": 3000,
+  "population": 10269,
+  "populationSource": "https://www.wikidata.org/wiki/Q1219676",
+  "qualifies": "Emsworth has about 10,269 people.",
+  "osm": "relation/9274000",
+  "wikidata": "Q1219676",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 13549,
+    "drawn": 13549,
+    "recorded": 0,
+    "floors": 91,
+    "guessed": 13458,
+    "sections": 148,
+    "bridges": 35,
+    "trees": 53608,
+    "mappedTrees": 3928
+  },
+  "relief": 42,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w1171509433","name":"Slipper Mill"},
+    {"id":"w366692363","name":"Emsworth Library","names":{}}
+  ]
+}
