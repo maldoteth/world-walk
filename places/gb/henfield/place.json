@@ -1,0 +1,135 @@
+{
+  "id": "gb/henfield",
+  "name": "Henfield",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Henfield",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Henfield",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Henfield",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Henfield",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Henfield",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Henfield",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Henfield",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "헨필드",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Henfield",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Henfield",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Henfield",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Henfield",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Henfield",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Henfield",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Henfield",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Henfield",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Henfield",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Henfield",
+      "region": "England"
+    },
+    "th": {
+      "name": "Henfield",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.93074,
+    -0.27499
+  ],
+  "reach": 3000,
+  "population": 6186,
+  "populationSource": "https://www.wikidata.org/wiki/Q847159",
+  "qualifies": "Henfield has about 6,186 people.",
+  "osm": "relation/2934411",
+  "wikidata": "Q847159",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 4651,
+    "drawn": 4651,
+    "recorded": 109,
+    "floors": 6,
+    "guessed": 4536,
+    "sections": 7,
+    "bridges": 1,
+    "trees": 47737,
+    "mappedTrees": 817
+  },
+  "relief": 34,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w795662712","name":"St Peter","names":{}},
+    {"id":"w990932570","name":"Woods Mill","names":{}},
+    {"id":"w555009095","name":"The White Hart","names":{}},
+    {"id":"w868794842","name":"The George Hotel"},
+    {"id":"w238903009","name":"St Giles' Church","names":{}}
+  ]
+}
