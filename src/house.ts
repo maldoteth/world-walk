@@ -35,6 +35,59 @@ export const houseTools = /* glsl */ `
     vec4 h = fract(sin(dot(i, vec2(12.9898, 78.233)) + vec4(652.5387, 665.5285, 730.7717, 743.7615)) * 43758.5453); vec2 m = mix(h.xz, h.yw, f.x); return mix(m.x, m.y, f.y); }
   // 1 between two edges, with an edge as wide as a pixel.
   float gate(float x, float a, float b, float w) { return clamp(min(x - a, b - x) / w + 0.5, 0.0, 1.0); }
+
+  // A room behind the glass, found by following the eye into it: a shop with shelves, one with clothes, or a cafe. Nobody recorded what is inside, so it is only what such a shop usually looks like.
+  vec3 shopInside(vec3 from, vec3 ray, float tone, float one, float fine, bool door) {
+    float deep = 3.2 + 2.6 * hash(vec3(one, tone, 3.0)), wide = 2.42;
+    vec3 far = vec3((ray.x > 0.0 ? wide - from.x : -wide - from.x) / (ray.x > 0.0 ? max(ray.x, 0.001) : min(ray.x, -0.001)), (ray.y > 0.0 ? 2.95 - from.y : 0.05 - from.y) / (ray.y > 0.0 ? max(ray.y, 0.001) : min(ray.y, -0.001)), deep / max(ray.z, 0.001));
+    float t = min(far.x, min(far.y, far.z));
+    vec3 at = from + ray * t, wall = tone < 0.34 ? vec3(0.62, 0.58, 0.52) : tone < 0.67 ? vec3(0.68, 0.67, 0.65) : vec3(0.46, 0.33, 0.24), c;
+    bool cafe = tone >= 0.67, clothes = tone >= 0.34 && !cafe;
+    if (t == far.y) {
+      vec2 tile = at.xz / vec2(1.6, 1.3);
+      // Panels of light in the ceiling, and a floor that shines a little beneath them.
+      float panel = smoothstep(0.30, 0.24, abs(fract(tile.x) - 0.5)) * smoothstep(0.22, 0.16, abs(fract(tile.y) - 0.5));
+      c = ray.y > 0.0 ? mix(vec3(0.66, 0.65, 0.62), vec3(1.25, 1.18, 1.02), panel) : (cafe ? vec3(0.34, 0.23, 0.15) : vec3(0.42, 0.40, 0.37)) * (0.9 + 0.35 * panel);
+    } else {
+      float x = t == far.z ? at.x : at.z + 7.0, row = floor(at.y / 0.42), high = fract(at.y / 0.42);
+      c = wall;
+      if (at.y < 2.1 && (!cafe || t == far.z)) {
+        float step_ = clothes ? 0.09 : 0.16, k = floor(x / step_ + 0.37 * row), a = hash(vec3(k, row, one)), b = hash(vec3(k, row, one + 5.0));
+        vec3 thing = mix(vec3(0.20 + 0.6 * a, 0.22 + 0.45 * b, 0.24 + 0.4 * fract(a * 7.3)), vec3(0.52, 0.47, 0.40), 0.35);
+        if (clothes) { row = floor(at.y / 1.02); high = fract(at.y / 1.02); a = hash(vec3(k, row, one)); thing = mix(vec3(0.16, 0.17, 0.21), vec3(0.72, 0.66, 0.60), a) * mix(vec3(1.0), vec3(1.0, 0.72, 0.66), step(0.8, fract(a * 13.0))); }
+        float tall = clothes ? 0.55 + 0.25 * a : 0.45 + 0.4 * a, there = step(high, tall) * step(0.06, high) * step(0.10, hash(vec3(k, row, one + 9.0)));
+        c = mix(wall * 0.72, mix(thing, vec3(0.44, 0.40, 0.35), 1.0 - fine), there);
+        if (high < 0.06) c = vec3(0.78, 0.74, 0.68);
+      }
+    }
+    // Lamps are near the ceiling, so it gets darker toward the back.
+    c *= (0.86 - 0.075 * at.z) * (0.72 + 0.16 * at.y);
+    if (cafe) {
+      // Lamps that hang over the tables.
+      vec3 hang = from + ray * (1.7 / max(ray.z, 0.001));
+      vec2 q = vec2((fract(hang.x / 1.2) - 0.5) * 1.2, hang.y - 2.05);
+      if (abs(hang.x) < wide && t * ray.z > 1.7) { c = mix(c, vec3(1.35, 1.02, 0.62), smoothstep(0.13, 0.09, length(q * vec2(1.0, 1.5)))); c = mix(c, vec3(0.08), step(abs(q.x), 0.012) * step(0.05, q.y)); c += vec3(0.30, 0.19, 0.08) * exp(-3.5 * length(q)); }
+    }
+    // What stands in the window: boxes and signs, dressed figures, or tables with chairs.
+    vec3 show = from + ray * (0.55 / max(ray.z, 0.001));
+    if (!door && abs(show.x) < wide && t * ray.z > 0.55) {
+      float apart = cafe ? 1.6 : clothes ? 0.95 : 0.62, k = floor(show.x / apart), x = (fract(show.x / apart) - 0.5) * apart, a = hash(vec3(k, one, 31.0)), b = hash(vec3(k, one, 37.0));
+      vec3 tint = mix(vec3(0.16 + 0.7 * a, 0.18 + 0.5 * b, 0.22 + 0.45 * fract(a * 9.1)), vec3(0.55, 0.50, 0.44), 0.25);
+      float stands = 0.0;
+      if (clothes) {
+        // Head, shoulders, waist and legs.
+        float y = show.y - 0.62, body = y < 0.72 ? 0.10 + 0.03 * smoothstep(0.0, 0.7, y) : y < 0.95 ? 0.13 : y < 1.22 ? 0.13 + 0.07 * smoothstep(0.95, 1.2, y) : 0.05;
+        stands = a > 0.25 ? max(step(abs(x), body) * step(0.0, y) * step(y, 1.30), step(length(vec2(x, y - 1.42) * vec2(1.2, 1.0)), 0.11)) : 0.0;
+        tint = y > 1.27 ? vec3(0.74, 0.70, 0.66) : y < 0.72 ? tint * 0.4 : tint;
+      } else if (cafe) {
+        stands = max(step(abs(x), 0.36) * step(abs(show.y - 0.76), 0.02), max(step(abs(x), 0.025) * step(show.y, 0.75), step(abs(abs(x) - 0.55), 0.17) * step(abs(show.y - 0.47), 0.02) + step(abs(abs(x) - 0.71), 0.02) * step(show.y, 0.92)));
+        tint = vec3(0.20, 0.14, 0.10);
+      } else stands = a > 0.3 ? step(abs(x), 0.12 + 0.14 * b) * step(show.y, 0.72 + 0.62 * b) : 0.0;
+      c = mix(c, tint * (0.62 + 0.25 * show.y), stands * fine);
+      if (!cafe && show.y < 0.62) c = vec3(0.60, 0.56, 0.50) * 0.8;
+    }
+    return c;
+  }
 `;
 
 /** Tiles in courses, over the colors that the photo has there. */
@@ -61,6 +114,7 @@ export const houseWall = /* glsl */ `
     float sort = floor(vWall.x / 1000.0), u = vWall.x - sort * 1000.0, y = vWall.y - 10.0, run = vPos.x * -n.z + vPos.z * n.x;
     bool gable = sort > 0.5 && sort < 1.5, shop = sort > 1.5 && sort < 2.5, blank = sort > 2.5, big = sort > 4.5, shed = sort > 5.5 && sort < 6.5;
     float px = max(length(vec2(dFdx(run), dFdy(run))), length(vec2(dFdx(y), dFdy(y))));
+    float lengthwise = dFdx(u) * dFdx(run) + dFdy(u) * dFdy(run) < 0.0 ? -1.0 : 1.0;
     float close = 1.0 - smoothstep(0.02, 0.07, px), near = 1.0 - smoothstep(0.12, 0.45, px);
     float red = paint.r - paint.b, bright = dot(paint, vec3(0.3, 0.59, 0.11));
     bool brick = red > 0.14 && bright < 0.74, smoothWall = !brick && bright > 0.74;
@@ -140,9 +194,12 @@ export const houseWall = /* glsl */ `
         bool way = abs(sx - 0.9) < 0.55;
         float hole = gate(y, way ? 0.05 : 0.55, 2.35, px) * gate(abs(sx), -1.0, 2.2, px) * (1.0 - gate(abs(abs(sx - 0.9) - 0.62), -1.0, 0.05, px)) * (1.0 - gate(abs(sx + 0.75), -1.0, 0.03, px) * close);
         pane = mix(0.42, hole, near);
-        // What stands in the window, softly lit.
-        vec3 goods = mix(vec3(0.30, 0.25, 0.19), vec3(0.72, 0.62, 0.46), grain(vec2(run * 1.9, y * 2.3) + tone * 40.0));
-        glass = mix(glass, goods, 0.5 * near * (1.0 - smoothstep(1.3, 2.3, y)));
+        // The room behind the glass, with the street mirrored over it.
+        if (near > 0.0 && hole > 0.0 && y < 2.4) {
+          vec3 inside = shopInside(vec3(sx, y, 0.0), vec3(dot(-eye, vec3(-n.z, 0.0, n.x)) * lengthwise, -eye.y, max(dot(eye, n), 0.02)), fract(tone * 7.7 + 0.31 * seed), unit + 17.0 * seed, 1.0 - smoothstep(0.02, 0.09, px), way);
+          float mirror = 0.10 + 0.62 * pow(1.0 - max(dot(n, eye), 0.0), 3.0);
+          glass = mix(glass, mix(inside, glass, mirror), near);
+        }
         paint *= 1.0 + 0.10 * gate(y, 2.98, 3.12, px) - 0.35 * gate(y, 2.35, 2.44, px) * near - 0.25 * gate(y, 3.12, 3.25, px);
         lamp = 0.75;
       } else if (door && present) {

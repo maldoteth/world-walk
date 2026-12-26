@@ -47,7 +47,7 @@ export const HOOKS = {
     ["    let bays = single ?", "    if (facade === HOUSE) { houseWalls(outline, upTo, { eaves, base, foot, shop: look === 6, quiet, big, ground, about, paint: wallPaint, put }); continue; }\n    let bays = single ?"],
   ],
   "engine/shaders.ts": [
-    ["/** Late afternoon light, shared by every city. */", 'import { houseRoof, houseTools, houseWall } from "world-walk/house.ts";\nimport { treeAside, treeFacing, treeGreen, treeLeaves } from "world-walk/trees.ts";\nimport { bare, fronts } from "world-walk/fronts.ts";\nimport { groundNear, groundTools } from "world-walk/ground.ts";\nimport { paint, paving, streetTools, tarmac } from "world-walk/street.ts";\n\n/** Late afternoon light, shared by every city. */'],
+    ["/** Late afternoon light, shared by every city. */", 'import { CAR } from "world-walk/cars.ts";\nimport { houseRoof, houseTools, houseWall } from "world-walk/house.ts";\nimport { treeAside, treeFacing, treeGreen, treeLeaves } from "world-walk/trees.ts";\nimport { bare, fronts } from "world-walk/fronts.ts";\nimport { groundNear, groundTools } from "world-walk/ground.ts";\nimport { paint, paving, streetTools, tarmac } from "world-walk/street.ts";\n\n/** Late afternoon light, shared by every city. */'],
     ["  // How much of a pixel this wide falls between a and b in each repeat.", "  ${houseTools}\n  // How much of a pixel this wide falls between a and b in each repeat."],
     ["    bool roof = vWall.y < 0.0;\n    // The back of a parapet", "    bool roof = vWall.y < 0.0, house = facade > 6.5;\n    // The back of a parapet"],
     ["      // Weathering, which fades before it could shimmer.", "      ${houseRoof}\n      // Weathering, which fades before it could shimmer."],
@@ -61,6 +61,12 @@ export const HOOKS = {
     ["      // Dashes between lanes, which stop before a crossing.\n", "      ${paint}\n      // Dashes between lanes, which stop before a crossing.\n"],
     ["      vec2 slab = vec2(off - half_, along) / 1.8;\n", "      vec2 slab = vec2(off - half_, along) / 1.8;\n      ${paving}\n"],
     ["  // 1 between a and b, with edges one pixel soft.\n", "  ${streetTools}\n  // 1 between a and b, with edges one pixel soft.\n"],
+    ["  attribute vec4 aRoad;\n  varying vec4 vRoad;", "  attribute vec4 aRoad; attribute float aGive; varying float vGive;\n  varying vec4 vRoad;"],
+    ["    vRoad = aRoad; vPos = position;", "    vRoad = aRoad; vGive = aGive; vPos = position;"],
+    ["  uniform float uWalk; uniform float uStorm;\n  varying vec4 vRoad;", "  uniform float uWalk; uniform float uStorm; varying float vGive;\n  varying vec4 vRoad;"],
+    // Cars from close by. See src/cars.ts.
+    ["varying float vDist; varying vec3 vAt;\n  void main() {\n    vColor = instanceColor; vAt = position;", "varying float vDist; varying vec3 vAt; varying vec3 vFrom;\n  void main() {\n    vColor = instanceColor; vAt = position; vFrom = (modelMatrix * instanceMatrix * vec4(position, 1.0)).xyz - cameraPosition;"],
+    ["varying float vDist; varying vec3 vAt;\n  void main() {\n    // Dark glass", "varying float vDist; varying vec3 vAt; varying vec3 vFrom; uniform vec3 uSky, uMid;\n  void main() {\n    #ifdef CLOSE\n    {\n    ${CAR}\n    }\n    #endif\n    // Dark glass"],
     // Zebra stripes at every corner are not a thing in Britain.
     ["      if (half_ >= 3.0) {\n        line = max(line, within(free, 1.0, 4.0)", "      #ifndef BRITISH\n      if (half_ >= 3.0) {\n        line = max(line, within(free, 1.0, 4.0)"],
     ["        line = max(line, within(free, 5.2, 5.6) * step(off, half_ - 0.4));\n      }\n", "        line = max(line, within(free, 5.2, 5.6) * step(off, half_ - 0.4));\n      }\n      #endif\n"],
@@ -96,15 +102,26 @@ export const HOOKS = {
   "engine/explore/streets.ts": [
     ['import * as THREE from "three";\n', 'import * as THREE from "three";\nimport { lane } from "world-walk/street.ts";\n'],
     ["if (!country && !inPark(", "if (!country && !lane(w) && !inPark("],
+    // Lines stop at every junction of real streets, also where all of them are narrow, and only the street that ends there gives way.
+    ["{ n: number; half: number }>()", "{ n: number; half: number; through?: boolean }>()"],
+    ["    a.n += i === 0 || i === l.length - 2 ? 1 : 2; a.half", "    const ends = i === 0 || i === l.length - 2;\n    if (w > 3.9) { a.n += ends ? 1 : 2; if (!ends) a.through = true; }\n    a.half"],
+    ["const meets: [number, number][] = [], points", "const meets: [number, number, number][] = [], points"],
+    ["if (a.n > 2 && a.half >= 3 && !country) meets.push([s, a.half]);", "if (a.n > 2 && a.half >= 2 && !country) meets.push([s, a.half, w > 3.9 && (w / 2 < a.half - 0.4 || (a.through && (i === 0 || i === line.length - 1))) ? 1 : 0]);"],
+    ["road: [] as number[], index", "road: [] as number[], give: [] as number[], index"],
+    ["const free = meets.reduce((m, [j, h]) => Math.min(m, Math.abs(at - j) - h), 99), start", "const near = meets.reduce((m, q) => (Math.abs(at - q[0]) - q[1] < Math.abs(at - m[0]) - m[1] ? q : m), [at + 99, 0, 0] as [number, number, number]), free = Math.abs(at - near[0]) - near[1], start"],
+    ["into.road.push(u * half, free, w / 2, at); }", "into.road.push(u * half, free, w / 2, at); into.give.push(near[2]); }"],
+    ['.setAttribute("aRoad", new THREE.Float32BufferAttribute(sets[i].road, 4))', '.setAttribute("aRoad", new THREE.Float32BufferAttribute(sets[i].road, 4)).setAttribute("aGive", new THREE.Float32BufferAttribute(sets[i].give, 1))'],
   ],
   // Someone in the street sees the cars around them, not the hundreds behind the houses.
   "engine/build.ts": [
     // Tarmac, paving and road paint as they are in Britain. See src/street.ts.
     ["skin: { defines: extra.defines, uniforms: { ...extra.uniforms, ...sun } },", "skin: localSkin({ defines: extra.defines, uniforms: { ...extra.uniforms, ...sun } }, extras.base),"],
-    ['import { type Car', 'import { ahead } from "world-walk/ahead.ts";\nimport { BITE, oneShape } from "world-walk/bites.ts";\nimport { FROM_ABOVE, farCar } from "world-walk/cars.ts";\nimport { oneWall, sameLamps } from "world-walk/smooth.ts";\nimport { localSkin } from "world-walk/street.ts";\nimport { type Car'],
+    ['import { type Car', 'import { ahead } from "world-walk/ahead.ts";\nimport { BITE, oneShape } from "world-walk/bites.ts";\nimport { FROM_ABOVE, farCar, nearCar, PAINTS, sizeOf } from "world-walk/cars.ts";\nimport { oneWall, sameLamps } from "world-walk/smooth.ts";\nimport { localSkin } from "world-walk/street.ts";\nimport { type Car'],
     // Cars that look like cars from the air too. See src/cars.ts.
     ["const body: THREE.BufferGeometry = new THREE.BoxGeometry(3.8, 3, 9).translate(0, 1.6, 0);", "const body: THREE.BufferGeometry = farCar();"],
-    ["seat.scale.setScalar(real ? 0.5 : 1);", "seat.scale.setScalar(real ? 0.5 : FROM_ABOVE);"],
+    ["const near = { body: carGeometry(), paint: new THREE.ShaderMaterial({ defines: { CLOSE: 1 },", "const near = { body: nearCar(), paint: new THREE.ShaderMaterial({ transparent: true, defines: { CLOSE: 1 },"],
+    ["seat.scale.setScalar(real ? 0.5 : 1);", "if (real) seat.scale.set(...sizeOf(i)); else seat.scale.setScalar(FROM_ABOVE);"],
+    ['const paints = ["#f1f1ef", "#34363c", "#b8bcc3", "#8f2f28", "#3a557f"]', "const paints = PAINTS"],
     // Only the wall in front is painted. See src/ahead.ts.
     ["      solid.renderOrder = 10;\n", "      ahead(solid);\n"],
     // One program for every wall, because a laptop needs seconds to make each. What stood apart is now a number, and a wall that fades in uses the same one.

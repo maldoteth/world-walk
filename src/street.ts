@@ -39,7 +39,7 @@ export const paint = /* glsl */ `
       #ifdef BRITISH
       bool rural = abs(fract(half_ * 2.0) - 0.01) < 0.004;
       if (half_ >= 2.7 && half_ < 4.0 && !rural) line = max(line, within(off, -1.0, 0.05) * within(fract(along / 6.0), 0.0, 0.36) * step(6.0, free));
-      if (half_ < 3.8 && !onFoot) line = max(line, max(within(free, 0.7, 0.9), within(free, 1.2, 1.4)) * within(fract(across / 0.9), 0.0, 0.66) * step(0.15, across) * step(off, half_ - 0.25));
+      if (vGive > 0.5 && !onFoot) line = max(line, max(within(free, 0.7, 0.9), within(free, 1.2, 1.4)) * within(fract(across / 0.9), 0.0, 0.66) * step(0.15, across) * step(off, half_ - 0.25));
       float yellow = half_ > 2.6 && !rural ? max(within(off, half_ - 0.34, half_ - 0.26), within(off, half_ - 0.52, half_ - 0.44)) * step(1.6, free) * step(0.42, hash(floor(vPos.xz / 85.0) + step(0.0, across))) : 0.0;
       c = mix(c, vec3(0.83, 0.68, 0.18), yellow * worn * 0.9);
       #endif
