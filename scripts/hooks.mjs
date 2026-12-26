@@ -41,12 +41,13 @@ export const HOOKS = {
   "engine/facades.ts": [["export const BAY = [3.4, 1.9, 4.2, 2.8, 3, 3];", 'import { SACRED } from "world-walk/fronts.ts";\nexport const BAY: number[] = Object.assign([3.4, 1.9, 4.2, 2.8, 3, 3], { [SACRED]: 3 });']],
   // British houses: brick, render and flint, sash windows, doors, shopfronts and tiled roofs. See src/house.ts.
   "engine/parts.ts": [
-    ['import { FACADE } from "./shaders.ts";', 'import { FACADE } from "./shaders.ts";\nimport { SACRED } from "world-walk/fronts.ts";\nimport { HOUSE, houseWalls } from "world-walk/house.ts";'],
+    ['import { FACADE } from "./shaders.ts";', 'import { FACADE } from "./shaders.ts";\nimport { SACRED } from "world-walk/fronts.ts";\nimport { FACED, HOUSE, houseWalls, plotOf } from "world-walk/house.ts";'],
     ["const LOOKS = [null, FACADE.glass, FACADE.ribbon, FACADE.plain, FACADE.punched];", "const LOOKS = [null, FACADE.glass, FACADE.ribbon, FACADE.plain, FACADE.punched, HOUSE, HOUSE, SACRED];"],
     // Churches, barns and garages have no rows of house windows, but the same bricks and flints. Offices, schools and sheds have their own.
-    ["  const tops = new Map<number, number>();", "  const ours = parts.some((p) => p[5] === 5 || p[5] === 6), tops = new Map<number, number>();"],
-    ["const facade = LOOKS[look] ?? likely;", "const quiet = ours && look === 3, big = ours && look === 4, facade = quiet || big ? HOUSE : LOOKS[look] ?? likely;"],
-    ["    let bays = single ?", "    if (facade === HOUSE) { houseWalls(outline, upTo, { eaves, base, foot, shop: look === 6, quiet, big, ground, about, paint: wallPaint, put }); continue; }\n    let bays = single ?"],
+    ["  const tops = new Map<number, number>();", "  const ours = parts.some((p) => p[5] === 5 || p[5] === 6 || p[5] >= FACED), tops = new Map<number, number>();"],
+    ["const facade = LOOKS[look] ?? likely;", "const quiet = ours && look === 3, big = ours && look === 4, facade = quiet || big || look >= FACED ? HOUSE : LOOKS[look] ?? likely;"],
+    ["const about = [(group * 7.31) % 97,", "const about = [((group + plotOf(look) * 0.618) * 7.31) % 97,"],
+    ["    let bays = single ?", "    if (facade === HOUSE) { houseWalls(outline, upTo, { eaves, base, foot, look, quiet, big, ground, about, paint: wallPaint, put }); continue; }\n    let bays = single ?"],
   ],
   "engine/shaders.ts": [
     ["/** Late afternoon light, shared by every city. */", 'import { CAR } from "world-walk/cars.ts";\nimport { houseRoof, houseTools, houseWall } from "world-walk/house.ts";\nimport { treeAside, treeFacing, treeGreen, treeLeaves } from "world-walk/trees.ts";\nimport { bare, fronts } from "world-walk/fronts.ts";\nimport { groundNear, groundTools } from "world-walk/ground.ts";\nimport { paint, paving, streetTools, tarmac } from "world-walk/street.ts";\n\n/** Late afternoon light, shared by every city. */'],

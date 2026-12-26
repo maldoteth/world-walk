@@ -7,6 +7,14 @@ export const HOUSE = 7;
 const HALL = 2200, LOW = 11.5;
 /** Added to the bay along a wall, to say what kind of wall it is. */
 const GABLE = 1000, SHOP = 2000, BLANK = 3000, QUIET = 4000, OFFICE = 5000, SHED = 6000, PLAIN = 7000;
+/** The same, where scripts/fronts.mjs found the street: the front under its eaves, a front with a pointed top, the back, and a side. */
+const FRONT = 8000, PEAK = 9000, BACK = 10000, SIDE = 11000;
+/** Added to those for walls that are covered: 1 with hanging tiles, 2 with an oak frame, 3 with painted boards. */
+const FINISH = 4000;
+/** Looks from here up say where the front is. See facing() in scripts/fronts.mjs. */
+export const FACED = 64;
+/** A number for each house in a row, so neighbors don't get the same windows and bricks. */
+export const plotOf = (look: number) => (look >= FACED ? Math.floor(look / FACED) - 1 : 0);
 /** Meters between windows. */
 const BAY = 2.5;
 
@@ -14,15 +22,27 @@ type Spot = readonly [x: number, y: number, up: number];
 type Put = (spot: Spot, normal: number[], along: number, up: number, color: number[]) => void;
 
 /** The walls of one house. Each says how far it is from its own bit of pavement, so doors stand on the ground on a slope too. */
-export function houseWalls(outline: THREE.Vector2[], upTo: (p: THREE.Vector2) => number, { eaves, base, foot, shop, quiet, big, ground, about, paint, put }: { eaves: number; base: number; foot: number; shop: boolean; quiet: boolean; big: boolean; ground: Ground; about: number[]; paint: number[]; put: Put }) {
+export function houseWalls(outline: THREE.Vector2[], upTo: (p: THREE.Vector2) => number, { eaves, base, foot, look, quiet, big, ground, about, paint, put }: { eaves: number; base: number; foot: number; look: number; quiet: boolean; big: boolean; ground: Ground; about: number[]; paint: number[]; put: Put }) {
   const floor = big ? Math.abs(outline.reduce((sum, a, i) => { const b = outline[(i + 1) % outline.length]; return sum + a.x * b.y - b.x * a.y; }, 0) / 2) : 0;
+  const faced = look >= FACED, shop = faced ? look % 2 === 1 : look === 6, corner = faced && (look & 2) > 0, front = faced && (look & 4) > 0 ? outline[1].clone().sub(outline[0]).normalize() : null;
   outline.forEach((a, i) => {
     const b = outline[(i + 1) % outline.length], len = a.distanceTo(b);
     if (len < 0.01) return;
     const n = [(b.y - a.y) / len, 0, (b.x - a.x) / len], ha = upTo(a), hb = upTo(b);
     const g = ground((a.x + b.x) / 2, -(a.y + b.y) / 2) - foot;
-    const kind = quiet ? QUIET : big ? (len < 1.7 ? PLAIN : floor > HALL && eaves - g < LOW ? SHED : OFFICE) : len < 1.7 || base ? BLANK : shop && len > 3 ? SHOP : Math.max(ha, hb) > eaves + 0.3 ? GABLE : 0;
-    const from = kind + ((i * 40) % 800), to = from + Math.max(1, Math.round(len / BAY));
+    const kind: number = quiet ? QUIET : big ? (len < 1.7 ? PLAIN : floor > HALL && eaves - g < LOW ? SHED : OFFICE) : len < 1.7 || base ? BLANK : shop && len > 3 ? SHOP : Math.max(ha, hb) > eaves + 0.3 ? GABLE : 0;
+    let from = kind + ((i * 40) % 800), to = from + Math.max(1, Math.round(len / BAY));
+    if (faced && kind < BLANK) {
+      // 1 along the front, -1 along the back.
+      const same = front ? ((b.x - a.x) * front.x + (b.y - a.y) * front.y) / len : -1, street = front !== null && (same > 0.94 || (corner && same > -0.5)), pointed = Math.max(ha, hb) > eaves + 0.3;
+      const own = Math.abs(Math.sin(a.x * 12.9898 + a.y * 78.233) * 43758.5453) % 1, bays = to - from;
+      if (street && shop && len > 3) { from = SHOP + 40 * (1 + Math.floor(own * 18)); to = from + 2 * Math.max(1, Math.round(len / 5)); }
+      else {
+        // The front door is in the bay whose number divides by 40.
+        from = (street ? (pointed ? PEAK : FRONT) : pointed ? GABLE : same < -0.5 ? BACK : SIDE) + (street ? FINISH * ((look >> 4) & 3) : 0) + 40 * (1 + Math.floor(own * 18)) + (street && same > 0.94 && (look & 8) > 0 ? -Math.floor(((own * 97) % 1) * bays) : 1);
+        to = from + bays;
+      }
+    }
     about[3] = eaves - g;
     for (const [p, up, u] of [[a, base, from], [b, base, to], [b, hb, to], [a, base, from], [b, hb, to], [a, ha, from]] as const) put([p.x, p.y, up], n, u, Math.max(0.01, up - g + 10), paint);
   });
@@ -111,11 +131,13 @@ export const houseRoof = /* glsl */ `
 /** Brick, render or flint, sash windows with white frames, front doors, gutters and shopfronts. */
 export const houseWall = /* glsl */ `
   else if (house) {
-    float sort = floor(vWall.x / 1000.0), u = vWall.x - sort * 1000.0, y = vWall.y - 10.0, run = vPos.x * -n.z + vPos.z * n.x;
+    float sort = floor(vWall.x / 1000.0), u = vWall.x - sort * 1000.0, y = vWall.y - 10.0, run = vPos.x * -n.z + vPos.z * n.x, faces = 0.0, cover = 0.0;
+    // 1 and 2 are fronts, the second with a pointed top. 3 is a back and 4 a side.
+    if (sort > 7.5) { cover = floor((sort - 8.0) / 4.0); faces = sort - 7.0 - 4.0 * cover; sort = 0.0; }
     bool gable = sort > 0.5 && sort < 1.5, shop = sort > 1.5 && sort < 2.5, blank = sort > 2.5, big = sort > 4.5, shed = sort > 5.5 && sort < 6.5;
     float px = max(length(vec2(dFdx(run), dFdy(run))), length(vec2(dFdx(y), dFdy(y))));
     float lengthwise = dFdx(u) * dFdx(run) + dFdy(u) * dFdy(run) < 0.0 ? -1.0 : 1.0;
-    float close = 1.0 - smoothstep(0.02, 0.07, px), near = 1.0 - smoothstep(0.12, 0.45, px);
+    float close = 1.0 - smoothstep(0.02, 0.07, px), near = 1.0 - smoothstep(0.2, 0.65, px);
     float red = paint.r - paint.b, bright = dot(paint, vec3(0.3, 0.59, 0.11));
     bool brick = red > 0.14 && bright < 0.74, smoothWall = !brick && bright > 0.74;
     // The map gives churches a pale stone. Here they are flint and rubble, with pointed windows.
@@ -130,9 +152,10 @@ export const houseWall = /* glsl */ `
     if (brick) {
       float row = floor(y / 0.075), at = run / 0.225 + 0.5 * mod(row, 2.0), one = hash(vec3(floor(at), row, seed));
       float joint = 1.0 - smoothstep(0.004, 0.012 + px, min(min(fract(at), 1.0 - fract(at)) * 0.225, min(fract(y / 0.075), 1.0 - fract(y / 0.075)) * 0.075));
-      paint *= 0.90 + 0.2 * wear;
-      paint *= 1.0 + close * (one - 0.5) * 0.42;
-      paint = mix(paint, vec3(0.70, 0.66, 0.60), joint * close * 0.5);
+      // Pale mortar takes some of the red away up close, so the bricks themselves are a little redder.
+      paint *= (0.90 + 0.2 * wear) * mix(vec3(1.0), vec3(1.06, 0.95, 0.89), close);
+      paint *= 1.0 + close * (one - 0.5) * 0.26;
+      paint = mix(paint, vec3(0.70, 0.66, 0.60), joint * close * 0.42);
     } else if (shed) {
       // Ribbed metal sheets.
       float rib = fract(run / 0.30);
@@ -176,12 +199,36 @@ export const houseWall = /* glsl */ `
       paint = mix(paint * (0.94 + 0.12 * wear), mix(vec3(0.72, 0.69, 0.62), mix(vec3(0.26, 0.27, 0.30), vec3(0.60, 0.58, 0.54), one * one), stone), close * 0.85);
       if (!church && hash(vec3(seed, 6.1, 2.0)) > 0.4) { float course = gate(fract(y / 1.35) * 1.35, 0.0, 0.225, px); paint = mix(paint, vec3(0.58, 0.36, 0.28) * (0.9 + 0.25 * hash(vec3(floor(run / 0.225), floor(y / 0.075), 3.0)) * close), course * 0.9 * near); }
     }
+    if (cover > 0.5) {
+      float up = tall / max(1.0, floor((tall - 0.2) / 2.75 + 0.4));
+      if (cover < 1.5) {
+        // Clay tiles that hang on the upper floors, each row with a shadow under it.
+        if (y > up) {
+          float row = floor(y / 0.105), at = run / 0.165 + 0.5 * mod(row, 2.0), one = hash(vec3(floor(at), row, seed));
+          paint = mix(vec3(0.60, 0.33, 0.24), vec3(0.50, 0.31, 0.25), hash(vec3(seed, 9.1, 2.0))) * (0.9 + 0.2 * wear) * (1.0 + close * (one - 0.5) * 0.36);
+          paint *= 1.0 - 0.36 * (1.0 - smoothstep(0.03, 0.10, px)) * (1.0 - smoothstep(0.0, 0.22, fract(y / 0.105))) - 0.16 * close * (1.0 - smoothstep(0.0, 0.10, fract(at)));
+        } else paint *= 1.0 - 0.35 * near * smoothstep(up - 0.28, up, y);
+        smoothWall = smoothWall && y < up;
+      } else if (cover < 2.5) {
+        // An oak frame with plaster between: posts, a rail on every floor and a slanted brace at the ends.
+        float post = abs(fract(u * 4.0 + 0.5) - 0.5) * 0.62, rail = min(abs(fract(y / up + 0.5) - 0.5) * up, abs(fract(y / up) - 0.5) * up + 0.03), brace = abs(fract((u * 2.5 + (mod(floor(y / up), 2.0) - 0.5) * 1.5 * y) / 5.0) - 0.5) * 4.0;
+        float beam = max(gate(post, -1.0, 0.075, px), max(gate(rail, -1.0, 0.09, px), gate(brace, -1.0, 0.08, px)));
+        paint = mix(paint, vec3(0.20, 0.15, 0.115) * (0.8 + 0.5 * grain(vec2(run * 6.0, y * 6.0))), beam * near);
+        paint = mix(paint, paint * 0.78, 0.8 * (1.0 - near));
+        smoothWall = false;
+      } else {
+        // Painted boards, each over the one below.
+        float board = fract(y / 0.15);
+        paint = mix(paint, vec3(0.90, 0.89, 0.85), 0.6) * (1.0 - 0.34 * (1.0 - smoothstep(0.02, 0.08, px)) * (1.0 - smoothstep(0.0, 0.16, board)) + 0.05 * close * board);
+        smoothWall = false;
+      }
+    }
     if (!blank && y < tall) {
       float first = shop ? 3.25 : tall / max(1.0, floor((tall - 0.2) / 2.75 + 0.4)), floors = shop ? max(0.0, floor((tall - first) / 2.7 + 0.45)) : floor(tall / first + 0.5) - 1.0;
       float storey = floors > 0.0 ? (tall - first) / floors : 1.0, level = y < first ? 0.0 : 1.0 + floor((y - first) / storey), high = y < first ? y : mod(y - first, storey), room = y < first ? first : storey;
       float col = floor(u), wx = (fract(u) - 0.5) * 2.5, style = hash(vec3(seed, 4.0, 4.0)), one = hash(vec3(col, level, seed));
-      bool present = level <= floors && (gable ? one > 0.70 : one > 0.07);
-      bool door = !gable && !shop && level < 0.5 && mod(col, 2.0) == floor(style * 7.0) - 2.0 * floor(style * 3.5) && hash(vec3(floor(col * 0.5), seed, 9.0)) > 0.3;
+      bool present = level <= floors && one > (gable ? 0.70 : faces > 3.5 ? 0.55 : faces > 2.5 ? 0.12 : faces > 0.5 ? -1.0 : 0.07);
+      bool door = !gable && !shop && level < 0.5 && (faces > 0.5 ? faces < 2.5 && mod(col, 40.0) < 0.5 : mod(col, 2.0) == floor(style * 7.0) - 2.0 * floor(style * 3.5) && hash(vec3(floor(col * 0.5), seed, 9.0)) > 0.3);
       vec3 trim = hash(vec3(seed, 7.7, 1.0)) > 0.16 ? vec3(0.90, 0.89, 0.86) : vec3(0.26, 0.29, 0.30);
       float busy = hash(vec3(col, level + 3.0, seed));
       glass = mix(vec3(0.13, 0.16, 0.19), mix(uHorizon, uMid, 0.6), 0.16 + 0.55 * pow(1.0 - max(dot(n, eye), 0.0), 3.0));
@@ -227,7 +274,7 @@ export const houseWall = /* glsl */ `
         float over = gate(abs(wx), -1.0, half2 + 0.11, px) * gate(high, head, head + 0.21, px) * near * (present ? 1.0 : 0.0), under = gate(abs(wx), -1.0, half2 + 0.07, px) * gate(high, sill - 0.09, sill, px) * near * (present ? 1.0 : 0.0), shade = gate(abs(wx), -1.0, half2 + 0.07, px) * gate(high, sill - 0.17, sill - 0.09, px) * near * (present ? 1.0 : 0.0);
         // A raised band around windows in render, and its shadow.
         if (smoothWall && present) { float band = gate(abs(wx), -1.0, half2 + 0.12, px) * gate(high, sill - 0.05, head + 0.12, px), drop = gate(abs(wx - 0.03), -1.0, half2 + 0.14, px) * gate(high, sill - 0.09, head + 0.10, px); paint *= 1.0 - 0.20 * drop * (1.0 - band) * near; paint = mix(paint, min(paint * 1.10 + 0.02, vec3(0.97)), band * near); }
-        if (!smoothWall) paint = mix(paint, hash(vec3(seed, 3.1, 8.0)) > 0.55 ? vec3(0.82, 0.79, 0.72) : own * (0.78 + 0.25 * close * step(0.14, fract(run / 0.075))), over);
+        if (!smoothWall && cover < 0.5) paint = mix(paint, hash(vec3(seed, 3.1, 8.0)) > 0.55 ? vec3(0.82, 0.79, 0.72) : own * (0.78 + 0.25 * close * step(0.14, fract(run / 0.075))), over);
         paint = mix(paint, smoothWall ? paint * 1.05 : vec3(0.80, 0.77, 0.70), under);
         paint *= 1.0 - 0.28 * shade;
         paint = mix(paint, trim, all * frame);
@@ -239,7 +286,7 @@ export const houseWall = /* glsl */ `
         glass *= 1.0 - 0.5 * near * smoothstep(head - 0.28, head - 0.06, high);
         lamp = busy > 0.45 ? 0.75 : 0.03;
       }
-      if (!gable) {
+      if (!gable && abs(faces - 2.0) > 0.5) {
         // The gutter with its board, the shadow below, and a pipe down between two houses.
         paint *= 1.0 - 0.30 * smoothstep(tall - 0.75, tall - 0.2, y) * near;
         paint = mix(paint, trim * 0.95, gate(y, tall - 0.20, tall, px) * near);
