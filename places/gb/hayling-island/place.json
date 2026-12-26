@@ -1,0 +1,132 @@
+{
+  "id": "gb/hayling-island",
+  "name": "Hayling Island",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Hayling Island",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Hayling Island",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Hayling Island",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Hayling Island",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Hayling Island",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Hayling Island",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Hayling Island",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Hayling Island",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Hayling Island",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Hayling Island",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Hayling Island",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Hayling Island",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Hayling Island",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Hayling Island",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Hayling Island",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Hayling Island",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Hayling Island",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Hayling Island",
+      "region": "England"
+    }
+  },
+  "kind": "other",
+  "center": [
+    50.80564,
+    -0.98006
+  ],
+  "reach": 3500,
+  "elevation": 0,
+  "population": null,
+  "populationSource": null,
+  "qualifies": "Approved in World Walk's own list of small towns. OpenCities has not been asked yet",
+  "osm": "relation/3970260",
+  "wikidata": "Q1541751",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 5423,
+    "drawn": 5423,
+    "recorded": 0,
+    "floors": 15,
+    "guessed": 5408,
+    "sections": 82,
+    "bridges": 2,
+    "trees": 17013,
+    "mappedTrees": 346
+  },
+  "relief": 8,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w92889804","name":"St. Mary's Church","names":{"hi":"सेंट मेरी चर्च, हेलिंग आइलैंड"}},
+    {"id":"w866713541","name":"St. Peter's Church","names":{}},
+    {"id":"w94016705","name":"Funland"},
+    {"id":"w810509294","name":"St Andrew's Church","names":{}},
+    {"id":"w507747352","name":"Sinah Warren Hotel"}
+  ]
+}
