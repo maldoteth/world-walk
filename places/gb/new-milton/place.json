@@ -1,0 +1,129 @@
+{
+  "id": "gb/new-milton",
+  "name": "New Milton",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "New Milton",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "New Milton",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "New Milton",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "New Milton",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "New Milton",
+      "region": "England"
+    },
+    "pt": {
+      "name": "New Milton",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "New Milton",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "New Milton",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "New Milton",
+      "region": "England"
+    },
+    "pl": {
+      "name": "New Milton",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "New Milton",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "New Milton",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "New Milton",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "New Milton",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "New Milton",
+      "region": "England"
+    },
+    "tr": {
+      "name": "New Milton",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "New Milton",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "New Milton",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.7531,
+    -1.65507
+  ],
+  "reach": 3000,
+  "population": 19969,
+  "populationSource": "https://www.openstreetmap.org/relation/3948933",
+  "qualifies": "New Milton has about 19,969 people.",
+  "osm": "relation/3948933",
+  "wikidata": "Q1235919",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 5818,
+    "drawn": 5818,
+    "recorded": 5,
+    "floors": 128,
+    "guessed": 5685,
+    "sections": 21,
+    "bridges": 0,
+    "trees": 52925,
+    "mappedTrees": 240
+  },
+  "relief": 58,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w570983784","name":"St Mary Magdalene","names":{}},
+    {"id":"w201382618","name":"Chewton Glen"},
+    {"id":"w467766665","name":"New Milton Library","names":{}}
+  ]
+}
