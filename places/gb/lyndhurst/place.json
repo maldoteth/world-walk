@@ -1,0 +1,128 @@
+{
+  "id": "gb/lyndhurst",
+  "name": "Lyndhurst",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Lyndhurst",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Lyndhurst",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Lyndhurst",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Lyndhurst",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Lyndhurst",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Lyndhurst",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Lyndhurst",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Lyndhurst",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Lyndhurst",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Lyndhurst",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Lyndhurst",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Lyndhurst",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Lyndhurst",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Lyndhurst",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Lyndhurst",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Lyndhurst",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Lyndhurst",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Lyndhurst",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.87277,
+    -1.57486
+  ],
+  "reach": 2500,
+  "population": 3126,
+  "populationSource": "https://www.openstreetmap.org/relation/3939645",
+  "qualifies": "Approved in World Walk's own list of small towns. OpenCities has not been asked yet",
+  "osm": "relation/3939645",
+  "wikidata": "Q3182986",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 1532,
+    "drawn": 1532,
+    "recorded": 3,
+    "floors": 4,
+    "guessed": 1525,
+    "sections": 5,
+    "bridges": 0,
+    "trees": 48774,
+    "mappedTrees": 102
+  },
+  "relief": 54,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w191552230","name":"Lyndhurst Community Centre and Library"},
+    {"id":"w992690291","name":"Foxlease House","names":{"ja":"フォックスリース","ar":"فوكسليس"}}
+  ]
+}
