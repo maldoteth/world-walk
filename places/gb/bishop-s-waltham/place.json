@@ -1,0 +1,129 @@
+{
+  "id": "gb/bishop-s-waltham",
+  "name": "Bishop's Waltham",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Bishop's Waltham",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Bishop's Waltham",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Bishop's Waltham",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Bishop's Waltham",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Bishop's Waltham",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Bishop's Waltham",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Bishop's Waltham",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Bishop's Waltham",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Bishop's Waltham",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Bishop's Waltham",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Bishop's Waltham",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Bishop's Waltham",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Bishop's Waltham",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Bishop's Waltham",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Bishop's Waltham",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Bishop's Waltham",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Bishop's Waltham",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Bishop's Waltham",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.95494,
+    -1.21399
+  ],
+  "reach": 3000,
+  "population": 6957,
+  "populationSource": "https://www.wikidata.org/wiki/Q1248930",
+  "qualifies": "Bishop's Waltham has about 6,957 people.",
+  "osm": "relation/1583925",
+  "wikidata": "Q1248930",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 5402,
+    "drawn": 5402,
+    "recorded": 0,
+    "floors": 193,
+    "guessed": 5209,
+    "sections": 9,
+    "bridges": 0,
+    "trees": 52486,
+    "mappedTrees": 217
+  },
+  "relief": 82,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w158030965","name":"Bishop's Waltham Museum","names":{}},
+    {"id":"w157944341","name":"Northbrook Pumping Station"},
+    {"id":"w188084031","name":"Swanmore Village Hall"}
+  ]
+}
