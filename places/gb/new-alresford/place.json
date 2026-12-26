@@ -1,0 +1,134 @@
+{
+  "id": "gb/new-alresford",
+  "name": "New Alresford",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "New Alresford",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "New Alresford",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "New Alresford",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "New Alresford",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "New Alresford",
+      "region": "England"
+    },
+    "pt": {
+      "name": "New Alresford",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "New Alresford",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "New Alresford",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "New Alresford",
+      "region": "England"
+    },
+    "pl": {
+      "name": "New Alresford",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "New Alresford",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "New Alresford",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "New Alresford",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "New Alresford",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "New Alresford",
+      "region": "England"
+    },
+    "tr": {
+      "name": "New Alresford",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "New Alresford",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "New Alresford",
+      "region": "England"
+    },
+    "th": {
+      "name": "New Alresford",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.09061,
+    -1.16146
+  ],
+  "reach": 3000,
+  "population": 5337,
+  "populationSource": "https://www.wikidata.org/wiki/Q1227651",
+  "qualifies": "New Alresford has about 5,337 people.",
+  "osm": "relation/3325215",
+  "wikidata": "Q1227651",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 2516,
+    "drawn": 2516,
+    "recorded": 2,
+    "floors": 77,
+    "guessed": 2437,
+    "sections": 11,
+    "bridges": 30,
+    "trees": 52288,
+    "mappedTrees": 286
+  },
+  "relief": 77,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w118242839","name":"The Fulling Mill"},
+    {"id":"w842019093","name":"The Swan Hotel","names":{}},
+    {"id":"w674150354","name":"Old Alresford House","names":{"fr":"Old Alresford House","he":"אולד אלרספורד"}},
+    {"id":"w884339175","name":"Tichborne House","names":{}}
+  ]
+}
