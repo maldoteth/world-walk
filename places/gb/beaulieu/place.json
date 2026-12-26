@@ -1,0 +1,135 @@
+{
+  "id": "gb/beaulieu",
+  "name": "Beaulieu",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Beaulieu",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Beaulieu",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Beaulieu",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Beaulieu",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Beaulieu",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Beaulieu",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Beaulieu",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Beaulieu",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Beaulieu",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Beaulieu",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Бьюли",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Beaulieu",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Beaulieu",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Beaulieu",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Beaulieu",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Beaulieu",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Beaulieu",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Beaulieu",
+      "region": "England"
+    },
+    "th": {
+      "name": "Beaulieu",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.81841,
+    -1.45192
+  ],
+  "reach": 3000,
+  "population": 758,
+  "populationSource": "https://www.wikidata.org/wiki/Q186954",
+  "qualifies": "Approved in World Walk's own list of small towns. OpenCities has not been asked yet",
+  "osm": "relation/3943671",
+  "wikidata": "Q186954",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 398,
+    "drawn": 398,
+    "recorded": 0,
+    "floors": 10,
+    "guessed": 388,
+    "sections": 13,
+    "bridges": 0,
+    "trees": 49750,
+    "mappedTrees": 159
+  },
+  "relief": 39,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w116514593","name":"Palace House","names":{"zh":"比尤利宮別墅","fr":"Château de Beaulieu","ja":"ビューリー・パレス・ハウス","de":"Beaulieu Palace House","ru":"Замок Бьюли"}},
+    {"id":"w46916894","name":"National Motor Museum","names":{"zh":"博利厄國家汽車博物館","es":"National Motor Museum, Beaulieu","fr":"Musée automobile de Beaulieu","ja":"国立自動車博物館","de":"National Motor Museum","it":"National Motor Museum","ru":"Национальный автомобильный музей","fi":"National Motor Museum"}},
+    {"id":"w46922473","name":"Montagu Arms Hotel","names":{}},
+    {"id":"w80364123","name":"The Buckler's Hard Story Maritime Museum","names":{}},
+    {"id":"w116514567","name":"Beaulieu Garage"}
+  ]
+}
