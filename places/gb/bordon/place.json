@@ -1,0 +1,131 @@
+{
+  "id": "gb/bordon",
+  "name": "Bordon",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Bordon",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Bordon",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Bordon",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Bordon",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Bordon",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Bordon",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Bordon",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Bordon",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Bordon",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Bordon",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Bordon",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Bordon",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Bordon",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Bordon",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Bordon",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Bordon",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Bordon",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Bordon",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.10913,
+    -0.85934
+  ],
+  "reach": 3000,
+  "population": 13244,
+  "populationSource": "https://www.openstreetmap.org/relation/9274001",
+  "qualifies": "Bordon has about 13,244 people.",
+  "osm": "relation/9274001",
+  "wikidata": "Q1613430",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 3273,
+    "drawn": 3273,
+    "recorded": 0,
+    "floors": 443,
+    "guessed": 2830,
+    "sections": 289,
+    "bridges": 0,
+    "trees": 52353,
+    "mappedTrees": 350
+  },
+  "relief": 39,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w714712430","name":"The Phoenix Theatre"},
+    {"id":"w655655770","name":"St Mark's Sacred Church","names":{}},
+    {"id":"w234708441","name":"Church of the Sacred Heart"},
+    {"id":"w758236763","name":"The Shed"},
+    {"id":"w240144716","name":"All Saints Church","names":{}}
+  ]
+}
