@@ -1,0 +1,129 @@
+{
+  "id": "gb/gosport",
+  "name": "Gosport",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Gosport",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Gosport",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Gosport",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Gosport",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Gosport",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Gosport",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Gosport",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Gosport",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Gosport",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Gosport",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Gosport",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Gosport",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Gosport",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "غوسبورت",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Gosport",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Gosport",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Gosport",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Gosport",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.79519,
+    -1.12108
+  ],
+  "reach": 3500,
+  "elevation": 5.4,
+  "population": 80190,
+  "populationSource": "https://www.openstreetmap.org/relation/127211",
+  "qualifies": "Gosport has about 80,190 people.",
+  "osm": "relation/127211",
+  "wikidata": "Q21886128",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 25684,
+    "drawn": 25684,
+    "recorded": 6,
+    "floors": 336,
+    "guessed": 25342,
+    "sections": 267,
+    "bridges": 39,
+    "trees": 27076,
+    "mappedTrees": 2814
+  },
+  "relief": 13,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w307561021","name":"Holy Trinity Vicarage","names":{}},
+    {"id":"r3926183","name":"Royal Hospital Haslar","names":{"es":"Royal Hospital Haslar","fr":"Royal Hospital Haslar","ja":"ハスラー王立病院","de":"Royal Hospital Haslar","pt":"Royal Hospital Haslar","it":"Royal Hospital Haslar","ru":"Королевский госпиталь Хаслар","id":"Royal Hospital Haslar"}}
+  ]
+}
