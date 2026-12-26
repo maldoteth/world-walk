@@ -1,0 +1,134 @@
+{
+  "id": "gb/lee-on-the-solent",
+  "name": "Lee-on-the-Solent",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Lee-on-the-Solent",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Lee-on-the-Solent",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Lee-on-the-Solent",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Lee-on-the-Solent",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Lee-on-the-Solent",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Lee-on-the-Solent",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Lee-on-the-Solent",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Lee-on-the-Solent",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Lee-on-the-Solent",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Lee-on-the-Solent",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Lee-on-the-Solent",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Lee-on-the-Solent",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Lee-on-the-Solent",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Lee-on-the-Solent",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Lee-on-the-Solent",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Lee-on-the-Solent",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Lee-on-the-Solent",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Lee-on-the-Solent",
+      "region": "England"
+    },
+    "th": {
+      "name": "Lee-on-the-Solent",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.8036,
+    -1.1995
+  ],
+  "reach": 3000,
+  "elevation": 7.9,
+  "population": 11111,
+  "populationSource": "https://www.openstreetmap.org/node/4907640221",
+  "qualifies": "Lee-on-the-Solent has about 11,111 people.",
+  "osm": "node/4907640221",
+  "wikidata": "Q985587",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 10939,
+    "drawn": 10939,
+    "recorded": 0,
+    "floors": 157,
+    "guessed": 10782,
+    "sections": 11,
+    "bridges": 20,
+    "trees": 41312,
+    "mappedTrees": 644
+  },
+  "relief": 17,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w836414335","name":"Church of St Faith","names":{}},
+    {"id":"w27854405","name":"Titchfield Haven Visitor Centre"},
+    {"id":"w1219297243","name":"Lee-on-the-Solent Methodist Church"}
+  ]
+}
