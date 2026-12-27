@@ -3,7 +3,7 @@ Plan and heights are measured in the national laser scan. Colors, windows and th
 
 u runs across the pier, v runs along it toward the town. Heights in the script are above Ordnance Datum, and `SEA` is where the model's zero lies.
 """
-import math, sys
+import math, os, sys
 import numpy as np
 from pier import Pier
 
@@ -142,19 +142,23 @@ for k in range(4):
 S.turned([(1.7, 15.3), (1.7, 17.0), (2.0, 17.1), (2.0, 17.3), (0.05, 19.0)], "paint", 8, mid)
 # The great dome on the pier head.
 C, R = (-2.4, -176.6), 18.4
-n = 40
-at = lambda r, z, k: (C[0] + r * math.cos(2 * math.pi * k / n), C[1] + r * math.sin(2 * math.pi * k / n), z)
-for k in range(n):
-    S.quad("paint", at(R, DECK, k), at(R, DECK, k + 1), at(R, DECK + 0.6, k + 1), at(R, DECK + 0.6, k))
-    S.quad("glass", at(R - 0.1, DECK + 0.6, k), at(R - 0.1, DECK + 0.6, k + 1), at(R - 0.1, 11.7, k + 1), at(R - 0.1, 11.7, k))
-    beam("paint", at(R, DECK, k), at(R, 11.8, k), 0.12)
-    S.quad("paint", at(R + 0.5, 11.6, k), at(R + 0.5, 11.6, k + 1), at(R + 0.5, 12.1, k + 1), at(R + 0.5, 12.1, k))
-    S.quad("lamp", at(R + 0.54, 11.62, k), at(R + 0.54, 11.62, k + 1), at(R + 0.54, 11.74, k + 1), at(R + 0.54, 11.74, k))
-    S.quad("paint", at(R - 0.2, 11.6, k), at(R - 0.2, 11.6, k + 1), at(R + 0.5, 11.6, k + 1), at(R + 0.5, 11.6, k))
-    for (r0, z0), (r1, z1) in zip(roof := [(R + 0.5, 12.1), (16.6, 13.4), (13.6, 15.2), (10.0, 16.9), (6.0, 18.2), (2.0, 18.95)], roof[1:]):
-        S.quad("lead" if k % 4 else "lead-dark", at(r0, z0, k), at(r0, z0, k + 1), at(r1, z1, k + 1), at(r1, z1, k))
-S.turned([(2.0, 18.9), (2.0, 19.9), (2.3, 20.0), (0.05, 21.4)], "paint", 12, C)
-beam("paint", (*C, 21), (*C, 25.5), 0.07)
+if os.environ.get("SIMPLE"):
+    # A plain round hall under a smooth dome, because we don't know who designed the one that stands there.
+    S.turned([(R, DECK), (R, 12.0), (16.6, 13.4), (13.6, 15.2), (10.0, 16.9), (6.0, 18.2), (2.0, 18.95), (0, 19.1)], "lead", 40, C)
+else:
+    n = 40
+    at = lambda r, z, k: (C[0] + r * math.cos(2 * math.pi * k / n), C[1] + r * math.sin(2 * math.pi * k / n), z)
+    for k in range(n):
+        S.quad("paint", at(R, DECK, k), at(R, DECK, k + 1), at(R, DECK + 0.6, k + 1), at(R, DECK + 0.6, k))
+        S.quad("glass", at(R - 0.1, DECK + 0.6, k), at(R - 0.1, DECK + 0.6, k + 1), at(R - 0.1, 11.7, k + 1), at(R - 0.1, 11.7, k))
+        beam("paint", at(R, DECK, k), at(R, 11.8, k), 0.12)
+        S.quad("paint", at(R + 0.5, 11.6, k), at(R + 0.5, 11.6, k + 1), at(R + 0.5, 12.1, k + 1), at(R + 0.5, 12.1, k))
+        S.quad("lamp", at(R + 0.54, 11.62, k), at(R + 0.54, 11.62, k + 1), at(R + 0.54, 11.74, k + 1), at(R + 0.54, 11.74, k))
+        S.quad("paint", at(R - 0.2, 11.6, k), at(R - 0.2, 11.6, k + 1), at(R + 0.5, 11.6, k + 1), at(R + 0.5, 11.6, k))
+        for (r0, z0), (r1, z1) in zip(roof := [(R + 0.5, 12.1), (16.6, 13.4), (13.6, 15.2), (10.0, 16.9), (6.0, 18.2), (2.0, 18.95)], roof[1:]):
+            S.quad("lead" if k % 4 else "lead-dark", at(r0, z0, k), at(r0, z0, k + 1), at(r1, z1, k + 1), at(r1, z1, k))
+    S.turned([(2.0, 18.9), (2.0, 19.9), (2.3, 20.0), (0.05, 21.4)], "paint", 12, C)
+    beam("paint", (*C, 21), (*C, 25.5), 0.07)
 # Halls and stalls around it.
 hall(23, -168, 37, -145.5, 13.3, kind="paint-blue")
 hall(23, -182, 41.6, -168, 14.5)

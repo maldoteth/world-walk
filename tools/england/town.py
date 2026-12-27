@@ -199,6 +199,19 @@ def height(row, x, y):
 TEMPORARY = [(51.33996, -0.76738), (51.33948, -0.76833)]
 KNOWN = {
     "w550484759": ("#96503c", 5),  # The school behind Reigate Priory, red brick with white windows
+    # Churches, in the color of their walls on open photos.
+    **{id: (wall, 3) for id, wall in {
+        "w149998242": "#9a5645",  # Christ Church, Woking
+        "w184276946": "#9c5038",  # St Mary of Bethany, Woking
+        "w226114012": "#a99c84",  # St Lawrence, Chobham
+        "w312436875": "#9a6450",  # St Mark's
+        "w24017962": "#8d6c55",  # St Clement's
+        "w24510899": "#8f8a80",  # St Martin of Tours, Epsom
+        "w28016754": "#b5714f",  # All Saints, West Ewell
+        "w469650093": "#8b8880",  # St Mary's
+        "w772165088": "#a5694d",  # St Barnabas
+        "w878908124": "#8f867a",  # St Mary the Virgin
+    }.items()},
     **dict.fromkeys(["w83151742", "w1335944133", "w1335944134", "w83151702", "w1427113168", *(f"w{n}" for n in range(1333442127, 1333442168))], ("#303235", 3)),  # The tarred sheds and fish stalls on the Stade in Hastings
     "w187271820": ("#2f3237", 3),  # Hastings Contemporary, black glazed tiles
     "w83151764": ("#a08e6c", 3),  # The Fishermen's Museum, once their church: sandstone rubble

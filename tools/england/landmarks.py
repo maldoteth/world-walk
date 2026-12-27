@@ -267,7 +267,8 @@ def clear(folder, spot, block, own, ruin=False):
 
 if __name__ == "__main__":
     town, only = sys.argv[1], sys.argv[2:]
-    folder = f"{ROOT}/places/gb/{town}"
+    # FOLDER is a copy that goes to OpenCities, see scripts/simple.mjs.
+    folder = os.environ.get("FOLDER") or f"{ROOT}/places/gb/{town}"
     for script, (name, id, spot, block, *others) in MODELS[town].items():
         if only and script not in only:
             continue
