@@ -68,7 +68,10 @@ export const HOOKS = {
     ["    let bays = single ?", "    if (facade === HOUSE) { houseWalls(outline, upTo, { eaves, base, foot, look, quiet, big, ground, about, paint: wallPaint, put }); continue; }\n    let bays = single ?"],
   ],
   "engine/shaders.ts": [
-    ["/** Late afternoon light, shared by every city. */", 'import { CAR } from "world-walk/cars.ts";\nimport { houseRoof, houseTools, houseWall } from "world-walk/house.ts";\nimport { treeAside, treeFacing, treeGreen, treeLeaves } from "world-walk/trees.ts";\nimport { bare, fronts } from "world-walk/fronts.ts";\nimport { groundNear, groundTools } from "world-walk/ground.ts";\nimport { curb, paint, paving, streetTools, tarmac } from "world-walk/street.ts";\n\n/** Late afternoon light, shared by every city. */'],
+    // Water with waves that mirror the sky, in place of pale ovals. See src/water.ts.
+    ["  vec3 mirrored(vec3 c, vec3 at, float far) {\n    float low = 1.0 - clamp(normalize(cameraPosition - at).y, 0.0, 1.0);\n    return mix(c, uHorizon, smoothstep(150.0, 2200.0, far) * 0.55 * low * low * low * low);\n  }\n", "  ${seaTools}\n"],
+    ["      float w = sin(vPos.x * 0.055 + uTime * 0.5) * sin(vPos.z * 0.11 - uTime * 0.7) + 0.6 * sin(vPos.x * 0.021 - vPos.z * 0.05 + uTime * 0.35);\n      float fade = 1.0 - smoothstep(300.0, 1400.0, vDist);\n      c += vec3(0.32, 0.33, 0.32) * smoothstep(0.75, 1.5, w) * 0.4 * fade;\n", ""],
+    ["/** Late afternoon light, shared by every city. */", 'import { CAR } from "world-walk/cars.ts";\nimport { seaTools } from "world-walk/water.ts";\nimport { houseRoof, houseTools, houseWall } from "world-walk/house.ts";\nimport { treeAside, treeFacing, treeGreen, treeLeaves } from "world-walk/trees.ts";\nimport { bare, fronts } from "world-walk/fronts.ts";\nimport { groundNear, groundTools } from "world-walk/ground.ts";\nimport { curb, paint, paving, streetTools, tarmac } from "world-walk/street.ts";\n\n/** Late afternoon light, shared by every city. */'],
     ["  // How much of a pixel this wide falls between a and b in each repeat.", "  ${houseTools}\n  // How much of a pixel this wide falls between a and b in each repeat."],
     ["    bool roof = vWall.y < 0.0;\n    // The back of a parapet", "    bool roof = vWall.y < 0.0, house = facade > 6.5;\n    // The back of a parapet"],
     ["      // Weathering, which fades before it could shimmer.", "      #ifndef LIGHT\n      ${houseRoof}\n      #endif\n      // Weathering, which fades before it could shimmer."],
@@ -148,12 +151,14 @@ export const HOOKS = {
   ],
   // Someone in the street sees the cars around them, not the hundreds behind the houses.
   "engine/build.ts": [
+    ["  const sun = { ...light.uniforms, uFar,", "  const sun = { ...light.uniforms, uWaves: { value: waves() }, uClock: time, uCloudy: storm, uFar,"],
+    ["uWater: { value: water }, uTime: time }", "uWater: { value: water }, uTime: time, uWaves: { value: waves() }, uClock: time, uCloudy: storm }"],
     // Tarmac, paving and road paint as they are in Britain. See src/street.ts.
     // Cars are drawn after the street, or the shadow under them hides the tarmac.
     ["close(on: boolean) { real = on;", "close(on: boolean) { real = on; traffic.renderOrder = on ? 6 : 0;"],
     ["streets: () => [...streets, ...data.roads.filter((r) => !busy(r))]", "streets: () => data.roads"],
     ["skin: { defines: extra.defines, uniforms: { ...extra.uniforms, ...sun } },", "skin: localSkin({ defines: extra.defines, uniforms: { ...extra.uniforms, ...sun } }, extras.base),"],
-    ['import { type Car', 'import { ahead } from "world-walk/ahead.ts";\nimport { BITE, oneShape } from "world-walk/bites.ts";\nimport { FROM_ABOVE, farCar, nearCar, PAINTS, sizeOf } from "world-walk/cars.ts";\nimport { oneWall, sameLamps } from "world-walk/smooth.ts";\nimport { localSkin } from "world-walk/street.ts";\nimport { type Car'],
+    ['import { type Car', 'import { ahead } from "world-walk/ahead.ts";\nimport { BITE, oneShape } from "world-walk/bites.ts";\nimport { FROM_ABOVE, farCar, nearCar, PAINTS, sizeOf } from "world-walk/cars.ts";\nimport { oneWall, sameLamps } from "world-walk/smooth.ts";\nimport { waves } from "world-walk/water.ts";\nimport { localSkin } from "world-walk/street.ts";\nimport { type Car'],
     // Cars that look like cars from the air too. See src/cars.ts.
     ["const body: THREE.BufferGeometry = new THREE.BoxGeometry(3.8, 3, 9).translate(0, 1.6, 0);", "const body: THREE.BufferGeometry = farCar();"],
     ["const near = { body: carGeometry(), paint: new THREE.ShaderMaterial({ defines: { CLOSE: 1 },", "const near = { body: nearCar(), paint: new THREE.ShaderMaterial({ transparent: true, defines: { CLOSE: 1 },"],
