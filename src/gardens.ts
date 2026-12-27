@@ -1,5 +1,6 @@
 // Draws what stands in front of the houses around a walker: low walls, hedges, fences and parked cars, and the post boxes, bus stops and crossings of its streets. scripts/gardens.mjs and scripts/furnish.mjs work out where they go.
 import * as THREE from "three";
+import { flock } from "./behind.ts";
 import type { CityView } from "opencities/engine";
 import { carFragment, carVertex, streetFragment, streetVertex } from "opencities/engine/shaders.ts";
 import { PROPS, propFragment, propVertex } from "./props.ts";
@@ -214,7 +215,7 @@ export function yards() {
       m.setColorAt(i, new THREE.Color(PAINTS[number % PAINTS.length]));
       count[which]++;
     }
-    cars.forEach((m, i) => { m.count = count[i]; m.visible = count[i] > 0; m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; });
+    cars.forEach((m, i) => { m.count = count[i]; m.visible = count[i] > 0; m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; flock(m, 1.8, 2.6); });
   };
 
   return {

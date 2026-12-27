@@ -5,7 +5,37 @@ const PIECE = 64;
 /** The ground in pieces, so the graphics card can leave out the ones that nobody sees. */
 export function inPieces(last: number, piece: (bounds: { x0: number; z0: number; x1: number; z1: number }) => THREE.Mesh) {
   const all = new THREE.Object3D();
-  for (let z0 = 0; z0 < last; z0 += PIECE) for (let x0 = 0; x0 < last; x0 += PIECE) all.add(piece({ x0, z0, x1: Math.min(last, x0 + PIECE), z1: Math.min(last, z0 + PIECE) }));
+  for (let z0 = 0; z0 < last; z0 += PIECE) for (let x0 = 0; x0 < last; x0 += PIECE) {
+    const one = piece({ x0, z0, x1: Math.min(last, x0 + PIECE), z1: Math.min(last, z0 + PIECE) });
+    one.geometry.computeBoundingBox();
+    one.userData.veiled = true;
+    all.add(one);
+  }
+  return all;
+}
+
+/** Cuts a wide shape into squares, so the ones out of view or behind houses cost nothing. They share its corners. */
+export function inSquares(whole: THREE.Mesh<THREE.BufferGeometry, THREE.Material>, across = 14) {
+  const { position } = whole.geometry.attributes, order = whole.geometry.index!, all = new THREE.Group(), parts = new Map<number, { corners: number[]; box: THREE.Box3 }>(), p = new THREE.Vector3();
+  whole.geometry.computeBoundingBox();
+  const { min, max } = whole.geometry.boundingBox!, square = (at: number, from: number, to: number) => Math.min(across - 1, Math.floor(((at - from) / (to - from || 1)) * across));
+  for (let i = 0; i < order.count; i += 3) {
+    const first = order.getX(i), key = square(position.getX(first), min.x, max.x) * across + square(position.getZ(first), min.z, max.z);
+    let part = parts.get(key);
+    if (!part) parts.set(key, (part = { corners: [], box: new THREE.Box3() }));
+    for (let k = 0; k < 3; k++) { const c = order.getX(i + k); part.corners.push(c); part.box.expandByPoint(p.fromBufferAttribute(position, c)); }
+  }
+  for (const { corners, box } of parts.values()) {
+    const g = new THREE.BufferGeometry();
+    for (const [name, values] of Object.entries(whole.geometry.attributes)) g.setAttribute(name, values);
+    g.setIndex(corners);
+    g.boundingBox = box;
+    g.boundingSphere = box.getBoundingSphere(new THREE.Sphere());
+    const one = new THREE.Mesh(g, whole.material);
+    one.renderOrder = whole.renderOrder;
+    one.userData.veiled = true;
+    all.add(one);
+  }
   return all;
 }
 

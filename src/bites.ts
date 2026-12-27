@@ -5,6 +5,7 @@ import * as THREE from "three";
 /** How many sections of houses are shaped at once. */
 export const BITE = 90;
 
+const joined = (lists: ArrayLike<number>[]) => { const all = new Float32Array(lists.reduce((n, l) => n + l.length, 0)); let at = 0; for (const l of lists) { all.set(l, at); at += l.length; } return all; };
 /** One shape out of several with the same kinds of numbers. */
 export function oneShape(shapes: THREE.BufferGeometry[]) {
   if (shapes.length === 1) return shapes[0];
@@ -23,5 +24,6 @@ export function oneShape(shapes: THREE.BufferGeometry[]) {
     at += own.length;
     before += count(g);
   }
+  out.userData.walls = joined(shapes.map((g) => g.userData.walls ?? []));
   return out.setIndex(new THREE.BufferAttribute(order, 1));
 }

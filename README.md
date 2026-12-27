@@ -30,6 +30,7 @@ The rooms people meet in are a Cloudflare Worker in `rooms/`. Run it with `npx w
 - `places/` is for cities made here before they're part of OpenCities.
 - `scripts/town.mjs` gets one of our towns ready for the newest OpenCities. `scripts/cities.mjs` runs several side by side.
 - `src/shops.ts` finds the nearest shop, pub or cafe around someone, with the search from OpenCities.
+- `src/behind.ts` keeps it smooth: someone in a street sees the houses around them, so whatever those hide isn't drawn. `src/smooth.ts` waits for the graphics card without stopping anyone.
 
 ## Credits
 

@@ -1,4 +1,4 @@
-import { type CityView, isRide, mountCity, PAINTS, type Region, regions, type Shown, type Time, WAYS } from "opencities/engine";
+import { type CityView, isRide, mountCity, PAINTS, type Region, regions, type Shown, type Time, type View, WAYS } from "opencities/engine";
 import { AIR, apart, cleanName, HOVER, type Online, type Person, type Spot } from "../rooms/protocol.ts";
 import { type Hit, searching } from "./find.ts";
 import { yards } from "./gardens.ts";
@@ -77,6 +77,33 @@ const spotNow = (): Spot | null => {
 };
 const rest = yards(), garden = () => { const p = shown?.view.pass(); if (walking && p) rest.follow(p.at[0], p.at[1]); };
 const settle = (view: Shown["view"], id: string) => void rest.show(view, id).then(garden).catch((e) => console.warn(e));
+/** From behind them, through their own eyes, or around them for a photo. */
+let sight: View = "behind";
+function see(to: View) {
+  if (!walker) return;
+  walker.setView(to);
+  sight = to;
+  const posing = to === "orbit";
+  document.body.classList.toggle("photo", posing);
+  $("photo").hidden = !posing;
+  $("eyes").setAttribute("aria-pressed", String(to === "first"));
+  if (posing) { closeTray(); big(false); toast(matchMedia("(pointer: coarse)").matches ? "Drag to circle, pinch to zoom" : "Drag to circle, scroll to zoom"); }
+  steer.focus({ preventScroll: true });
+}
+const toggle = (to: View) => see(sight === to ? "behind" : to);
+/** A photo of what is on the screen, with the credits of the map on it. */
+async function snap() {
+  const b = $<HTMLButtonElement>("snap");
+  b.disabled = true;
+  try {
+    const picture = await shown?.view.snapshot();
+    if (!picture) throw new Error("No picture.");
+    const file = new File([picture], `${($("town").textContent || "world").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-")}.jpg`, { type: picture.type });
+    // A phone saves it from its share sheet.
+    if (matchMedia("(pointer: coarse)").matches && navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file] });
+    else { const a = document.createElement("a"); a.href = URL.createObjectURL(file); a.download = file.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10_000); toast("Photo saved"); }
+  } catch (e) { if ((e as Error).name !== "AbortError") toast("That photo didn't work. Try again."); } finally { b.disabled = false; }
+}
 const watch = (w: Walker) => w.watch((d) => { $("hover").setAttribute("aria-pressed", String(d.hovering)); $("down").hidden = !d.high; });
 
 function wander(at: [number, number]) {
@@ -86,7 +113,7 @@ function wander(at: [number, number]) {
     areas: areasAt(at, [region]), first: { id: region.id, node: shown!.node, view: shown!.view, walker: walker!, remove: shown!.remove }, holder: world, base: BASE, folder: FOLDER, avatar: look, car: CAR,
     prepare: dress,
     onCross(to: Region, next: Shown) {
-      region = to; shown = next; walker = next.walker;
+      region = to; shown = next; walker = next.walker; walker.setView(sight);
       crowd.show(next.view); settle(next.view, to.id); watch(next.walker); void small(); void where();
       const got = next.view.pass();
       if (got && (got.way !== way || got.coat !== coat)) void next.walker.use(way, coat, CAR).catch(() => {});
@@ -212,7 +239,7 @@ const closeTray = () => { $("tray").hidden = true; $("ways").setAttribute("aria-
 let helpTimer: ReturnType<typeof setTimeout> | undefined;
 function help() {
   const touch = matchMedia("(pointer: coarse)").matches;
-  $("help").textContent = touch ? "Move with the stick, drag to look around" : `${isRide(way) ? "W A S D to drive" : "W A S D to move"}, Shift to go faster, drag to look, Space to jump, H to hover`;
+  $("help").textContent = touch ? "Move with the stick, drag to look around" : `${isRide(way) ? "W A S D to drive" : "W A S D to move"}, Shift to go faster, drag to look, Space to jump, H to hover, V for your own eyes, P for a photo`;
   $("help").hidden = false;
   clearTimeout(helpTimer);
   helpTimer = setTimeout(() => ($("help").hidden = true), 9000);
@@ -223,21 +250,30 @@ function controls() {
   const typing = (e: Event) => e.target instanceof HTMLInputElement, words = $<HTMLInputElement>("words");
   addEventListener("keydown", (e) => {
     if (!walking || e.metaKey || e.ctrlKey || e.altKey) return;
-    if (e.key === "Escape") { if (!$("search").hidden) $("search").hidden = true; else if (!$("tray").hidden) closeTray(); else if (!$("online").hidden) $("online").hidden = true; else big(false); steer.focus({ preventScroll: true }); return; }
+    if (e.key === "Escape") { if (sight === "orbit") see("behind"); else if (!$("search").hidden) $("search").hidden = true; else if (!$("tray").hidden) closeTray(); else if (!$("online").hidden) $("online").hidden = true; else big(false); steer.focus({ preventScroll: true }); return; }
     if (typing(e) || !$("search").hidden) return;
     if (e.code === "Space" && e.target instanceof HTMLButtonElement) return;
-    const once = { Space: () => walker?.jump(), KeyH: () => walker?.hover(), KeyF: () => $("ways").click(), KeyM: () => big(!$("map").classList.contains("big")), Slash: () => $("find").click(), Enter: () => words.focus() }[e.code];
+    const once = { Space: () => walker?.jump(), KeyH: () => walker?.hover(), KeyF: () => $("ways").click(), KeyV: () => toggle("first"), KeyP: () => toggle("orbit"), KeyM: () => big(!$("map").classList.contains("big")), Slash: () => $("find").click(), Enter: () => words.focus() }[e.code];
     if (once && !(e.code === "Enter" && e.target instanceof HTMLButtonElement)) { e.preventDefault(); if (!e.repeat) once(); }
     const key = KEYS[e.code];
-    if (key) { e.preventDefault(); walker?.held.add(key); if (key === "fast" && !e.repeat) walker?.dive(true); }
+    // While the camera circles them, they hold still.
+    if (key && sight !== "orbit") { e.preventDefault(); walker?.held.add(key); if (key === "fast" && !e.repeat) walker?.dive(true); }
   });
   addEventListener("keyup", (e) => { const key = KEYS[e.code]; if (key) walker?.held.delete(key); if (key === "fast") walker?.dive(false); });
   const still = () => { walker?.held.clear(); walker?.dive(false); };
   addEventListener("blur", still); words.addEventListener("focus", still);
-  let from: { id: number; x: number; y: number } | null = null;
-  steer.addEventListener("pointerdown", (e) => { if (from) return; closeTray(); (document.activeElement as HTMLElement | null)?.blur(); from = { id: e.pointerId, x: e.clientX, y: e.clientY }; steer.setPointerCapture(e.pointerId); });
-  steer.addEventListener("pointermove", (e) => { if (from?.id !== e.pointerId) return; walker?.look(e.clientX - from.x, e.clientY - from.y); from.x = e.clientX; from.y = e.clientY; });
-  for (const end of ["pointerup", "pointercancel"] as const) steer.addEventListener(end, (e) => { if (from?.id === e.pointerId) from = null; });
+  /** The fingers on the picture. One looks around, and two zoom a photo. */
+  const fingers = new Map<number, [x: number, y: number]>(), gap = () => { const [a, b] = [...fingers.values()]; return Math.max(1, Math.hypot(a[0] - b[0], a[1] - b[1])); };
+  steer.addEventListener("pointerdown", (e) => { if (fingers.size > (sight === "orbit" ? 1 : 0)) return; closeTray(); (document.activeElement as HTMLElement | null)?.blur(); fingers.set(e.pointerId, [e.clientX, e.clientY]); steer.setPointerCapture(e.pointerId); });
+  steer.addEventListener("pointermove", (e) => {
+    const was = fingers.get(e.pointerId);
+    if (!was) return;
+    const before = fingers.size === 2 ? gap() : 0;
+    fingers.set(e.pointerId, [e.clientX, e.clientY]);
+    if (before) walker?.zoom(before / gap()); else walker?.look(e.clientX - was[0], e.clientY - was[1]);
+  });
+  for (const end of ["pointerup", "pointercancel"] as const) steer.addEventListener(end, (e) => fingers.delete(e.pointerId));
+  steer.addEventListener("wheel", (e) => { if (sight !== "orbit") return; e.preventDefault(); walker?.zoom(Math.exp(Math.max(-60, Math.min(60, e.deltaY)) * (e.ctrlKey ? 0.012 : 0.0035))); }, { passive: false });
   const stick = $("stick"), knob = stick.firstElementChild as HTMLElement, R = 44;
   const push = (e: PointerEvent) => { const r = stick.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2, k = Math.min(1, R / (Math.hypot(x, y) || 1)); knob.style.transform = `translate(${x * k}px, ${y * k}px)`; walker?.push((x * k) / R, (-y * k) / R); };
   stick.addEventListener("pointerdown", (e) => { stick.setPointerCapture(e.pointerId); push(e); });
@@ -255,6 +291,10 @@ function controls() {
   $("search").addEventListener("pointerdown", (e) => { if (e.target === e.currentTarget) $("search").hidden = true; });
   $("share").addEventListener("click", () => void invite());
   $("sky").addEventListener("click", () => { sky = (sky + 1) % SKIES.length; if (shown) dress(shown.view); toast(SKIES[sky].name); });
+  $("eyes").addEventListener("click", () => toggle("first"));
+  $("pose").addEventListener("click", () => toggle("orbit"));
+  $("back").addEventListener("click", () => see("behind"));
+  $("snap").addEventListener("click", () => void snap());
   $("crowd").addEventListener("click", () => { const box = $("online"); box.hidden = !box.hidden; $("crowd").setAttribute("aria-expanded", String(!box.hidden)); if (!box.hidden) { list(); void count(); } });
   words.addEventListener("keydown", (e) => { e.stopPropagation(); if (e.key === "Escape") steer.focus({ preventScroll: true }); });
   words.form!.addEventListener("submit", (e) => { e.preventDefault(); if (words.value.trim()) line.say(words.value.trim()); words.value = ""; if (!matchMedia("(pointer: coarse)").matches) steer.focus({ preventScroll: true }); });

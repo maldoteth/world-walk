@@ -22,3 +22,10 @@ test("only the files that need Node are swapped", () => {
   assert.equal(needsNode("./net.mjs"), "net");
   assert.equal(needsNode("./roads.mjs"), undefined);
 });
+
+test("a live map takes every tree for the usual one of its place", async () => {
+  const file = join(mkdtempSync(join(tmpdir(), "empty-")), "plants.mjs");
+  writeFileSync(file, "import { readdirSync } from \"node:fs\";\nexport const shapeFrom = (tags) => readdirSync(tags.species);\nexport function plantOf() {}\n");
+  const swapped = await import(`data:text/javascript,${encodeURIComponent(emptied("plants", file))}`);
+  assert.equal(swapped.shapeFrom({ species: "Quercus robur" }), 0);
+});

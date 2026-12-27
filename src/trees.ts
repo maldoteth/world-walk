@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { around as seen } from "./behind.ts";
 
 /** The same number from 0 to 1 every time. */
 const roll = (i: number, salt: number) => { const x = Math.sin(i * 12.9898 + salt * 78.233) * 43758.5453; return x - Math.floor(x); };
@@ -43,42 +44,107 @@ function middling() {
   return finish(out);
 }
 
-/** From a few streets away, and from across town, where a tree is a few dots wide. The corners that belong to these say so, because close trees take their place. */
-function plain(crown: THREE.BufferGeometry) {
+/** From a few streets away: a crown of twenty sides. Its corners say with a card below zero that close trees take their place. */
+function plain() {
+  const ball = new THREE.IcosahedronGeometry(1, 0), at = ball.attributes.position, corners: number[][] = [], order: number[] = [], n = new THREE.Vector3();
+  // Sides share their corners, because a town has a hundred thousand of these and every corner costs.
+  for (let i = 0; i < at.count; i++) {
+    const p = [at.getX(i), at.getY(i), at.getZ(i)], known = corners.findIndex((c) => Math.hypot(c[0] - p[0], c[1] - p[1], c[2] - p[2]) < 0.01);
+    order.push(known < 0 ? corners.push(p) - 1 : known);
+  }
   const out = start();
-  add(out, crown.scale(0.35, 0.38, 0.35).translate(0, 0.61, 0), 1);
-  add(out, new THREE.CylinderGeometry(0.014, 0.028, 0.45, 3, 1, true).translate(0, 0.22, 0), 0);
-  out.card = out.card.map((_, i) => (i % 3 === 2 ? -1 : 0));
-  return finish(out);
+  for (const [x, y, z] of corners) {
+    const spot = [x * 0.35, y * 0.38 + 0.61, z * 0.35];
+    out.position.push(...spot);
+    n.set(x, y, z);
+    out.normal.push(...outward(spot[0], spot[1], spot[2], n).toArray());
+    out.leaf.push(1);
+    out.card.push(0, 0, -1);
+  }
+  ball.dispose();
+  return withTrunk(out, order, -1);
+}
+/** Both far shapes end with a plain trunk, which only a headset draws. */
+function withTrunk(out: Out, order: number[], card: number) {
+  const leaves = order.length, before = out.leaf.length, trunk = new THREE.CylinderGeometry(0.014, 0.028, 0.45, 3, 1, true).translate(0, 0.22, 0);
+  add(out, trunk, 0);
+  for (let i = before; i < out.leaf.length; i++) { order.push(i); out.card[i * 3 + 2] = card; }
+  trunk.dispose();
+  const g = finish(out).setIndex(order);
+  g.userData.crown = leaves;
+  return g;
 }
 
-/** From across town: a flat round crown. It lies level, which is the shape of its shadow, and `treeFacing` turns it to the camera. */
+/** From across town, where a tree is a few dots wide: a flat round crown. It lies level, which is the shape of its shadow, and `treeFacing` turns it to the camera. */
 function dot() {
-  const g = plain(new THREE.CircleGeometry(1, 6).rotateX(-Math.PI / 2).toNonIndexed()), corner = [0, 1, 2, 3, 4, 5].map((i) => (i * Math.PI) / 3);
-  // Four triangles are enough for six corners.
-  const crown = [[0, 1, 2], [0, 2, 3], [0, 3, 4], [0, 4, 5]].flat(), trunk = 18, out = start(), { position, normal, aLeaf, aCard } = g.attributes;
-  for (const k of crown) {
-    const x = Math.cos(corner[k]), y = Math.sin(corner[k]);
+  const out = start();
+  for (let i = 0; i < 6; i++) {
+    const x = Math.cos((i * Math.PI) / 3), y = Math.sin((i * Math.PI) / 3);
     out.position.push(0.37 * x, 0.61, 0.37 * y);
     out.normal.push(0, 1, 0);
     out.leaf.push(1);
     out.card.push(x, y, -2);
   }
-  for (let i = trunk; i < position.count; i++) {
-    out.position.push(position.getX(i), position.getY(i), position.getZ(i));
-    out.normal.push(normal.getX(i), normal.getY(i), normal.getZ(i));
-    out.leaf.push(aLeaf.getX(i));
-    out.card.push(aCard.getX(i), aCard.getY(i), aCard.getZ(i));
-  }
-  g.dispose();
-  return finish(out);
+  // Four triangles are enough for six corners.
+  return withTrunk(out, [0, 1, 2, 0, 2, 3, 0, 3, 4, 0, 4, 5], -1);
 }
 
 /** The shapes from OpenCities' tree-shapes.mjs that are broad: the usual one, round, spreading, oval and red. */
 export const broad = (shape: number) => shape === 0 || shape === 1 || shape === 6 || shape === 7 || shape === 10;
 
 /** Broad trees for the whole map, 800 meters of it at a time. */
-export const farTrees = () => [plain(new THREE.IcosahedronGeometry(1, 0)), dot()];
+export const farTrees = () => [plain(), dot()];
+
+/** How tall a tree is, in meters. Its shape is written in the hundreds. */
+const heightOf = (z: number) => z % 100;
+/** How many smaller squares a square of trees has along each side. Houses usually hide some of them and not others. */
+const SPLIT = 6;
+type Forest = THREE.Mesh<THREE.InstancedBufferGeometry, THREE.ShaderMaterial> & { userData: { patches?: Patch[] } };
+type Patch = { box: THREE.Box3; which: number[]; mesh?: THREE.Mesh<THREE.InstancedBufferGeometry> };
+
+/** Notes which trees of a square stand in which smaller square. */
+export function patched(mesh: THREE.Mesh, size: number) {
+  const { aTree, aGround } = mesh.geometry.attributes, patches = new Map<number, Patch>(), corner = new THREE.Vector3();
+  for (let i = 0; i < aTree.count; i++) {
+    const x = aTree.getX(i), z = aTree.getY(i), tall = heightOf(aTree.getZ(i)) * 1.3, wide = tall * 0.45, foot = aGround.getX(i), key = Math.floor((x / size) * SPLIT) * 100_000 + Math.floor((z / size) * SPLIT);
+    let p = patches.get(key);
+    if (!p) patches.set(key, (p = { box: new THREE.Box3(), which: [] }));
+    p.which.push(i);
+    p.box.expandByPoint(corner.set(x - wide, foot - 1, z - wide)).expandByPoint(corner.set(x + wide, foot + tall, z + wide));
+  }
+  mesh.userData.patches = [...patches.values()];
+}
+/** One smaller square of trees by itself. It is made when houses first hide its neighbors. */
+function alone(whole: Forest, p: Patch) {
+  const from = whole.geometry, g = new THREE.InstancedBufferGeometry();
+  for (const [name, values] of Object.entries(from.attributes)) {
+    if (!(values as THREE.InstancedBufferAttribute).isInstancedBufferAttribute) { g.setAttribute(name, values); continue; }
+    const { itemSize, array } = values as THREE.InstancedBufferAttribute, own = new Float32Array(p.which.length * itemSize);
+    p.which.forEach((i, k) => { for (let j = 0; j < itemSize; j++) own[k * itemSize + j] = array[i * itemSize + j]; });
+    g.setAttribute(name, new THREE.InstancedBufferAttribute(own, itemSize));
+  }
+  g.setIndex(from.index);
+  g.boundingBox = p.box;
+  g.boundingSphere = p.box.getBoundingSphere(new THREE.Sphere());
+  const mesh = new THREE.Mesh(g, whole.material);
+  mesh.renderOrder = whole.renderOrder;
+  mesh.layers.mask = 0;
+  // Its square may be let go of, and takes its patches along.
+  from.addEventListener("dispose", () => g.dispose());
+  whole.add(mesh);
+  return mesh;
+}
+/** Shows only the patches of a square of trees that can be seen, and says whether they stand in for it now. */
+export function patchwork(whole: THREE.Object3D, unseen: (box: THREE.Box3) => boolean, spare: { left: number }) {
+  const forest = whole as Forest, patches = forest.userData.patches!, { x, y, z, w } = (forest.geometry.attributes.aCard ? forest.material.uniforms.uAround.value : { x: 0, y: 0, z: 0, w: 0 }) as THREE.Vector4;
+  // The plain trees around the eye step aside for the ones with boughs, so a patch of them would be drawn for nothing.
+  const aside = ({ min, max }: THREE.Box3) => w > 0 && Math.hypot(Math.max(x - min.x, max.x - x), Math.max(y - min.y, max.y - y), Math.max(z - min.z, max.z - z)) < w;
+  const seen = patches.filter(({ box }) => !unseen(box) && !aside(box));
+  if (seen.length === patches.length) return null;
+  for (const p of seen) if (!p.mesh) { if (spare.left <= 0) return null; spare.left -= p.which.length; p.mesh = alone(forest, p); }
+  const share = forest.geometry.instanceCount / forest.geometry.attributes.aTree.count, { start, count } = forest.geometry.drawRange;
+  return seen.map((p) => { const g = p.mesh!.geometry; g.instanceCount = Math.ceil(p.which.length * share); g.setDrawRange(start, count); return p.mesh!; });
+}
 
 /** Puts the trees of one square in an even mix, four numbers for each, so any first part of them is spread over all of it. */
 export function mixed(numbers: number[]) {
@@ -113,42 +179,44 @@ export function boughs(scene: THREE.Scene, material: THREE.Material, around: { v
   mesh.visible = false;
   scene.add(mesh);
   const last = new THREE.Vector3(Infinity, 0, 0), looked = new THREE.Vector2();
-  let changed = true, found = new Float32Array(4096);
+  /** The trees near enough and in view, whether or not houses hide them: how far each is, and where it is written. */
+  let close: { spots: Float32Array; under: Float32Array; i: number; away: number }[] = [], changed = true, turn = -1;
   return {
     add(w: Wood) { woods.add(w); changed = true; return w; },
     remove(w: Wood) { woods.delete(w); changed = true; },
     follow(eye: THREE.Vector3, target: THREE.Vector3) {
       let ex = target.x - eye.x, ez = target.z - eye.z;
-      const level = Math.hypot(ex, ez);
+      const level = Math.hypot(ex, ez), reach = MID[0];
       // Looking straight down, every side is in view.
       if (level < 0.35 * Math.abs(target.y - eye.y) || level < 0.01) ex = ez = 0; else { ex /= level; ez /= level; }
-      if (!changed && eye.distanceTo(last) < 4 && Math.hypot(ex - looked.x, ez - looked.y) < 0.07) return;
-      changed = false;
-      last.copy(eye);
-      looked.set(ex, ez);
-      const reach = MID[0], all: { spots: Float32Array; under: Float32Array; i: number }[] = [], counts = MID.map(() => 0);
-      let n = 0;
-      for (const w of woods) {
-        // Half of a square's diagonal, and a bit.
-        if (Math.hypot(w.middle.x - eye.x, w.middle.z - eye.z) > reach + 580) continue;
-        for (let i = 0; i < w.spots.length / 4; i++) {
-          const x = w.spots[i * 4] - eye.x, z = w.spots[i * 4 + 1] - eye.z, flat = Math.hypot(x, z);
-          if (flat > reach) continue;
-          // What stands well outside the view costs nothing.
-          if ((ex || ez) && flat > 30 && x * ex + z * ez < flat * 0.4) continue;
-          const away = Math.hypot(flat, w.under[i * 3] - eye.y);
-          for (let k = 0; k < MID.length && away < MID[k]; k++) counts[k]++;
-          if (away >= reach) continue;
-          if (found.length < n + 1) { const more = new Float32Array(found.length * 2); more.set(found); found = more; }
-          found[n] = away;
-          all[n++] = { spots: w.spots, under: w.under, i };
+      const moved = changed || eye.distanceTo(last) >= 4 || Math.hypot(ex - looked.x, ez - looked.y) >= 0.07;
+      if (!moved && turn === seen.turn) return;
+      turn = seen.turn;
+      if (moved) {
+        changed = false;
+        last.copy(eye);
+        looked.set(ex, ez);
+        close = [];
+        for (const w of woods) {
+          // Half of a square's diagonal, and a bit.
+          if (Math.hypot(w.middle.x - eye.x, w.middle.z - eye.z) > reach + 580) continue;
+          for (let i = 0; i < w.spots.length / 4; i++) {
+            const x = w.spots[i * 4] - eye.x, z = w.spots[i * 4 + 1] - eye.z, flat = Math.hypot(x, z);
+            if (flat > reach) continue;
+            // What stands well outside the view costs nothing.
+            if ((ex || ez) && flat > 30 && x * ex + z * ez < flat * 0.4) continue;
+            const away = Math.hypot(flat, w.under[i * 3] - eye.y);
+            if (away < reach) close.push({ spots: w.spots, under: w.under, i, away });
+          }
         }
       }
+      const inView = close.filter(({ spots, under, i }) => { const tall = heightOf(spots[i * 4 + 2]) * 1.3; return !seen.hidesTree(spots[i * 4] - eye.x, spots[i * 4 + 1] - eye.z, under[i * 3] + tall - eye.y, tall * 0.4); });
+      const counts = MID.map(() => 0);
+      for (const { away } of inView) for (let k = 0; k < MID.length && away < MID[k]; k++) counts[k]++;
       const k = counts.findIndex((c) => c <= most), far = k < 0 ? 0 : MID[k];
       let put = 0;
-      for (let k = 0; k < n && put < most; k++) {
-        if (found[k] >= far) continue;
-        const { spots, under, i } = all[k];
+      for (const { spots, under, i, away } of inView) {
+        if (away >= far || put === most) continue;
         for (let j = 0; j < 4; j++) tree.array[put * 4 + j] = spots[i * 4 + j];
         for (let j = 0; j < 3; j++) feet.array[put * 3 + j] = under[i * 3 + j];
         put++;

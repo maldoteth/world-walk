@@ -3,9 +3,9 @@
 import { readFileSync } from "node:fs";
 
 /** What an empty file answers: `no` for work that needs Node, and `none` for a city's own entry, which a live map never has. */
-const ANSWERS = { extract: "no", net: "no", ground: "no", records: "none" };
+const ANSWERS = { extract: "no", net: "no", ground: "no", records: "none", plants: "no" };
 /** The few that the map does ask for, with a real answer. */
-const REAL = { sinkSea: "(beyond) => beyond", arcadesIn: "() => []", raisesRails: "() => false" };
+const REAL = { sinkSea: "(beyond) => beyond", arcadesIn: "() => []", raisesRails: "() => false", shapeFrom: "() => 0" };
 
 /** The name of a builder file that needs Node, or undefined. */
 export const needsNode = (id) => Object.keys(ANSWERS).find((name) => id === `./${name}.mjs`);

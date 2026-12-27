@@ -4,6 +4,8 @@
 // some computers. So things made of a new surface join the picture a moment later, once their program is ready.
 import * as THREE from "three";
 import { type Ahead, sortOut } from "./ahead.ts";
+import { lookAround, muster, unseen } from "./behind.ts";
+import { patchwork } from "./trees.ts";
 
 type Part = THREE.Object3D & { material?: THREE.Material | THREE.Material[]; geometry?: THREE.BufferGeometry; isMesh?: true; isPoints?: true; isLine?: true; isSprite?: true; isInstancedMesh?: true; instanceColor?: unknown; isSkinnedMesh?: true };
 /** Nobody waits longer than this for one, in milliseconds. */
@@ -71,12 +73,14 @@ export function smooth(renderer: THREE.WebGLRenderer) {
   renderer.render = (scene, camera) => {
     // Shadows and the painted ground are drawn once and kept, so nothing may be missing from them.
     if (renderer.getRenderTarget()) { draw(scene, camera); return keep(); }
-    const fresh: Part[] = [], first: Part[] = [], now = performance.now(), standIn = standIns.get(scene);
+    const houses: Ahead[] = [], veiled: Ahead[] = [], fresh: Part[] = [], first: Part[] = [], now = performance.now(), standIn = standIns.get(scene);
     let lamps = 0;
     if (standIn) standIn.visible = false;
     scene.traverseVisible((o: Part) => {
       if ((o as { isHemisphereLight?: true }).isHemisphereLight) lamps++;
-      if ((o as Ahead).ahead) sortOut(o as Ahead, camera);
+      if ((o as Ahead).ahead) { sortOut(o as Ahead, camera); houses.push(o as Ahead); }
+      else if (o.userData.veiled) veiled.push(o as Ahead);
+      else if (o.userData.flock) muster(o as THREE.InstancedMesh, camera);
       // Nearly everything was looked at before.
       if (!o.material || fine.get(o) === o.material || held.has(o) || !(o.isMesh || o.isPoints || o.isLine || o.isSprite)) return;
       const kinds = (Array.isArray(o.material) ? o.material : [o.material]).map((m) => kindOf(o, m));
@@ -107,7 +111,19 @@ export function smooth(renderer: THREE.WebGLRenderer) {
       if (stands) { swapped.push([o, o.material as THREE.Material]); o.material = simple; }
       else if ((o as Ahead).ahead) (o as Ahead).ahead!.visible = false;
     }
+    // What stands behind houses is left out of this picture. A house that isn't drawn itself, or is only fading in, hides nothing.
+    if (!scene.userData.beside) lookAround(camera, houses.filter((o) => o.layers.mask && !(o.material as THREE.Material).transparent));
+    const gone = unseen(camera), out: [THREE.Object3D, number][] = [], spare = { left: 6000 };
+    const leave = (o: THREE.Object3D, mask = 0) => { out.push([o, o.layers.mask]); o.layers.mask = mask; };
+    for (const o of houses) if (o.layers.mask && gone(o.geometry.boundingBox!)) { leave(o); o.ahead!.visible = false; }
+    for (const o of veiled) {
+      if (!o.layers.mask) continue;
+      const patches = o.userData.patches ? patchwork(o, gone, spare) : null, { mask } = o.layers;
+      if (patches || (!o.userData.patches && gone(o.geometry.boundingBox!))) leave(o);
+      for (const p of patches ?? []) leave(p, mask);
+    }
     draw(scene, camera);
+    for (const [o, mask] of out) o.layers.mask = mask;
     for (const [o, material] of swapped) o.material = material;
     keep();
     pace();

@@ -44,7 +44,9 @@ export const HOOKS = {
     // The same for everything else that is made when someone steps in: one piece in each picture.
     ["roofsNear(street ? [] : city.pieces()), tunnels, pits, deckPaths), streetsNow = city.streets(), net = roadsOf(streetsNow), things = thingsOf(ground, net);", "roofsNear(street ? [] : city.pieces()), tunnels, pits, deckPaths), rest = () => new Promise<void>((r) => setTimeout(r, 0));\n  await rest();\n  const streetsNow = city.streets(), net = roadsOf(streetsNow), things = thingsOf(ground, net);\n  await rest();"],
     ["  pitch = start.rise ?? pitch;", "  await rest();\n  if (closed()) { avatar.dispose(); return null; }\n  let steps = 0;\n  pitch = start.rise ?? pitch;"],
-    ["      posts.follow(at.x, at.z, dt);\n      shops?.follow(", "      if (++steps > 1) posts.follow(at.x, at.z, dt);\n      if (steps > 2) shops?.follow("],
+    ["      posts.follow(at.x, at.z, dt);\n", "      if (++steps > 1) posts.follow(at.x, at.z, dt);\n"],
+    ["      plates?.follow(", "      if (steps > 3) plates?.follow("],
+    ["      shops?.follow(", "      if (steps > 2) shops?.follow("],
   ],
   // Hair is cut out of flat pieces, which needs the see-through parts of its picture.
   "engine/explore/avatar.ts": [["new THREE.MeshLambertMaterial({ map: old.map })", "new THREE.MeshLambertMaterial({ map: old.map, alphaTest: old.alphaTest, side: old.side })"]],
@@ -58,12 +60,16 @@ export const HOOKS = {
     ['import { type Area, inside, mapFor, within } from "./area-window.ts";', 'import { type Area, inside, mapFor, rankOf, within } from "./area-window.ts";'],
     ["const deep = inside(a, at);", "const deep = rankOf(a.id, inside(a, at), true);"],
     // Finer seams between maps, see src/live/seam.ts.
-    ['import * as THREE from "three";\n', 'import * as THREE from "three";\nimport { DOTS, owners } from "world-walk/live/seam.ts";\n'],
+    ['import * as THREE from "three";\n', 'import * as THREE from "three";\nimport { DOTS, owners } from "world-walk/live/seam.ts";\nimport { around as seen } from "world-walk/behind.ts";\n'],
     ["if (cols * rows <= 512 * 512 &&", "if (cols * rows <= DOTS &&"],
     ["    let since = performance.now();\n    for (let j = 0; j < rows; j++) {", "    let since = performance.now();\n    const owner = owners(cols, (i, j) => drawerOf(areas, latLon(x0 + (i + 0.5) * dx, z0 + (j + 0.5) * dz)));\n    for (let j = 0; j < rows; j++) {"],
     ["who = drawerOf(areas, latLon(x, z));\n        if (who) {", "who = owner(i, j);\n        if (who) {"],
     // Someone near the end of a map also sees the streets on the next one up close, not only its photo.
     ["y: number; stop: () => void };", "y: number; stop: () => void; lay?: (streets: typeof import(\"./explore/streets.ts\").streetsOf) => { follow(x: number, z: number, solids: never[]): void }; laid?: { follow(x: number, z: number, solids: never[]): void } };"],
+    // Behind the houses of this map, the next one isn't drawn either. Each map only counts the houses that it draws itself. See src/behind.ts.
+    ["      teach(scene, mine);\n      if (!ready", "      teach(scene, mine);\n      seen.owns = ready ? mineAt : null;\n      if (!ready"],
+    ["  const over = () => closed || gone();", "  const mineAt = (x: number, z: number) => { const i = Math.floor((x - x0) / dx), j = Math.floor((z - z0) / dz); return i < 0 || j < 0 || i >= cols || j >= rows || !whose[j * cols + i]; };\n  const over = () => closed || gone();"],
+    ["        teach(o.city.scene, o.own);\n        o.city.far", "        teach(o.city.scene, o.own);\n        o.city.scene.userData.beside = true;\n        o.city.far"],
     ["- low, stop: coming.stop };", "- low, stop: coming.stop, lay: (streets) => streets(city.scene, data.roads, data.green, city.ground, city.skin, city.country, data.hills?.pits ?? []) };"],
     ["  const over = () => closed || gone();", "  let streetsOf: typeof import(\"./explore/streets.ts\").streetsOf | null | undefined;\n  /** Puddles on the next map mirror only the sky. */\n  const none: never[] = [];\n  const over = () => closed || gone();"],
     ["        if (!o) return;\n        teach(o.city.scene, o.own);", "        if (!o) return;\n        if (street && owned[i].distanceToPoint(new THREE.Vector3(look.x, 0, look.z)) < 280) {\n          if (streetsOf === undefined) { streetsOf = null; import(\"./explore/streets.ts\").then((m) => { streetsOf = m.streetsOf; wake(); }, () => { streetsOf = undefined; }); }\n          if (streetsOf) (o.laid ??= o.lay!(streetsOf)).follow(neighborX(look.x, o.x, place.center[0], near[i].center[0]), look.z - o.z, none);\n        }\n        teach(o.city.scene, o.own);"],
@@ -73,15 +79,16 @@ export const HOOKS = {
   "engine/data.ts": [["separate: 4, lit: 5 };", "separate: 4, lit: 10 };"]],
   // British houses: brick, render and flint, sash windows, doors, shopfronts and tiled roofs. See src/house.ts.
   "engine/parts.ts": [
-    ['import { FACADE } from "./shaders.ts";', 'import { FACADE } from "./shaders.ts";\nimport { SACRED } from "world-walk/fronts.ts";\nimport { FACED, HOUSE, houseWalls, plotOf } from "world-walk/house.ts";'],
+    ['import { FACADE } from "./shaders.ts";', 'import { FACADE } from "./shaders.ts";\nimport { walled } from "world-walk/behind.ts";\nimport { SACRED } from "world-walk/fronts.ts";\nimport { FACED, HOUSE, houseWalls, plotOf } from "world-walk/house.ts";'],
     ["const LOOKS = [null, FACADE.glass, FACADE.ribbon, FACADE.plain, FACADE.punched, FACADE.lit];", "const LOOKS = [null, FACADE.glass, FACADE.ribbon, FACADE.plain, FACADE.punched, HOUSE, HOUSE, SACRED, null, null, FACADE.lit];"],
     // Churches, barns and garages have no rows of house windows, but the same bricks and flints. Offices, schools and sheds have their own.
-    ["  const tops = new Map<number, number>();", "  const ours = parts.some((p) => p[5] === 5 || p[5] === 6 || p[5] >= FACED), tops = new Map<number, number>();"],
+    ["  const tops = new Map<number, number>();", "  const ours = parts.some((p) => p[5] === 5 || p[5] === 6 || p[5] >= FACED), walls: number[] = [], tops = new Map<number, number>();"],
+    ["  return all.done();\n", "  return walled(all.done(), walls);\n"],
     ["const facade = LOOKS[look] ?? likely;", "const quiet = ours && look === 3, big = ours && look === 4, facade = quiet || big || look >= FACED ? HOUSE : LOOKS[look] ?? likely;"],
     // A tall spire is a roof, not a wall with windows.
     ["&& facade !== FACADE.plain;\n      const side", "&& facade !== FACADE.plain && !quiet;\n      const side"],
     ["const about = [(group * 7.31) % 97,", "const about = [((group + plotOf(look) * 0.618) * 7.31) % 97,"],
-    ["    let bays = single ?", "    if (facade === HOUSE) { houseWalls(outline, upTo, { eaves, base, foot, look, quiet, big, ground, about, paint: wallPaint, put }); continue; }\n    let bays = single ?"],
+    ["    let bays = single ?", "    // Every wall that stands on the ground hides what is behind it.\n    if (!base) outline.forEach((a, i) => { const b = outline[(i + 1) % outline.length]; walls.push(a.x, -a.y, b.x, -b.y, Math.min(upTo(a), upTo(b)) + foot); });\n    if (facade === HOUSE) { houseWalls(outline, upTo, { eaves, base, foot, look, quiet, big, ground, about, paint: wallPaint, put }); continue; }\n    let bays = single ?"],
   ],
   "engine/shaders.ts": [
     // Water with waves that mirror the sky, in place of pale ovals. See src/water.ts.
@@ -119,7 +126,7 @@ export const HOOKS = {
   ],
   // Far simpler trees across town, because our towns have every real tree. The leaves up close are the way OpenCities draws them. See src/trees.ts.
   "engine/detail.ts": [
-    ['import { aside } from "./aside.ts";', 'import { aside } from "./aside.ts";\nimport { boughs, broad, farTrees, mixed, thin, type Wood } from "world-walk/trees.ts";'],
+    ['import { aside } from "./aside.ts";', 'import { aside } from "./aside.ts";\nimport { boughs, broad, farTrees, mixed, patched, thin, type Wood } from "world-walk/trees.ts";'],
     // Britain's roads are gray, and its aerial photos show them the color of sand.
     ["uPhoto: ready, uTown:", "uPhoto: ready, uGray: { value: base.includes(\"/gb/\") ? 1 : 0 }, uFresh: { value: fresh }, uTown:"],
     // How much green the photo has lost. See scripts/greens.mjs.
@@ -134,6 +141,10 @@ export const HOOKS = {
     ["materials: [0, 1].map((simple) =>", "materials: [0, 1, 0].map((simple, i) =>"],
     ["uWalker: grove.uWalker, uSimple: { value: simple } } })) };", "uWalker: grove.uWalker, uSimple: { value: simple }, uAround: around }, side: i === 2 ? THREE.DoubleSide : THREE.FrontSide })) };\n      if (!conifers) wood = boughs(scene, brush.materials[2], around, small);\n      if (wood) owned.push(wood);"],
     ['for (const name of ["position", "normal", "aLeaf"]) g.setAttribute(', 'for (const name of ["position", "normal", "aLeaf", "aCard"]) if (model.attributes[name]) g.setAttribute('],
+    // Sides share their corners, and each square knows how high its trees reach. See src/trees.ts and src/behind.ts.
+    ["        g.setAttribute(\"aTree\", spots);\n", "        if (model.index) g.setIndex(model.index);\n        g.setAttribute(\"aTree\", spots);\n"],
+    ["g.userData.leaves = leavesOf(g);", "g.userData.leaves = g.userData.crown ?? leavesOf(g);"],
+    ["        m.userData.crown = model.userData.leaves;\n", "        m.userData.crown = model.userData.leaves;\n        m.userData.veiled = true;\n        patched(m, CELL);\n"],
     ["const m = new THREE.Mesh(g, materials[simple]);", "const m = new THREE.Mesh(g, materials[model.userData.mine ? 2 : simple]);\n        if (model.userData.mine && !simple) wooded = wood?.add({ middle: new THREE.Vector3(cx, middle, cz), spots: spots.array as Float32Array, under: feet.array as Float32Array });"],
     ["      const [near, far] = shapes.sort(spots, under)", "      let wooded: Wood | undefined;\n      const [near, far] = shapes.sort(spots, under)"],
     ["near, far, shadow };", "near, far, shadow, wood: wooded };"],
@@ -170,12 +181,16 @@ export const HOOKS = {
     ["close(on: boolean) { real = on;", "close(on: boolean) { real = on; traffic.renderOrder = on ? 6 : 0;"],
     ["streets: () => [...streets, ...data.roads.filter((r) => !busy(r))]", "streets: () => data.roads"],
     ["skin: { defines: extra.defines, uniforms: { uTime: time, ...extra.uniforms, ...sun } },", "skin: localSkin({ defines: extra.defines, uniforms: { uTime: time, ...extra.uniforms, ...sun } }, extras.base),"],
-    ['import { type Car', 'import { ahead } from "world-walk/ahead.ts";\nimport { BITE, oneShape } from "world-walk/bites.ts";\nimport { FROM_ABOVE, farCar, nearCar, PAINTS, sizeOf } from "world-walk/cars.ts";\nimport { oneWall, sameLamps } from "world-walk/smooth.ts";\nimport { waves } from "world-walk/water.ts";\nimport { localSkin } from "world-walk/street.ts";\nimport { type Car'],
+    ['import { type Car', 'import { ahead } from "world-walk/ahead.ts";\nimport { around, walled } from "world-walk/behind.ts";\nimport { BITE, oneShape } from "world-walk/bites.ts";\nimport { FROM_ABOVE, farCar, nearCar, PAINTS, sizeOf } from "world-walk/cars.ts";\nimport { oneWall, sameLamps } from "world-walk/smooth.ts";\nimport { waves } from "world-walk/water.ts";\nimport { localSkin } from "world-walk/street.ts";\nimport { type Car'],
     // Cars that look like cars from the air too. See src/cars.ts.
     ["const body: THREE.BufferGeometry = new THREE.BoxGeometry(3.8, 3, 9).translate(0, 1.6, 0);", "const body: THREE.BufferGeometry = farCar();"],
     ["const near = { body: carGeometry(), paint: new THREE.ShaderMaterial({ defines: { CLOSE: 1 },", "const near = { body: nearCar(), paint: new THREE.ShaderMaterial({ transparent: true, defines: { CLOSE: 1 },"],
     ["seat.scale.setScalar(real ? 0.5 : 1);", "if (real) seat.scale.set(...sizeOf(i)); else seat.scale.setScalar(FROM_ABOVE);"],
     ['const paints = ["#f1f1ef", "#34363c", "#b8bcc3", "#8f2f28", "#3a557f"]', "const paints = PAINTS"],
+    // Where the walls stand, so that nothing behind them has to be drawn. See src/behind.ts.
+    ["  let foot = 0;\n", "  let foot = 0;\n  const walls: number[] = [];\n"],
+    ["      wall(a.x, -a.y, b.x, -b.y, 0, h,", "      walls.push(a.x, -a.y, b.x, -b.y, h + foot);\n      wall(a.x, -a.y, b.x, -b.y, 0, h,"],
+    ["  return all.done();\n}\n\nexport function flatGeometry(", "  return walled(all.done(), walls);\n}\n\nexport function flatGeometry("],
     // Only the wall in front is painted. See src/ahead.ts.
     ["      solid.renderOrder = 10;\n", "      ahead(solid);\n"],
     // One program for every wall, because a laptop needs seconds to make each. What stood apart is now a number, and a wall that fades in uses the same one.
@@ -187,16 +202,18 @@ export const HOOKS = {
     ["      to = Math.min(from + 1500, parts.length);\n", "      to = Math.min(from + most, parts.length);\n"],
     // Shaped a few houses at a time, then joined. See src/bites.ts.
     ["    for (const some of inTurn(sections)) step(() => partGeometry(some, known, ground, look.glass), { PAINT: 1 });\n", "    for (const some of inTurn(sections)) {\n      const done: THREE.BufferGeometry[] = [];\n      for (const few of inTurn(some, BITE)) steps.push(() => done.push(partGeometry(few, known, ground, look.glass)));\n      step(() => (done.length ? oneShape(done.splice(0)) : partGeometry(some, known, ground, look.glass)), { PAINT: 1 });\n    }\n"],
-    ["    moveCars(cars, dt, rules, lanes);\n    cars.forEach((c, i) => {\n", "    moveCars(cars, dt, rules, lanes);\n    let seen = 0;\n    turn++;\n    cars.forEach((c, i) => {\n      // Out of sight, so now and then is often enough.\n      if (real && apart[i] > 700 && (turn + i) % 16) return;\n"],
+    ["    moveCars(cars, dt, rules, lanes, gates);\n    cars.forEach((c, i) => {\n", "    moveCars(cars, dt, rules, lanes, gates);\n    let seen = 0;\n    turn++;\n    cars.forEach((c, i) => {\n      // Out of sight, so now and then is often enough.\n      if (real && apart[i] > 700 && (turn + i) % 16) return;\n"],
     ["  const drive = (dt: number) => {\n", "  const apart = new Float32Array(cars.length);\n  let turn = 0;\n  const drive = (dt: number) => {\n"],
-    ["      traffic.setMatrixAt(i, seat.matrix);\n", "      apart[i] = Math.hypot(x - sky.position.x, z - sky.position.z);\n      if (!real || apart[i] < 600) { traffic.setMatrixAt(seen, seat.matrix); traffic.setColorAt(seen++, paints[i % paints.length]); }\n"],
+    ["      traffic.setMatrixAt(i, seat.matrix);\n", "      apart[i] = Math.hypot(x - sky.position.x, z - sky.position.z);\n      if (!real || (apart[i] < 600 && !around.hidesTree(x - sky.position.x, z - sky.position.z, seat.position.y + 2.5 - sky.position.y, 4))) { traffic.setMatrixAt(seen, seat.matrix); traffic.setColorAt(seen++, paints[i % paints.length]); }\n"],
     ["    traffic.instanceMatrix.needsUpdate = true;\n  };", "    traffic.count = seen;\n    traffic.instanceMatrix.needsUpdate = true;\n    if (traffic.instanceColor) traffic.instanceColor.needsUpdate = true;\n  };"],
   ],
   // The ground is drawn in pieces, so the ones behind the person cost nothing.
   "engine/hills.ts": [
     ["const mesh = patches?.mesh ?? new THREE.Mesh(grid.exact({ x0: 0, z0: 0, x1: across - 1, z1: across - 1 }), material);", "const mesh = patches?.mesh ?? inPieces(across - 1, (bounds) => new THREE.Mesh(grid.exact(bounds, true), material));"],
     ["    mesh.renderOrder = 5;\n    mesh.frustumCulled = false;\n", "    for (const piece of mesh.children) piece.renderOrder = 5;\n"],
-    ['import { PATCH_CELLS, terrainGrid, terrainPatches } from "./terrain.ts";', 'import { PATCH_CELLS, terrainGrid, terrainPatches } from "./terrain.ts";\nimport { inPieces } from "world-walk/ground.ts";'],
+    // The country around the map too.
+    ["    mesh,\n    load(url: string", "    mesh: inSquares(mesh),\n    load(url: string"],
+    ['import { PATCH_CELLS, terrainGrid, terrainPatches } from "./terrain.ts";', 'import { PATCH_CELLS, terrainGrid, terrainPatches } from "./terrain.ts";\nimport { inPieces, inSquares } from "world-walk/ground.ts";'],
   ],
   // Which side people drive on, for places that aren't in a country's folder.
   // A main road is one road for its traffic, also where the walk beside it changes.

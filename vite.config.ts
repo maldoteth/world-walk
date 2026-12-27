@@ -19,6 +19,8 @@ function opencities(): Plugin {
       if (id.startsWith("world-walk/")) return join(here, "src", id.slice(11));
       if (id.startsWith("opencities-site/")) return join(upstream, "site/src", id.slice(16));
       if (id.startsWith("opencities/")) return join(engine, id.slice(11));
+      // Otherwise the page would open and the live maps wouldn't. A build that stops here uses the last OpenCities that fits.
+      if (id.startsWith("node:") && from?.startsWith(engine)) throw new Error(`${from} needs ${id}, which a page doesn't have. See scripts/browser.mjs.`);
       if (from?.startsWith(join(engine, "builder")) && needsNode(id)) return `\0empty:${needsNode(id)}`;
     },
     load(id) {

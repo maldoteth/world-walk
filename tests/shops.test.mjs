@@ -27,3 +27,8 @@ test("a town with the typed name stays above the shops named after it", () => {
   // The same shop from both searches shows once.
   assert.equal(together("woking tandoori", [{ ...tandoori, where: "Guildford" }], { hits: [tandoori], sure: true }).length, 1);
 });
+
+test("a kind of shop comes before the towns that share its name", () => {
+  const corner = { name: "Corner Cafe", where: "Cafe, 90 m away", at: [51.237, -0.573] }, town = { name: "Cafe", where: "Far away", at: [9.1, -75.2], town: true };
+  assert.deepEqual(together("cafe", [town], { hits: [corner], sure: true, kind: true }).map((h) => h.name), ["Corner Cafe", "Cafe"]);
+});
