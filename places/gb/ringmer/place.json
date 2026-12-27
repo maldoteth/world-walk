@@ -1,0 +1,135 @@
+{
+  "id": "gb/ringmer",
+  "name": "Ringmer",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Ringmer",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Ringmer",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Ringmer",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Ringmer",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Ringmer",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Ringmer",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Ringmer",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Ringmer",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Ringmer",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Ringmer",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Ringmer",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Ringmer",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Ringmer",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Ringmer",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Ringmer",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Ringmer",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Ringmer",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Ringmer",
+      "region": "England"
+    },
+    "th": {
+      "name": "Ringmer",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.887,
+    0.062
+  ],
+  "reach": 3000,
+  "population": 4767,
+  "populationSource": "https://www.wikidata.org/wiki/Q2228669",
+  "qualifies": "Ringmer is a college town.",
+  "osm": "relation/2814499",
+  "wikidata": "Q2228669",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 2646,
+    "drawn": 2646,
+    "recorded": 7,
+    "floors": 75,
+    "guessed": 2564,
+    "sections": 26,
+    "bridges": 2,
+    "trees": 51795,
+    "mappedTrees": 252
+  },
+  "relief": 125,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w189419829","name":"Glyndebourne","names":{"zh":"格莱德伯恩","es":"Glyndebourne","fr":"Glyndebourne","ja":"グラインドボーン","de":"Glyndebourne","pl":"Glyndebourne","ru":"Глайндборн","ar":"غليندبورن"}},
+    {"id":"w188231722","name":"St Mary the Virgin","names":{"hi":"सेंट मेरीज़ चर्च, ग्लिंड"}},
+    {"id":"r2613322","name":"Glynde Place","names":{"fr":"Glynde Place"}},
+    {"id":"w251235234","name":"Raystede Centre For Animal Welfare"},
+    {"id":"w253022346","name":"The Green Man"}
+  ]
+}
