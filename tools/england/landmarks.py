@@ -239,11 +239,12 @@ MODELS = {
     },
     "guildford": {
         "guildford_cathedral": ("Guildford Cathedral", "w25219142", (51.241086, -0.589952), (-64, -24, 57, 24, -2.85)),
+        "guildford_castle": ("Guildford Castle", "w35954768", (51.2342729, -0.5724184), (-9, -8.5, 9, 8.5, 11)),
     },
 }
 
 
-RUINS = {"epsom_clock_tower", "reigate_heath_mill", "fareham_cams_hall", "hastings_castle", "hastings_net_huts", "farnborough_abbey", "odiham_castle", "pevensey_castle", "herstmonceux_castle", "lee_hovercraft", "highclere_castle", "bodiam_castle", "milford_hurst_castle", "milford_hurst_light", "hamble_netley_chapel", "beaulieu_palace", "farnham_castle", "hassocks_jill", "southampton_netley_abbey", "bishops_waltham_palace", "midhurst_cowdray", "steyning_bramber", "heathfield_gibraltar"}
+RUINS = {"guildford_castle", "epsom_clock_tower", "reigate_heath_mill", "fareham_cams_hall", "hastings_castle", "hastings_net_huts", "farnborough_abbey", "odiham_castle", "pevensey_castle", "herstmonceux_castle", "lee_hovercraft", "highclere_castle", "bodiam_castle", "milford_hurst_castle", "milford_hurst_light", "hamble_netley_chapel", "beaulieu_palace", "farnham_castle", "hassocks_jill", "southampton_netley_abbey", "bishops_waltham_palace", "midhurst_cowdray", "steyning_bramber", "heathfield_gibraltar"}
 
 # Other buildings stand inside the outline of these, and a click on one must open its own page.
 HOLLOW = {"hastings_net_huts"}

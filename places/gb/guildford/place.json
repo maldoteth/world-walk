@@ -137,6 +137,12 @@
       "license": "MIT",
       "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/guildford_cathedral.py",
       "used": "Shape of Guildford Cathedral"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/guildford_castle.py",
+      "used": "Shape of Guildford Castle"
     }
   ],
   "landmarks": [

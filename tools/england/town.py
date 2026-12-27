@@ -201,6 +201,46 @@ KNOWN = {
     "w550484759": ("#96503c", 5),  # The school behind Reigate Priory, red brick with white windows
     "r3926183": ("#96503c", 4),  # Royal Hospital Haslar, red brick
     "r16431": ("#b3aa98", 3),  # Southsea Castle, gray stone
+    # Well-known buildings, in what the national list says they are built of.
+    "w224754523": ("#cdbd9d", 5),  # Southover Grange, Caen stone
+    "w372602350": ("#96503c", 5),  # Reigate Town Hall, red brick
+    "w27364549": ("#d6d2c8", 3),  # Chichester Festival Theatre, concrete
+    "w109194181": ("#ddd5c3", 3),  # The Novium, pale cast stone
+    "w50245215": ("#c2a673", 5),  # Prince Consort's Library, yellow brick
+    "w438215980": ("#96503c", 3),  # Cathedral of St Michael and St George, Aldershot, red brick
+    "w439368658": ("#96503c", 5),  # Aldershot Observatory, red brick
+    "w130594987": ("#96503c", 5),  # New College, Sandhurst, red brick
+    "w183435349": ("#b89f78", 5),  # Staff College, Camberley, stock brick
+    "w539694224": ("#e6dcc4", 5),  # Willis Museum, stucco
+    "w177719091": ("#96503c", 5),  # Andover Museum, red brick
+    "w23265515": ("#ded3bb", 5),  # Nonsuch Mansion, Roman cement
+    "w1316624269": ("#e8e0cd", 5),  # Rookesbury Hall, stucco
+    "w371610245": ("#bfa67f", 5),  # Greathed Manor, sandstone
+    "w26157829": ("#8c6a4c", 5),  # Albury Park, ironstone and brick
+    "r21170095": ("#96503c", 5),  # Buxted Park, red brick
+    "w160713305": ("#96503c", 5),  # Brooklands Clubhouse, red brick
+    "w454917987": ("#c9b283", 5),  # Laverstoke House, yellow brick
+    "w426649228": ("#ddd8ca", 5),  # Botley Market Hall, Portland stone
+    "w564008164": ("#c2a673", 5),  # The Grosvenor, yellow brick
+    "r13003490": ("#ded3bb", 5),  # Newlands Manor, Roman cement
+    "w992690291": ("#ebe5d6", 5),  # Foxlease, stucco
+    "r18002247": ("#96503c", 5),  # Great Fosters, red brick
+    "w157490472": ("#d9ceb4", 5),  # Botleys Mansion, pale stone
+    "w110571049": ("#96503c", 5),  # Bramshill House, red brick
+    "w265223530": ("#96503c", 3),  # Sandham Memorial Chapel, red brick
+    "w223732638": ("#96503c", 5),  # Aldermaston Manor, red brick
+    "w244317183": ("#96503c", 5),  # Lamb House, red brick
+    "w154800252": ("#96503c", 5),  # South Stoneham House, red brick
+    "w461920053": ("#f0eeea", 4),  # The Homewood, white concrete
+    "w57899078": ("#c9b690", 5),  # Saint Hill Manor, sandstone
+    "w415107570": ("#96503c", 5),  # The King's House, red brick
+    "w371694305": ("#96503c", 5),  # College of St Barnabas, red brick
+    "w884339175": ("#ebe5d6", 5),  # Tichborne House, stucco
+    "w589072922": ("#96503c", 3),  # Wellington College Chapel, red brick
+    "w925945419": ("#a0654c", 3),  # Warblington Castle, a brick turret
+    "w293116440": ("#96503c", 5),  # Jane Austen's House, red brick
+    "w516260080": ("#f0ede5", 6),  # The Black Rabbit, white
+    "w1022565144": ("#e6dcc4", 5),  # Fort Belvedere, cream render
     # Churches, in the color of their walls on open photos.
     **{id: (wall, 3) for id, wall in {
         "w149998242": "#9a5645",  # Christ Church, Woking
