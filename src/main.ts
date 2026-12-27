@@ -318,5 +318,12 @@ async function main() {
   } catch (e) { console.error(e); target = null; await open(cities.find((c) => c.id === "gb/london")!); toast("That place didn't open, so here is London."); }
   go.disabled = false; go.textContent = "Start walking";
 }
+// A page that was open while the site got a new version asks for files that are gone. Before anyone walks, it opens again with the new ones.
+addEventListener("vite:preloadError", () => {
+  if (walking || Date.now() - Number(saved.get("fresh") ?? 0) < 60_000) return;
+  saved.set("fresh", String(Date.now()));
+  // Without a memory it could go on forever.
+  if (saved.get("fresh")) location.reload();
+});
 main().catch((e) => { console.error(e); $("go").textContent = "This didn't load"; toast(/3D/.test(String(e)) ? "This browser can't show 3D. Try turning on hardware acceleration." : "Something didn't load. Refresh to try again.", true); });
 if (import.meta.env.DEV) Object.assign(window, { walk: { status: () => roam?.status(), at: () => shown?.view.pass()?.at, walker: () => walker, crowd, view: () => shown?.view } });
