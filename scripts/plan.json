@@ -118,5 +118,17 @@
   "Emsworth": {"reach": 3000, "sights": ["St James", "Tide Mill", "Emsworth Museum", "Emsworth Yacht", "Slipper Mill", "Emsworth"]},
   "Hythe": {"reach": 3000, "sights": ["St John", "Hythe Pier", "Marsh House", "Forest Lodge", "Waterside", "Hythe"]},
   "Odiham": {"reach": 3000, "sights": ["All Saints", "Odiham Castle", "Bell", "George", "Robert May", "Odiham"], "small": true},
-  "Winchelsea": {"reach": 3000, "sights": ["St Thomas", "Strand Gate", "Camber Castle", "Pipewell Gate", "Court Hall", "New Gate", "Winchelsea"], "small": true}
+  "Winchelsea": {"reach": 3000, "sights": ["St Thomas", "Strand Gate", "Camber Castle", "Pipewell Gate", "Court Hall", "New Gate", "Winchelsea"], "small": true},
+  "East Molesey": {"reach": 3000, "sights": ["Hampton Court Palace", "St Mary", "Imber Court", "St Nicholas", "Hampton Court", "East Molesey"], "small": true},
+  "Fawley": {"reach": 3000, "sights": ["Calshot Castle", "All Saints", "Fawley Refinery", "Calshot Activities", "Sopwith Hangar", "Fawley"], "small": true},
+  "Horndean": {"reach": 3000, "sights": ["Merchistoun Hall", "Ship and Bell", "St James", "Blendworth", "Gales Brewery", "Horndean"], "small": true},
+  "Locks Heath": {"reach": 3000, "sights": ["Titchfield Abbey", "St Peter", "Great Barn", "Holly Hill", "St John", "Locks Heath"], "small": true},
+  "Fair Oak": {"reach": 3000, "sights": ["Marwell Hall", "St Thomas", "St Mary", "Marwell", "Fox and Hounds", "Fair Oak"], "small": true},
+  "Tadworth": {"reach": 3000, "sights": ["Tadworth Court", "St Peter", "Good Shepherd", "Walton Heath", "Riddell Hall", "Tadworth"], "small": true},
+  "Merstham": {"reach": 3000, "sights": ["St Katharine", "Merstham", "St Peter and St Paul", "Redhill", "Gatton Park", "Nutfield Priory"], "small": true},
+  "Angmering": {"reach": 3000, "sights": ["St Margaret", "Ecclesden Manor", "St Mary", "Spotted Cow", "Rustington", "Angmering"], "small": true},
+  "Byfleet": {"reach": 3000, "sights": ["RHS", "Byfleet Manor", "St Mary", "Brooklands Museum", "The Anchor", "Byfleet"], "small": true},
+  "Godstone": {"reach": 3000, "sights": ["St Nicholas", "White Hart", "St Mary the Virgin", "Godstone Farm", "Bletchingley", "Godstone"], "small": true},
+  "Great Bookham": {"reach": 3000, "sights": ["Polesden Lacey", "St Nicolas", "Bookham Grove", "St Lawrence", "Effingham", "Bookham"], "small": true},
+  "Ringmer": {"reach": 3000, "sights": ["Glyndebourne", "St Mary", "Glynde Place", "Raystede", "Green Man", "Ringmer"], "small": true}
 }
