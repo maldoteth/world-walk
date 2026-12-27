@@ -137,6 +137,12 @@
       "license": "Copernicus Sentinel data terms",
       "url": "https://dataspace.copernicus.eu",
       "used": "Colors of the ground beyond the aerial photos. Contains modified Copernicus Sentinel data 2022 and 2023"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/gosport_holy_trinity.py",
+      "used": "Shape of Holy Trinity Church"
     }
   ],
   "landmarks": [
@@ -176,12 +182,12 @@
   ],
   "view": {
     "at": [
-      50.793,
-      -1.1192
+      50.79277,
+      -1.12092
     ],
-    "facing": 300,
-    "distance": 420,
-    "rise": 0.42
+    "facing": 62,
+    "distance": 150,
+    "rise": 0.3
   },
   "walk": {
     "at": [

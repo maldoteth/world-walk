@@ -192,6 +192,12 @@ MODELS = {
     "aldershot": {
         "aldershot_garrison_church": ("Royal Garrison Church of All Saints", "w438217527", (51.25218, -0.7789), None),
     },
+    "andover": {
+        "andover_guildhall": ("The Guildhall", "w101482625", (51.207775, -1.47927), None),
+    },
+    "basingstoke": {
+        "basingstoke_anvil": ("The Anvil", "w182543708", (51.2668, -1.08971), None),
+    },
     "camberley": {
         "camberley_old_college": ("Old College, Sandhurst", "w130594434", (51.340318, -0.768657), None),
     },
@@ -209,6 +215,12 @@ MODELS = {
     },
     "storrington": {
         "storrington_parham": ("Parham House", "w116570253", (50.917678, -0.493221), None),
+    },
+    "gosport": {
+        "gosport_holy_trinity": ("Holy Trinity Church", "w251494849", (50.793085, -1.11998), None),
+    },
+    "reigate": {
+        "reigate_priory": ("Reigate Priory", "w49286547", (51.23543, -0.20625), None),
     },
     "guildford": {
         "guildford_cathedral": ("Guildford Cathedral", "w25219142", (51.241086, -0.589952), (-64, -24, 57, 24, -2.85)),

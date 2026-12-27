@@ -131,6 +131,12 @@
       "license": "OGL-UK-3.0",
       "url": "http://hampshire.geodata.soton.ac.uk/",
       "used": "Photos of the ground and roof colors"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/andover_guildhall.py",
+      "used": "Shape of The Guildhall"
     }
   ],
   "landmarks": [
@@ -161,12 +167,12 @@
   ],
   "view": {
     "at": [
-      51.209,
-      -1.4789
+      51.20721,
+      -1.47951
     ],
-    "facing": 10,
-    "distance": 360,
-    "rise": 0.42
+    "facing": 15,
+    "distance": 130,
+    "rise": 0.33
   },
   "walk": {
     "at": [

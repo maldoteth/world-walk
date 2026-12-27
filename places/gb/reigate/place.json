@@ -131,6 +131,12 @@
       "license": "ODbL-1.0",
       "url": "https://wiki.openstreetmap.org/wiki/Surrey_Air_Survey",
       "used": "Photos of the ground and roof colors"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/reigate_priory.py",
+      "used": "Shape of Reigate Priory"
     }
   ],
   "landmarks": [
@@ -164,12 +170,12 @@
   ],
   "view": {
     "at": [
-      51.2372,
-      -0.206
+      51.23477,
+      -0.206337
     ],
-    "facing": 0,
-    "distance": 450,
-    "rise": 0.42
+    "facing": 2,
+    "distance": 175,
+    "rise": 0.2
   },
   "walk": {
     "at": [
