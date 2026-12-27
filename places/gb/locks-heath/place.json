@@ -1,0 +1,134 @@
+{
+  "id": "gb/locks-heath",
+  "name": "Locks Heath",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Locks Heath",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Locks Heath",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Locks Heath",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Locks Heath",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Locks Heath",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Locks Heath",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Locks Heath",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Locks Heath",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Locks Heath",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Locks Heath",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Locks Heath",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Locks Heath",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Locks Heath",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Locks Heath",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Locks Heath",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Locks Heath",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Locks Heath",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Locks Heath",
+      "region": "England"
+    },
+    "th": {
+      "name": "Locks Heath",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.86,
+    -1.268
+  ],
+  "reach": 3000,
+  "population": 7104,
+  "populationSource": "https://www.wikidata.org/wiki/Q6665797",
+  "qualifies": "Locks Heath has about 7,104 people.",
+  "osm": "node/243088016",
+  "wikidata": "Q6665797",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 17118,
+    "drawn": 17118,
+    "recorded": 1,
+    "floors": 76,
+    "guessed": 17041,
+    "sections": 22,
+    "bridges": 33,
+    "trees": 51189,
+    "mappedTrees": 511
+  },
+  "relief": 49,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w419786490","name":"The Great Barn"},
+    {"id":"w61734532","name":"Holly Hill Mansion"},
+    {"id":"w62019802","name":"St John","names":{}},
+    {"id":"w61231647","name":"Locks Heath Keystone"}
+  ]
+}
