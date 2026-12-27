@@ -35,7 +35,7 @@ def satellite(center, half):
         with rasterio.Env(GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR"):
             out = {}
             for band in ("TCI", "B04", "B08"):
-                with rasterio.open(f"{STORE}/{SCENES['north' if lat > 51.4 else 'far west' if lon < -1.52 else 'west' if lon < -0.08 else 'middle' if lon < 0.23 else 'east']}/{band}.tif") as f:
+                with rasterio.open(f"{STORE}/{SCENES['north' if lat > 51.395 else 'far west' if lon < -1.52 else 'west' if lon < -0.08 else 'middle' if lon < 0.23 else 'east']}/{band}.tif") as f:
                     x, y = transform("EPSG:4326", f.crs, [lon, lon, lon + 0.01], [lat, lat + 0.01, lat])
                     r, c = f.index(x[0], y[0])
                     out[band] = f.read(window=Window(c - n, r - n, 2 * n, 2 * n), boundless=True)

@@ -225,6 +225,6 @@ if __name__ == "__main__":
     place = json.load(open(file))
     place["photos"] = write(sys.argv[1], sys.argv[2], place["center"], place["reach"], json.load(open(f"{sys.argv[1]}/scene.json"))["roads"], spots(place))
     if filled and not any(s["name"] == BEYOND["name"] for s in place["sources"]):
-        last = max(k for k, s in enumerate(place["sources"]) if s["used"].startswith("Photos of the ground"))
+        last = max((k for k, s in enumerate(place["sources"]) if s["used"].startswith("Photos of the ground")), default=len(place["sources"]) - 1)
         place["sources"].insert(last + 1, BEYOND)
     json.dump(place, open(file, "w"), indent=2, ensure_ascii=False)
