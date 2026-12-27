@@ -3,7 +3,7 @@ The plan and every roof are measured in the national laser scan. The windows, th
 
 u runs along the nave toward the altar, v runs across it to the north. Heights are above the churchyard.
 """
-import math, sys
+import math, os, sys
 from gothic import Stone
 from homes import kit
 from side import sides
@@ -147,19 +147,23 @@ S.beam("metal", (0, 0, TIP), (0, 0, TIP + 1.7), 0.04, 0.04), S.beam("metal", (-0
 
 # The modern hall in the churchyard: pale walls on a stone foot, a strip of glass under a wide metal roof, and a tall window in the corner.
 HU0, HU1, HV0, HV1 = -2.4, 6.0, -19.6, -8.6
-ring = [(HU0, HV0), (HU1, HV0), (HU1, HV1), (HU0, HV1)]
-for i in range(4):
-    a, b = ring[i], ring[(i + 1) % 4]
-    long = math.dist(a, b)
-    S.wall(a, b, FOOT, 0.9, [], kind="ashlar")
-    S.wall(a, b, 0.9, 5.3, [dict(at=long / 2, sill=0.95, wide=0.8, spring=4.2, arch="flat", lights=1, sash=6, stone="metal", hood=False)] + [dict(at=x, sill=1.4, wide=0.8, spring=0.95, arch="flat", stone="metal", hood=False) for x in (long * 0.18, long * 0.82)], kind="render", deep=0.12)
-    w = Side(a, b)
-    w.slab("glass", 0.15, long - 0.15, 4.65, 5.25, 0.03)
-    for k in range(9):
-        x = 0.15 + (long - 0.3) * k / 8
-        w.slab("metal", x - 0.04, x + 0.04, 4.62, 5.28, 0.07)
-e = 0.95
-S.prism("lead", [(HU0 - e, HV0 - e), (HU1 + e, HV0 - e), (HU1 + e, HV1 + e), (HU0 - e, HV1 + e)], 5.3, 5.48, bottom=True)
-S.ridge(((HU0 + HU1) / 2, HV0 - e), ((HU0 + HU1) / 2, HV1 + e), (HU1 - HU0) / 2 + e, 5.48, 7.2, kind="lead", rolls=0.6, hip=(4.6, 4.6))
-S.block("ashlar", -2.0, HV1, 6.4, -4.3, FOOT, 5.4), S.block("lead", -2.2, HV1, 6.6, -4.3, 5.4, 5.55)
+if os.environ.get("SIMPLE"):  # For OpenCities, which draws a building of a living architect as plain blocks.
+    S.block("render", HU0, HV0, HU1, HV1, FOOT, 5.4)
+    S.ridge(((HU0 + HU1) / 2, HV0), ((HU0 + HU1) / 2, HV1), (HU1 - HU0) / 2, 5.4, 7.2, kind="lead", hip=(4.2, 4.2))
+else:
+    ring = [(HU0, HV0), (HU1, HV0), (HU1, HV1), (HU0, HV1)]
+    for i in range(4):
+        a, b = ring[i], ring[(i + 1) % 4]
+        long = math.dist(a, b)
+        S.wall(a, b, FOOT, 0.9, [], kind="ashlar")
+        S.wall(a, b, 0.9, 5.3, [dict(at=long / 2, sill=0.95, wide=0.8, spring=4.2, arch="flat", lights=1, sash=6, stone="metal", hood=False)] + [dict(at=x, sill=1.4, wide=0.8, spring=0.95, arch="flat", stone="metal", hood=False) for x in (long * 0.18, long * 0.82)], kind="render", deep=0.12)
+        w = Side(a, b)
+        w.slab("glass", 0.15, long - 0.15, 4.65, 5.25, 0.03)
+        for k in range(9):
+            x = 0.15 + (long - 0.3) * k / 8
+            w.slab("metal", x - 0.04, x + 0.04, 4.62, 5.28, 0.07)
+    e = 0.95
+    S.prism("lead", [(HU0 - e, HV0 - e), (HU1 + e, HV0 - e), (HU1 + e, HV1 + e), (HU0 - e, HV1 + e)], 5.3, 5.48, bottom=True)
+    S.ridge(((HU0 + HU1) / 2, HV0 - e), ((HU0 + HU1) / 2, HV1 + e), (HU1 - HU0) / 2 + e, 5.48, 7.2, kind="lead", rolls=0.6, hip=(4.6, 4.6))
+    S.block("ashlar", -2.0, HV1, 6.4, -4.3, FOOT, 5.4), S.block("lead", -2.2, HV1, 6.6, -4.3, 5.4, 5.55)
 S.write(sys.argv[1], TURN, COLORS)

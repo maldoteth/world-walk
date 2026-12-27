@@ -50,7 +50,7 @@ const PLAIN = {
     parts: [box(-20, -18, 28, 16, 23), box(-14, -13, 25, 11, 26.3, { base: 23 }), box(40, -18, 130, 16, 21.2), box(70, -23.5, 100, -18, 21.8), box(-20, -23.5, 28, -18, 2.6), box(40, -23.5, 70, -18, 3.5), box(100, -23.5, 124, -18, 3.5)] }],
 };
 /** Old structures with a few newer parts: their models are made again with those parts plain. */
-const AGAIN = { "gb/brighton": ["brighton_palace_pier"], "gb/hastings": ["hastings_pier"] };
+const AGAIN = { "gb/brighton": ["brighton_palace_pier"], "gb/hastings": ["hastings_pier"], "gb/horsham": ["horsham_st_mary"] };
 
 const slug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^the-/, "");
 
