@@ -199,6 +199,8 @@ def height(row, x, y):
 TEMPORARY = [(51.33996, -0.76738), (51.33948, -0.76833)]
 KNOWN = {
     "w550484759": ("#96503c", 5),  # The school behind Reigate Priory, red brick with white windows
+    "r3926183": ("#96503c", 4),  # Royal Hospital Haslar, red brick
+    "r16431": ("#b3aa98", 3),  # Southsea Castle, gray stone
     # Churches, in the color of their walls on open photos.
     **{id: (wall, 3) for id, wall in {
         "w149998242": "#9a5645",  # Christ Church, Woking
