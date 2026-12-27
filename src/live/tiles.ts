@@ -2,6 +2,7 @@
 import { VectorTile, type VectorTileFeature } from "@mapbox/vector-tile";
 import { PbfReader } from "pbf";
 import { DETAIL, latOf, lonOf } from "./grid.ts";
+import { join } from "./joins.ts";
 
 const SIDE = 4096, WORLD = 2 ** DETAIL * SIDE;
 type Point = [x: number, y: number];
@@ -17,7 +18,7 @@ export type Read = Found & { beside: { x: number; y: number }[]; hear: (tiles: {
 
 const place = ([x, y]: Point): LatLon => ({ lat: latOf(y, WORLD), lon: lonOf(x, WORLD) });
 /** One number for each spot on the grid all tiles share, so roads that meet there join up. */
-const nodeOf = ([x, y]: Point) => x * WORLD + y;
+const nodeOf = ([x, y]: Point) => x * WORLD + y, spotOf = (node: number): Point => [Math.floor(node / WORLD), node % WORLD];
 
 const cross = (a: Point, b: Point, axis: 0 | 1, at: number): Point => { const t = (at - a[axis]) / (b[axis] - a[axis]), o = Math.round(a[1 - axis] + (b[1 - axis] - a[1 - axis]) * t); return axis ? [o, at] : [at, o]; };
 /** The part of a ring inside a box. */
@@ -183,7 +184,8 @@ export function elementsOf(tiles: { x: number; y: number; data: ArrayBuffer }[],
       const tags: Tags = { highway };
       if (p.brunnel === "bridge") tags.bridge = "yes";
       if (p.brunnel === "tunnel") tags.tunnel = "yes";
-      if (p.layer) tags.layer = String(p.layer);
+      // Many streets through old centers say -1 without being a tunnel. Every street across them would rise into a bridge.
+      if (p.layer && p.brunnel) tags.layer = String(p.layer);
       for (const line of points) for (const l of clipLine(line, own)) found.ground.push({ type: "way", id: ++made, tags, geometry: l.map(place), nodes: l.map(nodeOf) });
     });
     each("water", ({ properties: p }, points) => {
@@ -214,6 +216,7 @@ export function elementsOf(tiles: { x: number; y: number; data: ArrayBuffer }[],
       if (name && q && /^(city|town|village|suburb|hamlet|quarter|neighbourhood|island)$/.test(String(p.class))) { const { lat, lon } = place(q); found.named.push({ name, kind: String(p.class), at: [lat, lon] }); }
     });
   }
+  join(found.ground, spotOf);
   const whole = [...houses.values()], near = whole.map(({ ring }) => [Math.min(...ring.map((q) => q[0])), Math.min(...ring.map((q) => q[1])), Math.max(...ring.map((q) => q[0])), Math.max(...ring.map((q) => q[1]))]);
   found.buildings = whole.map((h) => h.element);
   for (const { ring, element } of cut) {
