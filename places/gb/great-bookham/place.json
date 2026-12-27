@@ -1,0 +1,134 @@
+{
+  "id": "gb/great-bookham",
+  "name": "Great Bookham",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Great Bookham",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Great Bookham",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Great Bookham",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Great Bookham",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Great Bookham",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Great Bookham",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Great Bookham",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Great Bookham",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Great Bookham",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Great Bookham",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Great Bookham",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Great Bookham",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Great Bookham",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Great Bookham",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Great Bookham",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Great Bookham",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Great Bookham",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Great Bookham",
+      "region": "England"
+    },
+    "th": {
+      "name": "Great Bookham",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.27,
+    -0.385
+  ],
+  "reach": 3000,
+  "population": 11375,
+  "populationSource": "https://www.wikidata.org/wiki/Q948813",
+  "qualifies": "Great Bookham has about 11,375 people.",
+  "osm": "node/178891747",
+  "wikidata": "Q948813",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 3584,
+    "drawn": 3584,
+    "recorded": 1,
+    "floors": 161,
+    "guessed": 3422,
+    "sections": 239,
+    "bridges": 1,
+    "trees": 50005,
+    "mappedTrees": 292
+  },
+  "relief": 152,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w99225787","name":"St Nicolas","names":{}},
+    {"id":"w99225840","name":"Bookham Grove House","names":{}},
+    {"id":"w524467429","name":"St Lawrence","names":{}},
+    {"id":"w524454773","name":"Effingham House","names":{}}
+  ]
+}
