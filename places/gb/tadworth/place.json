@@ -1,0 +1,133 @@
+{
+  "id": "gb/tadworth",
+  "name": "Tadworth",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Tadworth",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Tadworth",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Tadworth",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Tadworth",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Tadworth",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Tadworth",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Tadworth",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Tadworth",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Tadworth",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Tadworth",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Tadworth",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Tadworth",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Tadworth",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Tadworth",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Tadworth",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Tadworth",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Tadworth",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Tadworth",
+      "region": "England"
+    },
+    "th": {
+      "name": "Tadworth",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.287,
+    -0.238
+  ],
+  "reach": 3000,
+  "population": 9522,
+  "populationSource": "https://www.wikidata.org/wiki/Q11836773",
+  "qualifies": "Tadworth has about 9,522 people.",
+  "osm": "node/1275642566",
+  "wikidata": "Q11836773",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 7389,
+    "drawn": 7389,
+    "recorded": 2,
+    "floors": 4657,
+    "guessed": 2730,
+    "sections": 103,
+    "bridges": 18,
+    "trees": 52152,
+    "mappedTrees": 398
+  },
+  "relief": 109,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w371394193","name":"Tadworth Court","names":{}},
+    {"id":"w222520037","name":"St Peter","names":{}},
+    {"id":"w853336525","name":"Church of the Good Shepherd","names":{}}
+  ]
+}
