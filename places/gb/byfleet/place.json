@@ -1,0 +1,133 @@
+{
+  "id": "gb/byfleet",
+  "name": "Byfleet",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Byfleet",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Byfleet",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Byfleet",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Byfleet",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Byfleet",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Byfleet",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Byfleet",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Byfleet",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Byfleet",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Byfleet",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Byfleet",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Byfleet",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Byfleet",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Byfleet",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Byfleet",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Byfleet",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Byfleet",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Byfleet",
+      "region": "England"
+    },
+    "th": {
+      "name": "Byfleet",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.319,
+    -0.482
+  ],
+  "reach": 3000,
+  "population": 6995,
+  "populationSource": "https://www.wikidata.org/wiki/Q1015092",
+  "qualifies": "Byfleet has about 6,995 people.",
+  "osm": "node/2097898133",
+  "wikidata": "Q1015092",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 5058,
+    "drawn": 5058,
+    "recorded": 0,
+    "floors": 1099,
+    "guessed": 3959,
+    "sections": 31,
+    "bridges": 67,
+    "trees": 51685,
+    "mappedTrees": 787
+  },
+  "relief": 41,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w57368260","name":"St Mary's Church","names":{}},
+    {"id":"w1321391717","name":"The Anchor","names":{}},
+    {"id":"w420624620","name":"West Byfleet Infant School","names":{}}
+  ]
+}
