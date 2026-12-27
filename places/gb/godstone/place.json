@@ -1,0 +1,135 @@
+{
+  "id": "gb/godstone",
+  "name": "Godstone",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Godstone",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Godstone",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Godstone",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Godstone",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Godstone",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Godstone",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Godstone",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Godstone",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Godstone",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Godstone",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Godstone",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Godstone",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Godstone",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Godstone",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Godstone",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Godstone",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Godstone",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Godstone",
+      "region": "England"
+    },
+    "th": {
+      "name": "Godstone",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.245,
+    -0.078
+  ],
+  "reach": 3000,
+  "population": 6214,
+  "populationSource": "https://www.wikidata.org/wiki/Q2954373",
+  "qualifies": "Godstone has about 6,214 people.",
+  "osm": "relation/2639077",
+  "wikidata": "Q2954373",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 835,
+    "drawn": 835,
+    "recorded": 0,
+    "floors": 22,
+    "guessed": 813,
+    "sections": 21,
+    "bridges": 31,
+    "trees": 50529,
+    "mappedTrees": 160
+  },
+  "relief": 158,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w165402662","name":"St Nicholas","names":{}},
+    {"id":"w326118140","name":"White Hart Barn"},
+    {"id":"w58989980","name":"St Mary the Virgin","names":{}},
+    {"id":"w364502855","name":"The Bletchingley Arms"},
+    {"id":"w377324664","name":"Godstone Place"}
+  ]
+}
