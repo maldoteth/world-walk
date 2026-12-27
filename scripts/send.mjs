@@ -17,7 +17,7 @@ import { unseen } from "./unseen.mjs";
 import { verge } from "./verge.mjs";
 
 /** Towns that are smaller there, because the page of a neighbor draws them too: the middle, and how far they reach from it. */
-const SMALLER = { "gb/gosport": ["50.80148,-1.13103", "2800"], "gb/farnham": ["51.20842,-0.78959", "2250"] };
+const SMALLER = { "gb/gosport": ["50.80148,-1.13103", "2800"], "gb/farnham": ["51.20857,-0.78844", "2300"], "gb/fareham": ["50.84548,-1.18473", "2650"] };
 
 const here = join(dirname(fileURLToPath(import.meta.url)), ".."), [id, copy] = process.argv.slice(2), to = join(resolve(copy), "places", id);
 rmSync(to, { recursive: true, force: true });
