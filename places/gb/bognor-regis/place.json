@@ -131,6 +131,12 @@
       "license": "Copernicus Sentinel data terms",
       "url": "https://dataspace.copernicus.eu",
       "used": "Colors of the ground. Contains modified Copernicus Sentinel data 2022 and 2023"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/bognor_norfolk_hotel.py",
+      "used": "Shape of Royal Norfolk Hotel"
     }
   ],
   "landmarks": [
@@ -172,12 +178,12 @@
   ],
   "view": {
     "at": [
-      50.7822,
-      -0.6735
+      50.780852,
+      -0.679977
     ],
-    "facing": 20,
-    "distance": 520,
-    "rise": 0.42
+    "facing": 342,
+    "distance": 175,
+    "rise": 0.2
   },
   "walk": {
     "at": [

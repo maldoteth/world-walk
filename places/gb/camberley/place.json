@@ -149,6 +149,12 @@
       "license": "MIT",
       "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/camberley_old_college.py",
       "used": "Shape of Old College, Sandhurst"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/camberley_st_michael.py",
+      "used": "Shape of St Michael's Church"
     }
   ],
   "landmarks": [
@@ -181,12 +187,12 @@
   ],
   "view": {
     "at": [
-      51.3392,
-      -0.7685
+      51.33945,
+      -0.76741
     ],
-    "facing": 330,
-    "distance": 420,
-    "rise": 0.42
+    "facing": 318,
+    "distance": 260,
+    "rise": 0.27
   },
   "walk": {
     "at": [

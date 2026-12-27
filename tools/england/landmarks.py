@@ -199,6 +199,7 @@ MODELS = {
         "basingstoke_anvil": ("The Anvil", "w182543708", (51.2668, -1.08971), None),
     },
     "camberley": {
+        "camberley_st_michael": ("St Michael's Church", "w241923636", (51.3368, -0.7596), None),
         "camberley_old_college": ("Old College, Sandhurst", "w130594434", (51.340318, -0.768657), None),
     },
     "farnham": {
@@ -218,6 +219,9 @@ MODELS = {
     },
     "gosport": {
         "gosport_holy_trinity": ("Holy Trinity Church", "w251494849", (50.793085, -1.11998), None),
+    },
+    "bognor-regis": {
+        "bognor_norfolk_hotel": ("Royal Norfolk Hotel", "w137197985", (50.78151, -0.68024), None),
     },
     "reigate": {
         "reigate_priory": ("Reigate Priory", "w49286547", (51.23543, -0.20625), None),
