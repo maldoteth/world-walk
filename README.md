@@ -28,10 +28,12 @@ The rooms people meet in are a Cloudflare Worker in `rooms/`. Run it with `npx w
 - `scripts/hooks.mjs` holds the few small changes made to the engine. They're applied while building, so OpenCities stays untouched and easy to update. If one no longer fits, `scripts/build.mjs` builds with the last OpenCities that did (`scripts/known.json`), and says so.
 - `npm run cities` then `node scripts/build-town.mjs Winchester map.osm.pbf` builds a detailed town. The "Build towns" action does it on GitHub.
 - `places/` is for cities made here before they're part of OpenCities.
+- `scripts/town.mjs` gets one of our towns ready for the newest OpenCities. `scripts/cities.mjs` runs several side by side.
+- `src/shops.ts` finds the nearest shop, pub or cafe around someone, with the search from OpenCities.
 
 ## Credits
 
-- [OpenCities](https://github.com/william-wei-zhu/opencities), MIT. City data under the [ODbL](https://opendatacommons.org/licenses/odbl/).
+- [OpenCities](https://github.com/william-wei-zhu/opencities), MIT. City data under the [ODbL](https://opendatacommons.org/licenses/odbl/). The leaves and bark up close came to it from [Jetpack City](https://github.com/dannomayernotabot/jetpack-city), MIT. Their license texts are at `/licenses/` on the site.
 - Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL. Tiles by [OpenFreeMap](https://openfreemap.org) © [OpenMapTiles](https://openmaptiles.org).
 - Ground colors everywhere else from [ESA WorldCover](https://esa-worldcover.org) 2021, © ESA WorldCover project, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium. `src/live/satellite.ts` turns them into the ground of a map.
 - Roofs, chimneys, trees and ground in our English towns from the Environment Agency's [National LIDAR Programme](https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme), and photos from above by Hampshire County Council. Surrey's photos are the [Surrey Air Survey](https://wiki.openstreetmap.org/wiki/Surrey_Air_Survey) by Surrey County Council. The ground of the Sussex towns is painted from the laser scan and satellite colors, and contains modified [Copernicus Sentinel](https://dataspace.copernicus.eu) data 2022 and 2023. Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). `tools/england` turns them into a town.

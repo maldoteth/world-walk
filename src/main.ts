@@ -2,6 +2,8 @@ import { type CityView, isRide, mountCity, PAINTS, type Region, regions, type Sh
 import { AIR, apart, cleanName, HOVER, type Online, type Person, type Spot } from "../rooms/protocol.ts";
 import { type Hit, searching } from "./find.ts";
 import { yards } from "./gardens.ts";
+import { shopsBy } from "./shops.ts";
+import { readSpot, spotLink } from "./link.ts";
 import { cellAt, isLive, metersBetween, regionOf, regionsAround } from "./live/grid.ts";
 import { beginIn, lookAt, nameAt, serve } from "./live/serve.ts";
 import type { Known } from "./live/styles.ts";
@@ -22,7 +24,12 @@ const IDEAS: Hit[] = [
 const WAY_NAMES: Record<string, string> = { walk: "On foot", coupe: "Car", carpet: "Magic carpet", duck: "Giant duck", tub: "Bathtub", cloud: "Cloud" };
 /** OpenCities adds and drops ways to get around, so one that we haven't named yet goes by its own name. */
 const wayName = (w: Way) => WAY_NAMES[w] ?? w[0].toUpperCase() + w.slice(1);
-const TIMES: Time[] = ["afternoon", "sunset", "night", "sunrise", "noon"];
+/** What the sky button goes through. */
+const SKIES: { name: string; time: Time; weather: Parameters<CityView["weather"]>[0] }[] = [
+  { name: "Afternoon", time: "afternoon", weather: null }, { name: "Sunset", time: "sunset", weather: null }, { name: "Night", time: "night", weather: null }, { name: "Sunrise", time: "sunrise", weather: null }, { name: "Noon", time: "noon", weather: null },
+  { name: "Rain", time: "afternoon", weather: "rain" }, { name: "Rainy night", time: "night", weather: "rain" }, { name: "Snow", time: "noon", weather: "snow" }, { name: "Snowy night", time: "night", weather: "snow" },
+];
+const dress = (view: CityView) => { view.weather(SKIES[sky].weather); view.time(SKIES[sky].time); };
 
 let toastTimer: ReturnType<typeof setTimeout> | undefined;
 function toast(text: string | null, stay = false) { const t = $("toast"); clearTimeout(toastTimer); t.hidden = !text; if (text) { t.textContent = text; if (!stay) toastTimer = setTimeout(() => (t.hidden = true), 3500); } }
@@ -39,7 +46,7 @@ const areasAt = (at: [number, number], with_: Region[]) => { const list = [...ci
 
 // What is on the screen.
 let region: Region, shown: { node: HTMLElement; view: CityView; remove: () => void } | null = null, walker: Walker | null = null, roam: ReturnType<typeof regions> | null = null, middle: [number, number] = [0, 0], walking = false, moving = false, /** The map shows its own opening view. */ home = false;
-let name = cleanName(saved.get("name") ?? ""), look = LOOKS.includes(saved.get("look") ?? "") ? saved.get("look")! : LOOKS[Math.floor(Math.random() * LOOKS.length)], way: Way = "walk", coat: PaintName = "red", time = 0, me = "";
+let name = cleanName(saved.get("name") ?? ""), look = LOOKS.includes(saved.get("look") ?? "") ? saved.get("look")! : LOOKS[Math.floor(Math.random() * LOOKS.length)], way: Way = "walk", coat: PaintName = "red", sky = 0, me = "";
 let target: Hit | null = null;
 const muted = new Set<string>();
 const crowd = people($("tags"), (p) => menu(p));
@@ -57,7 +64,7 @@ function open(r: Region, at?: [number, number]) {
     world.prepend(node);
     const remove = mountCity(node, {
       place: r.id, base: BASE, label: "3D map", ...(at && { camera: { at, facing: 30, rise: 0.42, distance: 420 } }),
-      onReady(view) { const old = shown; shown = { node, view, remove }; region = r; view.time(TIMES[time]); if (old) { old.remove(); old.node.remove(); } done(); },
+      onReady(view) { const old = shown; shown = { node, view, remove }; region = r; dress(view); if (old) { old.remove(); old.node.remove(); } done(); },
       onError(e) { remove(); node.remove(); fail(e); },
     });
   });
@@ -77,7 +84,7 @@ function wander(at: [number, number]) {
   middle = at;
   roam = regions({
     areas: areasAt(at, [region]), first: { id: region.id, node: shown!.node, view: shown!.view, walker: walker!, remove: shown!.remove }, holder: world, base: BASE, folder: FOLDER, avatar: look, car: CAR,
-    prepare: (view) => view.time(TIMES[time]),
+    prepare: dress,
     onCross(to: Region, next: Shown) {
       region = to; shown = next; walker = next.walker;
       crowd.show(next.view); settle(next.view, to.id); watch(next.walker); void small(); void where();
@@ -92,10 +99,11 @@ async function startOf({ at, town }: Hit, area: Region): ReturnType<typeof begin
   await lookAt(at);
   return { at };
 }
-/** Turns people toward the building they chose, because they arrive on the street beside it. */
-function face({ at, town }: Hit) {
+/** Turns people toward the building they chose, because they arrive on the street beside it. A shared link says which way to look. */
+function face({ at, town, facing }: Hit) {
   const now = spotNow();
   if (town || !now || !walker) return;
+  if (facing !== undefined) return walker.look((walker.facing() + (facing * Math.PI) / 180) / 0.005, 0);
   const north = at[0] - now[0], east = (at[1] - now[1]) * Math.cos((at[0] * Math.PI) / 180);
   if (Math.hypot(north, east) * 111_320 < 6) return;
   walker.look((walker.facing() + Math.atan2(east, north)) / 0.005, 0);
@@ -166,7 +174,7 @@ function say(who: string, text: string, mine: boolean) {
 }
 
 // Links and the small map.
-const linkNow = () => { const at = shown?.view.pass()?.at; return at ? `/@${at[0].toFixed(5)},${at[1].toFixed(5)}` : location.pathname; };
+const linkNow = () => { const at = shown?.view.pass()?.at; return at ? spotLink(at, walker?.facing()) : location.pathname; };
 const link = () => { try { history.replaceState(null, "", linkNow()); } catch { /* Too many changes in a row. */ } };
 async function invite() {
   link();
@@ -246,7 +254,7 @@ function controls() {
   $("find").addEventListener("click", () => { $("search").hidden = false; $<HTMLInputElement>("to").value = ""; $("to").focus(); });
   $("search").addEventListener("pointerdown", (e) => { if (e.target === e.currentTarget) $("search").hidden = true; });
   $("share").addEventListener("click", () => void invite());
-  $("sky").addEventListener("click", () => { time = (time + 1) % TIMES.length; shown?.view.time(TIMES[time]); toast({ afternoon: "Afternoon", sunset: "Sunset", night: "Night", sunrise: "Sunrise", noon: "Noon" }[TIMES[time]]); });
+  $("sky").addEventListener("click", () => { sky = (sky + 1) % SKIES.length; if (shown) dress(shown.view); toast(SKIES[sky].name); });
   $("crowd").addEventListener("click", () => { const box = $("online"); box.hidden = !box.hidden; $("crowd").setAttribute("aria-expanded", String(!box.hidden)); if (!box.hidden) { list(); void count(); } });
   words.addEventListener("keydown", (e) => { e.stopPropagation(); if (e.key === "Escape") steer.focus({ preventScroll: true }); });
   words.form!.addEventListener("submit", (e) => { e.preventDefault(); if (words.value.trim()) line.say(words.value.trim()); words.value = ""; if (!matchMedia("(pointer: coarse)").matches) steer.focus({ preventScroll: true }); });
@@ -269,7 +277,7 @@ async function begin() {
     walker = w; walking = true;
     if (target) face(target);
     $("start").hidden = true; hud.hidden = steer.hidden = false;
-    shown!.view.time(TIMES[time]);
+    dress(shown!.view);
     crowd.show(shown!.view); watch(w); tray(); help();
     const spot = spotNow()!;
     wander([spot[0], spot[1]]);
@@ -293,17 +301,17 @@ async function main() {
   const ideas = () => IDEAS.map((h) => button(h.name, () => void travel(h)));
   $("ideas").append(...ideas()); $("more").append(...ideas());
   searching($("where"), $("found"), () => region?.center ?? null, (h) => void travel(h));
-  searching($("to"), $("hits"), () => shown?.view.pass()?.at ?? null, (h) => void travel(h));
+  searching($("to"), $("hits"), () => shown?.view.pass()?.at ?? null, (h) => void travel(h), async (words) => { const at = shown?.view.pass()?.at; return at ? shopsBy(words, `${BASE}/${regionAt(at).id}`, at) : { hits: [], sure: true }; });
   controls();
   $("start").addEventListener("submit", (e) => { e.preventDefault(); void begin(); });
   void count();
 
   [cities, known] = await Promise.all([fetch(`${BASE}/regions.json`).then((r) => r.json()), fetch(`${BASE}/looks.json`).then((r) => r.json())]);
   serve(BASE, cities, known);
-  // The address says where to start: /gb/london, or /@51.5,-0.12 for a spot.
-  const spot = /^\/@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/.exec(location.pathname), at = spot && ([Number(spot[1]), Number(spot[2])] as [number, number]), id = location.pathname.replace(/^\/|\/$/g, "");
+  // The address says where to start: /gb/london, or /@51.5,-0.12 for a spot, with /@51.5,-0.12,90 to look east from it.
+  const spot = readSpot(location.pathname), id = location.pathname.replace(/^\/|\/$/g, "");
   const own = cities.find((c) => c.id === id), named = document.querySelector<HTMLMetaElement>('meta[name="walk-at"]')?.content.split(",").map(Number) as [number, number] | undefined;
-  if (at && Math.abs(at[0]) < 84 && Math.abs(at[1]) <= 180) target = { name: "that spot", where: "", at };
+  if (spot) target = { name: "that spot", where: "", ...spot };
   else if (named) {
     const town = document.querySelector<HTMLMetaElement>('meta[name="walk-name"]')!.content;
     $<HTMLInputElement>("where").value = town;

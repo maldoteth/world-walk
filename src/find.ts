@@ -1,7 +1,8 @@
 // Finds any place on Earth by its name.
 import { API } from "./rooms.ts";
+import { together } from "./shops.ts";
 
-export type Hit = { name: string; where: string; at: [lat: number, lon: number]; /** A whole town, so people begin in its main street instead of right at the spot. */ town?: boolean };
+export type Hit = { name: string; where: string; at: [lat: number, lon: number]; /** A whole town, so people begin in its main street instead of right at the spot. */ town?: boolean; /** Which way to look from the spot, in compass degrees. */ facing?: number };
 export async function find(words: string, near: [number, number] | null, signal: AbortSignal): Promise<Hit[]> {
   // A pasted latitude and longitude goes right there.
   const spot = /^\s*(-?\d+(?:\.\d+)?)\s*[, ]\s*(-?\d+(?:\.\d+)?)\s*$/.exec(words);
@@ -11,8 +12,8 @@ export async function find(words: string, near: [number, number] | null, signal:
   return r.json() as Promise<Hit[]>;
 }
 
-/** Makes a text field suggest places as someone types. */
-export function searching(field: HTMLInputElement, list: HTMLElement, near: () => [number, number] | null, pick: (hit: Hit) => void) {
+/** Makes a text field suggest places as someone types. `local` finds shops in the town around them. */
+export function searching(field: HTMLInputElement, list: HTMLElement, near: () => [number, number] | null, pick: (hit: Hit) => void, local?: (words: string) => ReturnType<typeof import("./shops.ts").shopsBy>) {
   let timer: ReturnType<typeof setTimeout> | undefined, asked: AbortController | null = null, hits: Hit[] = [];
   const close = () => { list.hidden = true; }, line = (text: string) => { const li = document.createElement("li"); li.textContent = text; list.replaceChildren(li); list.hidden = false; };
   const choose = (h: Hit) => { close(); field.value = h.name; pick(h); };
@@ -22,7 +23,10 @@ export function searching(field: HTMLInputElement, list: HTMLElement, near: () =
     if (words.length < 2) { hits = []; return close(); }
     const mine = (asked = new AbortController());
     try {
-      hits = await find(words, near(), mine.signal);
+      const shops = local?.(words) ?? { hits: [], sure: true };
+      const world = await find(words, near(), mine.signal).catch(async (e) => { if (mine.signal.aborted || !(await shops).hits.length) throw e; return []; });
+      hits = together(words, world, await shops);
+      if (mine.signal.aborted) return;
       if (!hits.length) return line("Nothing by that name.");
       list.replaceChildren(...hits.map((h) => { const li = document.createElement("li"), b = document.createElement("button"), s = document.createElement("small"); b.type = "button"; b.textContent = h.name; s.textContent = h.where; b.append(s); b.addEventListener("click", () => choose(h)); li.append(b); return li; }));
       list.hidden = false;

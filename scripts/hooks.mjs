@@ -63,10 +63,10 @@ export const HOOKS = {
     ["    let since = performance.now();\n    for (let j = 0; j < rows; j++) {", "    let since = performance.now();\n    const owner = owners(cols, (i, j) => drawerOf(areas, latLon(x0 + (i + 0.5) * dx, z0 + (j + 0.5) * dz)));\n    for (let j = 0; j < rows; j++) {"],
     ["who = drawerOf(areas, latLon(x, z));\n        if (who) {", "who = owner(i, j);\n        if (who) {"],
     // Someone near the end of a map also sees the streets on the next one up close, not only its photo.
-    ["y: number; stop: () => void };", "y: number; stop: () => void; lay?: (streets: typeof import(\"./explore/streets.ts\").streetsOf) => { follow(x: number, z: number): void }; laid?: { follow(x: number, z: number): void } };"],
+    ["y: number; stop: () => void };", "y: number; stop: () => void; lay?: (streets: typeof import(\"./explore/streets.ts\").streetsOf) => { follow(x: number, z: number, solids: never[]): void }; laid?: { follow(x: number, z: number, solids: never[]): void } };"],
     ["- low, stop: coming.stop };", "- low, stop: coming.stop, lay: (streets) => streets(city.scene, data.roads, data.green, city.ground, city.skin, city.country, data.hills?.pits ?? []) };"],
-    ["  const over = () => closed || gone();", "  let streetsOf: typeof import(\"./explore/streets.ts\").streetsOf | null | undefined;\n  const over = () => closed || gone();"],
-    ["        if (!o) return;\n        teach(o.city.scene, o.own);", "        if (!o) return;\n        if (street && owned[i].distanceToPoint(new THREE.Vector3(look.x, 0, look.z)) < 280) {\n          if (streetsOf === undefined) { streetsOf = null; import(\"./explore/streets.ts\").then((m) => { streetsOf = m.streetsOf; wake(); }, () => { streetsOf = undefined; }); }\n          if (streetsOf) (o.laid ??= o.lay!(streetsOf)).follow(neighborX(look.x, o.x, place.center[0], near[i].center[0]), look.z - o.z);\n        }\n        teach(o.city.scene, o.own);"],
+    ["  const over = () => closed || gone();", "  let streetsOf: typeof import(\"./explore/streets.ts\").streetsOf | null | undefined;\n  /** Puddles on the next map mirror only the sky. */\n  const none: never[] = [];\n  const over = () => closed || gone();"],
+    ["        if (!o) return;\n        teach(o.city.scene, o.own);", "        if (!o) return;\n        if (street && owned[i].distanceToPoint(new THREE.Vector3(look.x, 0, look.z)) < 280) {\n          if (streetsOf === undefined) { streetsOf = null; import(\"./explore/streets.ts\").then((m) => { streetsOf = m.streetsOf; wake(); }, () => { streetsOf = undefined; }); }\n          if (streetsOf) (o.laid ??= o.lay!(streetsOf)).follow(neighborX(look.x, o.x, place.center[0], near[i].center[0]), look.z - o.z, none);\n        }\n        teach(o.city.scene, o.own);"],
   ],
   "engine/facades.ts": [["export const BAY = [3.4, 1.9, 4.2, 2.8, 3, 3];", 'import { SACRED } from "world-walk/fronts.ts";\nexport const BAY: number[] = Object.assign([3.4, 1.9, 4.2, 2.8, 3, 3], { [SACRED]: 3 });']],
   // Their number 5 is a wall that glows after dark. Ours was a house already, so theirs becomes 10 here.
@@ -87,7 +87,7 @@ export const HOOKS = {
     // Water with waves that mirror the sky, in place of pale ovals. See src/water.ts.
     ["  vec3 mirrored(vec3 c, vec3 at, float far) {\n    float low = 1.0 - clamp(normalize(cameraPosition - at).y, 0.0, 1.0);\n    return mix(c, uHorizon, smoothstep(150.0, 2200.0, far) * 0.55 * low * low * low * low);\n  }\n", "  ${seaTools}\n"],
     ["      float w = sin(vPos.x * 0.055 + uTime * 0.5) * sin(vPos.z * 0.11 - uTime * 0.7) + 0.6 * sin(vPos.x * 0.021 - vPos.z * 0.05 + uTime * 0.35);\n      float fade = 1.0 - smoothstep(300.0, 1400.0, vDist);\n      c += vec3(0.32, 0.33, 0.32) * smoothstep(0.75, 1.5, w) * 0.4 * fade;\n", ""],
-    ["/** Late afternoon light, shared by every city. */", 'import { CAR } from "world-walk/cars.ts";\nimport { seaTools } from "world-walk/water.ts";\nimport { houseRoof, houseTools, houseWall } from "world-walk/house.ts";\nimport { treeAside, treeFacing, treeGreen, treeLeaves } from "world-walk/trees.ts";\nimport { bare, fronts } from "world-walk/fronts.ts";\nimport { groundNear, groundTools } from "world-walk/ground.ts";\nimport { curb, paint, paving, streetTools, tarmac } from "world-walk/street.ts";\n\n/** Late afternoon light, shared by every city. */'],
+    ["/** Late afternoon light, shared by every city. */", 'import { CAR } from "world-walk/cars.ts";\nimport { seaTools } from "world-walk/water.ts";\nimport { houseRoof, houseTools, houseWall } from "world-walk/house.ts";\nimport { treeAside, treeFacing, treeGreen } from "world-walk/trees.ts";\nimport { bare, fronts } from "world-walk/fronts.ts";\nimport { groundNear, groundTools } from "world-walk/ground.ts";\nimport { curb, paint, paving, streetTools, tarmac } from "world-walk/street.ts";\n\n/** Late afternoon light, shared by every city. */'],
     ["  // How much of a pixel this wide falls between a and b in each repeat.", "  ${houseTools}\n  // How much of a pixel this wide falls between a and b in each repeat."],
     ["    bool roof = vWall.y < 0.0;\n    // The back of a parapet", "    bool roof = vWall.y < 0.0, house = facade > 6.5;\n    // The back of a parapet"],
     ["      // Weathering, which fades before it could shimmer.", "      #ifndef LIGHT\n      ${houseRoof}\n      #endif\n      // Weathering, which fades before it could shimmer."],
@@ -102,8 +102,8 @@ export const HOOKS = {
     ["      vec2 slab = vec2(off - half_, along) / 1.8;\n", "      vec2 slab = vec2(off - half_, along) / 1.8;\n      ${paving}\n"],
     ["within(off - half_, 0.0, 0.32));\n    } else {", "within(off - half_, 0.0, ${curb}));\n    } else {"],
     ["  // 1 between a and b, with edges one pixel soft.\n", "  ${streetTools}\n  // 1 between a and b, with edges one pixel soft.\n"],
-    ["  attribute vec4 aRoad;\n  varying vec4 vRoad;", "  attribute vec4 aRoad; attribute float aGive; varying float vGive;\n  varying vec4 vRoad;"],
-    ["    vRoad = aRoad; vPos = position;", "    vRoad = aRoad; vGive = aGive; vPos = position;"],
+    ["  attribute vec4 aRoad; attribute vec3 aLie;", "  attribute vec4 aRoad; attribute float aGive; varying float vGive; attribute vec3 aLie;"],
+    ["    vRoad = aRoad; vLie = aLie;", "    vRoad = aRoad; vGive = aGive; vLie = aLie;"],
     ["  uniform float uWalk; uniform float uStorm;\n  varying vec4 vRoad;", "  uniform float uWalk; uniform float uStorm; varying float vGive;\n  varying vec4 vRoad;"],
     // Cars from close by. See src/cars.ts.
     ["varying float vDist; varying vec3 vAt;\n  void main() {\n    vColor = instanceColor; vAt = position;", "varying float vDist; varying vec3 vAt; varying vec3 vFrom;\n  void main() {\n    vColor = instanceColor; vAt = position; vFrom = (modelMatrix * instanceMatrix * vec4(position, 1.0)).xyz - cameraPosition;"],
@@ -113,30 +113,26 @@ export const HOOKS = {
     ["        line = max(line, within(free, 5.2, 5.6) * step(off, half_ - 0.4));\n      }\n", "        line = max(line, within(free, 5.2, 5.6) * step(off, half_ - 0.4));\n      }\n      #endif\n"],
     ["  #ifdef ROCK\n  uniform vec3 uRock;\n  #endif\n", "  #ifdef ROCK\n  uniform vec3 uRock;\n  #endif\n  #ifndef CLIFFS\n  ${groundTools}\n  #endif\n"],
     ["    real *= 1.0 + 0.07 * grain * (1.0 - smoothstep(150.0, 420.0, vDist));\n    #else\n    float wild = 1.0;", "    real *= 1.0 + 0.07 * grain * (1.0 - smoothstep(150.0, 420.0, vDist));\n    ${groundNear}\n    #else\n    float wild = 1.0;"],
-    ["  attribute float aLeaf;\n", "  attribute float aLeaf; attribute vec3 aCard; varying vec3 vCard; uniform vec4 uAround;\n"],
-    ["vLeaf = aLeaf; vUp = p.y;", "vLeaf = aLeaf; vCard = aCard; vUp = p.y;\n    ${treeFacing}"],
-    ["    gl_Position = projectionMatrix * mv;\n  }\n`;\n\nexport const treeFragment", "    gl_Position = projectionMatrix * mv;\n    ${treeAside}\n  }\n`;\n\nexport const treeFragment"],
-    ["  uniform float uStorm;\n  #ifdef FESTIVE\n  uniform float uFestive; uniform float uTime; uniform vec3 uMiddle;\n  #endif\n  varying vec3 vPos; varying vec3 vNormal2; varying float vDist; varying float vLeaf;", "  uniform float uStorm; uniform sampler2D uLeaves; varying vec3 vCard;\n  #ifdef FESTIVE\n  uniform float uFestive; uniform float uTime; uniform vec3 uMiddle;\n  #endif\n  varying vec3 vPos; varying vec3 vNormal2; varying float vDist; varying float vLeaf;"],
-    ["    // Leaves end raggedly, so the outline never looks like a ball.\n    if (vLeaf > 0.5 && !is(3.0) && close", "    ${treeLeaves}\n    // Leaves end raggedly, so the outline never looks like a ball.\n    if (!spray && vLeaf > 0.5 && !is(3.0) && close"],
+    ["  uniform float uSimple;\n  varying float vSpray;\n", "  uniform float uSimple; uniform vec4 uAround; attribute vec3 aCard;\n  varying float vSpray;\n"],
+    ["    plant(p, vec3(0.0), normal, aLeaf);\n", "    plant(p, vec3(0.0), normal, aLeaf);\n    ${treeFacing}\n    ${treeAside}\n"],
     ["    vec3 green = mix(vec3(0.22, 0.28, 0.15), vec3(0.34, 0.37, 0.21), vSeed);", "    ${treeGreen}"],
   ],
-  // Trees with leaves around the person, and far simpler ones across town, because our towns have every real tree. See src/trees.ts.
+  // Far simpler trees across town, because our towns have every real tree. The leaves up close are the way OpenCities draws them. See src/trees.ts.
   "engine/detail.ts": [
-    ['import { aside } from "./aside.ts";', 'import { aside } from "./aside.ts";\nimport { broad, farTrees, grove, leafSpray, mixed, thin, type Wood } from "world-walk/trees.ts";'],
+    ['import { aside } from "./aside.ts";', 'import { aside } from "./aside.ts";\nimport { boughs, broad, farTrees, mixed, thin, type Wood } from "world-walk/trees.ts";'],
     // Britain's roads are gray, and its aerial photos show them the color of sand.
     ["uPhoto: ready, uTown:", "uPhoto: ready, uGray: { value: base.includes(\"/gb/\") ? 1 : 0 }, uFresh: { value: fresh }, uTown:"],
     // How much green the photo has lost. See scripts/greens.mjs.
     ["first, scenery, town = 1", "first, scenery, fresh = 0, town = 1"],
     ["}: Extras & { town?: number", "}: Extras & { fresh?: number; town?: number"],
-    [", cells = new Set<Cell>();", ", cells = new Set<Cell>(), around = { value: new THREE.Vector4() };\n  let wood: ReturnType<typeof grove> | undefined;"],
+    ["const cells = new Set<Cell>();", "const cells = new Set<Cell>(), around = { value: new THREE.Vector4() };\n  let wood: ReturnType<typeof boughs> | undefined;"],
     // Broad trees are ours. Palms, conifers and the other shapes that OpenCities knows are drawn its way, by the same material.
     ["const g = treeGeometry(fine, shape);", "const mine = !conifers && broad(shape), g = mine ? (ours ??= farTrees())[fine ? 0 : 1] : treeGeometry(fine, Math.abs(shape));\n    g.userData.mine = mine;"],
     ["const made = new Map<string, THREE.BufferGeometry>(), usual", "let ours: THREE.BufferGeometry[] | undefined;\n  const made = new Map<string, THREE.BufferGeometry>(), usual"],
     ["const key = `${fine},${shape}`,", "const key = `${fine},${!conifers && broad(shape) ? USUAL : shape}`,"],
     ["put(far, model(false, shape ? ROUND : usual), i);", "put(far, model(false, !conifers && !broad(shape) ? -ROUND : shape ? ROUND : usual), i);"],
-    ["let brush: { shapes: ReturnType<typeof treeShapes>; materials: THREE.ShaderMaterial[] } | undefined;", "let brush: { shapes: ReturnType<typeof treeShapes>; materials: THREE.ShaderMaterial[] } | undefined;\n  const leaves = leafSpray();\n  owned.push(leaves);"],
     ["materials: [0, 1].map((simple) =>", "materials: [0, 1, 0].map((simple, i) =>"],
-    ["uGrown: trees, uSimple: { value: simple } } })) };", "uGrown: trees, uSimple: { value: simple }, uLeaves: { value: leaves }, uAround: around }, side: i === 2 ? THREE.DoubleSide : THREE.FrontSide })) };\n      if (!conifers) wood = grove(scene, brush.materials[2], around, small);\n      if (wood) owned.push(wood);"],
+    ["uWalker: grove.uWalker, uSimple: { value: simple } } })) };", "uWalker: grove.uWalker, uSimple: { value: simple }, uAround: around }, side: i === 2 ? THREE.DoubleSide : THREE.FrontSide })) };\n      if (!conifers) wood = boughs(scene, brush.materials[2], around, small);\n      if (wood) owned.push(wood);"],
     ['for (const name of ["position", "normal", "aLeaf"]) g.setAttribute(', 'for (const name of ["position", "normal", "aLeaf", "aCard"]) if (model.attributes[name]) g.setAttribute('],
     ["const m = new THREE.Mesh(g, materials[simple]);", "const m = new THREE.Mesh(g, materials[model.userData.mine ? 2 : simple]);\n        if (model.userData.mine && !simple) wooded = wood?.add({ middle: new THREE.Vector3(cx, middle, cz), spots: spots.array as Float32Array, under: feet.array as Float32Array });"],
     ["      const [near, far] = shapes.sort(spots, under)", "      let wooded: Wood | undefined;\n      const [near, far] = shapes.sort(spots, under)"],
@@ -160,9 +156,9 @@ export const HOOKS = {
     ["    a.n += i === 0 || i === l.length - 2 ? 1 : 2; a.half", "    const ends = i === 0 || i === l.length - 2;\n    if (w > 3.9) { a.n += ends ? 1 : 2; if (!ends) a.through = true; }\n    a.half"],
     ["const meets: [number, number][] = [], points", "const meets: [number, number, number][] = [], points"],
     ["if (a && a.n > 2 && a.half >= 3 && !country) meets.push([s, a.half]);", "if (a && a.n > 2 && a.half >= 2 && !country) meets.push([s, a.half, w > 3.9 && (w / 2 < a.half - 0.4 || (a.through && (i === 0 || i === line.length - 1))) ? 1 : 0]);"],
-    ["road: [] as number[], index", "road: [] as number[], give: [] as number[], index"],
+    ["road: [] as number[], lie", "road: [] as number[], give: [] as number[], lie"],
     ["const free = meets.reduce((m, [j, h]) => Math.min(m, Math.abs(at - j) - h), 99), start", "const near = meets.reduce((m, q) => (Math.abs(at - q[0]) - q[1] < Math.abs(at - m[0]) - m[1] ? q : m), [at + 99, 0, 0] as [number, number, number]), free = Math.abs(at - near[0]) - near[1], start"],
-    ["into.road.push(u * half, free, w / 2, at); }", "into.road.push(u * half, free, w / 2, at); into.give.push(near[2]); }"],
+    ["into.road.push(u * half, free, w / 2, at);", "into.road.push(u * half, free, w / 2, at); into.give.push(near[2]);"],
     ['.setAttribute("aRoad", new THREE.Float32BufferAttribute(sets[i].road, 4))', '.setAttribute("aRoad", new THREE.Float32BufferAttribute(sets[i].road, 4)).setAttribute("aGive", new THREE.Float32BufferAttribute(sets[i].give, 1))'],
   ],
   // Someone in the street sees the cars around them, not the hundreds behind the houses.
@@ -173,7 +169,7 @@ export const HOOKS = {
     // Cars are drawn after the street, or the shadow under them hides the tarmac.
     ["close(on: boolean) { real = on;", "close(on: boolean) { real = on; traffic.renderOrder = on ? 6 : 0;"],
     ["streets: () => [...streets, ...data.roads.filter((r) => !busy(r))]", "streets: () => data.roads"],
-    ["skin: { defines: extra.defines, uniforms: { ...extra.uniforms, ...sun } },", "skin: localSkin({ defines: extra.defines, uniforms: { ...extra.uniforms, ...sun } }, extras.base),"],
+    ["skin: { defines: extra.defines, uniforms: { uTime: time, ...extra.uniforms, ...sun } },", "skin: localSkin({ defines: extra.defines, uniforms: { uTime: time, ...extra.uniforms, ...sun } }, extras.base),"],
     ['import { type Car', 'import { ahead } from "world-walk/ahead.ts";\nimport { BITE, oneShape } from "world-walk/bites.ts";\nimport { FROM_ABOVE, farCar, nearCar, PAINTS, sizeOf } from "world-walk/cars.ts";\nimport { oneWall, sameLamps } from "world-walk/smooth.ts";\nimport { waves } from "world-walk/water.ts";\nimport { localSkin } from "world-walk/street.ts";\nimport { type Car'],
     // Cars that look like cars from the air too. See src/cars.ts.
     ["const body: THREE.BufferGeometry = new THREE.BoxGeometry(3.8, 3, 9).translate(0, 1.6, 0);", "const body: THREE.BufferGeometry = farCar();"],

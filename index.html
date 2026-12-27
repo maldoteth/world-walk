@@ -46,7 +46,7 @@
       <div id="here" class="glass"><strong id="town"></strong><button id="crowd" type="button" aria-expanded="false"></button></div>
       <button id="find" class="glass round" type="button" aria-label="Go somewhere else" title="Go somewhere else (/)"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></svg></button>
       <button id="share" class="glass round" type="button" aria-label="Copy a link to this spot" title="Invite friends to this spot"><svg viewBox="0 0 24 24"><path d="M12 15V3.500M7.500 8 12 3.500 16.500 8M5 12v8h14v-8"/></svg></button>
-      <button id="sky" class="glass round" type="button" aria-label="Change the time of day" title="Change the time of day"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M18.400 5.600 17 7M7 17l-1.400 1.400"/></svg></button>
+      <button id="sky" class="glass round" type="button" aria-label="Change the time of day and the weather" title="Change the time of day and the weather"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M18.400 5.600 17 7M7 17l-1.400 1.400"/></svg></button>
     </header>
     <p id="help" class="glass"></p>
     <section id="online" class="glass" aria-label="People online" hidden></section>
@@ -62,7 +62,7 @@
     <section id="tray" class="glass" aria-label="Ways to get around" hidden></section>
   </div>
 
-  <div id="search" class="veil" hidden><form class="card" autocomplete="off"><label for="to">Go anywhere</label><div class="find"><input id="to" type="search" placeholder="Any town, street or landmark" enterkeyhint="search"><ul id="hits" class="found" hidden></ul></div><div id="more"></div></form></div>
+  <div id="search" class="veil" hidden><form class="card" autocomplete="off"><label for="to">Go anywhere</label><div class="find"><input id="to" type="search" placeholder="Any town, street, landmark or shop" enterkeyhint="search"><ul id="hits" class="found" hidden></ul></div><div id="more"></div></form></div>
   <p id="toast" role="status" hidden></p>
 </main>
 <script type="module" src="/src/main.ts"></script>

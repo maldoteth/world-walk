@@ -9,6 +9,8 @@ const here = join(dirname(fileURLToPath(import.meta.url)), ".."), dist = join(he
 const LEAVE = /\/(scene\.json|edits\.json|about|works\.json|credits\.json)$/;
 cpSync(join(files, "places"), join(dist, "places"), { recursive: true, filter: (f) => !LEAVE.test(f) && !(f.endsWith("/base.json") && existsSync(join(dirname(f), "base-packed.json"))) });
 cpSync(join(files, "drive"), join(dist, "drive"), { recursive: true });
+// Their licenses ask to come along with what is used.
+for (const name of ["LICENSE", "DATA-LICENSE.md"]) cpSync(join(here, ".upstream", name), join(dist, "licenses", `opencities-${name.toLowerCase().replace(/\.md$/, "")}.txt`));
 
 const shell = readFileSync(join(dist, "index.html"), "utf8"), site = /<link rel="canonical" href="([^"]+?)\/"/.exec(shell)[1], places = json(join(files, "places/looks.json")), towns = json(join(here, "scripts/towns.json")), index = json(join(files, "places/index.json"));
 const safe = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]), slug = (s) => s.toLowerCase().replace(/'/g, "").replace(/[^a-z0-9]+/g, "-");
