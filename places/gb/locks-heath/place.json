@@ -1,0 +1,183 @@
+{
+  "id": "gb/locks-heath",
+  "name": "Locks Heath",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Locks Heath",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Locks Heath",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Locks Heath",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Locks Heath",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Locks Heath",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Locks Heath",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Locks Heath",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Locks Heath",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Locks Heath",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Locks Heath",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Locks Heath",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Locks Heath",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Locks Heath",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Locks Heath",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Locks Heath",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Locks Heath",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Locks Heath",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Locks Heath",
+      "region": "England"
+    },
+    "th": {
+      "name": "Locks Heath",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.86,
+    -1.268
+  ],
+  "reach": 3000,
+  "population": 7104,
+  "populationSource": "https://www.wikidata.org/wiki/Q6665797",
+  "qualifies": "Locks Heath has about 7,104 people.",
+  "osm": "node/243088016",
+  "wikidata": "Q6665797",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 17118,
+    "drawn": 18618,
+    "sections": 42780,
+    "bridges": 33,
+    "trees": 90000,
+    "mappedTrees": 511,
+    "measured": 18043,
+    "notMeasured": 568,
+    "scanned": 1500,
+    "chimneys": 15658,
+    "guessed": 568
+  },
+  "relief": 49,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Hampshire County Council, aerial photography 2013",
+      "license": "OGL-UK-3.0",
+      "url": "http://hampshire.geodata.soton.ac.uk/",
+      "used": "Photos of the ground and roof colors"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w218593931",
+      "name": "St Peter's Church, Titchfield",
+      "names": {}
+    },
+    {
+      "id": "w419786490",
+      "name": "The Great Barn",
+      "names": {}
+    },
+    {
+      "id": "w29362982",
+      "name": "Bursledon Brickworks",
+      "names": {}
+    },
+    {
+      "id": "w725680654",
+      "name": "The Jolly Sailor",
+      "names": {}
+    },
+    {
+      "id": "w868587959",
+      "name": "St Leonard's Church, Bursledon",
+      "names": {}
+    }
+  ],
+  "walk": {
+    "at": [
+      50.886514,
+      -1.24777
+    ],
+    "facing": 192
+  },
+  "view": {
+    "at": [
+      50.88625,
+      -1.247858
+    ],
+    "facing": 192,
+    "distance": 360,
+    "rise": 0.4
+  }
+}

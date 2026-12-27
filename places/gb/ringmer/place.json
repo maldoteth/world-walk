@@ -1,0 +1,196 @@
+{
+  "id": "gb/ringmer",
+  "name": "Ringmer",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Ringmer",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Ringmer",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Ringmer",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Ringmer",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Ringmer",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Ringmer",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Ringmer",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Ringmer",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Ringmer",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Ringmer",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Ringmer",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Ringmer",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Ringmer",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Ringmer",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Ringmer",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Ringmer",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Ringmer",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Ringmer",
+      "region": "England"
+    },
+    "th": {
+      "name": "Ringmer",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.887,
+    0.062
+  ],
+  "reach": 3000,
+  "population": 4767,
+  "populationSource": "https://www.wikidata.org/wiki/Q2228669",
+  "qualifies": "Ringmer is a college town.",
+  "osm": "relation/2814499",
+  "wikidata": "Q2228669",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 2646,
+    "drawn": 2971,
+    "sections": 7935,
+    "bridges": 2,
+    "trees": 47910,
+    "mappedTrees": 252,
+    "measured": 2769,
+    "notMeasured": 202,
+    "scanned": 325,
+    "chimneys": 3080,
+    "guessed": 202
+  },
+  "relief": 125,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Copernicus Sentinel-2",
+      "license": "Copernicus Sentinel data terms",
+      "url": "https://dataspace.copernicus.eu",
+      "used": "Colors of the ground. Contains modified Copernicus Sentinel data 2022 and 2023"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w189419830",
+      "name": "Glyndebourne Opera House",
+      "names": {}
+    },
+    {
+      "id": "w189419829",
+      "name": "Glyndebourne",
+      "names": {
+        "zh": "格莱德伯恩",
+        "es": "Glyndebourne",
+        "fr": "Glyndebourne",
+        "ja": "グラインドボーン",
+        "de": "Glyndebourne",
+        "pl": "Glyndebourne",
+        "ru": "Глайндборн",
+        "ar": "غليندبورن"
+      }
+    },
+    {
+      "id": "r2613322",
+      "name": "Glynde Place",
+      "names": {
+        "fr": "Glynde Place"
+      }
+    },
+    {
+      "id": "w251322804",
+      "name": "St Mary's Church",
+      "names": {}
+    },
+    {
+      "id": "w188231722",
+      "name": "St Mary's Church, Glynde",
+      "names": {
+        "hi": "सेंट मेरीज़ चर्च, ग्लिंड"
+      }
+    }
+  ],
+  "walk": {
+    "at": [
+      50.893046,
+      0.057866
+    ],
+    "facing": 293
+  },
+  "view": {
+    "at": [
+      50.893152,
+      0.057473
+    ],
+    "facing": 293,
+    "distance": 360,
+    "rise": 0.4
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "id": "gb/fair-oak",
+  "name": "Fair Oak",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Fair Oak",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Fair Oak",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Fair Oak",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Fair Oak",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Fair Oak",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Fair Oak",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Fair Oak",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Fair Oak",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Fair Oak",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Fair Oak",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Fair Oak",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Fair Oak",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Fair Oak",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Fair Oak",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Fair Oak",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Fair Oak",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Fair Oak",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Fair Oak",
+      "region": "England"
+    },
+    "th": {
+      "name": "Fair Oak",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.972,
+    -1.295
+  ],
+  "reach": 3000,
+  "population": null,
+  "populationSource": null,
+  "qualifies": "Approved in World Walk's own list of small towns. OpenCities has not been asked yet",
+  "osm": "node/15358565",
+  "wikidata": null,
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 10148,
+    "drawn": 11986,
+    "sections": 23467,
+    "bridges": 0,
+    "trees": 90000,
+    "mappedTrees": 231,
+    "measured": 11423,
+    "notMeasured": 563,
+    "scanned": 1838,
+    "chimneys": 8381,
+    "guessed": 563
+  },
+  "relief": 77,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Hampshire County Council, aerial photography 2013",
+      "license": "OGL-UK-3.0",
+      "url": "http://hampshire.geodata.soton.ac.uk/",
+      "used": "Photos of the ground and roof colors"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w108514131",
+      "name": "Marwell Hall",
+      "names": {}
+    },
+    {
+      "id": "w1008191582",
+      "name": "Tropical House",
+      "names": {}
+    },
+    {
+      "id": "w868587505",
+      "name": "St Mary's Church, Bishopstoke",
+      "names": {
+        "hi": "सेंट मेरीज़ चर्च, बिशपस्टोक"
+      }
+    },
+    {
+      "id": "w217493377",
+      "name": "Holy Trinity Church, Colden Common",
+      "names": {}
+    },
+    {
+      "id": "w793417710",
+      "name": "St Thomas Church",
+      "names": {}
+    }
+  ],
+  "walk": {
+    "at": [
+      50.964966,
+      -1.299692
+    ],
+    "facing": 179
+  },
+  "view": {
+    "at": [
+      50.964697,
+      -1.299688
+    ],
+    "facing": 179,
+    "distance": 360,
+    "rise": 0.4
+  }
+}

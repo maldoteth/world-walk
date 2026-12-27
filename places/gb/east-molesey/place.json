@@ -1,0 +1,309 @@
+{
+  "id": "gb/east-molesey",
+  "name": "East Molesey",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "East Molesey",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "East Molesey",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "East Molesey",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "East Molesey",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "East Molesey",
+      "region": "England"
+    },
+    "pt": {
+      "name": "East Molesey",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "East Molesey",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "East Molesey",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "East Molesey",
+      "region": "England"
+    },
+    "pl": {
+      "name": "East Molesey",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "East Molesey",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "East Molesey",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "East Molesey",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "East Molesey",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "East Molesey",
+      "region": "England"
+    },
+    "tr": {
+      "name": "East Molesey",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "East Molesey",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "East Molesey",
+      "region": "England"
+    },
+    "th": {
+      "name": "East Molesey",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.4,
+    -0.35
+  ],
+  "reach": 3000,
+  "population": null,
+  "populationSource": null,
+  "qualifies": "East Molesey is a college town.",
+  "osm": "node/3471216195",
+  "wikidata": null,
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 12033,
+    "drawn": 21507,
+    "sections": 52177,
+    "bridges": 23,
+    "trees": 90000,
+    "mappedTrees": 4343,
+    "measured": 21360,
+    "notMeasured": 147,
+    "scanned": 9474,
+    "chimneys": 19237,
+    "guessed": 147
+  },
+  "relief": 29,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Surrey County Council, Surrey Air Survey",
+      "license": "ODbL-1.0",
+      "url": "https://wiki.openstreetmap.org/wiki/Surrey_Air_Survey",
+      "used": "Photos of the ground and roof colors"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/east_molesey_hampton_court.py",
+      "used": "Shape of Hampton Court Palace"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "r21104",
+      "name": "Hampton Court Palace",
+      "names": {
+        "zh": "汉普敦宫",
+        "es": "Hampton Court",
+        "fr": "Château de Hampton Court",
+        "ja": "ハンプトン・コート宮殿",
+        "de": "Hampton Court Palace",
+        "pt": "Hampton Court",
+        "it": "Hampton Court",
+        "ko": "햄프턴코트궁",
+        "pl": "Hampton Court",
+        "ru": "Хэмптон-корт",
+        "he": "המפטון קורט",
+        "fi": "Hampton Courtin palatsi",
+        "ar": "قصر هامبتون كورت",
+        "id": "Istana Hampton Court",
+        "tr": "Hampton Court Sarayı",
+        "vi": "Cung điện Hampton Court",
+        "th": "พระราชวังแฮมป์ตันคอร์ต"
+      }
+    },
+    {
+      "id": "w555454688",
+      "name": "Garrick's Temple to Shakespeare",
+      "names": {}
+    },
+    {
+      "id": "w860768240",
+      "name": "St Mary the Virgin Church",
+      "names": {}
+    },
+    {
+      "id": "w128732433",
+      "name": "Hampton Court Station",
+      "names": {
+        "zh": "漢普頓宮站",
+        "es": "Hampton Court",
+        "fr": "Hampton Court",
+        "ja": "ハンプトン・コート駅",
+        "de": "Hampton Court",
+        "hi": "हैम्पटन कोर्ट रेलवे स्टेशन",
+        "id": "Hampton Court"
+      }
+    },
+    {
+      "id": "w290574794",
+      "name": "St Nicholas Church, Thames Ditton",
+      "names": {
+        "hi": "थेम्स डिटन का सेंट निकोलस चर्च"
+      }
+    }
+  ],
+  "walk": {
+    "at": [
+      51.403571,
+      -0.339473
+    ],
+    "facing": 98
+  },
+  "view": {
+    "at": [
+      51.40295,
+      -0.3384
+    ],
+    "facing": 38,
+    "distance": 420,
+    "rise": 0.42
+  },
+  "pits": [
+    {
+      "name": "Moat, north",
+      "edge": [
+        [
+          51.4035847,
+          -0.3391971
+        ],
+        [
+          51.4035625,
+          -0.3389593
+        ],
+        [
+          51.4038304,
+          -0.3388951
+        ],
+        [
+          51.4038525,
+          -0.339133
+        ]
+      ],
+      "floor": [
+        [
+          [
+            51.4035847,
+            -0.3391971,
+            5.8
+          ],
+          [
+            51.4035625,
+            -0.3389593,
+            5.8
+          ],
+          [
+            51.4038304,
+            -0.3388951,
+            5.8
+          ],
+          [
+            51.4038525,
+            -0.339133,
+            5.8
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "Moat, south",
+      "edge": [
+        [
+          51.4032608,
+          -0.3392747
+        ],
+        [
+          51.4032387,
+          -0.3390369
+        ],
+        [
+          51.4034852,
+          -0.3389778
+        ],
+        [
+          51.4035074,
+          -0.3392157
+        ]
+      ],
+      "floor": [
+        [
+          [
+            51.4032608,
+            -0.3392747,
+            5.8
+          ],
+          [
+            51.4032387,
+            -0.3390369,
+            5.8
+          ],
+          [
+            51.4034852,
+            -0.3389778,
+            5.8
+          ],
+          [
+            51.4035074,
+            -0.3392157,
+            5.8
+          ]
+        ]
+      ]
+    }
+  ]
+}

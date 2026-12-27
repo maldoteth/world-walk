@@ -1,0 +1,185 @@
+{
+  "id": "gb/merstham",
+  "name": "Merstham",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Merstham",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Merstham",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Merstham",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Merstham",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Merstham",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Merstham",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Merstham",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Merstham",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Merstham",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Merstham",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Merstham",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Merstham",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Merstham",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Merstham",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Merstham",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Merstham",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Merstham",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Merstham",
+      "region": "England"
+    },
+    "th": {
+      "name": "Merstham",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.255,
+    -0.145
+  ],
+  "reach": 3000,
+  "population": 8123,
+  "populationSource": "https://www.wikidata.org/wiki/Q6820621",
+  "qualifies": "Merstham has about 8,123 people.",
+  "osm": "node/425242925",
+  "wikidata": "Q6820621",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 7440,
+    "drawn": 9289,
+    "sections": 27246,
+    "bridges": 43,
+    "trees": 90000,
+    "mappedTrees": 194,
+    "measured": 9121,
+    "notMeasured": 168,
+    "scanned": 1849,
+    "chimneys": 13362,
+    "guessed": 168
+  },
+  "relief": 131,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Surrey County Council, Surrey Air Survey",
+      "license": "ODbL-1.0",
+      "url": "https://wiki.openstreetmap.org/wiki/Surrey_Air_Survey",
+      "used": "Photos of the ground and roof colors"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w40991100",
+      "name": "Gatton Hall",
+      "names": {}
+    },
+    {
+      "id": "w360741102",
+      "name": "St Katharine's Church",
+      "names": {
+        "pt": "Igreja de Santa Catarina, Merstham"
+      }
+    },
+    {
+      "id": "w360741070",
+      "name": "St Peter and St Paul Church, Nutfield",
+      "names": {}
+    },
+    {
+      "id": "w83533437",
+      "name": "Cold Blow",
+      "names": {}
+    },
+    {
+      "id": "w186518249",
+      "name": "All Saints' Church",
+      "names": {}
+    }
+  ],
+  "walk": {
+    "at": [
+      51.240137,
+      -0.168349
+    ],
+    "facing": 10
+  },
+  "view": {
+    "at": [
+      51.240403,
+      -0.168276
+    ],
+    "facing": 10,
+    "distance": 360,
+    "rise": 0.4
+  }
+}

@@ -125,5 +125,17 @@
   {"name":"Alfriston","county":"Sussex","at":[50.808,0.159]},
   {"name":"Bosham","county":"Sussex","at":[50.83,-0.858]},
   {"name":"Herstmonceux","county":"Sussex","at":[50.88,0.33]},
-  {"name":"Bodiam","county":"Sussex","at":[51.005,0.543]}
+  {"name":"Bodiam","county":"Sussex","at":[51.005,0.543]},
+  {"name":"East Molesey","county":"Surrey","at":[51.4,-0.35]},
+  {"name":"Fawley","county":"Hampshire","at":[50.824,-1.345]},
+  {"name":"Horndean","county":"Hampshire","at":[50.922,-1.003]},
+  {"name":"Locks Heath","county":"Hampshire","at":[50.86,-1.268]},
+  {"name":"Fair Oak","county":"Hampshire","at":[50.972,-1.295]},
+  {"name":"Tadworth","county":"Surrey","at":[51.287,-0.238]},
+  {"name":"Merstham","county":"Surrey","at":[51.255,-0.145]},
+  {"name":"Angmering","county":"Sussex","at":[50.822,-0.483]},
+  {"name":"Byfleet","county":"Surrey","at":[51.319,-0.482]},
+  {"name":"Godstone","county":"Surrey","at":[51.245,-0.078]},
+  {"name":"Great Bookham","county":"Surrey","at":[51.27,-0.385]},
+  {"name":"Ringmer","county":"Sussex","at":[50.887,0.062]}
 ]

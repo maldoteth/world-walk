@@ -1,0 +1,183 @@
+{
+  "id": "gb/angmering",
+  "name": "Angmering",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Angmering",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Angmering",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Angmering",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Angmering",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Angmering",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Angmering",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Angmering",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "앵머링",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Angmering",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Angmering",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Angmering",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Angmering",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Angmering",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Angmering",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Angmering",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Angmering",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Angmering",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Angmering",
+      "region": "England"
+    },
+    "th": {
+      "name": "Angmering",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.822,
+    -0.483
+  ],
+  "reach": 3000,
+  "population": 8866,
+  "populationSource": "https://www.wikidata.org/wiki/Q1958893",
+  "qualifies": "Angmering has about 8,866 people.",
+  "osm": "relation/2958710",
+  "wikidata": "Q1958893",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 11009,
+    "drawn": 15781,
+    "sections": 41870,
+    "bridges": 16,
+    "trees": 90000,
+    "mappedTrees": 1890,
+    "measured": 15345,
+    "notMeasured": 421,
+    "scanned": 4772,
+    "chimneys": 19754,
+    "guessed": 421
+  },
+  "relief": 55,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Copernicus Sentinel-2",
+      "license": "Copernicus Sentinel data terms",
+      "url": "https://dataspace.copernicus.eu",
+      "used": "Colors of the ground. Contains modified Copernicus Sentinel data 2022 and 2023"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w885074546",
+      "name": "St Margaret's Church",
+      "names": {}
+    },
+    {
+      "id": "w881270363",
+      "name": "St Mary's Church, East Preston",
+      "names": {}
+    },
+    {
+      "id": "w840690314",
+      "name": "The Lamb",
+      "names": {}
+    },
+    {
+      "id": "w860321394",
+      "name": "St Andrew's Church, Ferring",
+      "names": {}
+    },
+    {
+      "id": "w693940095",
+      "name": "St Mary's Church, Clapham",
+      "names": {}
+    }
+  ],
+  "walk": {
+    "at": [
+      50.81041,
+      -0.506883
+    ],
+    "facing": 97
+  },
+  "view": {
+    "at": [
+      50.810376,
+      -0.50646
+    ],
+    "facing": 97,
+    "distance": 360,
+    "rise": 0.4
+  }
+}

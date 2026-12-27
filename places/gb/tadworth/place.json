@@ -1,0 +1,183 @@
+{
+  "id": "gb/tadworth",
+  "name": "Tadworth",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Tadworth",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Tadworth",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Tadworth",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Tadworth",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Tadworth",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Tadworth",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Tadworth",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Tadworth",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Tadworth",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Tadworth",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Tadworth",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Tadworth",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Tadworth",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Tadworth",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Tadworth",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Tadworth",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Tadworth",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Tadworth",
+      "region": "England"
+    },
+    "th": {
+      "name": "Tadworth",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.287,
+    -0.238
+  ],
+  "reach": 3000,
+  "population": 9522,
+  "populationSource": "https://www.wikidata.org/wiki/Q11836773",
+  "qualifies": "Tadworth has about 9,522 people.",
+  "osm": "node/1275642566",
+  "wikidata": "Q11836773",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 7389,
+    "drawn": 10848,
+    "sections": 30520,
+    "bridges": 18,
+    "trees": 90000,
+    "mappedTrees": 398,
+    "measured": 10802,
+    "notMeasured": 46,
+    "scanned": 3459,
+    "chimneys": 14085,
+    "guessed": 46
+  },
+  "relief": 109,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Surrey County Council, Surrey Air Survey",
+      "license": "ODbL-1.0",
+      "url": "https://wiki.openstreetmap.org/wiki/Surrey_Air_Survey",
+      "used": "Photos of the ground and roof colors"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w371394193",
+      "name": "Tadworth Court",
+      "names": {}
+    },
+    {
+      "id": "w222520037",
+      "name": "St Peter's Church, Walton-on-the-Hill",
+      "names": {}
+    },
+    {
+      "id": "w853336525",
+      "name": "Church of the Good Shepherd",
+      "names": {}
+    },
+    {
+      "id": "w668733672",
+      "name": "Tattenham Corner Station",
+      "names": {}
+    },
+    {
+      "id": "w523019758",
+      "name": "Church of the Wisdom of God",
+      "names": {}
+    }
+  ],
+  "walk": {
+    "at": [
+      51.309667,
+      -0.241449
+    ],
+    "facing": 109
+  },
+  "view": {
+    "at": [
+      51.309578,
+      -0.241042
+    ],
+    "facing": 109,
+    "distance": 360,
+    "rise": 0.4
+  }
+}

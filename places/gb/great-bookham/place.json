@@ -1,0 +1,183 @@
+{
+  "id": "gb/great-bookham",
+  "name": "Great Bookham",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Great Bookham",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Great Bookham",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Great Bookham",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Great Bookham",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Great Bookham",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Great Bookham",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Great Bookham",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Great Bookham",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Great Bookham",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Great Bookham",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Great Bookham",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Great Bookham",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Great Bookham",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Great Bookham",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Great Bookham",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Great Bookham",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Great Bookham",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Great Bookham",
+      "region": "England"
+    },
+    "th": {
+      "name": "Great Bookham",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.27,
+    -0.385
+  ],
+  "reach": 3000,
+  "population": 11375,
+  "populationSource": "https://www.wikidata.org/wiki/Q948813",
+  "qualifies": "Great Bookham has about 11,375 people.",
+  "osm": "node/178891747",
+  "wikidata": "Q948813",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 3584,
+    "drawn": 9002,
+    "sections": 27805,
+    "bridges": 1,
+    "trees": 90000,
+    "mappedTrees": 292,
+    "measured": 8856,
+    "notMeasured": 141,
+    "scanned": 5418,
+    "chimneys": 14995,
+    "guessed": 141
+  },
+  "relief": 152,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Surrey County Council, Surrey Air Survey",
+      "license": "ODbL-1.0",
+      "url": "https://wiki.openstreetmap.org/wiki/Surrey_Air_Survey",
+      "used": "Photos of the ground and roof colors"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w99225787",
+      "name": "St Nicolas' Church",
+      "names": {}
+    },
+    {
+      "id": "w28347491",
+      "name": "Fetcham Park House",
+      "names": {}
+    },
+    {
+      "id": "r1108096",
+      "name": "Horsley Towers",
+      "names": {}
+    },
+    {
+      "id": "w99225840",
+      "name": "Bookham Grove",
+      "names": {}
+    },
+    {
+      "id": "w111978143",
+      "name": "St Mary's Church, Fetcham",
+      "names": {}
+    }
+  ],
+  "walk": {
+    "at": [
+      51.278406,
+      -0.373345
+    ],
+    "facing": 334
+  },
+  "view": {
+    "at": [
+      51.278649,
+      -0.373532
+    ],
+    "facing": 334,
+    "distance": 360,
+    "rise": 0.4
+  }
+}

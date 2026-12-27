@@ -1,0 +1,183 @@
+{
+  "id": "gb/horndean",
+  "name": "Horndean",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Horndean",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Horndean",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Horndean",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Horndean",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Horndean",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Horndean",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Horndean",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Horndean",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Horndean",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Horndean",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Horndean",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Horndean",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Horndean",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Horndean",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Horndean",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Horndean",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Horndean",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Horndean",
+      "region": "England"
+    },
+    "th": {
+      "name": "Horndean",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.922,
+    -1.003
+  ],
+  "reach": 3000,
+  "population": 13488,
+  "populationSource": "https://www.wikidata.org/wiki/Q2916481",
+  "qualifies": "Horndean has about 13,488 people.",
+  "osm": "relation/3335536",
+  "wikidata": "Q2916481",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 11349,
+    "drawn": 12906,
+    "sections": 29245,
+    "bridges": 28,
+    "trees": 81149,
+    "mappedTrees": 1637,
+    "measured": 12617,
+    "notMeasured": 289,
+    "scanned": 1557,
+    "chimneys": 11667,
+    "guessed": 289
+  },
+  "relief": 108,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Hampshire County Council, aerial photography 2013",
+      "license": "OGL-UK-3.0",
+      "url": "http://hampshire.geodata.soton.ac.uk/",
+      "used": "Photos of the ground and roof colors"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w579666946",
+      "name": "Holy Trinity Church, Blendworth",
+      "names": {}
+    },
+    {
+      "id": "w40817368",
+      "name": "All Saints Church, Catherington",
+      "names": {}
+    },
+    {
+      "id": "w786251530",
+      "name": "Idsworth House",
+      "names": {}
+    },
+    {
+      "id": "w866713409",
+      "name": "St James Church, Clanfield",
+      "names": {}
+    },
+    {
+      "id": "w680376444",
+      "name": "St Michael and All Angels Church, Chalton",
+      "names": {}
+    }
+  ],
+  "walk": {
+    "at": [
+      50.913805,
+      -0.996208
+    ],
+    "facing": 190
+  },
+  "view": {
+    "at": [
+      50.91354,
+      -0.996282
+    ],
+    "facing": 190,
+    "distance": 360,
+    "rise": 0.4
+  }
+}

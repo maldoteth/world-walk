@@ -239,6 +239,9 @@ MODELS = {
         "reigate_priory": ("Reigate Priory", "w49286547", (51.23543, -0.20625), None),
         "reigate_heath_mill": ("Reigate Heath Windmill", "w549992529", (51.236159, -0.233236), (-6, -6.5, 8, 7.5, 7.4)),
     },
+    "east-molesey": {
+        "east_molesey_hampton_court": ("Hampton Court Palace", "r21104", (51.4034, -0.33765), (-124, -63, 94, 63.5, -8.5), "w519425546,w519425547"),
+    },
     "guildford": {
         "guildford_cathedral": ("Guildford Cathedral", "w25219142", (51.241086, -0.589952), (-64, -24, 57, 24, -2.85)),
         "guildford_castle": ("Guildford Castle", "w35954768", (51.2342729, -0.5724184), (-9, -8.5, 9, 8.5, 11)),
@@ -246,7 +249,7 @@ MODELS = {
 }
 
 
-RUINS = {"guildford_castle", "epsom_clock_tower", "reigate_heath_mill", "fareham_cams_hall", "hastings_castle", "hastings_net_huts", "farnborough_abbey", "odiham_castle", "pevensey_castle", "herstmonceux_castle", "lee_hovercraft", "highclere_castle", "bodiam_castle", "milford_hurst_castle", "milford_hurst_light", "hamble_netley_chapel", "beaulieu_palace", "farnham_castle", "hassocks_jill", "southampton_netley_abbey", "bishops_waltham_palace", "midhurst_cowdray", "steyning_bramber", "heathfield_gibraltar"}
+RUINS = {"east_molesey_hampton_court", "guildford_castle", "epsom_clock_tower", "reigate_heath_mill", "fareham_cams_hall", "hastings_castle", "hastings_net_huts", "farnborough_abbey", "odiham_castle", "pevensey_castle", "herstmonceux_castle", "lee_hovercraft", "highclere_castle", "bodiam_castle", "milford_hurst_castle", "milford_hurst_light", "hamble_netley_chapel", "beaulieu_palace", "farnham_castle", "hassocks_jill", "southampton_netley_abbey", "bishops_waltham_palace", "midhurst_cowdray", "steyning_bramber", "heathfield_gibraltar"}
 
 # Other buildings stand inside the outline of these, and a click on one must open its own page.
 HOLLOW = {"hastings_net_huts"}
@@ -259,6 +262,7 @@ GATES = {
     "southampton_bargate": [(3.3, 4.2, (1.9, -10.6), (1.9, 7.4), 0)],
     "rye_landgate": [(3.1, 4.0, (0, -3.9), (0, 3.4), 26)],
     "lewes_barbican": [(3.4, 5.0, (0, -4.6), (0, 4.4), 0), (3.6, 5.0, (0, 10.4), (0, 14.0), 0)],
+    "east_molesey_hampton_court": [(3.6, 4.2, (-96.6, 0.1), (-80.4, 0.1), -8.5), (3.1, 4.0, (-36.2, 0.1), (-23.0, 0.1), -8.5), (2.9, 4.0, (-4.3, -13.6), (15.1, -13.6), -8.5), (2.1, 2.9, (27.0, -13.6), (36.4, -13.6), -8.5), (2.1, 2.9, (68.2, -13.6), (95.4, -13.6), -8.5)],
     "hailsham_gatehouse": [(3.5, 3.6, (-0.1, -3.8), (-0.1, 7.3), 55.7)],
 }
 
@@ -318,5 +322,7 @@ if __name__ == "__main__":
             open(shape, "w").write(text.replace('\n  "notes":', '\n  "open": true,\n  "notes":', 1))
             next(m for m in scene["models"] if m.get("id") == id)["open"] = True
             json.dump(scene, open(f"{folder}/scene.json", "w"), separators=(",", ":"), ensure_ascii=False)
+        if os.path.exists(ground := f"{HERE}/{script}_ground.py"):
+            subprocess.run([sys.executable, ground, folder], check=True)
         for one in block if isinstance(block, list) else [block] if block else []:
             clear(folder, spot, one, id, script in RUINS)
