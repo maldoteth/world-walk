@@ -6,6 +6,7 @@ import { type Known, styleFor } from "./styles.ts";
 import type { Named } from "./tiles.ts";
 import { STYLES } from "opencities/engine";
 import type { Asked, Painted } from "./satellite.ts";
+import { sharing } from "./together.ts";
 import type { Ask, Made } from "./worker.ts";
 
 const TILES = "https://tiles.openfreemap.org/planet";
@@ -104,18 +105,24 @@ export function serve(base: string, all: Region[], looks: Known[]) {
   cities = all; known = looks;
   while (workers.length < Math.min(2, Math.max(1, (navigator.hardwareConcurrency ?? 2) - 1))) workers.push({ worker: hire(), busy: null });
   const real = window.fetch.bind(window), start = `${base}/`;
+  const shared = sharing(async (path) => { const r = await real(start + path); if (!r.ok) throw new Error(`${path} answered ${r.status}.`); return r.text(); });
   window.fetch = async (input, init) => {
     const url = typeof input === "string" ? input : input instanceof URL ? input.pathname : input.url;
     if (!url.startsWith(start)) return real(input, init);
     const [country, name, city, ...rest] = url.slice(start.length).split("/"), id = `${country}/${name}`;
     if (isLive(id)) return live(`${id}/${city}`, rest.join("/")).then((r) => { init?.signal?.throwIfAborted(); return r; });
-    // A hand-made city goes on into the world around it.
-    const mine = city === "place.json" && cities.find((c) => c.id === id);
-    if (!mine) return real(input, init);
+    if (city === "squares" && rest[1]?.endsWith(".json")) {
+      const text = await shared.square(id, `squares/${rest[0]}`, rest[1].slice(0, -5));
+      init?.signal?.throwIfAborted();
+      if (text !== null) return json(text);
+    }
+    if (city !== "place.json") return real(input, init);
     const r = await real(input, init);
     if (!r.ok) return r;
-    const place = await r.json();
-    return json(JSON.stringify({ ...place, beside: [...(place.beside ?? []), ...around(mine).map(small)] }));
+    const place = await r.json(), mine = cities.find((c) => c.id === id);
+    shared.learn(id, place.together);
+    // A hand-made city goes on into the world around it.
+    return json(JSON.stringify({ ...place, together: undefined, ...(mine && { beside: [...(place.beside ?? []), ...around(mine).map(small)] }) }));
   };
 }
 

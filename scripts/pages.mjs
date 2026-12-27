@@ -1,7 +1,8 @@
 // After the app is built: puts the cities next to it, and gives every place an address of its own that search engines and shared links can read.
-import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { together } from "./together.mjs";
 
 const here = join(dirname(fileURLToPath(import.meta.url)), ".."), dist = join(here, "dist"), files = join(here, ".upstream/site/public"), json = (f) => JSON.parse(readFileSync(f, "utf8"));
 // The whole map in one file is only for old viewers, and is the largest part by far.
@@ -11,6 +12,7 @@ cpSync(join(files, "drive"), join(dist, "drive"), { recursive: true });
 
 const shell = readFileSync(join(dist, "index.html"), "utf8"), site = /<link rel="canonical" href="([^"]+?)\/"/.exec(shell)[1], places = json(join(files, "places/looks.json")), towns = json(join(here, "scripts/towns.json")), index = json(join(files, "places/index.json"));
 const safe = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]), slug = (s) => s.toLowerCase().replace(/'/g, "").replace(/[^a-z0-9]+/g, "-");
+for (const { id } of places) together(join(dist, "places", id));
 const urls = ["/"];
 function page(path, { name, where, at, picture, more = "" }) {
   const title = safe(`Walk around ${name} in 3D, together | World Walk`), text = safe(`Explore ${name}${where ? `, ${where}` : ""} in 3D in your browser. Walk, drive or fly down its real streets with friends and whoever else is there. Free, nothing to install.`), url = `${site}${path}`;
@@ -52,4 +54,7 @@ writeFileSync(join(dist, "_headers"), `/*
 /places/:country/:place/squares/*
   Cache-Control: public, max-age=31536000, immutable
 `);
-console.log(`${urls.length} pages ready`);
+const count = readdirSync(dist, { recursive: true, withFileTypes: true }).filter((f) => f.isFile()).length;
+console.log(`${urls.length} pages ready, ${count} files`);
+// Cloudflare Pages takes at most 20,000 files.
+if (count > 17000) console.warn("The site is close to the most files that its host allows. Put more squares together in scripts/together.mjs.");
