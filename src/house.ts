@@ -50,6 +50,9 @@ export function houseWalls(outline: THREE.Vector2[], upTo: (p: THREE.Vector2) =>
   });
 }
 
+/** The middle of the name board over a shop window, where its sign belongs. Null for walls that aren't one of our houses. */
+export const boardAt = (wall: object, ground: Ground, a: THREE.Vector2, b: THREE.Vector2) => (((wall as { look?: number }).look ?? 0) >= FACED ? ground((a.x + b.x) / 2, -(a.y + b.y) / 2) + 2.79 : null);
+
 /** Shared by walls and roofs. */
 export const houseTools = /* glsl */ `
   // Both are short on purpose. The card writes them out dozens of times, and a laptop needs seconds to make the whole program.

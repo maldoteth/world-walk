@@ -23,6 +23,12 @@ export const HOOKS = {
     // The walls of a whole city are measured a few at a time before someone steps in, instead of all in one go.
     ["(every ??= here.flatMap((rows) => solidIn(rows, true)));", "(every ??= here.flatMap(walled));\n  const measured = new WeakMap<Rows, Solid[]>(), walled = (rows: Rows) => { let w = measured.get(rows); if (!w) measured.set(rows, (w = solidIn(rows, true))); return w; };\n  const measure = async () => { let since = performance.now(); for (const rows of here) { walled(rows); if (performance.now() - since > 12) { await breath(); since = performance.now(); } } };"],
     ["streaming ? undefined : complete()]);\n        if (cancelled()) return null;", "streaming ? undefined : complete().then(measure)]);\n        if (cancelled()) return null;"]],
+  // A shop's name goes on the board over its window, instead of across the windows of the floor above. See boardAt() in src/house.ts.
+  "engine/pick.ts": [["add(p[9], ring, foot + (p[1] ? p[1] / 2 + rise : 0), foot + rise + p[0] / 2); }", "const n = out.length; add(p[9], ring, foot + (p[1] ? p[1] / 2 + rise : 0), foot + rise + p[0] / 2); if (out.length > n) Object.assign(out[n], { look: p[5] }); }"]],
+  "engine/explore/shops.ts": [
+    ['import type { Solid } from "../pick.ts";', 'import type { Solid } from "../pick.ts";\nimport { boardAt } from "world-walk/house.ts";'],
+    ["y: Math.min(world.ground(x + nx, z + nz) + 4.08, solid.high - 0.5)", "y: Math.min(boardAt(solid, world.ground, a, b) ?? world.ground(x + nx, z + nz) + 4.08, solid.high - 0.5)"],
+  ],
   "engine/explore/posts.ts": [
     ["stand: (list: Post[]) => void, country = false) {", "stand: (list: Post[]) => void, country = false, lit?: number[]) {"],
     ["signalsNear(roads, x, z, REACH, left)) if (", "signalsNear(roads, x, z, REACH, left)) if (litAt(lit, s.x, s.z) && "],
