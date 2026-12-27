@@ -1,4 +1,4 @@
-// What stands in British streets, at its real size in meters: post boxes, phone boxes, bus stops, benches and so on. Where they stand comes from the map, see scripts/furniture.mjs. Everything faces +Z.
+// What stands in British streets, at its real size in meters: phone boxes, bus stops, benches and so on. Where they stand comes from the map, see scripts/furniture.mjs. Everything faces +Z.
 import * as THREE from "three";
 
 type Piece = [shape: THREE.BufferGeometry, color: string, clear?: number];
@@ -22,7 +22,6 @@ function join(list: Piece[]) {
   return new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(position, 3)).setAttribute("normal", new THREE.Float32BufferAttribute(normal, 3)).setAttribute("aColor", new THREE.Float32BufferAttribute(color, 4));
 }
 
-const postBox = () => join([[pole(0.235, 0.13), BLACK], [pole(0.205, 1.22, 0, 0.13, 0, 0.205, 20), RED], [pole(0.245, 0.07, 0, 1.35, 0, 0.255, 20), RED], [ball(0.245, 0, 1.42, 0, 0.42), RED], [box(0.2, 0.035, 0.03, 0, 1.2, 0.195), "#0b0b0c"], [box(0.15, 0.19, 0.02, 0, 1.0, 0.2), WHITE], [box(0.02, 0.62, 0.02, -0.14, 0.74, 0.15), "#7d0c12"], [box(0.02, 0.62, 0.02, 0.14, 0.74, 0.15), "#7d0c12"]]);
 
 const phoneBox = () => {
   const all: Piece[] = [[box(0.9, 0.1, 0.9, 0, 0.05, 0), "#8b8880"], [box(0.88, 0.34, 0.88, 0, 0.27, 0), RED], [box(0.9, 0.3, 0.9, 0, 2.19, 0), RED], [box(0.98, 0.05, 0.98, 0, 2.36, 0), RED], [new THREE.CylinderGeometry(0.33, 0.62, 0.13, 4).rotateY(Math.PI / 4).translate(0, 2.44, 0), RED], [ball(0.4, 0, 2.47, 0, 0.32), RED], [box(0.78, 1.7, 0.03, 0, 1.29, -0.42), RED], [box(0.24, 0.42, 0.1, 0, 1.35, -0.34), "#22252a"]];
@@ -73,7 +72,7 @@ const signpost = () => join([[pole(0.05, 2.75), "#1f2b22"], [ball(0.075, 0, 2.8,
 const memorial = () => join([[box(3.0, 0.2, 3.0, 0, 0.1, 0), STONE], [box(2.2, 0.2, 2.2, 0, 0.3, 0), STONE], [box(1.45, 0.22, 1.45, 0, 0.5, 0), STONE], [box(0.86, 0.95, 0.86, 0, 1.08, 0), "#bdb39d"], [box(0.98, 0.1, 0.98, 0, 1.6, 0), STONE], [box(0.6, 0.5, 0.01, 0, 1.1, 0.436), "#5b5a52"], [new THREE.CylinderGeometry(0.17, 0.25, 2.7, 8).translate(0, 3.0, 0), "#bdb39d"], [box(0.24, 0.95, 0.2, 0, 4.65, 0), "#bdb39d"], [box(0.86, 0.22, 0.2, 0, 4.72, 0), "#bdb39d"]]);
 
 /** The number that scripts/gardens.mjs gives each kind, its shape, and how many can stand around someone. */
-export const PROPS: Record<number, [shape: () => THREE.BufferGeometry, most: number]> = { 10: [postBox, 40], 11: [phoneBox, 24], 12: [busStop, 40], 13: [shelter, 24], 14: [bench, 120], 15: [bin, 100], 16: [bollard, 400], 17: [beacon, 40], 18: [lights, 60], 19: [stands, 80], 20: [flagpole, 12], 21: [cabinet, 60], 22: [signpost, 40], 23: [memorial, 6] };
+export const PROPS: Record<number, [shape: () => THREE.BufferGeometry, most: number]> = { 11: [phoneBox, 24], 12: [busStop, 40], 13: [shelter, 24], 14: [bench, 120], 15: [bin, 100], 16: [bollard, 400], 17: [beacon, 40], 18: [lights, 60], 19: [stands, 80], 20: [flagpole, 12], 21: [cabinet, 60], 22: [signpost, 40], 23: [memorial, 6] };
 
 export const propVertex = /* glsl */ `
   attribute vec4 aColor; varying vec4 vColor; varying vec3 vN; varying vec3 vSeen; varying float vDist; varying float vUp;

@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
-import { mkdtempSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { BEACON, BENCH, BUS, furnish, LIGHTS, litOf, PHONE, POST, SHELTER, STUDS, ZEBRA } from "../scripts/furnish.mjs";
+import { BEACON, BENCH, BUS, furnish, LIGHTS, litOf, PHONE, SHELTER, STUDS, ZEBRA } from "../scripts/furnish.mjs";
 import { furnitureOf } from "../scripts/furniture.mjs";
+import { postboxes } from "../scripts/postboxes.mjs";
 
 /** One street from west to east, 6 meters across. Its width in meters is half of that in half meters. */
 const road = { road: [6], wide: 6, dir: [1, 0], away: (x, y) => Math.abs(y), nearest: (x) => [x, 0] };
@@ -15,9 +16,9 @@ const run = (list, full = () => false) => {
   return Array.from({ length: out.length / 6 }, (_, i) => { const [kind, x, y, turn, more] = out.slice(i * 6, i * 6 + 6); return { kind, x: x / 4, y: y / 4, turn: turn / 4, more }; });
 };
 
-test("a post box in the road moves to the pavement and faces the street", () => {
-  const [a, b] = run({ post: [[3, 0], [-2, 40]] });
-  assert.equal(a.kind, POST);
+test("a bus stop in the road moves to the pavement and faces the street", () => {
+  const [a, b] = run({ bus: [[3, 0], [-2, 40]] });
+  assert.equal(a.kind, BUS);
   assert.ok(a.y > 6.9 && a.turn === 180);
   assert.ok(b.y < -6.9 && b.turn === 0);
 });
@@ -49,4 +50,14 @@ test("the map's words become things we can draw", () => {
   assert.deepEqual(furnitureOf({ historic: "memorial", memorial: "war_memorial" }), ["memorial"]);
   assert.equal(furnitureOf({ historic: "memorial", memorial: "plaque" }), null);
   assert.equal(litOf("/nowhere.json", (a, o) => [a, o]), undefined);
+});
+
+test("post boxes go into the file that OpenCities draws them from, and theirs stays as it is", () => {
+  const folder = mkdtempSync(join(tmpdir(), "town-")), list = join(folder, "list.json"), file = join(folder, "postboxes.json");
+  writeFileSync(list, JSON.stringify({ post: [[51.1, -0.7], [51.2, -0.6]] }));
+  postboxes(folder, list);
+  assert.deepEqual(JSON.parse(readFileSync(file, "utf8")).boxes, [["p0", 51.1, -0.7], ["p1", 51.2, -0.6]]);
+  writeFileSync(file, "theirs");
+  postboxes(folder, list);
+  assert.equal(readFileSync(file, "utf8"), "theirs");
 });

@@ -1,11 +1,11 @@
-// Puts mapped street furniture (furniture/gb, see scripts/furniture.mjs) where it can stand: beside the road and not in it, and facing it. A zebra crossing gets its stripes and its two beacons.
+// Puts mapped street furniture (furniture/gb, see scripts/furniture.mjs) where it can stand, all but the post boxes, which OpenCities draws (scripts/postboxes.mjs): beside the road and not in it, and facing it. A zebra crossing gets its stripes and its two beacons.
 import { existsSync, readFileSync } from "node:fs";
 
 /** Painted on the road: a zebra crossing, and one with traffic lights. */
 export const ZEBRA = 8, STUDS = 9;
 /** The numbers that src/props.ts has shapes for. */
-export const POST = 10, PHONE = 11, BUS = 12, SHELTER = 13, BENCH = 14, BIN = 15, BOLLARD = 16, BEACON = 17, LIGHTS = 18, BIKES = 19, FLAG = 20, CABINET = 21, SIGNPOST = 22, MEMORIAL = 23;
-const STAND = { post: POST, phone: PHONE, bus: BUS, shelter: SHELTER, bench: BENCH, bin: BIN, bollard: BOLLARD, bikes: BIKES, flag: FLAG, cabinet: CABINET, signpost: SIGNPOST, memorial: MEMORIAL };
+export const PHONE = 11, BUS = 12, SHELTER = 13, BENCH = 14, BIN = 15, BOLLARD = 16, BEACON = 17, LIGHTS = 18, BIKES = 19, FLAG = 20, CABINET = 21, SIGNPOST = 22, MEMORIAL = 23;
+const STAND = { phone: PHONE, bus: BUS, shelter: SHELTER, bench: BENCH, bin: BIN, bollard: BOLLARD, bikes: BIKES, flag: FLAG, cabinet: CABINET, signpost: SIGNPOST, memorial: MEMORIAL };
 /** How far from the edge of the road the middle of each stands at least, in half meters like everything here. */
 const CLEAR = { [SHELTER]: 2.6, [BENCH]: 2, [PHONE]: 2, [MEMORIAL]: 4, [BIKES]: 1.8 };
 /** People walk among these, in streets where nobody drives. */
