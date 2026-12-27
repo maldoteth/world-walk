@@ -131,6 +131,12 @@
       "license": "OGL-UK-3.0",
       "url": "http://hampshire.geodata.soton.ac.uk/",
       "used": "Photos of the ground and roof colors"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/fareham_cams_hall.py",
+      "used": "Shape of Cams Hall"
     }
   ],
   "landmarks": [
@@ -162,12 +168,12 @@
   ],
   "view": {
     "at": [
-      50.8527,
-      -1.1795
+      50.847566,
+      -1.1642
     ],
-    "facing": 20,
-    "distance": 420,
-    "rise": 0.42
+    "facing": 0,
+    "distance": 115,
+    "rise": 0.26
   },
   "walk": {
     "at": [

@@ -137,6 +137,12 @@
       "license": "MIT",
       "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/reigate_priory.py",
       "used": "Shape of Reigate Priory"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/reigate_heath_mill.py",
+      "used": "Shape of Reigate Heath Windmill"
     }
   ],
   "landmarks": [

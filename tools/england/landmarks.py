@@ -223,11 +223,15 @@ MODELS = {
     "bognor-regis": {
         "bognor_norfolk_hotel": ("Royal Norfolk Hotel", "w137197985", (50.78151, -0.68024), None),
     },
+    "fareham": {
+        "fareham_cams_hall": ("Cams Hall", "w486354191", (50.848119, -1.164177), (-31, -13, 31, 23, 7.6)),
+    },
     "horsham": {
         "horsham_st_mary": ("St Mary's Church", "w122748316", (51.05978, -0.33117), None),
     },
     "reigate": {
         "reigate_priory": ("Reigate Priory", "w49286547", (51.23543, -0.20625), None),
+        "reigate_heath_mill": ("Reigate Heath Windmill", "w549992529", (51.236159, -0.233236), (-6, -6.5, 8, 7.5, 7.4)),
     },
     "guildford": {
         "guildford_cathedral": ("Guildford Cathedral", "w25219142", (51.241086, -0.589952), (-64, -24, 57, 24, -2.85)),
@@ -235,7 +239,7 @@ MODELS = {
 }
 
 
-RUINS = {"hastings_castle", "hastings_net_huts", "farnborough_abbey", "odiham_castle", "pevensey_castle", "herstmonceux_castle", "lee_hovercraft", "highclere_castle", "bodiam_castle", "milford_hurst_castle", "milford_hurst_light", "hamble_netley_chapel", "beaulieu_palace", "farnham_castle", "hassocks_jill", "southampton_netley_abbey", "bishops_waltham_palace", "midhurst_cowdray", "steyning_bramber", "heathfield_gibraltar"}
+RUINS = {"reigate_heath_mill", "fareham_cams_hall", "hastings_castle", "hastings_net_huts", "farnborough_abbey", "odiham_castle", "pevensey_castle", "herstmonceux_castle", "lee_hovercraft", "highclere_castle", "bodiam_castle", "milford_hurst_castle", "milford_hurst_light", "hamble_netley_chapel", "beaulieu_palace", "farnham_castle", "hassocks_jill", "southampton_netley_abbey", "bishops_waltham_palace", "midhurst_cowdray", "steyning_bramber", "heathfield_gibraltar"}
 
 # Other buildings stand inside the outline of these, and a click on one must open its own page.
 HOLLOW = {"hastings_net_huts"}
