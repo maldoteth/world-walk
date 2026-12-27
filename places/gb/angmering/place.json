@@ -1,0 +1,135 @@
+{
+  "id": "gb/angmering",
+  "name": "Angmering",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Angmering",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Angmering",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Angmering",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Angmering",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Angmering",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Angmering",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Angmering",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "앵머링",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Angmering",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Angmering",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Angmering",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Angmering",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Angmering",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Angmering",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Angmering",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Angmering",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Angmering",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Angmering",
+      "region": "England"
+    },
+    "th": {
+      "name": "Angmering",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.822,
+    -0.483
+  ],
+  "reach": 3000,
+  "population": 8866,
+  "populationSource": "https://www.wikidata.org/wiki/Q1958893",
+  "qualifies": "Angmering has about 8,866 people.",
+  "osm": "relation/2958710",
+  "wikidata": "Q1958893",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 11009,
+    "drawn": 11009,
+    "recorded": 1,
+    "floors": 62,
+    "guessed": 10946,
+    "sections": 113,
+    "bridges": 16,
+    "trees": 50133,
+    "mappedTrees": 1890
+  },
+  "relief": 55,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w1163985895","name":"St. Margaret's Court"},
+    {"id":"w693940095","name":"St Mary the Virgin","names":{}},
+    {"id":"w1163926236","name":"The Spotted Cow","names":{"de":"The Spotted Cow"}},
+    {"id":"w559135571","name":"Rustington Library","names":{}},
+    {"id":"w661435521","name":"Angmering Library","names":{"de":"Angmering Library"}}
+  ]
+}
