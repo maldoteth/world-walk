@@ -122,6 +122,27 @@ def twinned(parts):
     return out
 
 
+def once(parts, uses):
+    """A church that the map draws twice, once as a church and once as an unnamed block around it, becomes one church."""
+    holy = [(row, Polygon(ring_of(row)).buffer(0)) for row in parts if row[9] and uses.get(row[9], {}).get("use") in HOLY]
+    if not holy:
+        return parts
+    tree, group = shapely.STRtree([p for _, p in holy]), {}
+    for row in parts:
+        if not row[9] and row[8]:
+            group.setdefault(row[8], []).append(row)
+    own = {}
+    for key, rows in group.items():
+        shape = shapely.union_all([Polygon(ring_of(r)).buffer(0) for r in rows if not r[1]])
+        over = [holy[i] for i in tree.query(shape)] if shape.area > 30 else []
+        ids = {row[9] for row, p in over if shape.intersection(p).area > max(20, 0.1 * shape.area)}
+        if len(ids) == 1:
+            id = ids.pop()
+            walls = [row[6] for row, _ in holy if row[9] == id and row[6]]
+            own[key] = id, max(set(walls), key=walls.count) if walls else "#cfc3ac"
+    return [[*row[:5], 3, own[row[8]][1], *row[7:9], own[row[8]][0], *row[10:]] if not row[9] and row[8] in own else row for row in parts]
+
+
 def spired(parts):
     """The spires in SPIRES, and one in place of every tall pole on a tower. A laser pulse seldom hits a slim spire, so the scan shows its middle and leaves out its sides."""
     level = lambda v: round(float(v) * 2, 1)
@@ -206,6 +227,7 @@ def capped(parts, uses):
 
 def add(parts, scan, half, uses, skip=()):
     """The parts of a town with a tower or spire on every church that has one in the scan. What a building is used for comes from facts.json."""
+    parts = once(parts, uses)
     group = {}
     for row in parts:
         if row[5] == 3 and row[9] and not row[1]:
