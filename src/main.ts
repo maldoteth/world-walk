@@ -92,6 +92,14 @@ async function startOf({ at, town }: Hit, area: Region): ReturnType<typeof begin
   await lookAt(at);
   return { at };
 }
+/** Turns people toward the building they chose, because they arrive on the street beside it. */
+function face({ at, town }: Hit) {
+  const now = spotNow();
+  if (town || !now || !walker) return;
+  const north = at[0] - now[0], east = (at[1] - now[1]) * Math.cos((at[0] * Math.PI) / 180);
+  if (Math.hypot(north, east) * 111_320 < 6) return;
+  walker.look((walker.facing() + Math.atan2(east, north)) / 0.005, 0);
+}
 /** Goes anywhere: across the street or to the other side of the world. */
 async function travel(to: Hit) {
   if (moving) return;
@@ -109,6 +117,7 @@ async function travel(to: Hit) {
     // They look down the street one way or the other. Turned around, they are put there once more.
     const yaw = (-(facing ?? 0) * Math.PI) / 180;
     if (ok && facing !== undefined && Math.cos(walker!.facing() - yaw) < 0) { walker!.look((walker!.facing() - yaw) / 0.005, 0); await shown!.view.visit(spot); }
+    if (ok) face(to);
     toast(ok ? null : `${to.name} didn't open. Check your connection and try again.`);
     if (ok) { link(); void where(); }
   } catch { toast(`${to.name} didn't open. Try again in a moment.`); } finally { moving = false; steer.focus({ preventScroll: true }); }
@@ -258,6 +267,7 @@ async function begin() {
     const w = await shown!.view.explore(FOLDER, look, at, begins?.facing);
     if (!w) throw new Error("Nobody could enter.");
     walker = w; walking = true;
+    if (target) face(target);
     $("start").hidden = true; hud.hidden = steer.hidden = false;
     shown!.view.time(TIMES[time]);
     crowd.show(shown!.view); watch(w); tray(); help();
