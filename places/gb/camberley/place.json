@@ -143,6 +143,12 @@
       "license": "Copernicus Sentinel data terms",
       "url": "https://dataspace.copernicus.eu",
       "used": "Colors of the ground beyond the aerial photos. Contains modified Copernicus Sentinel data 2022 and 2023"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/camberley_old_college.py",
+      "used": "Shape of Old College, Sandhurst"
     }
   ],
   "landmarks": [

@@ -215,6 +215,9 @@ KNOWN = {
     **{id: ("#9a5a45", 3) for id in ("w323451437", "w323451438", "w323758812", "w323898080", "w522577672")},
     **{id: ("#a2583f", 5) for id in ("w323451439", "w323487402", "w323502732", "w323502734", "w323513038", "w323513039", "w323513040", "w323519527", "r4510975", "r4510976", "r4510977", "r4510978", "r4510979", "r4510980", "r4510981", "r4510982", "r4510983", "r7389274")},
     "w1206863912": ("#ab9a7c", 3),  # The last tower of the abbey's guest house
+    "w152124626": ("#a88d63", 5),  # The coach house of Waverley Abbey House, yellow-brown brick
+    "w527073234": ("#a5644a", 5),  # Farnham Pottery, red brick
+    "w151777040": ("#a89263", 3),  # St Thomas on the Bourne, Bargate stone
 }
 
 

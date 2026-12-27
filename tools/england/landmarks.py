@@ -189,8 +189,16 @@ MODELS = {
     "bishop-s-waltham": {
         "bishops_waltham_palace": ("Bishop's Waltham Palace", "w158030966", (50.9532, -1.2159), [(-4, -47, 10, -4, -14.5), (-4, -4, 74, 46, -14.5)]),
     },
+    "aldershot": {
+        "aldershot_garrison_church": ("Royal Garrison Church of All Saints", "w438217527", (51.25218, -0.7789), None),
+    },
+    "camberley": {
+        "camberley_old_college": ("Old College, Sandhurst", "w130594434", (51.340318, -0.768657), None),
+    },
     "farnham": {
         "farnham_castle": ("Farnham Castle", "w189966655", (51.218373, -0.802032), [(-31, 56, 22, 106, 24), (-26, 0, 19, 58, 24), (19, 10, 42, 44, 24)]),
+        "farnham_waverley_house": ("Waverley Abbey House", "w152124645", (51.20255, -0.7585), None),
+        "farnham_bourne_church": ("St Thomas on the Bourne", "w151777040", (51.202985, -0.791985), None),
     },
     "beaulieu": {
         "beaulieu_palace": ("Palace House", "w116514593", (50.820278, -1.451536), (-25, -39, 27, 24, 19)),
