@@ -131,6 +131,12 @@
       "license": "Copernicus Sentinel data terms",
       "url": "https://dataspace.copernicus.eu",
       "used": "Colors of the ground. Contains modified Copernicus Sentinel data 2022 and 2023"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/horsham_st_mary.py",
+      "used": "Shape of St Mary's Church"
     }
   ],
   "landmarks": [
@@ -170,12 +176,12 @@
   ],
   "view": {
     "at": [
-      51.061,
-      -0.3285
+      51.059086,
+      -0.330999
     ],
-    "facing": 350,
-    "distance": 420,
-    "rise": 0.42
+    "facing": 5,
+    "distance": 190,
+    "rise": 0.24
   },
   "walk": {
     "at": [

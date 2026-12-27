@@ -223,6 +223,9 @@ MODELS = {
     "bognor-regis": {
         "bognor_norfolk_hotel": ("Royal Norfolk Hotel", "w137197985", (50.78151, -0.68024), None),
     },
+    "horsham": {
+        "horsham_st_mary": ("St Mary's Church", "w122748316", (51.05978, -0.33117), None),
+    },
     "reigate": {
         "reigate_priory": ("Reigate Priory", "w49286547", (51.23543, -0.20625), None),
     },
