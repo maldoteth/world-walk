@@ -98,6 +98,7 @@ MODELS = {
     },
     "epsom": {
         "epsom_grandstands": ("Epsom Downs grandstands", "w24511058", (51.313327, -0.255616), (-22, -20, 126, 24, -4.3), "w26798510"),
+        "epsom_clock_tower": ("Epsom Clock Tower", "w660789312", (51.333121, -0.268572), (-8.6, -3.2, 8.6, 3.2, 11.5)),
     },
     "hastings": {
         "hastings_net_huts": ("Net Huts", "w1335944122", (50.85600, 0.59415), [(-38, -9.5, -29, 11, 0), (-26, -8, -20, 10.5, 0), (-15.5, -3.5, -7, 13.5, 0), (16.5, -2.4, 25.5, 16, 0), (41, -3, 49.5, 8, 0), (-53, -6, -48, 5, 0), (-116.5, -11, -110.5, 5, 0), (-105, 0, -94, 6.5, 0)]),
@@ -239,7 +240,7 @@ MODELS = {
 }
 
 
-RUINS = {"reigate_heath_mill", "fareham_cams_hall", "hastings_castle", "hastings_net_huts", "farnborough_abbey", "odiham_castle", "pevensey_castle", "herstmonceux_castle", "lee_hovercraft", "highclere_castle", "bodiam_castle", "milford_hurst_castle", "milford_hurst_light", "hamble_netley_chapel", "beaulieu_palace", "farnham_castle", "hassocks_jill", "southampton_netley_abbey", "bishops_waltham_palace", "midhurst_cowdray", "steyning_bramber", "heathfield_gibraltar"}
+RUINS = {"epsom_clock_tower", "reigate_heath_mill", "fareham_cams_hall", "hastings_castle", "hastings_net_huts", "farnborough_abbey", "odiham_castle", "pevensey_castle", "herstmonceux_castle", "lee_hovercraft", "highclere_castle", "bodiam_castle", "milford_hurst_castle", "milford_hurst_light", "hamble_netley_chapel", "beaulieu_palace", "farnham_castle", "hassocks_jill", "southampton_netley_abbey", "bishops_waltham_palace", "midhurst_cowdray", "steyning_bramber", "heathfield_gibraltar"}
 
 # Other buildings stand inside the outline of these, and a click on one must open its own page.
 HOLLOW = {"hastings_net_huts"}

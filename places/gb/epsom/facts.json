@@ -462,5 +462,6 @@
 "r2166394":{"name":"Epsom Gateway","height":14.2,"use":"office"},
 "r3127974":{"name":"Capitol Square","use":"apartments"},
 "r9318420":{"name":"Blacks Burgers","use":"restaurant","website":"https://www.blacksburgers.co.uk"},
-"r17955182":{"name":"Eewell Manor Cars;Ewell West Station","height":4,"use":"commercial;train_station"}
+"r17955182":{"name":"Eewell Manor Cars;Ewell West Station","height":4,"use":"commercial;train_station"},
+"w660789312":{"name":"Epsom Clock Tower","use":"tower"}
 }

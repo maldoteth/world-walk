@@ -52,13 +52,15 @@ const PLAIN = {
 /** Old structures with a few newer parts: their models are made again with those parts plain. */
 const AGAIN = { "gb/brighton": ["brighton_palace_pier"], "gb/hastings": ["hastings_pier"] };
 
+const slug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^the-/, "");
+
 export function simple(folder, id) {
   const read = (name) => JSON.parse(readFileSync(join(folder, name), "utf8")), write = (name, all, ...more) => writeFileSync(join(folder, name), `${JSON.stringify(all, ...more)}\n`);
   for (const one of PLAIN[id] ?? []) {
     const place = read("place.json"), scene = read("scene.json"), [lat, lon] = one.spot, c = Math.cos((one.turn * Math.PI) / 180), s = Math.sin((one.turn * Math.PI) / 180), kx = 111320 * Math.cos((lat * Math.PI) / 180);
     const at = ([u, v]) => [+(lat + (u * s + v * c) / 111320).toFixed(6), +(lon + (u * c - v * s) / kx).toFixed(6)];
     for (const name of [`models/${one.model}.json`, `near/${one.model}.bin`, `near/${one.model}-small.bin`]) rmSync(join(folder, name), { force: true });
-    place.sources = place.sources.filter((x) => !(x.name === "maldoteth" && x.used.replace(/^Shape of (the )?/i, "").toLowerCase() === one.name.toLowerCase()));
+    place.sources = place.sources.filter((x) => !(x.name === "maldoteth" && slug(x.used.replace(/^Shape of /i, "")) === slug(one.model)));
     write("place.json", place, null, 2);
     // The map keeps a plain block for it, and the sections below are drawn in its place.
     const half = ([a, o]) => [Math.round((o - place.center[1]) * 111320 * Math.cos((place.center[0] * Math.PI) / 180) * 2), Math.round((a - place.center[0]) * 111320 * 2)];

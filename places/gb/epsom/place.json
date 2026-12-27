@@ -143,6 +143,12 @@
       "license": "MIT",
       "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/epsom_grandstands.py",
       "used": "Shape of Epsom Downs grandstands"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/epsom_clock_tower.py",
+      "used": "Shape of Epsom Clock Tower"
     }
   ],
   "landmarks": [
@@ -151,16 +157,14 @@
       "name": "Epsom Downs Racecourse"
     },
     {
+      "id": "w660789312",
+      "name": "Epsom Clock Tower"
+    },
+    {
       "id": "w24510899",
       "name": "St Martin of Tours",
       "names": {},
       "wikidata": "Q17547276"
-    },
-    {
-      "id": "w28925190",
-      "name": "Epsom Playhouse",
-      "names": {},
-      "wikidata": "Q5384004"
     },
     {
       "id": "w23265515",
@@ -174,19 +178,19 @@
   ],
   "view": {
     "at": [
-      51.3128,
-      -0.2553
+      51.332981,
+      -0.269459
     ],
-    "facing": 15,
-    "distance": 420,
-    "rise": 0.42
+    "facing": 76,
+    "distance": 85,
+    "rise": 0.28
   },
   "walk": {
     "at": [
-      51.33425,
-      -0.26427
+      51.33301,
+      -0.26915
     ],
-    "facing": 240
+    "facing": 72
   },
   "photoSpots": {
     "near": [
