@@ -227,6 +227,9 @@ MODELS = {
     "fareham": {
         "fareham_cams_hall": ("Cams Hall", "w486354191", (50.848119, -1.164177), (-31, -13, 31, 23, 7.6)),
     },
+    "crawley": {
+        "crawley_worth_church": ("St Nicholas' Church, Worth", "w123189746", (51.1103, -0.1415), None),
+    },
     "horsham": {
         "horsham_st_mary": ("St Mary's Church", "w122748316", (51.05978, -0.33117), None),
     },

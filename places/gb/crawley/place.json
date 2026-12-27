@@ -131,9 +131,20 @@
       "license": "Copernicus Sentinel data terms",
       "url": "https://dataspace.copernicus.eu",
       "used": "Colors of the ground. Contains modified Copernicus Sentinel data 2022 and 2023"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/crawley_worth_church.py",
+      "used": "Shape of St Nicholas' Church, Worth"
     }
   ],
   "landmarks": [
+    {
+      "id": "w123189746",
+      "name": "St Nicholas' Church, Worth",
+      "wikidata": "Q7594936"
+    },
     {
       "id": "r2610641",
       "name": "The Hawth",
@@ -144,11 +155,6 @@
       "id": "w23687373",
       "name": "The Beehive",
       "wikidata": "Q4879789"
-    },
-    {
-      "id": "w123189746",
-      "name": "St Nicholas' Church, Worth",
-      "wikidata": "Q7594936"
     },
     {
       "id": "w963375428",
@@ -163,12 +169,12 @@
   ],
   "view": {
     "at": [
-      51.113,
-      -0.187
+      51.1098,
+      -0.1413
     ],
-    "facing": 0,
-    "distance": 480,
-    "rise": 0.42
+    "facing": 345,
+    "distance": 115,
+    "rise": 0.27
   },
   "walk": {
     "at": [
