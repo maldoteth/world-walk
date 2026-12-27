@@ -33,10 +33,10 @@ export const HOOKS = {
     ['import { streetNear } from "./street-near.ts";', 'import { streetNear } from "./street-near.ts";\nimport { beside } from "world-walk/spot.ts";'],
     ["type Setting = { tunnels?: Tunnel[];", "type Setting = { sheet?: Parameters<typeof beside>[3]; tunnels?: Tunnel[];"],
     ["export async function explorer({ tunnels = [],", "export async function explorer({ sheet, tunnels = [],"],
-    ["const side = exact ? null : streetNear(roads, decks, px, pz, driving ? { left, facing: yaw } : undefined);", "const found = exact ? null : streetNear(roads, decks, px, pz, driving ? { left, facing: yaw } : undefined), side = driving ? found : beside(found, px, pz, sheet);"],
+    ["const side = exact ? null : streetNear(roads, driving ? motorDecks : decks, px, pz, driving ? { left, facing: yaw } : undefined, walk);", "const found = exact ? null : streetNear(roads, driving ? motorDecks : decks, px, pz, driving ? { left, facing: yaw } : undefined, walk), side = driving ? found : beside(found, px, pz, sheet);"],
     ["things.stand, city.country)", "things.stand, city.country, (city as { lit?: number[] }).lit)"],
     // The same for everything else that is made when someone steps in: one piece in each picture.
-    ["roofsNear(street ? [] : city.pieces()), tunnels, pits), streetsNow = city.streets(), net = roadsOf(streetsNow), things = thingsOf(ground, net);", "roofsNear(street ? [] : city.pieces()), tunnels, pits), rest = () => new Promise<void>((r) => setTimeout(r, 0));\n  await rest();\n  const streetsNow = city.streets(), net = roadsOf(streetsNow), things = thingsOf(ground, net);\n  await rest();"],
+    ["roofsNear(street ? [] : city.pieces()), tunnels, pits, deckPaths), streetsNow = city.streets(), net = roadsOf(streetsNow), things = thingsOf(ground, net);", "roofsNear(street ? [] : city.pieces()), tunnels, pits, deckPaths), rest = () => new Promise<void>((r) => setTimeout(r, 0));\n  await rest();\n  const streetsNow = city.streets(), net = roadsOf(streetsNow), things = thingsOf(ground, net);\n  await rest();"],
     ["  pitch = start.rise ?? pitch;", "  await rest();\n  if (closed()) { avatar.dispose(); return null; }\n  let steps = 0;\n  pitch = start.rise ?? pitch;"],
     ["      posts.follow(at.x, at.z, dt);\n      shops?.follow(", "      if (++steps > 1) posts.follow(at.x, at.z, dt);\n      if (steps > 2) shops?.follow("],
   ],
@@ -53,10 +53,12 @@ export const HOOKS = {
     ["const deep = inside(a, at);", "const deep = rankOf(a.id, inside(a, at), true);"],
   ],
   "engine/facades.ts": [["export const BAY = [3.4, 1.9, 4.2, 2.8, 3, 3];", 'import { SACRED } from "world-walk/fronts.ts";\nexport const BAY: number[] = Object.assign([3.4, 1.9, 4.2, 2.8, 3, 3], { [SACRED]: 3 });']],
+  // Their number 5 is a wall that glows after dark. Ours was a house already, so theirs becomes 10 here.
+  "engine/data.ts": [["separate: 4, lit: 5 };", "separate: 4, lit: 10 };"]],
   // British houses: brick, render and flint, sash windows, doors, shopfronts and tiled roofs. See src/house.ts.
   "engine/parts.ts": [
     ['import { FACADE } from "./shaders.ts";', 'import { FACADE } from "./shaders.ts";\nimport { SACRED } from "world-walk/fronts.ts";\nimport { FACED, HOUSE, houseWalls, plotOf } from "world-walk/house.ts";'],
-    ["const LOOKS = [null, FACADE.glass, FACADE.ribbon, FACADE.plain, FACADE.punched];", "const LOOKS = [null, FACADE.glass, FACADE.ribbon, FACADE.plain, FACADE.punched, HOUSE, HOUSE, SACRED];"],
+    ["const LOOKS = [null, FACADE.glass, FACADE.ribbon, FACADE.plain, FACADE.punched, FACADE.lit];", "const LOOKS = [null, FACADE.glass, FACADE.ribbon, FACADE.plain, FACADE.punched, HOUSE, HOUSE, SACRED, null, null, FACADE.lit];"],
     // Churches, barns and garages have no rows of house windows, but the same bricks and flints. Offices, schools and sheds have their own.
     ["  const tops = new Map<number, number>();", "  const ours = parts.some((p) => p[5] === 5 || p[5] === 6 || p[5] >= FACED), tops = new Map<number, number>();"],
     ["const facade = LOOKS[look] ?? likely;", "const quiet = ours && look === 3, big = ours && look === 4, facade = quiet || big || look >= FACED ? HOUSE : LOOKS[look] ?? likely;"],
@@ -131,13 +133,14 @@ export const HOOKS = {
   // No pavement beside country lanes. See src/street.ts.
   "engine/explore/streets.ts": [
     ['import * as THREE from "three";\n', 'import * as THREE from "three";\nimport { beside, lane } from "world-walk/street.ts";\n'],
-    ["if (!country && !inPark(", "if (!country && !lane(w) && !inPark("],
+    ["if (layer === 1 && !country && !inPark(", "if (layer === 1 && !country && !lane(w) && !inPark("],
+    ["fill.road.push(x, 0, 0, y);", "fill.road.push(x, 0, 0, y); fill.give.push(0);"],
     ["w / 2 + (w >= 9 ? 7 : 4)", "w / 2 + beside(w)"],
     // Lines stop at every junction of real streets, also where all of them are narrow, and only the street that ends there gives way.
     ["{ n: number; half: number }>()", "{ n: number; half: number; through?: boolean }>()"],
     ["    a.n += i === 0 || i === l.length - 2 ? 1 : 2; a.half", "    const ends = i === 0 || i === l.length - 2;\n    if (w > 3.9) { a.n += ends ? 1 : 2; if (!ends) a.through = true; }\n    a.half"],
     ["const meets: [number, number][] = [], points", "const meets: [number, number, number][] = [], points"],
-    ["if (a.n > 2 && a.half >= 3 && !country) meets.push([s, a.half]);", "if (a.n > 2 && a.half >= 2 && !country) meets.push([s, a.half, w > 3.9 && (w / 2 < a.half - 0.4 || (a.through && (i === 0 || i === line.length - 1))) ? 1 : 0]);"],
+    ["if (a && a.n > 2 && a.half >= 3 && !country) meets.push([s, a.half]);", "if (a && a.n > 2 && a.half >= 2 && !country) meets.push([s, a.half, w > 3.9 && (w / 2 < a.half - 0.4 || (a.through && (i === 0 || i === line.length - 1))) ? 1 : 0]);"],
     ["road: [] as number[], index", "road: [] as number[], give: [] as number[], index"],
     ["const free = meets.reduce((m, [j, h]) => Math.min(m, Math.abs(at - j) - h), 99), start", "const near = meets.reduce((m, q) => (Math.abs(at - q[0]) - q[1] < Math.abs(at - m[0]) - m[1] ? q : m), [at + 99, 0, 0] as [number, number, number]), free = Math.abs(at - near[0]) - near[1], start"],
     ["into.road.push(u * half, free, w / 2, at); }", "into.road.push(u * half, free, w / 2, at); into.give.push(near[2]); }"],

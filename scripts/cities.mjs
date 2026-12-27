@@ -10,6 +10,7 @@ import { fronts } from "./fronts.mjs";
 import { lawns } from "./gardens.mjs";
 import { greens } from "./greens.mjs";
 import { homes } from "./homes.mjs";
+import { toOurs } from "./looks.mjs";
 import { sheds } from "./sheds.mjs";
 import { terraces } from "./terraces.mjs";
 import { unseen } from "./unseen.mjs";
@@ -28,16 +29,11 @@ if (!process.env.MAPS) for (const file of Object.keys(HOOKS)) hook(file, readFil
 const own = join(here, "places"), dirs = (p) => (existsSync(p) ? readdirSync(p, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name) : []), added = [];
 for (const country of dirs(own)) for (const name of dirs(join(own, country))) {
   const to = join(up, "places", country, name), theirs = existsSync(to);
-  // Once a place is part of OpenCities, their copy is the one people improve. It came with these fixes, so it only gets what our own streets add.
-  if (!theirs) {
-    cpSync(join(own, country, name), to, { recursive: true });
-    verge(to);
-    colors(to);
-    homes(to);
-    sheds(to);
-    terraces(to);
-    unseen(to);
-  }
+  // Once a place is part of OpenCities, their copy is the one people improve. It came with these fixes, so it only gets back its houses and shops, and what our own streets add.
+  const mine = theirs ? join(up, ".before", name) : to;
+  cpSync(join(own, country, name), mine, { recursive: true });
+  for (const fix of [verge, colors, homes, sheds, terraces, unseen]) fix(mine);
+  if (theirs) { toOurs(to, mine); rmSync(mine, { recursive: true, force: true }); }
   fronts(to, await lawns(to, JSON.parse(readFileSync(join(to, "place.json"), "utf8"))));
   await greens(to);
   if (!theirs) added.push(`${country}/${name}`);
