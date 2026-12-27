@@ -57,6 +57,16 @@ export const HOOKS = {
     ["photos: theirPlace.photos,", "photos: theirPlace.photos, ...{ fresh: (theirPlace as { fresh?: number }).fresh },"],
     ['import { type Area, inside, mapFor, within } from "./area-window.ts";', 'import { type Area, inside, mapFor, rankOf, within } from "./area-window.ts";'],
     ["const deep = inside(a, at);", "const deep = rankOf(a.id, inside(a, at), true);"],
+    // Finer seams between maps, see src/live/seam.ts.
+    ['import * as THREE from "three";\n', 'import * as THREE from "three";\nimport { DOTS, owners } from "world-walk/live/seam.ts";\n'],
+    ["if (cols * rows <= 512 * 512 &&", "if (cols * rows <= DOTS &&"],
+    ["    let since = performance.now();\n    for (let j = 0; j < rows; j++) {", "    let since = performance.now();\n    const owner = owners(cols, (i, j) => drawerOf(areas, latLon(x0 + (i + 0.5) * dx, z0 + (j + 0.5) * dz)));\n    for (let j = 0; j < rows; j++) {"],
+    ["who = drawerOf(areas, latLon(x, z));\n        if (who) {", "who = owner(i, j);\n        if (who) {"],
+    // Someone near the end of a map also sees the streets on the next one up close, not only its photo.
+    ["y: number; stop: () => void };", "y: number; stop: () => void; lay?: (streets: typeof import(\"./explore/streets.ts\").streetsOf) => { follow(x: number, z: number): void }; laid?: { follow(x: number, z: number): void } };"],
+    ["- low, stop: coming.stop };", "- low, stop: coming.stop, lay: (streets) => streets(city.scene, data.roads, data.green, city.ground, city.skin, city.country, data.hills?.pits ?? []) };"],
+    ["  const over = () => closed || gone();", "  let streetsOf: typeof import(\"./explore/streets.ts\").streetsOf | null | undefined;\n  const over = () => closed || gone();"],
+    ["        if (!o) return;\n        teach(o.city.scene, o.own);", "        if (!o) return;\n        if (street && owned[i].distanceToPoint(new THREE.Vector3(look.x, 0, look.z)) < 280) {\n          if (streetsOf === undefined) { streetsOf = null; import(\"./explore/streets.ts\").then((m) => { streetsOf = m.streetsOf; wake(); }, () => { streetsOf = undefined; }); }\n          if (streetsOf) (o.laid ??= o.lay!(streetsOf)).follow(neighborX(look.x, o.x, place.center[0], near[i].center[0]), look.z - o.z);\n        }\n        teach(o.city.scene, o.own);"],
   ],
   "engine/facades.ts": [["export const BAY = [3.4, 1.9, 4.2, 2.8, 3, 3];", 'import { SACRED } from "world-walk/fronts.ts";\nexport const BAY: number[] = Object.assign([3.4, 1.9, 4.2, 2.8, 3, 3], { [SACRED]: 3 });']],
   // Their number 5 is a wall that glows after dark. Ours was a house already, so theirs becomes 10 here.
