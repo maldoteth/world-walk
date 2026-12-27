@@ -4,7 +4,7 @@
 
 Each model is a script of its own. Its shape goes on the map with OpenCities' own `landmark` command, and blocks of other buildings that stand inside it are taken out.
 """
-import json, math, os, subprocess, sys, tempfile
+import glob, json, math, os, subprocess, sys, tempfile
 import numpy as np
 import shapely
 import shapely.affinity
@@ -83,6 +83,8 @@ MODELS = {
     },
     "chichester": {
         "chichester_cathedral": ("Chichester Cathedral", "w59317197", (50.836258, -0.780701), (-63, -24, 64, 27, -5), "w93264040"),
+        # Its own old block goes with the map id. The shops around it stay.
+        "chichester_cross": ("Market Cross", "w107291749", (50.8365088, -0.7791761), None),
     },
     "eastbourne": {
         "eastbourne_pier": ("Eastbourne Pier", "w177172792", (50.765981, 0.295174), (-26, -59, 17, 113, 53.13)),
@@ -132,7 +134,7 @@ MODELS = {
     },
     "hailsham": {
         "hailsham_michelham": ("Michelham Priory", "w215389150", (50.8626, 0.2138), (-30, -31, 24, -11, 0)),
-        "hailsham_gatehouse": ("Michelham Priory Gatehouse", "w215389747", (50.862929, 0.212818), None),
+        "hailsham_gatehouse": ("Michelham Priory Gatehouse", "w215389747", (50.862929, 0.212818), (-5, 6.5, 5, 16, 55.7)),
     },
     "horley": {
         "horley_beehive": ("The Beehive, Gatwick", "w23687373", (51.144978, -0.163214), None),
@@ -249,6 +251,28 @@ RUINS = {"guildford_castle", "epsom_clock_tower", "reigate_heath_mill", "fareham
 # Other buildings stand inside the outline of these, and a click on one must open its own page.
 HOLLOW = {"hastings_net_huts"}
 
+# People can walk in between the pillars of these.
+OPEN = {"chichester_cross", "godalming_pepperpot"}
+
+# The way through a gate: its width and height, where it starts and ends in the model's own meters, about 1 m outside the walls, and how far the model turns.
+GATES = {
+    "southampton_bargate": [(3.3, 4.2, (1.9, -10.6), (1.9, 7.4), 0)],
+    "rye_landgate": [(3.1, 4.0, (0, -3.9), (0, 3.4), 26)],
+    "lewes_barbican": [(3.4, 5.0, (0, -4.6), (0, 4.4), 0), (3.6, 5.0, (0, 10.4), (0, 14.0), 0)],
+    "hailsham_gatehouse": [(3.5, 3.6, (-0.1, -3.8), (-0.1, 7.3), 55.7)],
+}
+
+
+def away(spot, at, turn):
+    """The place on Earth of a point in a model."""
+    c, s = math.cos(math.radians(turn)), math.sin(math.radians(turn))
+    return [round(spot[0] + (at[0] * s + at[1] * c) / 111320, 7), round(spot[1] + (at[0] * c - at[1] * s) / (111320 * math.cos(math.radians(spot[0]))), 7)]
+
+
+def ways(script, spot):
+    """The ways through a gate, as the landmark command takes them."""
+    return [", ".join(map(str, [w, h, *away(spot, a, turn), *away(spot, b, turn)])) for w, h, a, b, turn in GATES.get(script, [])]
+
 
 def clear(folder, spot, block, own, ruin=False):
     """Takes out parts of other buildings that stand on the model's own ground."""
@@ -287,6 +311,12 @@ if __name__ == "__main__":
             subprocess.run([sys.executable, f"{HERE}/{script}.py", f"{scratch}/model.glb"], check=True)
             subprocess.run(["node", "packages/opencities/bin/opencities.mjs", "landmark", folder, f"{scratch}/model.glb", "--building", id, "--name", name, "--by", "maldoteth",
                             "--source", f"https://github.com/maldoteth/world-walk/blob/main/tools/england/{script}.py", "--license", "MIT", f"--at={spot[0]},{spot[1]}",
-                            *(["--replaces", others[0]] if others else []), *(["--hollow"] if script in HOLLOW else [])], cwd=f"{ROOT}/.upstream", check=True)
+                            *(["--replaces", others[0]] if others else []), *(["--hollow"] if script in HOLLOW else []), *(g for gate in ways(script, spot) for g in ("--gate", gate))], cwd=f"{ROOT}/.upstream", check=True)
+        if script in OPEN:
+            shape = next(f for f in glob.glob(f"{folder}/models/*.json") if json.load(open(f)).get("building") == id)
+            text, scene = open(shape).read(), json.load(open(f"{folder}/scene.json"))
+            open(shape, "w").write(text.replace('\n  "notes":', '\n  "open": true,\n  "notes":', 1))
+            next(m for m in scene["models"] if m.get("id") == id)["open"] = True
+            json.dump(scene, open(f"{folder}/scene.json", "w"), separators=(",", ":"), ensure_ascii=False)
         for one in block if isinstance(block, list) else [block] if block else []:
             clear(folder, spot, one, id, script in RUINS)

@@ -34,7 +34,7 @@ def crown(a, b, low=TOP, high=12.8, corbels=True):
 W, E, SOUTH, NORTH = -7.4, 11.2, -9.6, 1.6
 MID = 1.9
 long = E - W
-S.wall((W, SOUTH), (E, SOUTH), 0, TOP, [dict(at=MID - W, sill=0.05, wide=3.9, spring=2.6, arch="point", door=True), dict(at=MID - W - 5.4, sill=0.05, wide=2.1, spring=1.9, arch="point", door=True), dict(at=MID - W + 5.4, sill=0.05, wide=2.1, spring=1.9, arch="point", door=True)]
+S.wall((W, SOUTH), (E, SOUTH), 0, TOP, [dict(at=MID - W, sill=0, wide=3.9, spring=2.6, arch="point", through=13.0), dict(at=MID - W - 5.4, sill=0.05, wide=2.1, spring=1.9, arch="point", door=True), dict(at=MID - W + 5.4, sill=0.05, wide=2.1, spring=1.9, arch="point", door=True)]
        + [point(long / 2 + d, 6.0, 1.25, 1.8, 2) for d in (-6.6, -3.0, 3.0, 6.6)] + [point(MID - W, 6.6, 1.1, 2.0, glass="ashlar")], strings=[(5.4, 0.22, 0.2), (10.9, 0.26, 0.22)], deep=0.9)
 crown((W, SOUTH), (E, SOUTH), corbels=False)
 S.turned([(0.34, 6.7), (0.3, 7.9), (0.16, 8.1), (0.18, 8.45), (0, 8.55)], "stone", 8, (MID, SOUTH + 0.15))
@@ -61,10 +61,12 @@ for u in (-5.1, 8.9):
 front = [(7.4, 1.6), (6.4, 5.0), (4.3, 6.4), (-0.5, 6.4), (-2.6, 5.0), (-3.6, 1.6)]
 for k, (a, b) in enumerate(zip(front, front[1:])):
     l = math.dist(a, b)
-    windows = [dict(at=l / 2, sill=0.05, wide=3.3, spring=2.7, arch="point", door=True), point(l / 2 - 1.2, 7.6, 0.8, 1.2, glass="wood"), point(l / 2 + 1.2, 7.6, 0.8, 1.2, glass="wood")] if k == 2 else [point(l / 2, 7.2, 0.5, 1.4, glass="wood")]
+    windows = [dict(at=l / 2, sill=0, wide=3.3, spring=2.7, arch="point", through=3.0), point(l / 2 - 1.2, 7.6, 0.8, 1.2, glass="wood"), point(l / 2 + 1.2, 7.6, 0.8, 1.2, glass="wood")] if k == 2 else [point(l / 2, 7.2, 0.5, 1.4, glass="wood")]
     S.wall(a, b, 0, 12.2, windows, strings=[(0.9, 0.24, 0.22), (6.6, 0.24, 0.2)], deep=1.1 if k == 2 else 0.6)
     crown(a, b, 12.2, 13.6)
 S.prism("lead", front, 11.9, 12.1)
+# People walk through the middle, where the older and wider passage meets the arch of the north front.
+S.wall((MID - 2.4, 3.4), (MID + 2.4, 3.4), 0, 6.2, [dict(at=2.4, sill=0, wide=3.3, spring=2.7, arch="point", through=0.01, hood=False)])
 # A row of painted shields over the arch.
 for k in range(5):
     u = -0.05 + 0.98 * k
