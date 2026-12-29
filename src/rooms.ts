@@ -8,9 +8,9 @@ export const online = () => fetch(`${API}/online`).then((r) => (r.ok ? (r.json()
 
 export function rooms(on: {
   /** Everyone nearby, after joining or coming back. */
-  all: (people: Person[], me: string) => void; came: (p: Person) => void; went: (id: string) => void; moved: (id: string, spot: Spot) => void; said: (id: string, name: string, text: string) => void; state: (s: "on" | "off" | "full") => void;
+  all: (people: Person[], me: string) => void; came: (p: Person) => void; went: (id: string) => void; moved: (id: string, spot: Spot) => void; said: (id: string, name: string, text: string) => void; state: (s: "on" | "off" | "full") => void; voice: (id: string, on: boolean) => void; line: (id: string, note: string) => void;
 }) {
-  let ws: WebSocket | null = null, room = "", tries = 0, timer: ReturnType<typeof setTimeout> | undefined, last: Spot | null = null, who = { name: "", look: "a" }, sent = "", over = false;
+  let ws: WebSocket | null = null, room = "", tries = 0, timer: ReturnType<typeof setTimeout> | undefined, last: Spot | null = null, who = { name: "", look: "a" }, sent = "", over = false, talking = false;
   const send = (m: ToRoom) => { if (ws?.readyState === WebSocket.OPEN) ws.send(JSON.stringify(m)); };
   const join = () => {
     if (!last || over) return;
@@ -23,11 +23,13 @@ export function rooms(on: {
     mine.onmessage = ({ data }) => {
       if (ws !== mine) return;
       const m = JSON.parse(data) as FromRoom;
-      if (m.t === "you") { tries = 0; on.state("on"); on.all(m.people, m.id); }
+      if (m.t === "you") { tries = 0; on.state("on"); on.all(m.people, m.id); if (talking) send({ t: "voice", on: true }); }
       else if (m.t === "in") on.came(m.person);
       else if (m.t === "at") for (const [id, spot] of m.list) on.moved(id, spot);
       else if (m.t === "say") on.said(m.id, m.name, m.text);
       else if (m.t === "out") on.went(m.id);
+      else if (m.t === "voice") on.voice(m.id, m.on);
+      else if (m.t === "line") on.line(m.id, m.note);
       else if (m.t === "full") on.state("full");
     };
     mine.onclose = () => { if (ws !== mine || over) return; ws = null; on.state("off"); on.all([], ""); timer = setTimeout(join, Math.min(20_000, 800 * 2 ** tries++)); };
@@ -44,6 +46,9 @@ export function rooms(on: {
       if (text !== sent) { sent = text; send({ t: "at", spot }); }
     },
     say(text: string) { send({ t: "say", text }); },
+    /** Whether this person's microphone is on. */
+    voice(on: boolean) { talking = on; send({ t: "voice", on }); },
+    line(to: string, note: string) { send({ t: "line", to, note }); },
     leave() { over = true; clearTimeout(timer); ws?.close(); },
   };
 }

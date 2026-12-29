@@ -1,5 +1,5 @@
 // The rooms people meet in. Each one is a Durable Object that passes on where everyone nearby is and what they say. Nothing is stored.
-import { apart, cleanLook, cleanName, cleanSpot, cleanText, type FromRoom, NEAR, type Online, type Person, roomOf, type Spot, type ToRoom } from "./protocol.ts";
+import { apart, CALL, cleanLook, cleanName, cleanSpot, cleanText, type FromRoom, NEAR, type Online, type Person, roomOf, type Spot, type ToRoom } from "./protocol.ts";
 
 type Env = { ROOMS: DurableObjectNamespace; LOBBY: DurableObjectNamespace; /** Sites that may join, separated by commas. */ SITES: string; /** Starts a new build of the site. */ REBUILD?: string };
 const MOST = 250, TICK = 120, REPORT = 5000, QUIET = 90_000;
@@ -82,7 +82,7 @@ async function look(words: string, [lat, lon]: number[]): Promise<{ hits: Hit[] 
   return { days: 0.1, hits: once([...big.slice(0, 4), ...sights]).slice(0, 8) };
 }
 
-type Seat = Person & { /** Messages left before they have to wait, and when they last spoke. */ words: number; spoke: number; at: number; /** Moves in this second. */ moves: number; second: number };
+type Seat = Person & { /** Messages left before they have to wait, and when they last spoke. */ words: number; spoke: number; at: number; /** Moves in this second. */ moves: number; second: number; /** Voice messages left before they have to wait. */ calls: number; called: number };
 export class Room {
   private readonly people = new Map<WebSocket, Seat>();
   private readonly moved = new Set<Seat>();
@@ -104,18 +104,20 @@ export class Room {
 
   private send(ws: WebSocket, m: FromRoom) { try { ws.send(JSON.stringify(m)); } catch { /* They are leaving. */ } }
   private others(me: Seat, m: FromRoom) { for (const [ws, p] of this.people) if (p !== me && apart(p.spot, me.spot) < NEAR) this.send(ws, m); }
-  private out({ id, name, look, spot }: Seat): Person { return { id, name, look, spot }; }
+  private out({ id, name, look, spot, voice }: Seat): Person { return { id, name, look, spot, ...(voice && { voice }) }; }
 
   webSocketMessage(ws: WebSocket, raw: string | ArrayBuffer) {
-    if (typeof raw !== "string" || raw.length > 1000) return;
+    if (typeof raw !== "string" || raw.length > 12_000) return;
     let m: ToRoom;
     try { m = JSON.parse(raw); } catch { return; }
+    // Only the two ends of a voice line have that much to say.
+    if (raw.length > 1000 && m?.t !== "line") return;
     let me = this.people.get(ws);
     const now = Date.now();
     if (m?.t === "hi" && !me) {
       const spot = cleanSpot(m.spot);
       if (!spot) return ws.close(1008, "spot");
-      me = { id: crypto.randomUUID().slice(0, 8), name: cleanName(m.name), look: cleanLook(m.look), spot, words: 5, spoke: now, at: now, moves: 0, second: now };
+      me = { id: crypto.randomUUID().slice(0, 8), name: cleanName(m.name), look: cleanLook(m.look), spot, words: 5, spoke: now, at: now, moves: 0, second: now, calls: 200, called: now };
       this.people.set(ws, me);
       ws.serializeAttachment({ ...me, room: this.name });
       this.send(ws, { t: "you", id: me.id, people: [...this.people.values()].filter((p) => p !== me && apart(p.spot, me!.spot) < NEAR).map(this.out) });
@@ -155,6 +157,19 @@ export class Room {
       me.name = cleanName(m.name); me.look = cleanLook(m.look);
       ws.serializeAttachment({ ...me, room: this.name });
       this.others(me, { t: "in", person: this.out(me) });
+    } else if (m.t === "voice") {
+      const on = m.on === true;
+      if (on === Boolean(me.voice)) return;
+      me.voice = on;
+      ws.serializeAttachment({ ...me, room: this.name });
+      this.others(me, { t: "voice", id: me.id, on });
+    } else if (m.t === "line") {
+      me.calls = Math.min(200, (me.calls ?? 200) + ((now - (me.called ?? now)) / 1000) * 20);
+      me.called = now;
+      if (!me.voice || typeof m.note !== "string" || me.calls < 1) return;
+      me.calls--;
+      // Only between two people who both turned their microphone on, and stand near each other.
+      for (const [other, p] of this.people) if (p.id === m.to && p !== me && p.voice && apart(p.spot, me.spot) < CALL) return this.send(other, { t: "line", id: me.id, note: m.note });
     }
   }
   private tick() {

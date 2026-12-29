@@ -22,9 +22,11 @@ export function people(layer: HTMLElement, onTag: (p: Person) => void) {
   let view: CityView | null = null, stage: Stage | null = null, frame = 0, before = performance.now();
   const undress = (p: One) => { const b = p.body; p.body = null; b?.ride?.dispose(); b?.avatar.dispose(); };
   const remove = (id: string) => { const p = all.get(id); if (!p) return; undress(p); p.tag.remove(); all.delete(id); };
+  /** A small microphone by the name of whoever has theirs on. */
+  const mark = (p: One) => p.tag.classList.toggle("voice", Boolean(p.voice));
   const add = (p: Person) => {
     const had = all.get(p.id);
-    if (had) { if (had.look !== p.look) undress(had); Object.assign(had, p); had.tag.querySelector("span")!.textContent = p.name; had.past.push({ at: performance.now(), spot: p.spot }); return; }
+    if (had) { if (had.look !== p.look) undress(had); Object.assign(had, { voice: false }, p); mark(had); had.tag.querySelector("span")!.textContent = p.name; had.past.push({ at: performance.now(), spot: p.spot }); return; }
     const tag = document.createElement("button"), name = document.createElement("span");
     tag.className = "tag"; tag.hidden = true;
     name.textContent = p.name;
@@ -32,6 +34,7 @@ export function people(layer: HTMLElement, onTag: (p: Person) => void) {
     tag.addEventListener("click", () => { const now = all.get(p.id); if (now) onTag(now); });
     layer.append(tag);
     all.set(p.id, { ...p, past: [{ at: performance.now(), spot: p.spot }], body: null, loading: false, tag, said: undefined });
+    mark(all.get(p.id)!);
   };
 
   const dress = async (p: One, at: Stage) => {
@@ -69,7 +72,7 @@ export function people(layer: HTMLElement, onTag: (p: Person) => void) {
     return [mix(0), mix(1), mix(2), a.spot[3] + Math.atan2(Math.sin(off), Math.cos(off)) * t, mix(4), b.spot[5], b.spot[6], b.spot[7], mix(8)];
   };
 
-  const eye = new THREE.Vector3(), up = new THREE.Vector3();
+  const eye = new THREE.Vector3(), up = new THREE.Vector3(), right = new THREE.Vector3();
   const step = () => {
     frame = requestAnimationFrame(step);
     const now = performance.now(), dt = Math.min(0.1, (now - before) / 1000), me = view?.pass();
@@ -125,7 +128,19 @@ export function people(layer: HTMLElement, onTag: (p: Person) => void) {
       clearTimeout(p.said);
       p.said = setTimeout(() => bubble.remove(), 7000);
     },
-    list: () => [...all.values()].map(({ id, name, look, spot }) => ({ id, name, look, spot })),
+    list: () => [...all.values()].map(({ id, name, look, spot, voice }) => ({ id, name, look, spot, voice })),
+    voice(id: string, on: boolean) { const p = all.get(id); if (p) { p.voice = on; mark(p); } },
+    talking(id: string, on: boolean) { all.get(id)?.tag.classList.toggle("talking", on); },
+    /** Everyone with a microphone on: how far away they are, height included, and on which side of the picture. */
+    voices() {
+      const me = view?.pass();
+      if (!stage || !me) return [];
+      right.setFromMatrixColumn(stage.camera.matrixWorld, 0);
+      return [...all.values()].filter((p) => p.voice).map(({ id, name, spot }) => {
+        const east = (spot[1] - me.at[1]) * 111_320 * Math.cos((me.at[0] * Math.PI) / 180), south = (me.at[0] - spot[0]) * 111_320, flat = Math.hypot(east, south);
+        return { id, name, far: Math.hypot(flat, spot[2] - me.y), side: flat < 0.1 ? 0 : (east * right.x + south * right.z) / flat };
+      });
+    },
     dispose() { cancelAnimationFrame(frame); for (const id of [...all.keys()]) remove(id); },
   };
 }

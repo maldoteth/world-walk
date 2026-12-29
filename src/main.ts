@@ -9,6 +9,7 @@ import { beginIn, lookAt, nameAt, serve } from "./live/serve.ts";
 import type { Known } from "./live/styles.ts";
 import { coatNumber, people, wayNumber } from "./people.ts";
 import { online, rooms } from "./rooms.ts";
+import { LINK, voice } from "./voice.ts";
 import { BASE, CAR, FOLDER, LOOKS, type PaintName, type Walker, type Way } from "./stage.ts";
 
 type City = Known & { names?: Region["names" & keyof Region] };
@@ -51,10 +52,28 @@ let target: Hit | null = null;
 const muted = new Set<string>();
 const crowd = people($("tags"), (p) => menu(p));
 const line = rooms({
-  all: (list, id) => { me = id; crowd.all(list.filter((p) => !muted.has(p.name))); counted(); }, came: (p) => { if (!muted.has(p.name)) crowd.add(p); counted(); }, went: (id) => { crowd.remove(id); if (around) around = { total: around.total - 1, people: around.people.filter((p) => p.id !== id) }; counted(); }, moved: crowd.move,
+  all: (list, id) => { me = id; talk.joined(id); crowd.all(list.filter((p) => !muted.has(p.name))); counted(); }, came: (p) => { if (!muted.has(p.name)) crowd.add(p); counted(); }, went: (id) => { talk.gone(id); crowd.remove(id); if (around) around = { total: around.total - 1, people: around.people.filter((p) => p.id !== id) }; counted(); }, moved: crowd.move,
   said: (id, who, text) => { if (muted.has(who)) return; if (id !== me) crowd.say(id, text); say(who, text, id === me); },
+  voice: (id, on) => { crowd.voice(id, on); if (!on) talk.gone(id); }, line: (id, note) => { if (crowd.list().some((p) => p.id === id)) void talk.heard(id, note); },
   state: (s) => { $("crowd").classList.toggle("on", s === "on"); if (s === "full") toast("This area is full, so you are walking alone for now."); void count(); },
 });
+
+/** Talking out loud to whoever is near. Both people turn it on, so nobody is on a line they didn't ask for. */
+const talk = voice((to, note) => line.line(to, note));
+let asking = false, told = 0;
+async function speak() {
+  if (asking) return;
+  const b = $("voice"), show = () => { b.setAttribute("aria-pressed", String(talk.on)); b.setAttribute("aria-label", talk.on ? "Turn voice chat off" : "Talk to people near you"); b.title = `${b.getAttribute("aria-label")} (T)`; };
+  if (talk.on) { talk.stop(); line.voice(false); for (const p of crowd.list()) crowd.talking(p.id, false); show(); return toast("Voice chat off"); }
+  asking = true;
+  try { await talk.start(); line.voice(true); toast("Voice chat on. The closer people are, the louder they get."); } catch (e) { toast((e as Error).name === "NotAllowedError" ? "Allow the microphone for this page, then try again." : "No microphone found."); } finally { asking = false; show(); }
+}
+function voices() {
+  const near = crowd.voices();
+  if (talk.on) { talk.place(near); for (const p of near) crowd.talking(p.id, talk.talking(p.id)); return; }
+  const first = near.find((p) => p.far < LINK);
+  if (first && Date.now() - told > 180_000) { told = Date.now(); toast(`${first.name} has voice chat on. ${matchMedia("(pointer: coarse)").matches ? "Tap the microphone" : "Press T"} to talk.`); }
+}
 
 /** Puts a map on the screen, seen from above. */
 function open(r: Region, at?: [number, number]) {
@@ -191,7 +210,7 @@ function list() {
   empty.textContent = "Nobody else is walking right now. Send a friend the link to this spot and they will appear next to you.";
   box.replaceChildren(...(items.length ? items : [empty]), button("Copy an invite link", invite));
 }
-const mute = (who: string, id: string) => { muted.add(who); crowd.remove(id); toast(`You won't see or hear ${who}.`); list(); };
+const mute = (who: string, id: string) => { muted.add(who); talk.gone(id); crowd.remove(id); toast(`You won't see or hear ${who}.`); list(); };
 function menu(p: Person) { $("online").hidden = false; $("crowd").setAttribute("aria-expanded", "true"); list(); void p; }
 function say(who: string, text: string, mine: boolean) {
   const li = document.createElement("li"), b = document.createElement("b"), lines = $("lines");
@@ -239,7 +258,7 @@ const closeTray = () => { $("tray").hidden = true; $("ways").setAttribute("aria-
 let helpTimer: ReturnType<typeof setTimeout> | undefined;
 function help() {
   const touch = matchMedia("(pointer: coarse)").matches;
-  $("help").textContent = touch ? "Move with the stick, drag to look around" : `${isRide(way) ? "W A S D to drive" : "W A S D to move"}, Shift to go faster, drag to look, Space to jump, H to hover, V for your own eyes, P for a photo`;
+  $("help").textContent = touch ? "Move with the stick, drag to look around" : `${isRide(way) ? "W A S D to drive" : "W A S D to move"}, Shift to go faster, drag to look, Space to jump, H to hover, T to talk, V for your own eyes, P for a photo`;
   $("help").hidden = false;
   clearTimeout(helpTimer);
   helpTimer = setTimeout(() => ($("help").hidden = true), 9000);
@@ -253,7 +272,7 @@ function controls() {
     if (e.key === "Escape") { if (sight === "orbit") see("behind"); else if (!$("search").hidden) $("search").hidden = true; else if (!$("tray").hidden) closeTray(); else if (!$("online").hidden) $("online").hidden = true; else big(false); steer.focus({ preventScroll: true }); return; }
     if (typing(e) || !$("search").hidden) return;
     if (e.code === "Space" && e.target instanceof HTMLButtonElement) return;
-    const once = { Space: () => walker?.jump(), KeyH: () => walker?.hover(), KeyF: () => $("ways").click(), KeyV: () => toggle("first"), KeyP: () => toggle("orbit"), KeyM: () => big(!$("map").classList.contains("big")), Slash: () => $("find").click(), Enter: () => words.focus() }[e.code];
+    const once = { Space: () => walker?.jump(), KeyH: () => walker?.hover(), KeyF: () => $("ways").click(), KeyV: () => toggle("first"), KeyP: () => toggle("orbit"), KeyT: () => void speak(), KeyM: () => big(!$("map").classList.contains("big")), Slash: () => $("find").click(), Enter: () => words.focus() }[e.code];
     if (once && !(e.code === "Enter" && e.target instanceof HTMLButtonElement)) { e.preventDefault(); if (!e.repeat) once(); }
     const key = KEYS[e.code];
     // While the camera circles them, they hold still.
@@ -291,6 +310,7 @@ function controls() {
   $("search").addEventListener("pointerdown", (e) => { if (e.target === e.currentTarget) $("search").hidden = true; });
   $("share").addEventListener("click", () => void invite());
   $("sky").addEventListener("click", () => { sky = (sky + 1) % SKIES.length; if (shown) dress(shown.view); toast(SKIES[sky].name); });
+  $("voice").addEventListener("click", () => void speak());
   $("eyes").addEventListener("click", () => toggle("first"));
   $("pose").addEventListener("click", () => toggle("orbit"));
   $("back").addEventListener("click", () => see("behind"));
@@ -327,6 +347,7 @@ async function begin() {
     setTimeout(() => void small(), 900);
     setTimeout(() => settle(shown!.view, region.id), 400);
     setInterval(garden, 700);
+    setInterval(voices, 150);
     steer.focus({ preventScroll: true });
     setInterval(() => { const s = spotNow(); if (s) line.move(s); }, 130);
     setInterval(() => { void where(); link(); const s = spotNow(); if (s && !moving && metersBetween(middle, [s[0], s[1]]) > 55_000 && roam && !roam.status().pending) wander([s[0], s[1]]); }, 5000);
@@ -374,4 +395,4 @@ addEventListener("vite:preloadError", () => {
   if (saved.get("fresh")) location.reload();
 });
 main().catch((e) => { console.error(e); $("go").textContent = "This didn't load"; toast(/3D/.test(String(e)) ? "This browser can't show 3D. Try turning on hardware acceleration." : "Something didn't load. Refresh to try again.", true); });
-if (import.meta.env.DEV) Object.assign(window, { walk: { status: () => roam?.status(), at: () => shown?.view.pass()?.at, walker: () => walker, crowd, view: () => shown?.view } });
+if (import.meta.env.DEV) Object.assign(window, { walk: { status: () => roam?.status(), at: () => shown?.view.pass()?.at, walker: () => walker, crowd, talk, view: () => shown?.view } });

@@ -7,7 +7,7 @@ Walk anywhere in the world in 3D, together. Pick a town, a street or a random sp
 ## What this adds
 
 - **Everywhere else.** Where OpenCities has no city yet, the streets, buildings, water, trees and hills around you are built from open map data as you walk.
-- **Other people.** See who's nearby, talk to them, and share a link to exactly where you're standing.
+- **Other people.** See who's nearby, talk to them by voice or in writing (voices fade with distance), and share a link to exactly where you're standing.
 - **People to play as.** Eight characters who walk, run and jump.
 
 ## Run it
