@@ -3,7 +3,9 @@ export const air = /* glsl */ `vec3 haze(vec3 c, float d) { return mix(c, uHoriz
   vec3 haze(vec3 c, float d, vec3 at) {
     vec3 way = normalize(at - cameraPosition);
     float toSun = pow(max(0.0, dot(way, normalize(uDisc * vec3(1.0, 0.7, 1.0)))), 5.0);
-    float thick = (1.0 - exp(-d / (uFar * 0.065))) * exp(-max(0.0, at.y - cameraPosition.y) / 130.0);
+    // The air is thick in the street and thin above it, so a town seen from the sky stays clear.
+    float climb = max(0.01, abs(at.y - cameraPosition.y) / 45.0);
+    float thick = (1.0 - exp(-d / (uFar * 0.065))) * (1.0 - exp(-climb)) / climb;
     vec3 glow = mix(uHorizon, uHorizon * 0.55 + uGlare * 0.62, toSun);
     c = mix(c, mix(uHorizon * vec3(0.88, 0.95, 1.05), glow, 0.35 + 0.65 * toSun), thick * (0.50 + 0.25 * toSun));
     return haze(c, d);
