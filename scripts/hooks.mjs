@@ -90,11 +90,20 @@ export const HOOKS = {
     ["const about = [(group * 7.31) % 97,", "const about = [((group + plotOf(look) * 0.618) * 7.31) % 97,"],
     ["    let bays = single ?", "    // Every wall that stands on the ground hides what is behind it.\n    if (!base) outline.forEach((a, i) => { const b = outline[(i + 1) % outline.length]; walls.push(a.x, -a.y, b.x, -b.y, Math.min(upTo(a), upTo(b)) + foot); });\n    if (facade === HOUSE) { houseWalls(outline, upTo, { eaves, base, foot, look, quiet, big, ground, about, paint: wallPaint, put }); continue; }\n    let bays = single ?"],
   ],
+  // A warmer sun and cooler shade in the afternoon, when everyone arrives.
+  "engine/light.ts": [["beam: [1.0, 0.91, 0.76], shade: [1, 1, 1], ground: [1, 1, 1]", "beam: [1.22, 0.99, 0.68], shade: [0.95, 1.0, 1.10], ground: [1.12, 1.045, 0.93]"]],
   "engine/shaders.ts": [
+    // Air that softens the far end of a street. See src/air.ts.
+    ["vec3 haze(vec3 c, float d) { return mix(c, uHorizon, smoothstep(uFar * 0.32, uFar * 1.25, d)); }", "${air}"],
+    ["haze(lit, vDist) + lamps", "haze(lit, vDist, vPos) + lamps"],
+    ["    #ifdef EDGE\n    c = mix(c, uHorizon, smoothstep(EDGE * 0.68, EDGE * 0.98, max(abs(vPos.x), abs(vPos.z))));\n    #endif\n    gl_FragColor = vec4(haze(c, vDist), 1.0);", "    #ifdef EDGE\n    c = mix(c, uHorizon, smoothstep(EDGE * 0.68, EDGE * 0.98, max(abs(vPos.x), abs(vPos.z))));\n    #endif\n    gl_FragColor = vec4(haze(c, vDist, vPos), 1.0);"],
+    ["    c += street * uNight * vec3(0.30, 0.17, 0.07);\n    #endif\n    gl_FragColor = vec4(haze(c, vDist), 1.0);", "    c += street * uNight * vec3(0.30, 0.17, 0.07);\n    #endif\n    gl_FragColor = vec4(haze(c, vDist, vPos), 1.0);"],
+    ["    return haze(c, vDist);", "    return haze(c, vDist, vPos);"],
+    ["vec4(haze(c, vDist), 1.0 - smoothstep(210.0, 270.0, vDist))", "vec4(haze(c, vDist, vPos), 1.0 - smoothstep(210.0, 270.0, vDist))"],
     // Water with waves that mirror the sky, in place of pale ovals. See src/water.ts.
     ["  vec3 mirrored(vec3 c, vec3 at, float far) {\n    float low = 1.0 - clamp(normalize(cameraPosition - at).y, 0.0, 1.0);\n    return mix(c, uHorizon, smoothstep(150.0, 2200.0, far) * 0.55 * low * low * low * low);\n  }\n", "  ${seaTools}\n"],
     ["      float w = sin(vPos.x * 0.055 + uTime * 0.5) * sin(vPos.z * 0.11 - uTime * 0.7) + 0.6 * sin(vPos.x * 0.021 - vPos.z * 0.05 + uTime * 0.35);\n      float fade = 1.0 - smoothstep(300.0, 1400.0, vDist);\n      c += vec3(0.32, 0.33, 0.32) * smoothstep(0.75, 1.5, w) * 0.4 * fade;\n", ""],
-    ["/** Late afternoon light, shared by every city. */", 'import { CAR } from "world-walk/cars.ts";\nimport { seaTools } from "world-walk/water.ts";\nimport { houseRoof, houseTools, houseWall } from "world-walk/house.ts";\nimport { treeAside, treeFacing, treeGreen } from "world-walk/trees.ts";\nimport { bare, fronts } from "world-walk/fronts.ts";\nimport { groundNear, groundTools } from "world-walk/ground.ts";\nimport { curb, paint, paving, streetTools, tarmac } from "world-walk/street.ts";\n\n/** Late afternoon light, shared by every city. */'],
+    ["/** Late afternoon light, shared by every city. */", 'import { air } from "world-walk/air.ts";\nimport { CAR } from "world-walk/cars.ts";\nimport { seaTools } from "world-walk/water.ts";\nimport { houseRoof, houseTools, houseWall } from "world-walk/house.ts";\nimport { treeAside, treeFacing, treeGreen } from "world-walk/trees.ts";\nimport { bare, fronts } from "world-walk/fronts.ts";\nimport { groundNear, groundTools } from "world-walk/ground.ts";\nimport { curb, paint, paving, streetTools, tarmac } from "world-walk/street.ts";\n\n/** Late afternoon light, shared by every city. */'],
     ["  // How much of a pixel this wide falls between a and b in each repeat.", "  ${houseTools}\n  // How much of a pixel this wide falls between a and b in each repeat."],
     ["    bool roof = vWall.y < 0.0;\n    // The back of a parapet", "    bool roof = vWall.y < 0.0, house = facade > 6.5;\n    // The back of a parapet"],
     ["      // Weathering, which fades before it could shimmer.", "      #ifndef LIGHT\n      ${houseRoof}\n      #endif\n      // Weathering, which fades before it could shimmer."],
